@@ -827,6 +827,7 @@ button.er-story{font:inherit;text-align:start;border:0;cursor:pointer;width:100%
 .er-knownote b{flex:none;width:28px;height:28px;border-radius:9px;background:#F5C542;color:#26323E;display:grid;place-items:center;font-size:17px}
 .er-knownote p{margin:0;font-size:14px;line-height:1.7;color:#4A3B12}
 .er-story.r3{background:linear-gradient(160deg,#E8A35C,#8B5A2B 75%)}
+.er-rseg{display:grid;grid-template-columns:repeat(3,1fr)}.er-rseg button{white-space:normal;line-height:1.35;padding-block:9px}
 .er-story.r4{background:linear-gradient(160deg,#E8B100,#A0522D 75%)}
 .er-story.r5{background:linear-gradient(160deg,#C77DFF,#6B3FA0 78%)}
 .er-morse{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;background:#F6F1E6;border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.er-morse code{font-family:monospace;letter-spacing:1px}
@@ -2007,7 +2008,16 @@ a.btn{text-decoration:none}
 .er-race.er-live{padding:0;gap:0;overflow:hidden;border-inline-start:0;box-shadow:0 0 0 3px var(--tc),var(--shadow)}
 .er-view{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#EAF1FB,#DCE6F4)}
 .er-vslot,.er-vcv{position:absolute;inset:0;display:block;width:100%;height:100%}
-.er-vnames{position:absolute;inset:auto 12px 12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}.er-vnames i{font-style:normal;font-size:15px;font-weight:700;background:rgba(255,255,255,.94);color:#26323E;border-radius:999px;padding:4px 12px;box-shadow:0 0 0 2px var(--tc),0 4px 10px -4px rgba(16,32,72,.4)}
+.er-vnames{position:absolute;inset:auto 12px 12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}.er-alerts{position:fixed;bottom:16px;inset-inline-start:16px;z-index:300;display:grid;gap:10px;width:min(340px,calc(100vw - 32px))}
+.er-alert{background:#fff;color:#26323E;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 3px #D70015,0 12px 30px -8px rgba(16,32,72,.35);animation:eralert .35s ease-out}
+.er-alert b{display:block;color:#D70015;font-size:17px}.er-alert p{margin:4px 0 10px;font-size:14px;color:#5B656E}.er-alert div{display:flex;gap:8px}.er-alert .btn{flex:1}
+.er-alert .btn:first-child{background:#D70015;border-color:#D70015;color:#fff}.er-amore{margin:0;text-align:center;font-size:13px;background:#fff;border-radius:10px;padding:4px}
+@keyframes eralert{from{transform:translateY(-10px);opacity:0}}
+.er-awaynote b{background:#D70015!important;color:#fff!important}
+.er-vnames i.out{background:#FFE5E5;box-shadow:0 0 0 2px #D70015,0 4px 10px -4px rgba(16,32,72,.4)}.er-vnames i em{font-style:normal;color:#fff;background:#D70015;border-radius:999px;padding:1px 8px;margin-inline-start:4px;font-size:13px}
+.er-away{position:absolute;inset:0;z-index:95;display:grid;place-items:center;background:rgba(20,10,10,.72);padding:20px}.er-awayc{background:#fff;color:#26323E;border-radius:22px;padding:24px;max-width:380px;text-align:center;box-shadow:0 0 0 4px #D70015}
+.er-awayc b{display:block;font-size:24px;color:#D70015;margin-bottom:8px}.er-awayc p{margin:0 0 10px;line-height:1.7}.er-awayn{font-weight:700}
+.er-vnames i{font-style:normal;font-size:15px;font-weight:700;background:rgba(255,255,255,.94);color:#26323E;border-radius:999px;padding:4px 12px;box-shadow:0 0 0 2px var(--tc),0 4px 10px -4px rgba(16,32,72,.4)}
 .er-vtop{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .er-vtop b{background:var(--tc);color:#fff;font-size:20px;padding:6px 16px;border-radius:999px;box-shadow:0 6px 18px -6px rgba(16,32,72,.5)}
 .er-vrooms{display:flex;gap:6px;background:rgba(255,255,255,.86);padding:7px 10px;border-radius:999px;backdrop-filter:blur(6px)}
@@ -4994,7 +5004,7 @@ const TN_ABOUT = {
   mf:["شاشة واحدة بدون جوالات", "كل فريق يزرع ألغامه بالسر", "كاشف ودرع لكل فريق", "مكافأة «أخطر زارع» في النهاية"],
   tk:["اللاعبون يدخلون بالباركود من جوالاتهم", "خمس ثوانٍ تكبيس قبل كل سؤال", "عدد الكبسات هو قيمة السؤال", "تكبيس جماعي يحسم نهاية الجولة"],
   em:["خمسة تحديات قصيرة على جوال كل لاعب", "مدن مكعّبات ثلاثية الأبعاد على طريقة ألعاب البناء، وكل فريق يختار شكل أرضه", "نشرة أرصاد تعلن الأزمة، أو تلمّح لها، أو تخفيها", "إضافات للمتقدمين: التجارة والمشاريع المشتركة"],
-  er:["ست غرف وست قصص حول إشارة المدينة", "كل لاعب يتجوّل من جواله واسمه فوق شخصيته", "ثلاثة مناظر: الأصلي والعلوي ومنظور اللاعب", "ألغاز منطق وشيفرات ولغة وتروس ومرايا، وصندوق برمز سداسي", "مشهد سينمائي يعبر فيه الفريق الإشارة إلى الغرفة التالية", "شاشة العرض تعرض غرفة كل فريق حيّة"]
+  er:["ست غرف وست قصص: بيت النوخذة، مرصد الفلكي، المختبر الأخير (غرفة رعب)، كشتة الغضا، سوق الذهب، غرفة ريم", "كل لاعب يتجوّل من جواله واسمه فوق شخصيته", "ثلاثة مناظر: الأصلي والعلوي ومنظور اللاعب", "ألغاز منطق وشيفرات ولغة وحساب وفيزياء من الواقع، وصندوق برمز سداسي", "مشهد سينمائي يعبر فيه الفريق الإشارة إلى الغرفة التالية", "شاشة العرض تعرض غرفة كل فريق حيّة"]
 };
 function tnAbout(k){
   const isG = !!GM[k], c = isG ? GM[k] : CONTESTS.find(x => x.go === k); if (!c) return tn404();
@@ -5757,7 +5767,7 @@ const TN_INFO = {
       ["تجوّلوا وحلّوا","اضغطوا على أي ركن فتمشي الشخصية إليه ويظهر لغزه. بدّلوا المنظر: الأصلي، أو العلوي لترون الإشارة كلها، أو منظور اللاعب."],
       ["اجمعوا الرمز","كل لغز محلول يكشف رقمًا من رمز الصندوق، وبعض الأركان تحتاج مفتاحًا أو أداة من ركن آخر."],
       ["اعبروا الإشارة","إذا انفتح الصندوق يطلع الفريق من الباب ويعبر الإشارة إلى الغرفة التالية، والفائز من يهرب من غرف أكثر في وقت أقل."]],
-    tip:"أطول مسابقة عندنا: خصّصوا لكل غرفة وقتها كامل، وخلّوا الفريق يتوزع على أركانها. والغرفة الرابعة ألغازها لغة وتفكير، ما تحتاج حساب."},
+    tip:"أطول مسابقة عندنا: خصّصوا لكل غرفة وقتها كامل، وخلّوا الفريق يتوزع على أركانها. اختاروا من الإعدادات الغرف اللي تناسب وقتكم: المختبر الأخير غرفة رعب وإثارة، وكشتة الغضا ألغازها من واقع البر في عنيزة، وغرفة ريم قصة إنسانية عن الوقوف مع صديق يمر بضيقة."},
   tk:{tag:"فرق بالجوالات وشاشة عرض", players:"2–6 فرق", dur:"3 أو 5 أو 10 جولات، أو مفتوحة", dev:"phones", tip:"تأكدوا إن جوالات اللاعبين متصلة بالإنترنت قبل البداية، لأن الكبسة تنحسب بالثانية."},
   em:{tag:"فرق بالجوالات وشاشة عرض", players:"2–10 فرق", dur:"5 أو 7 أو 10 جولات، أو مفتوحة", dev:"phones", tip:"مع الطلاب الكبار جرّبوا نشرة الأرصاد بخيار «تلميح»، يخليهم يستنتجون الأزمة قبل وقتها."},
   mf:{tag:"فرق على شاشة واحدة", players:"2–8 فرق", dur:"مفتوحة أو 10–30 دقيقة", dev:"screen", tip:"أول مرة ابدأوا بـ 3 ألغام لكل فريق، وبعدها زيدوها لين تصير المخاطرة أكبر."}
@@ -5787,7 +5797,7 @@ const CONTESTS = [
   {name:"بالأربع تربح", icon:"four", go:"b4", desc:"لوحة حروف، وكل إجابة صحيحة ترسم ضلعًا", how:"لوحة مربعات بالحروف. كل إجابة صحيحة ترسم ضلعًا، ومن يغلق المربع يكسب نقاطه، ومعها بطاقات حظ.", meta:"⁦2–4⁩ فرق"},
   {name:"خماسيات", icon:"five"},
   {name:"مسابقة 6×6", icon:"six", go:"ss", desc:"صورة مغبّشة تتضح مع كل إجابة صحيحة", how:"كل فريق يرفع صورًا والفريق المنافس يخمّنها. كل إجابة صحيحة تزيل 10% من التغبيش، ومن يخمّن مبكرًا يكسب أكثر.", meta:"⁦2–4⁩ فرق"},
-  {name:"غرفة الهروب", icon:"erdoor", go:"er", desc:"غرفة مجسّمة يمشي فيها الفريق ويحل الألغاز ليفتح الصندوق", how:"ست غرف وست قصص حول إشارة المدينة. يتجوّل الفريق في الغرفة ويحل ألغاز المنطق والشيفرات واللغة ليجمع رمز الصندوق السداسي قبل انتهاء الوقت، ثم يعبر الإشارة إلى الغرفة التالية.", meta:"⁦2–10⁩ فرق · ⁦5–10⁩ لاعبين"},
+  {name:"غرفة الهروب", icon:"erdoor", go:"er", desc:"غرفة مجسّمة يمشي فيها الفريق ويحل الألغاز ليفتح الصندوق", how:"ست غرف وست قصص حول إشارة المدينة: بيت النوخذة، ومرصد الفلكي، والمختبر الأخير، وكشتة الغضا، وسوق الذهب، وغرفة ريم. يتجوّل الفريق في الغرفة ويحل ألغاز المنطق والشيفرات واللغة ليجمع رمز الصندوق السداسي قبل انتهاء الوقت، ثم يعبر الإشارة إلى الغرفة التالية.", meta:"⁦2–10⁩ فرق · ⁦5–10⁩ لاعبين"},
   {name:"تكبيس", icon:"tkphone", go:"tk", desc:"أسرع فريق يكبس من جواله يكسب السؤال", how:"اللاعبون يكبسون من جوالاتهم خلال ثوانٍ، وعدد الكبسات قيمة السؤال: الصحيحة تضيفها والخاطئة تخصمها.", meta:"⁦2–6⁩ فرق · جوالات"},
   {name:"إعمار", icon:"emcity", go:"em", desc:"كل فريق يبني مدينته بالمكعّبات وينافس على أكبر عدد سكان", how:"اللاعبون يحلّون تحديات قصيرة من جوالاتهم ليجمعوا الموارد، ثم يبنون مدينتهم ويحمونها من الأزمة اللي تعلنها نشرة الأرصاد. المدينة الأكثر سكانًا تفوز.", meta:"⁦2–10⁩ فرق · جوالات"},
   {name:"حقل الألغام", icon:"mine", go:"mf", desc:"كل فريق يزرع ألغامه بالسر، ومن يدوس لغمًا ينفجر عليه", how:"كل فريق يزرع ألغامه بالسر في لوحة المربعات، ثم تتناوب الفرق على كشف المربعات بالأسئلة. المربع الآمن يكشف كم لغمًا حوله، واللغم ينفجر على من يدوسه ويكسب صاحبه.", meta:"⁦2–8⁩ فرق · شاشة واحدة"},
@@ -7837,7 +7847,8 @@ const JOIN_INFO = {
       "تمشي داخل الغرفة على جوالك، وتلمس الأغراض المضيئة عشان تفتح ألغازها.",
       "كل لغز تحله يعطيك رقمًا أو أداة. <b>تعاونوا</b> وتكلموا مع بعض، لأن الألغاز مقسومة بينكم.",
       "اجمعوا الأرقام لرمز الصندوق (6 أرقام) وافتحوه عشان تنتقلون للغرفة اللي بعدها.",
-      "<b>الإجابة الخاطئة تخصم من وقتكم</b> وتقفل اللغز لحظات، والتلميح له ثمن من الوقت. والفائز أسرع فريق يطلع."],
+      "<b>الإجابة الخاطئة تخصم من وقتكم</b> وتقفل اللغز لحظات، والتلميح له ثمن من الوقت. والفائز أسرع فريق يطلع.",
+      "<b>لا تطلع من صفحة اللعبة</b>: كل خروج يظهر باسمك وعدد مراته على الشاشة الكبيرة، وللمقدّم أن يخصم 5 دقائق من وقت فريقك."],
     note:"الغرف بالترتيب من الأسهل للأصعب. الوقت يظهر فوق الشاشة دائمًا، وتقدرون تغيّرون المنظر من الأزرار." },
   em: { name:"إعمار", go:"emjoin", icon:"emcity", tag:"اجمع وابنِ واحمِ مدينتك",
     lead:"حلّوا تحديات قصيرة على جوالاتكم، اجمعوا موارد، وابنوا مدينتكم.",
@@ -9574,11 +9585,14 @@ const erClock = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s/60)
 const erFromCfg = () => ({ id: Math.random().toString(36).slice(2, 10), seed: Math.random().toString(36).slice(2, 12), mode:erCfg.mode, base:erCfg.base, mins:erCfg.mins, hints:erCfg.hints, hc:erCfg.hc, pen:erCfg.pen, rooms:erCfg.pick.length, pick:erCfg.pick.slice(), know:erCfg.know, cats:erCfg.cats.slice(), dev:erCfg.dev });
 
 /* ---------- team state: every device keeps its own record; a team's state is the union of its devices ---------- */
-function erMerge(list, G){
+/* host-approved time penalties per team and room (G.tp), e.g. for a player who left the game page */
+const erTP = (G, team) => (G && G.tp && G.tp[G.mode === "coop" ? "c" : team]) || [];
+function erMerge(list, G, team){
   const m = {solved:new Set(), know:{}, pen:ER_ROOMS.map(() => 0), hints:[], bonus:0, open:ER_ROOMS.map(() => null), fail:ER_ROOMS.map(() => null), devs:list.length};
   list.forEach(s => { (Array.isArray(s.s) ? s.s : Object.keys(s.s || {})).forEach(id => m.solved.add(id)); Object.entries(s.k || {}).forEach(([k, v]) => { if (m.know[k] !== 1) m.know[k] = v; });
     (s.p || []).forEach((v, i) => m.pen[i] += +v || 0); (s.h || []).forEach(h => m.hints.push(h)); m.bonus += +s.b || 0;
     ER_ROOMS.forEach((_, i) => { const o = s.o && s.o[i], f = s.f && s.f[i]; if (o && (!m.open[i] || o < m.open[i])) m.open[i] = o; if (f && (!m.fail[i] || f < m.fail[i])) m.fail[i] = f; }); });
+  erTP(G, team).forEach((v, i) => { if (i < m.pen.length) m.pen[i] += +v || 0; });
   return m;
 }
 function erProgress(G, m, now){
@@ -9604,8 +9618,19 @@ function erTeamStates(){
   return list;
 }
 function erPublish(){ const X = ERX; if (!X || !X.net || !ROOM || X.spec) return; clearTimeout(X.pubT);
-  X.pubT = setTimeout(() => { const m = X.me; ROOM.presence({er:{g:X.G.id, t:X.team, s:Object.keys(m.s), k:m.k, p:m.p, h:m.h, b:m.b, o:m.o, f:m.f, x:+(m.x||0).toFixed(2), z:+(m.z||0).toFixed(2), r:X.room, j:m.j, n:X.pname || undefined, spec:X.spec || undefined}}).catch(() => {}); }, 250); }
+  X.pubT = setTimeout(() => { const m = X.me; ROOM.presence({er:{g:X.G.id, t:X.team, s:Object.keys(m.s), k:m.k, p:m.p, h:m.h, b:m.b, o:m.o, f:m.f, out:m.out || undefined, x:+(m.x||0).toFixed(2), z:+(m.z||0).toFixed(2), r:X.room, j:m.j, n:X.pname || undefined, spec:X.spec || undefined}}).catch(() => {}); }, 250); }
 function erSave(){ if (ERX) store.set(erMeKey, ERX.me); }
+/* TN-ERAWAY: leaving the game page during a room (to send a puzzle to an AI app, say) costs the team 5 minutes,
+   and the big screen shows who left and how many times. A short blink (under 3 s, e.g. a notification) is forgiven. */
+const ER_AWAY_PEN = 300, ER_AWAY_GRACE = 5000;
+document.addEventListener("visibilitychange", () => { const X = ERX; if (!X || X.spec || !X.me || !X.pr || X.pr.done || !(X.room >= 0) || !document.querySelector(".er-game")) return;
+  if (document.hidden){ X.awayAt = Date.now(); return; }
+  const t = X.awayAt; X.awayAt = 0; if (!t || Date.now() - t < ER_AWAY_GRACE) return;
+  X.me.out = (X.me.out || 0) + 1; erSave(); erPublish(); ERA.sfx("bad");
+  const sec = document.querySelector(".er-game"), old = sec.querySelector(".er-away"); if (old) old.remove();
+  const ov = document.createElement("div"); ov.className = "er-away"; ov.setAttribute("role", "alertdialog");
+  ov.innerHTML = `<div class="er-awayc"><b>خرجت من اللعبة!</b><p>وصل إشعار للمقدّم وظهر اسمك على الشاشة الكبيرة، وله أن يخصم <strong>5 دقائق</strong> من وقت فريقك.</p><p class="er-awayn">عدد مرات الخروج: ${n(X.me.out)}</p><button type="button" class="btn lg">رجعت، كمّل اللعب</button></div>`;
+  sec.appendChild(ov); ov.querySelector("button").onclick = () => ov.remove(); });
 
 async function erStart(G, team, net){
   erStop(); tkStop();
@@ -9680,7 +9705,7 @@ function erTick(first){
   const X = ERX; if (!X) return; const G = X.G;
   if (X.net && X.hostState){ X.G = Object.assign(X.G, X.hostState); }
   if (!G.startAt && X.net){ erWaitStart(); return; }
-  const m = X.merged = erMerge(erTeamStates(), G), now = erNow(), pr = X.pr = erProgress(G, m, now);
+  const m = X.merged = erMerge(erTeamStates(), G, X.team), now = erNow(), pr = X.pr = erProgress(G, m, now);
   if (G.phase === "end" && X.net){ if (X.room !== -2) erFinal(true); return; }
   const cur = X.room;
   if (cur >= 0 && (m.open[cur] || m.fail[cur]) && !X.ended[cur]){ if (X.modalFor == null) erTransition(cur); return; }
@@ -9776,7 +9801,7 @@ function erPanelRefresh(first){
     <div class="er-pf"><button type="button" class="btn sec" id="erHint" ${canHint ? "" : "disabled"}>${I(P.erbulb)} تلميح <small>(−${X.G.hc >= 60 ? n(X.G.hc/60) + " د" : n(X.G.hc) + " ث"})</small></button>
       <button type="button" class="btn" id="erCheck" ${cool > 0 || X.spec ? "disabled" : ""}>تحقّق</button></div>`;
   erInput(P1.ans, document.getElementById("erIn"), cool > 0 || X.spec);
-  document.getElementById("erHint").onclick = () => { if (X.pr.hintsLeft <= 0) return; X.me.h.push(sid); X.me.p[X.room] += X.G.hc; erSave(); erPublish(); ERA.sfx("hint"); X.merged = erMerge(erTeamStates(), X.G); X.pr = erProgress(X.G, X.merged, erNow()); erHud(); erPanelRefresh(); };
+  document.getElementById("erHint").onclick = () => { if (X.pr.hintsLeft <= 0) return; X.me.h.push(sid); X.me.p[X.room] += X.G.hc; erSave(); erPublish(); ERA.sfx("hint"); X.merged = erMerge(erTeamStates(), X.G, X.team); X.pr = erProgress(X.G, X.merged, erNow()); erHud(); erPanelRefresh(); };
   document.getElementById("erCheck").onclick = () => erSubmit(sid, P1);
   if (P1.ans.type === "simon") document.getElementById("erCheck").hidden = true;
   if (cool > 0){ clearInterval(X.coolT); X.coolT = setInterval(() => { const c = (X.cool[sid] || 0) - Date.now(), e = document.getElementById("erCoolN"); if (c <= 0 || !e){ clearInterval(X.coolT); if (X.open === sid) erPanelRefresh(); erSync(); return; } e.textContent = Math.ceil(c/1000); }, 250); }
@@ -9866,6 +9891,7 @@ function erIntro(r, again){
   const X = ERX, room = ER_ROOMS[r], G = X.G;
   const m = erModal(`<p class="er-eyebrow">${room.tag} · الغرفة ${n(erPickOf(G).indexOf(r) + 1)} من ${n(erPickOf(G).length)}</p><h2>${room.name}</h2>${room.intro.map(t => `<p>${t}</p>`).join("")}
     <div class="er-facts"><span><b>${n(G.mins)}</b><small>دقيقة ${room.time}</small></span><span><b>6</b><small>ألغاز وصندوق</small></span><span><b>${n(Math.max(0, X.pr ? X.pr.hintsLeft : G.hints))}</b><small>تلميحات للفريق</small></span></div>
+    <div class="er-knownote er-awaynote"><b>!</b><p><strong>لا تطلع من صفحة اللعبة:</strong> كل خروج (لتطبيق ثاني أو لتصوير اللغز وإرساله) يظهر باسمك على الشاشة الكبيرة، وللمقدّم أن يخصم <strong>5 دقائق</strong> من وقت فريقك.</p></div>
     ${G.know ? `<div class="er-knownote"><b>؟</b><p><strong>الصناديق الذهبية «سؤال إضافي»:</strong> في الغرفة صندوقان، في كل واحد سؤال من الموسوعة. الإجابة الصحيحة تعطي فريقكم <strong>تلميحًا إضافيًا</strong> فوق تلميحاتكم، والخاطئة تخصم ${n(G.pen)} ثانية. لكل صندوق محاولة واحدة فقط.</p></div>` : ""}
     <p class="er-small">اضغطوا على أي ركن أو على اسمه ليمشي إليه اللاعب. اسحبوا لتدوير الغرفة، وكبّروا بإصبعين أو بعجلة الفأرة. وغيّروا المنظر من الأزرار: الأصلي، أو العلوي لترى الإشارة كلها، أو منظور اللاعب.</p>
     <button type="button" class="btn lg" id="erGo">${again ? "متابعة" : G.startAt || X.net ? "ادخلوا الغرفة" : "ابدأ العدّ التنازلي"}</button>`, "story");
@@ -9957,7 +9983,7 @@ function erSetup(keepScroll){
         <div><h2 class="h4">مستوى الألغاز</h2>${sjSeg("data-erl", c.base, [[0,"سهل"],[1,"متوسط"],[2,"صعب"]])}<p class="sj-sub">${["مناسب للمرحلة المتوسطة: ألغاز مباشرة وأرقام صغيرة.","مناسب للمرحلة الثانوية: خطوات أكثر ورموز بدل أرقام الخانات.","مناسب للجامعة: استنتاج متعدد الخطوات وشيفرات مركّبة."][c.base]} والصعوبة تزيد من غرفة إلى أخرى.</p></div>
         <div><h2 class="h4">اللاعبون في كل فريق</h2>${sjSeg("data-erd", c.dev, [5,6,7,8,9,10].map(k => [k, n(k)]))}<p class="sj-sub">تُحسب أول ${n(c.dev)} أجهزة تنضم لكل فريق، والأجهزة الزائدة تشاهد فقط.</p></div>
         <div><h2 class="h4">وقت كل غرفة</h2>${sjSeg("data-ermin", c.mins, [10,15,20,30,45].map(k => [k, n(k) + " د"]))}</div>
-        <div><h2 class="h4">الغرف (القصص)</h2><div class="seg" role="group" aria-label="الغرف">${["الأولى","الثانية","الثالثة","الرابعة"].map((t, i) => `<button type="button" role="checkbox" data-erpk="${i}" aria-checked="${c.pick.includes(i)}">${t}</button>`).join("")}</div><p class="sj-sub">اختر غرفة وحدة أو أكثر. تُلعب بالترتيب، ولازم تبقى غرفة وحدة على الأقل.</p></div>
+        <div><h2 class="h4">الغرف (القصص)</h2><div class="seg er-rseg" role="group" aria-label="الغرف">${ER_ROOMS.map((r, i) => `<button type="button" role="checkbox" data-erpk="${i}" aria-checked="${c.pick.includes(i)}">${n(i + 1)}. ${r.name}</button>`).join("")}</div><p class="sj-sub">اختر غرفة وحدة أو أكثر. تُلعب بالترتيب، ولازم تبقى غرفة وحدة على الأقل.</p></div>
         <div><h2 class="h4">التلميحات لكل فريق</h2>${sjSeg("data-erh", c.hints, [0,1,2,3,4,5].map(k => [k, n(k)]))}</div>
         <div><h2 class="h4">خصم التلميح</h2>${sjSeg("data-erhc", c.hc, [[30,"30 ث"],[60,"دقيقة"],[120,"دقيقتان"]])}</div>
         <div><h2 class="h4">خصم الإجابة الخاطئة</h2>${sjSeg("data-erp", c.pen, [[0,"بدون"],[15,"15 ث"],[30,"30 ث"],[60,"دقيقة"]])}</div>
@@ -9974,7 +10000,7 @@ function erSetup(keepScroll){
   seg("data-erm", "mode", false); seg("data-ert", "teams"); seg("data-erl", "base"); seg("data-erd", "dev"); seg("data-ermin", "mins"); seg("data-erh", "hints"); seg("data-erhc", "hc"); seg("data-erp", "pen");
   $app.querySelectorAll("[data-erk]").forEach(b => b.onclick = () => { c.know = b.dataset.erk === "1"; re(); });
   $app.querySelectorAll("[data-erpk]").forEach(b => b.onclick = () => { const i = +b.dataset.erpk;
-    if (c.pick.includes(i)){ if (c.pick.length === 1) return; c.pick = c.pick.filter(x => x !== i); } else c.pick = c.pick.concat(i).sort();
+    if (c.pick.includes(i)){ if (c.pick.length === 1) return; c.pick = c.pick.filter(x => x !== i); } else c.pick = c.pick.concat(i).sort((a, b) => a - b);
     c.rooms = c.pick.length; re(); });
   $app.querySelectorAll("[data-erc]").forEach(b => b.onclick = () => { const x = cats[+b.dataset.erc], a = c.cats; a.includes(x) ? a.splice(a.indexOf(x), 1) : a.push(x); re(); });
   $app.querySelectorAll("[data-ern]").forEach(inp => inp.oninput = () => { c.names[+inp.dataset.ern] = inp.value; erSaveCfg(); });
@@ -9990,9 +10016,24 @@ function erPractice(){ const G = store.get("er-local", null); if (!G) return nav
 
 /* ---------- host screen: lobby, race board, results ---------- */
 let erHostTimer = null;
-function erHostStop(){ if (erHostTimer){ clearInterval(erHostTimer); erHostTimer = null; } ervStop(); }
+function erHostStop(){ if (erHostTimer){ clearInterval(erHostTimer); erHostTimer = null; } ervStop(); const a = document.getElementById("erAlerts"); if (a) a.remove(); }
+/* TN-ERAWAYH: each new "left the page" report becomes a card on the host screen; the host deducts 5 minutes from that team or dismisses it */
+function erAwayAlerts(rows){ const H = ERH; if (!H || H.phase !== "play") return; H.outSeen = H.outSeen || {}; H.alerts = H.alerts || []; let dirty = false;
+  rows.forEach(x => (x.list || []).forEach(s => { const key = (s.j || s.n || "") + "|" + (H.mode === "coop" ? s.t : x.i), was = H.outSeen[key] || 0, now = +s.out || 0;
+    if (now > was){ for (let k = was + 1; k <= now; k++) H.alerts.push({id:key + "#" + k, name:s.n || "لاعب", team:H.mode === "coop" ? "c" : x.i, tname:H.names[+s.t] || x.t, room:Number.isInteger(s.r) && s.r >= 0 ? s.r : 0, k}); H.outSeen[key] = now; dirty = true; } }));
+  if (dirty){ erHostSave(); ERA.sfx("bad"); }
+  let box = document.getElementById("erAlerts"); if (!H.alerts.length){ if (box) box.remove(); return; }
+  if (!box){ box = document.createElement("div"); box.id = "erAlerts"; box.className = "er-alerts"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "إشعارات الخروج"); document.body.appendChild(box); }
+  const sig = H.alerts.map(a => a.id).join(","); if (box.dataset.sig === sig) return; box.dataset.sig = sig;
+  box.innerHTML = H.alerts.slice(0, 4).map((a, i) => `<div class="er-alert"><b>${esc(a.name)} خرج من اللعبة</b><p>${esc(a.tname)} · ${ER_ROOMS[a.room] ? ER_ROOMS[a.room].name : ""} · المرة ${n(a.k)}</p>
+    <div><button type="button" class="btn sm" data-eraok="${i}">اخصم 5 دقائق</button><button type="button" class="btn sm ghost" data-erano="${i}">تجاهل</button></div></div>`).join("") + (H.alerts.length > 4 ? `<p class="er-amore">+${n(H.alerts.length - 4)} إشعارات أخرى</p>` : "");
+  const done = (i, ok) => { const a = H.alerts[i]; if (!a) return; H.alerts.splice(i, 1);
+    if (ok){ H.tp = H.tp || {}; const arr = H.tp[a.team] = H.tp[a.team] || []; while (arr.length <= a.room) arr.push(0); arr[a.room] += ER_AWAY_PEN; }
+    box.dataset.sig = ""; erHostSave(); erHostEmit(); erAwayAlerts([]); };
+  box.querySelectorAll("[data-eraok]").forEach(b => b.onclick = () => done(+b.dataset.eraok, true));
+  box.querySelectorAll("[data-erano]").forEach(b => b.onclick = () => done(+b.dataset.erano, false)); }
 function erHostEmit(){ if (!ROOM || !ERH) return; const H = ERH;
-  ROOM.emit("er.state", {g:H.id, seed:H.seed, code:H.code, names:H.names, mode:H.mode, base:H.base, mins:H.mins, hints:H.hints, hc:H.hc, pen:H.pen, rooms:H.rooms, pick:erPickOf(H), know:H.know, cats:H.cats, dev:H.dev, phase:H.phase, startAt:H.startAt, orient:dispGet("er").player, now:Date.now()}).catch(() => {}); }
+  ROOM.emit("er.state", {g:H.id, seed:H.seed, code:H.code, names:H.names, mode:H.mode, base:H.base, mins:H.mins, hints:H.hints, hc:H.hc, pen:H.pen, rooms:H.rooms, pick:erPickOf(H), know:H.know, tp:H.tp || {}, cats:H.cats, dev:H.dev, phase:H.phase, startAt:H.startAt, orient:dispGet("er").player, now:Date.now()}).catch(() => {}); }
 function erHostTeams(){
   const H = ERH, by = H.names.map(() => []), devs = H.names.map(() => 0);
   if (ROOM){ const peers = ROOM.peers().map(p => ({p, s:p.presence && p.presence.er})).filter(x => x.s && x.s.g === H.id && Number.isInteger(x.s.t) && x.s.t >= 0 && x.s.t < H.names.length && !x.s.spec);
@@ -10059,7 +10100,8 @@ async function erHost(){
         document.getElementById("erHStart").onclick = () => { H.phase = "play"; H.startAt = Date.now() + 15000; erHostSave(); erHostEmit(); ERA.init(); ERA.ambient(0); draw(); }; }
       set("erHTeams", teams); set("erHCount", `${n(devs.reduce((a, b) => a + b, 0))} أجهزة متصلة`);
       return; }
-    const rows = H.names.map((t, i) => { const list = H.mode === "coop" ? by.flat() : by[i], m = erMerge(list, H), pr = erProgress(H, m, now); return {i, t, m, pr, devs:devs[i], list}; });
+    const rows = H.names.map((t, i) => { const list = H.mode === "coop" ? by.flat() : by[i], m = erMerge(list, H, i), pr = erProgress(H, m, now); return {i, t, m, pr, devs:devs[i], list}; });
+    erAwayAlerts(rows);
     const rank = rows.slice().sort((a, b) => b.pr.escaped - a.pr.escaped || (b.pr.done - a.pr.done) || (b.pr.pos - a.pr.pos) || (b.pr.solvedNow - a.pr.solvedNow) || (a.pr.used - b.pr.used));
     const pre = H.startAt > now;
     if (H.phase === "end" || rows.every(x => x.pr.done) && H.phase === "play"){
@@ -10073,7 +10115,7 @@ async function erHost(){
     const card = x => { const pr = x.pr, r = pr.r, hot = pr.left < 60 ? " hot" : pr.left < 180 ? " warm" : "";
       return `<div class="er-race er-live${pr.done ? " done" : ""}" style="--tc:${H.mode === "coop" ? "var(--blue)" : ER_COL[x.i]}">
         <div class="er-view"><span class="er-vslot" data-erv="${x.i}"></span>
-          ${(x.list || []).length ? `<span class="er-vnames">${x.list.map(s => `<i>${esc(s.n || "لاعب")}</i>`).join("")}</span>` : ""}
+          ${(x.list || []).length ? `<span class="er-vnames">${x.list.map(s => `<i${s.out ? ' class="out"' : ""}>${esc(s.n || "لاعب")}${s.out ? ` <em>خرج ×${n(s.out)}</em>` : ""}</i>`).join("")}</span>` : ""}
           <div class="er-vtop"><b>${H.mode === "coop" ? "كل الفرق معًا" : esc(x.t)}</b><span class="er-vrooms">${erPickOf(H).map(k => `<i class="${x.m.open[k] ? "ok" : x.m.fail[k] ? "no" : !pr.done && k === pr.r ? "now" : ""}"></i>`).join("")}</span></div>
           ${pr.done ? `<div class="er-vdone">${pr.escaped === erPickOf(H).length ? "هرب!" : `${n(pr.escaped)} / ${n(erPickOf(H).length)}`}<small>${erClock(pr.used)}</small></div>`
             : `</div><div class="er-vbot"><div class="er-stp">${ER_ROOMS[r].st.map(s => `<i class="${x.m.solved.has(s.id) ? "on" : ""}"></i>`).join("")}<i class="chest${x.m.open[r] ? " on" : ""}"></i></div><span class="er-left${hot}">${pre ? Math.ceil((H.startAt - now) / 1000) : erClock(pr.left)}</span></div><div hidden>`}
@@ -10151,7 +10193,7 @@ async function erJoin(){
   erJoin.draw = draw;
   if (!erJoin.wired && ROOM){ erJoin.wired = true;
     ROOM.on("er.state", m => { if (m.sameTab) return; const s = m.data || {}; if (!Array.isArray(s.names) || !s.g) return; erMe2.state = s; if (erMe2.code === s.code) dispPlayer("er", s.orient);
-      if (ERX && ERX.net && ERX.G.id === s.g){ ERX.off = s.now ? s.now - Date.now() : ERX.off; Object.assign(ERX.G, {phase:s.phase, startAt:s.startAt, names:s.names}); return; }
+      if (ERX && ERX.net && ERX.G.id === s.g){ ERX.off = s.now ? s.now - Date.now() : ERX.off; Object.assign(ERX.G, {phase:s.phase, startAt:s.startAt, names:s.names, tp:s.tp || {}}); return; }
       if (ERX && ERX.net && ERX.G.id !== s.g && erMe2.code === s.code){ erStop(); }
       const sig = [s.g, s.code, s.names.join("|"), s.phase].join("#"); if (sig === erJoin.sig) return; erJoin.sig = sig;
       if (location.hash.startsWith("#erjoin")) draw(); }, () => {});
