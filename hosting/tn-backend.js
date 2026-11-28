@@ -26,6 +26,8 @@
     },
     collection(col){
       return {
+        // id -> last-write stamp, without the data: lets the page download only what changed since its cached copy
+        async stamps(){ const { data, error } = await sb.from("docs").select("id,updated").eq("col", col); if (error) fail(error); const o = {}; (data || []).forEach(r => { o[r.id] = r.updated; }); return o; },
         async get(){
           const rows = []; const page = 500;
           for (let from = 0; ; from += page){

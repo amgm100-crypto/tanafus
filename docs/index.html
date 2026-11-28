@@ -2361,6 +2361,8 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
     },
     collection(col){
       return {
+        // id -> last-write stamp, without the data: lets the page download only what changed since its cached copy
+        async stamps(){ const { data, error } = await sb.from("docs").select("id,updated").eq("col", col); if (error) fail(error); const o = {}; (data || []).forEach(r => { o[r.id] = r.updated; }); return o; },
         async get(){
           const rows = []; const page = 500;
           for (let from = 0; ; from += page){
@@ -4737,6 +4739,58 @@ function normalize(q){
 let ORGQ = [], ORGM = false, RAW_MAIN = null, ORGQ_KEY = "";
 let BANK = [], RAW = [], CHUNKS = {}, DB = null, SOURCE = "json", CAN_EDIT = false;
 const CHUNK_MAX = 200;
+/* The page paints before the question bank arrives. BANK_READY: the bank is in memory. BANK_WAIT: the current
+   page is waiting for it (route() runs again when it lands). The bank is also kept in this browser (IndexedDB),
+   so later visits open at once and only chunks that changed on the server are downloaded again. */
+let BANK_READY = false, BANK_WAIT = false;
+const BANK_MSG = `<div class="empty gut">جارٍ تحميل الأسئلة…</div>`;
+function bankWait(){ if (BANK_READY) return false; game = null; renderLinks(""); $app.innerHTML = BANK_MSG; BANK_WAIT = true; return true; }
+const bankStat = () => BANK_READY ? {n: BANK.length, c: allCats().length} : store.get("tn-bank-stat", null);
+const bkN = () => { const s = bankStat(); return `<span data-bk="n">${s ? n(s.n) : "…"}</span>`; };
+const bkC = () => { const s = bankStat(); return `<span data-bk="c">${s ? n(s.c) : "…"}</span>`; };
+const bankCache = {
+  key: "bank:" + ((window.TN_CONFIG && window.TN_CONFIG.url) || "claude"),
+  open(){ return new Promise(res => { try { const r = indexedDB.open("tanafus-bank", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null);
+    setTimeout(() => res(null), 2000); } catch(e){ res(null); } }); },
+  async get(){ const db = await this.open(); if (!db) return null;
+    return new Promise(res => { try { const q = db.transaction("kv").objectStore("kv").get(this.key);
+      q.onsuccess = () => { const v = q.result; res(v && v.chunks && Object.keys(v.chunks).length ? v : null); }; q.onerror = () => res(null); } catch(e){ res(null); } }); },
+  async set(v){ const db = await this.open(); if (!db) return;
+    try { const t = db.transaction("kv", "readwrite"); if (v) t.objectStore("kv").put(v, this.key); else t.objectStore("kv").delete(this.key); } catch(e){} }
+};
+/* Reads the bank from the backend. With `collection().stamps()` (hosted backend) only chunks whose stamp differs
+   from the cached copy are downloaded. Returns null when the backend has no bank; throws when it is unreachable. */
+async function bankFetch(cached){
+  const col = DB.collection("chunks");
+  // meta/bank lists every chunk id, so the page reads each chunk on its own instead of relying on one large collection read
+  const [meta, st] = await Promise.all([DB.doc("meta/bank").get(), col.stamps ? col.stamps() : null]);
+  let ids = meta.exists ? ((meta.data() || {}).chunks || []) : [];
+  if (!ids.length && st) ids = Object.keys(st).sort();
+  if (!ids.length){
+    const snap = await col.get(); if (snap.empty) return null;
+    const chunks = {}; snap.docs.forEach(d => { chunks[d.id] = (d.data() || {}).items || []; });
+    return {chunks, stamps: null, changed: true};
+  }
+  const old = (cached && cached.chunks) || {}, was = (cached && cached.stamps) || {};
+  const keep = id => !!(st && st[id] && was[id] === st[id] && old[id]);
+  const need = ids.filter(id => !keep(id));
+  const snaps = await Promise.all(need.map(id => DB.doc("chunks/" + id).get()));
+  const chunks = {}; ids.forEach(id => { if (keep(id)) chunks[id] = old[id]; });
+  snaps.forEach(d => { if (d.exists) chunks[d.id] = (d.data() || {}).items || []; });
+  const stamps = {}; if (st) Object.keys(chunks).forEach(id => { if (st[id]) stamps[id] = st[id]; });
+  return {chunks, stamps, changed: need.length > 0 || Object.keys(old).length !== Object.keys(chunks).length};
+}
+function bankSet(list){ if (ORGM) RAW_MAIN = list; else RAW = list; }
+/* the bank landed (or changed) after the page was painted */
+function bankArrived(){
+  const first = !BANK_READY; BANK_READY = true; rebuild();
+  store.set("tn-bank-stat", {n: BANK.length, c: allCats().length});
+  if (BANK_WAIT) return route();
+  const s = bankStat();
+  document.querySelectorAll("[data-bk]").forEach(e => { if (e.dataset.bk === "mq") e.outerHTML = tnMarquee(); else e.textContent = n(e.dataset.bk === "n" ? s.n : s.c); });
+  if (first && document.getElementById("qzBox") && (!QZ || !QZ.qs.length)) qzMount();
+}
 const KIND_TYPE = {mcq:"اختيار من متعدد", tf:"صح وخطأ", open:"سؤال وجواب"};
 async function useCap(name){
   try { const C = window.TN || window.claude; if (!C || !C.use) return null;
@@ -4772,44 +4826,49 @@ function orgqEnter(){ if (!ORGM){ RAW_MAIN = RAW; RAW = ORGQ.slice(); ORGM = tru
 function orgqLeave(){ if (ORGM){ RAW = RAW_MAIN; RAW_MAIN = null; ORGM = false; rebuild(); } }
 function rebuild(){
   BANK = (ORGM ? RAW_MAIN : RAW).concat(orgOn() ? ORGQ : []).filter(q => q && q.question).map(normalize);
-  document.getElementById("foot").textContent = `${n(BANK.length)} سؤال في البنك`;
+  document.getElementById("foot").textContent = BANK_READY ? `${n(BANK.length)} سؤال في البنك` : "";
 }
 async function load(){
   DB = await useCap("db");
   const user = await useCap("user");
-  if (DB){
-    try {
-      // meta/bank lists every chunk id, so the page reads each chunk on its own instead of relying on one large collection read
-      const meta = await DB.doc("meta/bank").get();
-      const ids = meta.exists ? ((meta.data() || {}).chunks || []) : [];
-      if (ids.length){
-        const snaps = await Promise.all(ids.map(id => DB.doc("chunks/" + id).get()));
-        CHUNKS = {}; snaps.forEach(d => { if (d.exists) CHUNKS[d.id] = (d.data() || {}).items || []; });
-        SOURCE = "db";
-      } else {
-        const snap = await DB.collection("chunks").get();
-        if (!snap.empty){ CHUNKS = {}; snap.docs.forEach(d => { CHUNKS[d.id] = (d.data() || {}).items || []; }); SOURCE = "db"; }
-      }
-    } catch(e){ DB = null; }
-  }
   if (DB){ try { CAN_EDIT = user ? await user.canEdit() : false; } catch(e){ CAN_EDIT = false; } }
   // standalone file only (no claude.ai, no hosted backend): edits stay in this browser. A backend that is down never grants editing.
   else CAN_EDIT = !(window.claude && window.claude.use) && !window.TN_CONFIG;
   REAL_ADMIN = CAN_EDIT;
   const pv = acPv();
   if (REAL_ADMIN && pv){ CAN_EDIT = false; if (pv === "guest") SESSION = null; else if (pv.startsWith("org:")) SESSION = {user:pv.slice(4)}; }
-  if (SOURCE === "db") RAW = Object.keys(CHUNKS).sort().flatMap(k => CHUNKS[k]);
-  else {
-    const local = DB ? null : store.get("bank-local", null);
-    if (Array.isArray(local)){ RAW = local; SOURCE = "local"; }
-    else for (const u of ["questions.json","../question-bank/questions.json"]){
-      try { const r = await fetch(u,{cache:"no-cache"}); if (!r.ok) continue;
-        const d = await r.json(); RAW = (Array.isArray(d) ? d : (d.questions||[])).filter(q => q && q.question); break; } catch(e){}
-    }
-  }
-  rebuild(); await freeLoad();
+  const hadFree = store.get("tn-free", null) != null, freeP = freeLoad();
+  // 1) the copy kept in this browser: later visits have the whole bank before the first paint
+  const cached = DB ? await bankCache.get() : null;
+  if (cached){ CHUNKS = cached.chunks; SOURCE = "db"; RAW = Object.keys(CHUNKS).sort().flatMap(k => CHUNKS[k]); BANK_READY = true; }
+  if (!hadFree) await freeP;                 // first visit only: one small read, so free contests show right
+  // 2) show the page now
+  rebuild();
   acBrand(); acPvBar(); acRefresh().then(() => acPvBar()).then(() => { if (!SESSION && !CAN_EDIT && /^#(sj|b4|ss|tk$|tkplay|er$|erhost|erplay|em$|emplay)/.test(location.hash)) route(); });
   route();
+  // 3) bring the bank (or only what changed in it) in the background
+  let fresh = null, down = false;
+  if (DB){ try { fresh = await bankFetch(cached); } catch(e){ down = true; } }
+  if (down){                                  // backend unreachable: same as before (no editing), keep the cached bank if there is one
+    DB = null; const was = CAN_EDIT || REAL_ADMIN; CAN_EDIT = REAL_ADMIN = !(window.claude && window.claude.use) && !window.TN_CONFIG;
+    if (was !== CAN_EDIT) BANK_WAIT = true;
+  }
+  if (fresh){
+    CHUNKS = fresh.chunks; SOURCE = "db";
+    if (fresh.changed || !BANK_READY) bankSet(Object.keys(CHUNKS).sort().flatMap(k => CHUNKS[k]));
+    if (fresh.changed) bankCache.set({chunks: fresh.chunks, stamps: fresh.stamps || {}});
+  } else if (!(down && cached)){
+    if (cached){ bankCache.set(null); CHUNKS = {}; SOURCE = "json"; }
+    let list = [];
+    const local = DB ? null : store.get("bank-local", null);
+    if (Array.isArray(local)){ list = local; SOURCE = "local"; }
+    else for (const u of ["questions.json","../question-bank/questions.json"]){
+      try { const r = await fetch(u,{cache:"no-cache"}); if (!r.ok) continue;
+        const d = await r.json(); list = (Array.isArray(d) ? d : (d.questions||[])).filter(q => q && q.question); break; } catch(e){}
+    }
+    bankSet(list);
+  }
+  bankArrived();
 }
 function chunkOf(id){ for (const k in CHUNKS) if (CHUNKS[k].some(q => q.id === id)) return k; return null; }
 function rebuildChunks(){ CHUNKS = {}; for (let i = 0; i < RAW.length; i += CHUNK_MAX) CHUNKS["c" + String(i/CHUNK_MAX + 1).padStart(4,"0")] = RAW.slice(i, i + CHUNK_MAX); }
@@ -5793,6 +5852,7 @@ gmAdd({go:"scoreboard", kind:"tools", name:"لوحة النقاط", ic:GM_IC.has
 function route(){
   const h = (location.hash || "#start").slice(1);
   tnTrack(h);
+  BANK_WAIT = false;
   dispRoute(h);
   if (!h.startsWith("g-")) gmStop();
   if (!h.startsWith("tk")) tkStop();
@@ -5802,6 +5862,7 @@ function route(){
   if (!/^er(play|join)/.test(h)) erStop();
   if (h !== "erhost") erHostStop();
   if (h === "admin"){ game = null;
+    if ((CAN_EDIT || orgCanEdit()) && bankWait()) return;
     if (CAN_EDIT){ orgqLeave(); renderLinks("admin"); return admin(); }
     if (orgCanEdit()){ orgqEnter(); renderLinks("admin"); return admin(); }
     renderLinks(""); return acGate(); }
@@ -5810,6 +5871,7 @@ function route(){
   if (/^(sj|b4|ss|mf|tk|em|er)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
   if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
   if (h.startsWith("join")){ game = null; renderLinks(""); return joinPage(); }
+  if (/^(em|emplay|emjoin.*|tk|tkplay|tkjoin.*|er|erhost|erplay|erjoin.*|mf|mfplay|ss|ssgame|b4|b4game|b4host.*|sj|sjgame|cats|level|type|teams|play)$/.test(h) && bankWait()) return;
   if (h === "em" || h === "emplay" || h.startsWith("emjoin")){ game = null; renderLinks("");
     if (h.startsWith("emjoin")) return emJoin();
     return h === "emplay" && EM ? emRender() : emSetup(); }
@@ -5841,7 +5903,7 @@ function route(){
   if (h.startsWith("g-")){ game = null; renderLinks("contests"); return gmPage(h.slice(2)); }
   if (h.startsWith("order-")){ game = null; renderLinks("plans"); return tnOrder(h.slice(6)); }
   if (h === "contact"){ game = null; renderLinks("contact"); return tnContact(); }
-  if (!/^(cats|level|type|teams|play)$/.test(h)){ game = null; renderLinks(""); return tn404(); }
+  if (!/^(cats|level|type|teams|play)$/.test(h)){ if (bankWait()) return; game = null; renderLinks(""); return tn404(); }
   renderLinks("cats");
   if (!BANK.length){ $app.innerHTML = `<div class="empty gut">لا توجد أسئلة بعد. أضفها من <a href="#admin">إدارة الأسئلة</a>.</div>`; return; }
   if (h === "play" && game) return play();
@@ -6200,7 +6262,7 @@ async function acAdmin(){
 
 const WM_SVG = `<svg class="wm" viewBox="16 6 358 160" role="img" aria-label="تنافس"><g fill="currentColor"><rect x="248" y="110" width="112" height="16"/><rect x="344" y="78" width="16" height="48"/><rect x="296" y="62" width="16" height="64"/><rect x="248" y="14" width="16" height="112"/><path d="M168 62h48v64h-48z M184 78h16v32h-16z" fill-rule="evenodd"/><rect x="72" y="110" width="100" height="16"/><rect x="136" y="86" width="16" height="40"/><rect x="104" y="86" width="16" height="40"/><rect x="72" y="86" width="16" height="72"/><rect x="24" y="142" width="64" height="16"/><rect x="24" y="102" width="16" height="56"/><rect x="296" y="30" width="16" height="16"/><rect x="184" y="30" width="16" height="16"/></g><rect x="326" y="46" width="16" height="16" fill="var(--blue)"/><rect x="350" y="46" width="16" height="16" fill="var(--red2)"/></svg>`;
 function tnMarquee(){
-  const cats = allCats(); if (!cats.length) return "";
+  const cats = allCats(); if (!cats.length) return BANK_READY ? "" : `<div data-bk="mq"></div>`;
   const row = cats.map(c => `<span>${esc(c)}</span>`).join("");
   return `<div class="tn-mq" aria-hidden="true"><div class="tn-mq-track">${row}${row}</div></div>`;
 }
@@ -6326,7 +6388,7 @@ function tnHeroBind(){
 }
 function tnPlans(){
   const P = [
-    {n:"الموسوعة", who:"للجميع، بدون تسجيل", price:"مجانًا", f:[`${n(BANK.length)} سؤال في ${n(allCats().length)} مجالًا`, "ثلاث مستويات وثلاثة أنواع أسئلة", "من فريقين إلى 50 فريقًا"], cta:"ادخل الموسوعة", go:"cats"},
+    {n:"الموسوعة", who:"للجميع، بدون تسجيل", price:"مجانًا", f:[`${bkN()} سؤال في ${bkC()} مجالًا`, "ثلاث مستويات وثلاثة أنواع أسئلة", "من فريقين إلى 50 فريقًا"], cta:"ادخل الموسوعة", go:"cats"},
     {n:"مسابقة واحدة", plan:"one", who:"اختر المسابقة اللي تناسبك", price:`39 <small>ريال · دفعة واحدة</small>`, f:["غرفة الهروب: 99 ريال", "تبقى لجهتك دائمًا", "شعار الجهة وألوانها وأسئلتها الخاصة", "رمز مقدّم ودخول اللاعبين بالباركود"], cta:"دخول الجهات"},
     {n:"خمس مسابقات", plan:"five", who:"تختارها الجهة", price:`149 <small>ريال · دفعة واحدة</small>`, f:["199 ريال إذا كانت غرفة الهروب منها", "توفّر 24% عن الشراء بالمفرد", "تبقى لجهتك دائمًا", "شعار الجهة وألوانها وأسئلتها الخاصة"], cta:"دخول الجهات"},
     {n:"كل المسابقات", plan:"all", who:"العشر كاملة مع غرفة الهروب", price:`299 <small>ريال · دفعة واحدة</small>`, hot:1, f:["كل المسابقات الحالية والقادمة", "توفّر 34% عن الشراء بالمفرد", "تبقى لجهتك دائمًا", "شعار الجهة وألوانها وأسئلتها الخاصة"], cta:"دخول الجهات"}];
@@ -6431,7 +6493,7 @@ function landing(){
       <h1 class="hero-wm">${WM_SVG}</h1>
       <p>منصة مسابقات ثقافية للفرق: تعرض المسابقة على شاشة واحدة، ويتنافس الحضور بأسئلة جاهزة من موسوعة كبيرة.</p>
       <div class="intro-pts">
-        <span>${I(P.ency)}<b>${n(BANK.length)} سؤال</b><small>في ${n(cats)} مجالًا وثلاث مستويات</small></span>
+        <span>${I(P.ency)}<b>${bkN()} سؤال</b><small>في ${bkC()} مجالًا وثلاث مستويات</small></span>
         <span>${I(P.sjhost)}<b>${n(live)} مسابقات جاهزة</b><small>جماعية، وقريبًا فردية ومسابقات جمعات</small></span>
         <span id="tnAud">${I(P.tkphone)}<b>للفرق والجمهور</b><small>شاشة عرض، وجوالات اللاعبين عند الحاجة</small></span>
       </div>
@@ -6447,7 +6509,7 @@ function landing(){
       <button type="button" class="ency" id="ency">
         <span class="ency-ic">${I(P.ency)}</span>
         <span class="ency-tx"><small>الموسوعة · مجانية للجميع</small><b>موسوعة أسئلة ثقافية</b>
-          <span>${n(BANK.length)} سؤال في ${n(cats)} مجالًا. اختر المجالات والصعوبة والنوع، والعب مع الفرق بدون تسجيل.</span>
+          <span>${bkN()} سؤال في ${bkC()} مجالًا. اختر المجالات والصعوبة والنوع، والعب مع الفرق بدون تسجيل.</span>
           <em>ادخل الموسوعة ‹</em></span>
       </button>
       <h2 class="band-h" id="tnContests">المسابقات</h2>
