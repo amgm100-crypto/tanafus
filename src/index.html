@@ -2161,6 +2161,14 @@ body[data-ct] .eyebrow{color:color-mix(in srgb,var(--ct) 62%,var(--ink))!importa
 body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 /* home counters */
 .intro-pts .tn-cnt b{font-variant-numeric:tabular-nums}
+@media (min-width:621px){.tn-hero .intro-pts{flex-wrap:wrap;justify-content:center}.tn-hero .intro-pts>span{min-width:0;padding:12px 10px;column-gap:8px}.tn-hero .intro-pts small{font-size:12.5px}}
+.tn-plr{position:fixed;bottom:18px;inset-inline-start:18px;z-index:70;width:min(320px,calc(100vw - 36px));background:var(--tile);color:var(--ink);border-radius:18px;padding:16px 16px 14px;box-shadow:0 10px 34px rgba(0,0,0,.28);display:grid;gap:6px;border:1px solid var(--hair)}
+.tn-plr b{font-size:17px}.tn-plr small{color:var(--muted);font-size:13px;line-height:1.5}
+.tn-plr-row{display:flex;gap:8px;margin-top:6px}.tn-plr-row[hidden]{display:none}
+.tn-plr-row input{flex:1;min-width:0;font:inherit;font-size:18px;padding:8px 12px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
+.tn-plr-row .btn{padding-inline:18px}
+.tn-plr-x{position:absolute;top:8px;inset-inline-end:10px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:4px}
+.tn-plr-ok{margin:4px 0 0;color:var(--blue);font-weight:700}
 /* owner play report */
 .tn-rep{margin-top:34px}
 .tn-rep h2{margin:0 0 4px;font-size:24px}
@@ -5020,9 +5028,51 @@ function tnTrack(h){
   const started = TNS_START[h], from = TNS_SETUP[TNS.prev];
   if (started && from === started && window.TN && TN.play){
     const acct = SESSION && SESSION.user ? SESSION.user : (REAL_ADMIN ? "owner" : "");
-    TN.play(acct, started).catch(() => {}); TNS.cnt = null;
+    const P0 = TNS.play = {id:null, ct:started, h, max:0, teams:tnTeamsOf(started)}; TNS.cnt = null;
+    TN.play(acct, started).then(id => { P0.id = id; tnPlrStart(P0); }).catch(() => {});
   }
   TNS.prev = h;
+  if (TNS.play && h !== TNS.play.h){ tnPlrStop(); TNS.play = null; }
+}
+/* TN-PLAYERS: contestants per play. Phone contests count the phones that joined (automatically, only ever up).
+   Screen contests count the teams at first, and the presenter can type the real number from the display screen. */
+const TNS_PHONE = {tk:1, em:1, er:1};
+function tnTeamsOf(ct){
+  try { return ct === "enc" ? (game && game.teams) || 0 : ct === "sj" ? SJ.teams.length : ct === "b4" ? B4.T : ct === "ss" ? SS.n : ct === "mf" ? MF.teams.length : 0; } catch(e){ return 0; }
+}
+function tnPhoneCount(ct){
+  try {
+    const flat = o => Object.values(o || {}).reduce((a, x) => a + (x ? x.length : 0), 0);
+    if (ct === "tk") return flat(tkDevices());
+    if (ct === "em") return flat(emDevices());
+    if (ct === "er") return location.hash === "#erplay" ? 1 : ERH ? erHostTeams().devs.reduce((a, b) => a + b, 0) : 0;
+  } catch(e){} return 0;
+}
+function tnPlrSend(P0, k, set){ if (!P0.id || !TN.players) return; TN.players(P0.id, k, set).catch(() => {}); TNS.cnt = null; }
+function tnPlrStart(P0){
+  if (TNS.play !== P0) return;
+  if (TNS_PHONE[P0.ct]){
+    const tick = () => { if (TNS.play !== P0) return tnPlrStop(); const k = tnPhoneCount(P0.ct); if (k > P0.max){ P0.max = k; tnPlrSend(P0, k, false); } };
+    tick(); TNS.plrT = setInterval(tick, 6000); return;
+  }
+  if (P0.teams) tnPlrSend(P0, P0.teams, true);
+  tnPlrAsk(P0);
+}
+function tnPlrStop(){ clearInterval(TNS.plrT); TNS.plrT = null; const b = document.getElementById("tnPlr"); if (b) b.remove(); }
+function tnPlrAsk(P0){
+  const old = document.getElementById("tnPlr"); if (old) old.remove();
+  const last = store.get("tn-plr-" + P0.ct, "");
+  const box = document.createElement("form"); box.id = "tnPlr"; box.className = "tn-plr"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "عدد المتسابقين");
+  box.innerHTML = `<button type="button" class="tn-plr-x" aria-label="إغلاق">×</button>
+    <b>كم عدد المتسابقين؟</b><small>سجّل عدد الحضور المشاركين في هذي المسابقة عشان يدخل في إحصائيات تنافس.</small>
+    <div class="tn-plr-row"><input type="number" inputmode="numeric" min="1" max="300" required placeholder="${P0.teams ? n(P0.teams) : "مثال: 20"}" value="${esc(String(last || ""))}" aria-label="عدد المتسابقين"><button type="submit" class="btn">تسجيل</button></div>
+    <p class="tn-plr-ok" hidden></p>`;
+  document.body.appendChild(box);
+  box.querySelector(".tn-plr-x").onclick = () => box.remove();
+  box.onsubmit = e => { e.preventDefault(); const k = Math.round(+box.querySelector("input").value);
+    if (!(k >= 1 && k <= 300)) return; store.set("tn-plr-" + P0.ct, k); tnPlrSend(P0, k, true);
+    const ok = box.querySelector(".tn-plr-ok"); ok.hidden = false; ok.textContent = `تم تسجيل ${n(k)} متسابق ✓`; box.querySelector(".tn-plr-row").hidden = true;
+    setTimeout(() => box.remove(), 1800); };
 }
 function tnVisit(){
   if (!window.TN || !TN.visit) return;
@@ -5032,8 +5082,8 @@ function tnVisit(){
   return TN.visit(v).catch(() => {});
 }
 function tnCntSet(c){
-  const p = document.querySelector("#tnCntP b"), v = document.querySelector("#tnCntV b");
-  if (p) p.textContent = `${n(c.plays || 0)} مسابقة لُعبت`; if (v) v.textContent = `${n(c.visitors || 0)} زائر`;
+  const p = document.querySelector("#tnCntP b"), v = document.querySelector("#tnCntV b"), s = document.querySelector("#tnCntS b");
+  if (p) p.textContent = `${n(c.plays || 0)} مسابقة لُعبت`; if (v) v.textContent = `${n(c.visitors || 0)} زائر`; if (s) s.textContent = `${n(c.players || 0)} متسابق`;
 }
 setInterval(() => { if (document.getElementById("tnCntP") && !document.hidden) tnCounts(); }, 20000);
 async function tnCounts(){
@@ -5044,6 +5094,7 @@ async function tnCounts(){
     const c = TNS.cnt, el = document.getElementById("tnAud") || document.getElementById("tnCntP"); if (!c || !el) return;
     if (el.id === "tnCntP"){ tnCntSet(c); }
     else el.outerHTML = `<span class="tn-cnt" id="tnCntP">${I(P.trophy)}<b>${n(c.plays || 0)} مسابقة لُعبت</b><small>منذ إطلاق تنافس</small></span>`
+                 + `<span class="tn-cnt" id="tnCntS">${I(P.badge)}<b>${n(c.players || 0)} متسابق</b><small>شاركوا في المسابقات</small></span>`
                  + `<span class="tn-cnt" id="tnCntV">${I(P.tnvisit)}<b>${n(c.visitors || 0)} زائر</b><small>زاروا المنصة حتى الآن</small></span>`;
   } catch(e){}
 }
@@ -5342,18 +5393,18 @@ async function tnReport(){
   try { [rows, counts, accts] = await Promise.all([TN.report(), TN.counts(), acList()]); } catch(e){ return; }
   if (!document.body.contains(host)) return;
   const by = {};
-  (rows || []).forEach(r => { const a = by[r.acct] = by[r.acct] || {n:{}, tot:0, last:""}; a.n[r.contest] = Number(r.n) || 0; a.tot += Number(r.n) || 0; if (String(r.last) > a.last) a.last = String(r.last); });
+  (rows || []).forEach(r => { const a = by[r.acct] = by[r.acct] || {n:{}, tot:0, last:""}; a.n[r.contest] = Number(r.n) || 0; a.tot += Number(r.n) || 0; a.pl = (a.pl || 0) + (Number(r.players) || 0); if (String(r.last) > a.last) a.last = String(r.last); });
   const names = {}; accts.forEach(a => names[a.user] = a.org || a.user);
   const keys = [...new Set(accts.map(a => a.user).concat(Object.keys(by)))].sort((x, y) => ((by[y] || {}).tot || 0) - ((by[x] || {}).tot || 0));
   const label = k => k === "" ? "<b>زوار بدون حساب</b><small>الموسوعة وبالأربع تربح</small>" : k === "owner" ? "<b>المالك</b><small>تجارب لوحة التحكم</small>" : `<b>${esc(names[k] || k)}</b><small dir="ltr">${esc(k)}</small>`;
   const day = t => { if (!t) return "—"; const d = new Date(t); return isNaN(d) ? "—" : d.toLocaleDateString("en-GB"); };
   const sec = document.createElement("section"); sec.className = "tn-rep";
-  sec.innerHTML = `<h2>سجل اللعب</h2><p class="lead">كم مرة لعب كل حساب في كل مسابقة. تُحسب المرة عند بدء اللعب من صفحة الإعدادات.</p>
-    <div class="tn-rep-tot"><span><b>${n(counts && counts.plays || 0)}</b><small>مرة لعب</small></span><span><b>${n(counts && counts.visitors || 0)}</b><small>زائر</small></span><span><b>${n(accts.length)}</b><small>حساب جهة</small></span></div>
-    <div class="tn-rep-sc"><table><thead><tr><th>الحساب</th>${TNS_NAMES.map(([, t]) => `<th>${t}</th>`).join("")}<th>المجموع</th><th>آخر لعب</th></tr></thead>
+  sec.innerHTML = `<h2>سجل اللعب</h2><p class="lead">كم مرة لعب كل حساب في كل مسابقة. تُحسب المرة عند بدء اللعب من صفحة الإعدادات، والمتسابقون من جوالات اللاعبين أو مما يسجّله المقدّم (وإلا عدد الفرق).</p>
+    <div class="tn-rep-tot"><span><b>${n(counts && counts.plays || 0)}</b><small>مرة لعب</small></span><span><b>${n(counts && counts.players || 0)}</b><small>متسابق</small></span><span><b>${n(counts && counts.visitors || 0)}</b><small>زائر</small></span><span><b>${n(accts.length)}</b><small>حساب جهة</small></span></div>
+    <div class="tn-rep-sc"><table><thead><tr><th>الحساب</th>${TNS_NAMES.map(([, t]) => `<th>${t}</th>`).join("")}<th>المجموع</th><th>المتسابقون</th><th>آخر لعب</th></tr></thead>
     <tbody>${keys.length ? keys.map(k => { const a = by[k] || {n:{}, tot:0, last:""};
-      return `<tr><td>${label(k)}</td>${TNS_NAMES.map(([c]) => `<td class="${a.n[c] ? "" : "z"}">${n(a.n[c] || 0)}</td>`).join("")}<td class="sum">${n(a.tot)}</td><td>${day(a.last)}</td></tr>`; }).join("")
-      : `<tr><td colspan="11">لا يوجد لعب مسجّل بعد.</td></tr>`}</tbody></table></div>`;
+      return `<tr><td>${label(k)}</td>${TNS_NAMES.map(([c]) => `<td class="${a.n[c] ? "" : "z"}">${n(a.n[c] || 0)}</td>`).join("")}<td class="sum">${n(a.tot)}</td><td class="${a.pl ? "" : "z"}">${n(a.pl || 0)}</td><td>${day(a.last)}</td></tr>`; }).join("")
+      : `<tr><td colspan="12">لا يوجد لعب مسجّل بعد.</td></tr>`}</tbody></table></div>`;
   host.appendChild(sec);
 }
 /*GAMES-START*/

@@ -130,7 +130,8 @@
     async setStatus(table, id, status){ const { error } = await sb.from(table).update({ status }).eq("id", id); if (error) throw error; },
     /* counters and play log (TN-ID) */
     async visit(vid){ await sb.rpc("tn_visit", { p_vid: vid }); },
-    async play(acct, contest){ await sb.rpc("tn_play", { p_acct: acct || "", p_contest: contest }); },
+    async play(acct, contest){ const { data, error } = await sb.rpc("tn_play", { p_acct: acct || "", p_contest: contest }); if (error) throw error; return data; },
+    async players(id, k, set){ const { error } = await sb.rpc("tn_play_players", { p_id: id, p_n: k, p_set: !!set }); if (error) throw error; },
     async counts(){ const { data, error } = await sb.rpc("tn_counts"); if (error) throw error; return data; },
     async report(){ const { data, error } = await sb.rpc("tn_play_report"); if (error) throw error; return data || []; },
     async profile(u){ const { data, error } = await sb.rpc("tn_profile", { p_user: u }); if (error) return null; return data || null; },

@@ -112,3 +112,8 @@ begin
 end $$;
 revoke all on function public.tn_free_reg(jsonb) from public;
 grant execute on function public.tn_free_reg(jsonb) to anon, authenticated;
+
+-- tanafus_players_count (2026-11-29): plays.players (contestants per play). tn_play now returns the new play id;
+-- tn_play_players(p_id, p_n, p_set) sets it (presenter's number, or teams) or raises it (phones that joined), only
+-- for plays from the last 8 hours, capped at 300. tn_counts adds 'players'; tn_play_report adds a players column.
+-- tanafus_players_baseline_124: tn_counts adds 124 contestants from the plays logged before players were counted.
