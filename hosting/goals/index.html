@@ -193,27 +193,26 @@ table.sch .tm{white-space:nowrap;font-weight:600;font-size:12.5px;color:#0C5E4A}
 .gtools .btn{padding:7px 14px;font-size:13.5px}
 .gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table.grid{border-collapse:collapse;min-width:100%;font-size:13px;background:#fff}
-table.grid th,table.grid td{border:1px solid #E7E3D8;padding:0;vertical-align:top}
-table.grid thead th{background:#9A9EA3;color:#fff;font-weight:600;padding:8px 6px;text-align:center;white-space:nowrap;position:sticky;top:0}
-table.grid thead th small{display:block;font-weight:400;font-size:11px;opacity:.9}
-table.grid .ch{cursor:pointer}.table.grid .ch:hover{background:#7F848A}
-table.grid .rh{background:#F4F3EF;padding:8px 10px;min-width:96px;cursor:pointer;text-align:start}
-table.grid tbody .rh b{color:#C0392B;font-weight:600}
-table.grid tbody .rh .ev{display:block;color:#C0392B;font-size:11.5px;font-weight:700}
-table.grid .rd{background:#F4F3EF;padding:8px;min-width:118px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+table.grid th,table.grid td{border:1px solid var(--line);padding:0;vertical-align:top}
+table.grid thead th{background:var(--night2);color:#F1F3F5;font-weight:600;padding:9px 8px;text-align:center;white-space:nowrap;position:sticky;top:0}
+table.grid thead th small{display:block;font-weight:400;font-size:11px;color:var(--sand)}
+table.grid .ch{cursor:pointer}table.grid .ch:hover{background:var(--night)}
+table.grid .rh{background:#fff;padding:8px 10px;min-width:96px;cursor:pointer;text-align:start}
+table.grid tbody .rh b{color:var(--ink);font-weight:600}
+table.grid tbody .rh .ev{display:inline-block;margin-top:3px;color:#8A6D1E;background:var(--sand-soft);border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:600}
+table.grid .rd{background:#fff;padding:8px;min-width:118px;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
 table.grid .rd small{display:block;color:#0C5E4A}
-table.grid tbody tr:nth-child(odd) .gc{background:#FAFAF8}
 table.grid .gc{min-width:118px;height:62px;cursor:pointer}
 .gcell{height:100%;padding:6px 8px;border-inline-start:4px solid var(--cc);position:relative}
 .gcell b{display:block;font-size:12.5px;line-height:1.5;font-weight:600;padding-inline-end:16px}
 .gcell small{color:var(--muted);font-size:11px}
-.gn,.gadd span{position:absolute;top:3px;inset-inline-end:5px;font-size:10.5px;color:#9A9EA3}
-.gadd{width:100%;height:100%;min-height:62px;border:0;background:none;color:#C9C3B3;font-size:22px;cursor:pointer;position:relative}
+.gn,.gadd span{position:absolute;top:3px;inset-inline-end:5px;font-size:10.5px;color:#B5B0A2}
+.gadd{width:100%;height:100%;min-height:62px;border:0;background:none;color:#D6D1C3;font-size:22px;cursor:pointer;position:relative}
 .gadd:hover{color:var(--em);background:var(--em-soft)}
 .gc:hover .gcell{background:#F2F7F5}
-table.grid tr.off td.span{color:#9A9EA3;text-decoration:line-through}
-table.grid td.span{text-align:center;padding:10px;color:var(--muted);background:#F0EFEA}
-table.grid tr.nt td.span{color:var(--ink);font-weight:600}
+table.grid tr.off td.span{color:var(--muted)}
+table.grid td.span{text-align:center;padding:10px;color:var(--muted);background:var(--paper)}
+table.grid tr.nt td.span{color:#0C5E4A;background:var(--em-soft);font-weight:600}
 .legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cc);margin-inline-start:6px}
 .dlg{position:fixed;inset:0;background:rgba(20,26,32,.45);z-index:60;display:grid;place-items:center;padding:16px}
@@ -223,9 +222,9 @@ table.grid tr.nt td.span{color:var(--ink);font-weight:600}
 .dlgbox .seg button[aria-pressed="true"]{border-color:var(--cc,var(--em));background:color-mix(in srgb,var(--cc,var(--em)) 12%,#fff);color:var(--ink)}
 .dbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .dbtns .btn{padding:9px 14px;font-size:14px}
-.doc .pgrid{font-size:10px}.doc .pgrid th{background:#8E9297;text-align:center;font-size:10px}
+.doc .pgrid{font-size:10px}.doc .pgrid th{background:var(--c1);text-align:center;font-size:10px}
 .doc .pgrid td{height:34px;position:relative;padding:3px 5px}
-.doc .pgrid td.pl{background:#F3F3F1}.doc .pgrid td.pl b{color:#B33}
+.doc .pgrid td.pl b{color:var(--c1)}
 .doc .pnum{float:left;font-size:8.5px;color:#999}
 .doc .pdot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-inline-end:3px}
 @page land{size:A4 landscape;margin:10mm}
@@ -1048,9 +1047,9 @@ function schedDoc(force){
   const C = cols(sc), rows = schRows(sc), goals = schGoals(sc);
   let num = 0;
   const grid = `<table class="pgrid"><thead><tr><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>اليوم والتاريخ</th>${C.map(c => `<th>${esc(c.name)}<br><small>${durTxt(c.min)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(r => {
-    const head = `<td class="pl"><b>${esc(r.label)}</b>${r.ev ? `<br><span style="color:#B33">${esc(r.ev)}</span>` : ""}</td><td>${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<br><small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
-    if (r.off) return `<tr style="color:#999">${head}<td colspan="${C.length}" style="text-align:center">لا يوجد لقاء</td></tr>`;
-    if (r.isNote) return `<tr>${head}<td colspan="${C.length}" style="text-align:center;background:#F2F2EE">${esc(r.note)}</td></tr>`;
+    const head = `<td class="pl"><b>${esc(r.label)}</b>${r.ev ? `<br><span style="color:#8A6D1E">${esc(r.ev)}</span>` : ""}</td><td>${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<br><small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
+    if (r.off) return `<tr style="color:#888">${head}<td colspan="${C.length}" style="text-align:center;background:#F7F7F4">لا يوجد لقاء</td></tr>`;
+    if (r.isNote) return `<tr>${head}<td colspan="${C.length}" style="text-align:center;font-weight:600">${esc(r.note)}</td></tr>`;
     return `<tr>${head}${C.map(c => { const v = cellOf(sc, r.key, c.k); num++; const gi = v && v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
       return `<td><span class="pnum">${AR_DIG(num)}</span>${v ? `<span class="pdot" style="background:${CM(v.cat).c}"></span>${esc(v.name)}${gi >= 0 ? `<small> (هـ${AR_DIG(gi + 1)})</small>` : ""}` : ""}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table>
     <div class="dsrc">${COMM.map(c => `<span class="pdot" style="background:${c.c}"></span>${esc(c.l)}`).join(" &nbsp; ")}${goals.length ? " &nbsp;·&nbsp; (هـ١) = رقم الهدف" : ""}</div>`;
