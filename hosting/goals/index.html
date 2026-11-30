@@ -212,6 +212,8 @@ table.grid{border-collapse:collapse;min-width:100%;font-size:13px;background:#ff
 table.grid th,table.grid td{border:1px solid var(--line);padding:0;vertical-align:top}
 table.grid thead th{background:var(--night2);color:#F1F3F5;font-weight:600;padding:9px 8px;text-align:center;white-space:nowrap;position:sticky;top:0}
 table.grid thead th small{display:block;font-weight:400;font-size:11px;color:var(--sand)}
+table.grid thead th.rh,table.grid thead th.rd{background:var(--night2);color:#F1F3F5;cursor:default}
+table.grid thead th .ct{display:block;font-size:14px;letter-spacing:.2px}
 table.grid .ch{cursor:pointer}table.grid .ch:hover{background:var(--night)}
 table.grid .rh{background:#fff;padding:8px 10px;min-width:96px;cursor:pointer;text-align:start}
 table.grid tbody .rh b{color:var(--ink);font-weight:600}
@@ -814,15 +816,24 @@ function schInit(){
   if (SC) return SC;
   SC = store.get("tn-schedule", null);
   if (!SC || !SC.cols) SC = { mode: ["trip","meet"].includes(S.plan) ? "trip" : "term",
-    term: { start: isoD(new Date()), weeks: 12, days: [5], from: "15:30", to: "21:30", manual: false },
+    term: { start: isoD(new Date()), weeks: 12, days: [5], from: "16:00", to: "19:30", manual: false },
     trip: { days: 3, start: "", from: "05:00" }, link: S.sel.length > 0, cg: (SC && SC.cg) || [], title: "",
-    cols: { term: DEF_COLS.term.map(n => ({ k: uid(), name: n, min: 30 })), trip: DEF_COLS.trip.map(n => ({ k: uid(), name: n, min: 60 })) },
+    cols: { term: Array.from({ length: 7 }, () => ({ k: uid(), name: "", min: 30 })), trip: Array.from({ length: 7 }, () => ({ k: uid(), name: "", min: 60 })) },
     cells: {}, off: {}, tm: {}, ev: {}, lbl: {}, extra: [], lib: {} };
   SC.dw ??= { on: false, list: [] }; SC.sub ??= {};
+  /* every column is a time slot: give old/new columns a start time, laid end to end from the meeting start */
+  for (const m of ["term", "trip"]){ let t = hm(m === "trip" ? SC.trip.from : SC.term.from);
+    SC.cols[m].forEach(c => { if (!c.from) c.from = hhmm(t); t = hm(c.from) + c.min; }); sortCols(SC.cols[m]); }
   return SC;
 }
 const saveSC = () => store.set("tn-schedule", SC);
 const hm = t => { const [h, m] = (t || "00:00").split(":").map(Number); return h * 60 + m; };
+const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+const sortCols = C => C.sort((a, b) => hm(a.from) - hm(b.from));
+const colTime = c => `${fmt12(hm(c.from))} – ${fmt12(hm(c.from) + c.min)}`;
+const colTimeS = c => { const e = hm(c.from) + c.min, ap = m => (((m % 1440) + 1440) % 1440) < 720 ? "ص" : "م", a1 = ap(hm(c.from)), a2 = ap(e);
+  return `${AR_DIG(fmtS(hm(c.from)))}${a1 !== a2 ? " " + a1 : ""} – ${AR_DIG(fmtS(e))} ${a2}`; };
+const fmtS = min => { min = ((min % 1440) + 1440) % 1440; const h = Math.floor(min / 60) % 12 || 12; return `${h}:${String(min % 60).padStart(2, "0")}`; };
 function fmt12(min){ min = ((min % 1440) + 1440) % 1440; let h = Math.floor(min / 60), m = min % 60; const ap = h < 12 ? "ص" : "م"; h = h % 12 || 12;
   return AR_DIG(`${h}:${String(m).padStart(2, "0")}`) + " " + ap; }
 const durTxt = m => m < 60 ? `${AR_DIG(m)} د` : `${AR_DIG(Math.floor(m / 60))} س${m % 60 ? ` و${AR_DIG(m % 60)} د` : ""}`;
@@ -930,13 +941,13 @@ function vSched(){
       <label>تاريخ أول يوم (اختياري)<input type="date" id="rStart" value="${sc.trip.start || ""}"></label><label>بداية اليوم<input type="time" id="rFrom" value="${sc.trip.from}"></label></div>`}
     <label class="dwtog"><input type="checkbox" id="dwOn" ${sc.dw.on ? "checked" : ""}> جدول بنظام الدوحات <span class="note">— كل دوحة لها عنوان رئيسي وعناوين فرعية وعدد ${sc.mode === "trip" ? "أيام" : "أسابيع"} خاص فيها</span></label>
     ${sc.dw.on ? dwPanel(sc, rows) : ""}
-    <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه أو تغيير وقته، واضغط رأس العمود لتعديل الفترة ومدتها.</span>
+    <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه، واضغط وقت العمود لتغيير بدايته ونهايته (أقل فترة ربع ساعة).</span>
       <span><button type="button" class="btn sec" id="colAdd">+ فترة (عمود)</button>
       ${sc.mode === "term" ? `<button type="button" class="btn sec" id="rowAdd">+ لقاء أو صف بتاريخ</button>` : ""}</span></div>
     <div class="gwrap"><table class="grid">
-      <thead><tr><th class="rh">${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th class="rd">اليوم والتاريخ</th>${C.map(c => `<th class="ch" data-col="${c.k}">${esc(c.name)}<small>${durTxt(c.min)}</small></th>`).join("")}</tr></thead>
+      <thead><tr><th class="rh">${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th class="rd">اليوم والتاريخ</th>${C.map(c => `<th class="ch" data-col="${c.k}"><span class="ct">${colTimeS(c)}</span><small>${c.name ? esc(c.name) + " · " : ""}${durTxt(c.min)}</small></th>`).join("")}</tr></thead>
       <tbody>${rows.map(rowH).join("") || `<tr><td colspan="${C.length + 2}" class="span">ما فيه لقاءات. حدد أيام اللقاء أو أضف لقاءً بتاريخه.</td></tr>`}</tbody></table></div>
-    <div class="stot"><span>${AR_DIG(live.length)} ${sc.mode === "trip" ? "أيام" : "لقاءً"} · ${AR_DIG(C.length)} فترات · مجموع الفترات ${durTxt(total)}${sc.mode === "term" ? (() => { const w = hm(sc.term.to) - hm(sc.term.from); return w > 0 ? ` من أصل ${durTxt(w)}${total > w ? ` <span class="warn">— الفترات أطول من وقت اللقاء بـ${durTxt(total - w)}</span>` : ""}` : ""; })() : ""}</span>
+    <div class="stot"><span>${AR_DIG(live.length)} ${sc.mode === "trip" ? "أيام" : "لقاءً"} · ${AR_DIG(C.length)} فترات · مجموع الفترات ${durTxt(total)}${C.length ? ` · من ${fmt12(hm(C[0].from))} إلى ${fmt12(Math.max(...C.map(c => hm(c.from) + c.min)))}` : ""}${C.some((c, i) => i && hm(c.from) < hm(C[i - 1].from) + C[i - 1].min) ? ` <span class="warn">— فيه فترات متداخلة</span>` : ""}${sc.mode === "term" && C.length && (hm(C[0].from) < hm(sc.term.from) || Math.max(...C.map(c => hm(c.from) + c.min)) > hm(sc.term.to)) ? ` <span class="warn">— بعض الفترات خارج وقت اللقاء (${fmt12(hm(sc.term.from))}–${fmt12(hm(sc.term.to))})</span>` : ""}</span>
       <span class="legend">${COMM.map(c => `<i style="--cc:${c.c}"></i>${esc(c.n.replace("برنامج ", ""))}`).join(" ")}</span></div>
     <h3 style="margin:20px 0 4px;font-size:16px">تغطية الأهداف في الجدول</h3>
     <p class="note" style="margin:0">لكل هدف: كم فقرة تخدمه، ومجموع وقتها، وكم من مؤشراته مربوط بفقرات (اللقاءات الملغاة ما تنحسب).</p>
@@ -983,7 +994,8 @@ function vSched(){
     });
     $("#dwAdd").onclick = () => { sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
   }
-  $("#colAdd").onclick = () => { C.push({ k: uid(), name: `فترة ${AR_DIG(C.length + 1)}`, min: 30 }); keep(); colDlg(sc, C[C.length - 1].k, keep); };
+  $("#colAdd").onclick = () => { const end = C.length ? Math.max(...C.map(c => hm(c.from) + c.min)) : hm(sc.mode === "trip" ? sc.trip.from : sc.term.from);
+    const c = { k: uid(), name: "", from: hhmm(end), min: 30 }; C.push(c); keep(); colDlg(sc, c.k, keep); };
   $app.querySelectorAll(".ch").forEach(th => th.onclick = () => colDlg(sc, th.dataset.col, keep));
   $app.querySelectorAll("[data-row]").forEach(th => th.onclick = () => rowDlg(sc, th.dataset.row, keep));
   $app.querySelectorAll(".gc").forEach(td => td.onclick = () => cellDlg(sc, td.dataset.r, td.dataset.c, keep));
@@ -1014,7 +1026,7 @@ function cellDlg(sc, rk, ck, keep){
   const draw = () => {
     const names = st.cat ? progNames(sc, st.cat) : [], custom = st.name && !names.includes(st.name);
     const g = gFind(sc, st.goal), inds = g ? gInd(g) : [];
-    openDlg(`<h3>${esc(r.label)} · ${esc(c.name)} <span class="note">${r.date ? esc(hijri(r.date)) : ""}</span></h3>
+    openDlg(`<h3>${esc(r.label)} · ${colTime(c)}${c.name ? " · " + esc(c.name) : ""} <span class="note">${r.date ? esc(hijri(r.date)) : ""}</span></h3>
       <label class="lbl">اللجنة</label><div class="seg" id="dCat">${COMM.map(x => `<button type="button" data-v="${x.k}" aria-pressed="${st.cat === x.k}" style="--cc:${x.c}">${esc(x.l)}</button>`).join("")}</div>
       ${st.cat ? `<label class="lbl" for="dName">البرنامج</label>
         <select id="dName" class="dsel"><option value="">— اختر برنامجًا —</option>${names.map(n => `<option ${st.name === n ? "selected" : ""}>${esc(n)}</option>`).join("")}<option value="__new" ${custom ? "selected" : ""}>✎ اسم آخر أكتبه بنفسي…</option></select>
@@ -1050,20 +1062,32 @@ function cellDlg(sc, rk, ck, keep){
 function colDlg(sc, ck, keep){
   const C = cols(sc), i = C.findIndex(x => x.k === ck), c = C[i];
   openDlg(`<h3>الفترة (العمود)</h3>
-    <label class="lbl" for="cName">اسم الفترة</label><input id="cName" class="dsel" value="${esc(c.name)}">
-    <label class="lbl">المدة (أقلها ربع ساعة)</label><div class="dur"><button type="button" id="cMinus">−</button><input type="number" id="cMin" min="15" step="5" value="${c.min}"><button type="button" id="cPlus">+</button><span class="note" id="cTxt">${durTxt(c.min)}</span></div>
+    <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+      <label style="flex:1"><span class="lbl" style="margin-top:0">من</span><input type="time" id="cFrom" class="dsel" step="300" value="${c.from}"></label>
+      <label style="flex:1"><span class="lbl" style="margin-top:0">إلى</span><input type="time" id="cTo" class="dsel" step="300" value="${hhmm(hm(c.from) + c.min)}"></label></div>
+    <div class="dur" style="margin-top:8px"><span class="note">المدة:</span><button type="button" id="cMinus">−</button><b id="cTxt">${durTxt(c.min)}</b><button type="button" id="cPlus">+</button><span class="note">(أقلها ربع ساعة، والزر يغيّر ربع ساعة)</span></div>
+    <label class="lbl" for="cName">اسم الفترة (اختياري)</label><input id="cName" class="dsel" value="${esc(c.name || "")}" placeholder="مثل: بعد العصر، المغرب، الفقرة الرئيسية">
+    <p class="note" id="cWarn" style="margin:6px 0 0"></p>
     <div class="dbtns"><button type="button" class="btn" id="cSave">حفظ</button>
-      <button type="button" class="btn sec" id="cR" ${i === 0 ? "disabled" : ""}>نقل يمين</button><button type="button" class="btn sec" id="cL" ${i === C.length - 1 ? "disabled" : ""}>نقل يسار</button>
+      <button type="button" class="btn sec" id="cNext">حفظ وإضافة فترة بعدها</button>
       <button type="button" class="btn sec" id="cDel" style="color:#B44" ${C.length < 2 ? "disabled" : ""}>حذف العمود</button><button type="button" class="btn sec" id="cX">إلغاء</button></div>`);
-  const m = $("#cMin"), upd = v => { m.value = v; $("#cTxt").textContent = durTxt(v); };
-  $("#cMinus").onclick = () => { const v = +m.value - 15; if (v < MIN_SLOT){ toast("أقل مدة للفترة ربع ساعة"); return; } upd(v); };
-  $("#cPlus").onclick = () => upd(+m.value + 15);
-  $("#cSave").onclick = () => { const v = Math.round((+m.value || 0) / 5) * 5; if (v < MIN_SLOT){ toast("أقل مدة للفترة ربع ساعة"); upd(MIN_SLOT); return; }
-    c.name = $("#cName").value.trim() || c.name; c.min = v; closeDlg(); keep(); };
-  $("#cR").onclick = () => { [C[i - 1], C[i]] = [C[i], C[i - 1]]; closeDlg(); keep(); };
-  $("#cL").onclick = () => { [C[i + 1], C[i]] = [C[i], C[i + 1]]; closeDlg(); keep(); };
-  $("#cDel").onclick = () => { if (!confirm(`تحذف عمود «${c.name}» وكل فقراته؟`)) return; C.splice(i, 1); Object.values(sc.cells).forEach(rw => delete rw[ck]); closeDlg(); keep(); };
+  const f = $("#cFrom"), t = $("#cTo");
+  const dur = () => { let d = hm(t.value) - hm(f.value); if (d <= 0) d += 1440; return d; };
+  const show = () => { const d = dur(); $("#cTxt").textContent = durTxt(d);
+    const ov = C.filter(x => x !== c && hm(x.from) < hm(f.value) + d && hm(f.value) < hm(x.from) + x.min);
+    $("#cWarn").innerHTML = d < MIN_SLOT ? `<span class="warn">أقل مدة للفترة ربع ساعة</span>` : ov.length ? `<span class="warn">تتداخل مع ${ov.map(x => colTime(x)).join("، ")}</span>` : ""; };
+  f.oninput = () => { t.value = hhmm(hm(f.value) + Math.max(MIN_SLOT, c.min)); show(); };
+  t.oninput = show;
+  $("#cMinus").onclick = () => { const d = dur() - 15; if (d < MIN_SLOT){ toast("أقل مدة للفترة ربع ساعة"); return; } t.value = hhmm(hm(f.value) + d); show(); };
+  $("#cPlus").onclick = () => { t.value = hhmm(hm(f.value) + dur() + 15); show(); };
+  const commit = () => { const d = dur(); if (!f.value || !t.value){ toast("حدد وقت البداية والنهاية"); return false; }
+    if (d < MIN_SLOT){ toast("أقل مدة للفترة ربع ساعة"); return false; }
+    c.from = f.value; c.min = d; c.name = $("#cName").value.trim(); sortCols(C); return true; };
+  $("#cSave").onclick = () => { if (!commit()) return; closeDlg(); keep(); };
+  $("#cNext").onclick = () => { if (!commit()) return; const n = { k: uid(), name: "", from: hhmm(hm(c.from) + c.min), min: c.min }; C.push(n); sortCols(C); closeDlg(); keep(); colDlg(sc, n.k, keep); };
+  $("#cDel").onclick = () => { if (!confirm(`تحذف فترة ${colTime(c)} وكل فقراتها؟`)) return; C.splice(i, 1); Object.values(sc.cells).forEach(rw => delete rw[ck]); closeDlg(); keep(); };
   $("#cX").onclick = closeDlg;
+  show();
 }
 function rowDlg(sc, rk, keep){
   const r = rk ? schRows(sc).find(x => x.key === rk) : null, isNew = !r, ex = r && r.extra ? sc.extra.find(e => e.key === rk) : null;
@@ -1115,7 +1139,7 @@ function schedDoc(force){
   const dwOn = sc.dw.on && sc.dw.list.length; let lastDw;
   const band = r => { if (!dwOn || r.dw == null || r.dw === lastDw) return ""; lastDw = r.dw; if (r.dw < 0) return `<tr><td colspan="${C.length + 2}" style="background:#FBEDEA">خارج الدوحات</td></tr>`;
     const d = sc.dw.list[r.dw]; return `<tr><td colspan="${C.length + 2}" style="background:#F6F1E3;border-top:2px solid var(--c2)"><b>الدوحة ${ORDF[r.dw] || AR_DIG(r.dw + 1)}: ${esc(d.title || "")}</b>${(d.subs || []).length ? ` — ${esc(d.subs.join(" · "))}` : ""}</td></tr>`; };
-  const grid = `<table class="pgrid"><thead><tr><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>اليوم والتاريخ</th>${C.map(c => `<th>${esc(c.name)}<br><small>${durTxt(c.min)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(r => band(r) + (() => {
+  const grid = `<table class="pgrid"><thead><tr><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>اليوم والتاريخ</th>${C.map(c => `<th>${colTimeS(c)}<br><small>${c.name ? esc(c.name) + " · " : ""}${durTxt(c.min)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(r => band(r) + (() => {
     const head = `<td class="pl"><b>${esc(r.label)}</b>${r.sub ? `<br><small style="color:#8A6D1E">${esc(r.sub)}</small>` : ""}${r.ev ? `<br><span style="color:#8A6D1E">${esc(r.ev)}</span>` : ""}</td><td>${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<br><small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
     if (r.off) return `<tr style="color:#888">${head}<td colspan="${C.length}" style="text-align:center;background:#F7F7F4">لا يوجد لقاء</td></tr>`;
     if (r.isNote) return `<tr>${head}<td colspan="${C.length}" style="text-align:center;font-weight:600">${esc(r.note)}</td></tr>`;
