@@ -370,6 +370,10 @@ async function loadBank(){
   if (!sb) throw new Error("nobackend");
   const { data, error } = await sb.rpc("tn_goals_bank", { p_tok: (SESSION && SESSION.tok) || "" });
   if (error) throw error;
+  if (data && data.gz){            // stored gzip+base64; unpacked in the browser
+    const bytes = Uint8Array.from(atob(data.gz), c => c.charCodeAt(0));
+    return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  }
   return data;
 }
 function buildIndex(){
