@@ -135,6 +135,20 @@ tr.src td[data-c="i"]::after{content:"من المرجع";font-size:11px;color:#0
 .sw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .sw input{width:34px;height:28px;border:0;padding:0;background:none}
 .prev{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px;background:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.cats button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px}
+.cats button i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.cats button[aria-pressed="true"]{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,#fff);font-weight:600}
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:8px}
+.pg{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;position:relative;border-top:4px solid var(--cc)}
+.pg.on{border-color:var(--cc);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 18%,transparent)}
+.pg .pc{font-size:11.5px;color:var(--cc);font-weight:600}
+.pg b{display:block;font-size:14.5px;margin:2px 0;padding-inline-end:24px}
+.pg small{display:block;color:var(--muted);font-size:12.5px;line-height:1.65}
+.pg .ck{position:absolute;top:10px;inset-inline-end:10px;width:20px;height:20px;border-radius:6px;border:2px solid #CFC9B8;display:grid;place-items:center;color:#fff;font-size:12px}
+.pg.on .ck{background:var(--cc);border-color:var(--cc)}
+.pg .rf{display:inline-block;margin-top:4px;font-size:11px;color:#0C5E4A;background:var(--em-soft);border-radius:999px;padding:0 7px}
+.doc .pcat{display:inline-block;font-size:10.5px;border-radius:999px;padding:0 7px;color:#fff;white-space:nowrap}
 .toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 .gate{max-width:520px;margin:60px auto;text-align:center}
@@ -305,7 +319,7 @@ const IMODELS = [
 let BANK = null, SRC = {}, IDX = [];
 const S = store.get("tn-goals-draft", null) || {};
 S.q ??= ""; S.stage ??= "متوسط"; S.plan ??= "trip"; S.sel ??= []; S.gm ??= "smart"; S.im ??= "kpi"; S.edits ??= {}; S.step ??= 1;
-S.allStages ??= false; S.fSrc ??= ""; S.fDom ??= ""; S.title ??= "";
+S.allStages ??= false; S.cats ??= ["sci","cul","spo","soc","med","mot"]; S.progSel ??= {}; S.fSrc ??= ""; S.fDom ??= ""; S.title ??= "";
 const save = () => store.set("tn-goals-draft", S);
 const plan = () => PLANS.find(p => p.k === S.plan) || PLANS[0];
 const brand = () => ({ org: SESSION && SESSION.org || "", logo: SESSION && SESSION.logo || "", c1: (SESSION && SESSION.c1) || "#12876B", c2: (SESSION && SESSION.c2) || "#DDB95C" });
@@ -452,7 +466,7 @@ const ek = (x, part) => `${x.k}|${part}`;
 const val = (x, part, def) => S.edits[ek(x, part)] ?? def;
 
 /* ───────────── rendering ───────────── */
-const STEP_N = ["اكتب هدفك", "اختر من المراجع", "الصياغة", "مؤشرات القياس", "التصدير PDF"];
+const STEP_N = ["اكتب هدفك", "اختر من المراجع", "الصياغة", "مؤشرات القياس", "البرامج والمبادرات", "التصدير PDF"];
 function stepsBar(){
   return `<nav class="steps" aria-label="الخطوات">${STEP_N.map((s, i) => {
     const n = i + 1, ok = n === 1 || (n === 2 && S.q.trim()) || (n > 2 && S.sel.length);
@@ -469,7 +483,7 @@ function shell(inner){
   $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
 }
 function go(n){ S.step = n; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function render(){ ({1: vAsk, 2: vPick, 3: vForm, 4: vInd, 5: vExport})[S.step](); }
+function render(){ ({1: vAsk, 2: vPick, 3: vForm, 4: vInd, 5: vProg, 6: vExport})[S.step](); }
 
 function vAsk(){
   shell(`<div class="card">
@@ -574,7 +588,7 @@ function vInd(){
       </tbody></table>${rows.some(r => r.src) ? `<div class="note" style="margin-top:4px">${rows.filter(r => r.src).length ? `<span class="from">من المرجع</span> ${esc(shortSrc(x.refs[0]))} ص ${AR_DIG(x.refs[0].page)}` : ""}</div>` : ""}
       <button type="button" class="addrow" data-add>+ إضافة مؤشر</button></div>`; }).join("")}
     <div class="bar"><button class="btn sec" type="button" data-go="3">الرجوع للصياغة</button>
-      <button class="btn" type="button" data-go="5">التالي: التصدير</button></div></div>`);
+      <button class="btn" type="button" data-go="5">التالي: البرامج والمبادرات</button></div></div>`);
   $("#im").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; S.im = b.dataset.m; save(); vInd(); };
   $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
   $app.querySelectorAll(".goalbox[data-gi]").forEach(box => {
@@ -585,6 +599,99 @@ function vInd(){
     box.querySelector("[data-add]").onclick = () => { rows().push({ i: "مؤشر جديد", t: "", tool: "", w: plan().mt }); save(); vInd(); };
   });
 }
+
+/* ───────────── programs & initiatives (TN-GOALS-PROG) ───────────── */
+const PCATS = [
+  {k:"sci", n:"برنامج علمي",   c:"#3E9CC4"}, {k:"cul", n:"برنامج ثقافي", c:"#7C6CB0"}, {k:"spo", n:"برنامج رياضي", c:"#E06C5A"},
+  {k:"soc", n:"برنامج اجتماعي", c:"#12876B"}, {k:"med", n:"برنامج إعلامي", c:"#E5A23C"}, {k:"mot", n:"برنامج تحفيزي", c:"#B8892A"}
+];
+const PC = k => PCATS.find(c => c.k === k);
+/* topic libraries: [match words, {cat: [[name, idea], ...]}] */
+const PLIB = [
+  ["صلاه صلوات مسجد وضوء طهار خشوع جماع فجر سجود", {
+    sci:[["ورشة «صلِّ كما رأيتموني أصلي»","تطبيق عملي لصفة صلاة النبي ﷺ خطوة بخطوة، مع تصحيح فوري من المشرف."],["حلقة «أخطاء شائعة في الصلاة»","مواقف تمثيلية قصيرة يكتشف فيها الطلاب الخطأ ويصححونه بالدليل."]],
+    cul:[["مسابقة تنافس: الصلاة وأحكامها","مسابقة جماعية على منصة تنافس بأسئلة عن فضل الصلاة وأحكامها وسننها."],["قصص المحافظين على الصلاة","قصص من السلف والصالحين في تعظيم الصلاة، يناقشها الطلاب ويستخرجون العبرة."]],
+    spo:[["جولة ما بعد الفجر","مشي أو نشاط خفيف بعد صلاة الفجر جماعة، يعزز الانتظام والنشاط."],["تحدي الطهارة السريع","محطات حركية: كل محطة سؤال عن الوضوء أو الطهارة لا تنتقل الفرقة حتى تجيب."]],
+    soc:[["مبادرة «جماعة مع أبي»","يذهب الطالب مع والده لصلاة الجماعة ويوثقها أسبوعيًا."],["خدمة بيت الله","تنظيف المسجد وترتيب المصاحف وتهيئة الماء للمصلين بمشاركة الطلاب."]],
+    med:[["محتوى «لحظة سكينة»","بطاقات أو مقاطع قصيرة يصممها الطلاب عن الخشوع وتنشر في قناة النادي."],["مذيع الرحلة","طالب يعلن مواقيت الصلاة ويذكّر بفضلها بأسلوب جذاب طوال الرحلة."]],
+    mot:[["بطاقة المحافظ","بطاقة لكل طالب تختم عند كل صلاة جماعة، ومن يكملها يكرَّم."],["وسام الصف الأول","نقاط إضافية لمن يدرك تكبيرة الإحرام في الصف الأول."]] }],
+  ["قران تلاو حفظ تدبر تجويد مصحف تفسير سور", {
+    sci:[["حلقة «آية وتدبر»","آية واحدة يوميًا يتدارسها الطلاب: معناها ووقفة عملية منها."]],
+    cul:[["مسابقة تنافس: القرآن الكريم","مسابقة في معاني الآيات وقصص القرآن على منصة تنافس."]],
+    spo:[["محطات الحفظ الحركية","مسار حركي، كل محطة تسميع جزء محفوظ قبل الانتقال."]],
+    soc:[["ختمة الأسرة","يشارك الطالب أسرته في ختمة جماعية ويوثق ورده اليومي."]],
+    med:[["أجمل تلاوة","تسجيل تلاوات الطلاب ونشر الأجمل بعد التحكيم."]],
+    mot:[["وسام الحافظ","أوسمة متدرجة لكل جزء يتقنه الطالب، ولوحة شرف للمتقنين."]] }],
+  ["والدين والد بر ابوين اسر اقارب رحم", {
+    sci:[["درس «حقوق الوالدين في القرآن والسنة»","نصوص مختارة يستخرج منها الطلاب الحقوق ويصنفونها."]],
+    cul:[["قصص البارّين","قصص من السيرة والتاريخ في بر الوالدين يناقشها الطلاب."]],
+    spo:[["يوم الأب والابن الرياضي","منافسات رياضية يشارك فيها الآباء مع أبنائهم."]],
+    soc:[["يوم البر","مهمة خدمة يقدمها الطالب لوالديه ويكتب عنها انطباعه."]],
+    med:[["رسالة شكر مصوّرة","يصمم الطالب بطاقة أو مقطعًا يشكر فيه والديه."]],
+    mot:[["جواز البر","جواز يختم كل أسبوع بمهام بر محددة، ومن يكمله يكرَّم مع والديه."]] }],
+  ["اخلاق خلق صدق امان حياء لسان غيب كذب ادب احترام", {
+    sci:[["حلقة «خلق الأسبوع»","خلق واحد كل أسبوع: نصوصه ونماذجه وتطبيق عملي."]],
+    cul:[["مسرحية القيم","مشاهد قصيرة يمثلها الطلاب عن الخلق المستهدف وضده."]],
+    spo:[["دوري الروح الرياضية","بطولة تحتسب فيها نقاط الأخلاق والأدب إلى جانب الأهداف."]],
+    soc:[["مبادرة «كلمة طيبة»","يوزع الطلاب عبارات شكر وتقدير على العاملين في الحي أو المدرسة."]],
+    med:[["حملة «لساني نظيف»","ملصقات ومقاطع ينتجها الطلاب عن آفات اللسان."]],
+    mot:[["سفير الأخلاق","يُرشَّح الطالب من زملائه لحسن خلقه ويكرَّم شهريًا."]] }],
+  ["قياد مسؤول مبادر فريق ادار تخطيط قرار", {
+    sci:[["دورة «القائد الصغير»","مهارات القيادة الأساسية بتمارين عملية قصيرة."]],
+    cul:[["قراءة في سير القادة","سير قادة من التاريخ الإسلامي يستخرج منها الطلاب صفات القائد."]],
+    spo:[["تحدي الفرق القيادي","مهام جماعية يتناوب فيها الطلاب على قيادة الفريق."]],
+    soc:[["مبادرة يقودها الطلاب","يخطط الطلاب لمبادرة خدمية وينفذونها بأنفسهم."]],
+    med:[["لجنة الإعلام الطلابية","فريق طلابي يتولى تغطية برامج النادي ونشرها."]],
+    mot:[["وسام المبادِر","تكريم من يبادر بفكرة وينفذها مع فريقه."]] }]
+];
+const PGEN = {
+  sci:[["درس تفاعلي: {T}","درس قصير بأسلوب الحوار والأسئلة، يختمه الطالب بخلاصة يكتبها بنفسه."],["بحث مصغّر عن {T}","مجموعات تبحث في مصادر موثوقة وتعرض نتائجها في خمس دقائق."]],
+  cul:[["مسابقة تنافس: {T}","مسابقة جماعية على منصة تنافس بأسئلة مرتبطة بالهدف."],["قصة وعبرة","قصة من السيرة أو التاريخ عن {T} يناقشها الطلاب ويستخرجون دروسها."]],
+  spo:[["تحدي المحطات","نشاط حركي بمحطات، في كل محطة سؤال أو مهمة عن {T}."],["سباق المعلومة","سباق تتابع بين الفرق، لا يتقدم المتسابق حتى يجيب عن سؤال في {T}."]],
+  soc:[["مهمة مع الأسرة","مهمة ينفذها الطالب مع أهله مرتبطة بـ{T} ويوثقها."],["زيارة ميدانية","زيارة لجهة أو مكان مرتبط بـ{T} مع حوار مع أهل الاختصاص."]],
+  med:[["فريق المحتوى","تصميم بطاقة أو مقطع قصير عن {T} ينشر في قناة النادي."],["بودكاست الطلاب","حلقة صوتية قصيرة يحاور فيها الطلاب ضيفًا عن {T}."]],
+  mot:[["لوحة الإنجاز","نقاط وأوسمة أسبوعية لمن يحقق مؤشرات الهدف."],["تكريم السفراء","تكريم المتميزين في {T} في ختام {P}."]]
+};
+function programs(x){
+  const T = topicOf(x.text).replace(/[،.]+$/, ""), P = plan().nd, ns = new Set(stems(x.text + " " + x.refs.map(r => r.parent || "").join(" ")));
+  const lib = PLIB.find(([w]) => w.split(" ").some(k => [...ns].some(s => s.startsWith(k) || k.startsWith(s) && s.length >= 3)));
+  const out = [];
+  const ref = refAct(x);
+  if (ref){ const cat = /مسابق|لعب|سباق|حرك/.test(ref) ? "cul" : /فيديو|مقطع|تصميم|عرض/.test(ref) ? "med" : "sci";
+    out.push({ id: "ref", cat, name: ref.length > 60 ? "نشاط مقترح في المرجع" : ref.replace(/^نشاط /, ""), idea: ref.length > 60 ? ref : `نشاط مقترح في ${shortSrc(x.refs[0])} ص ${AR_DIG(x.refs[0].page)}.`, ref: 1 }); }
+  for (const c of PCATS){
+    const items = (lib && lib[1][c.k] ? lib[1][c.k] : []).concat(PGEN[c.k]).slice(0, 2);
+    items.forEach(([n, d], i) => out.push({ id: c.k + i, cat: c.k, name: n.replace(/{T}/g, T).replace(/{P}/g, P), idea: d.replace(/{T}/g, T).replace(/{P}/g, P) }));
+  }
+  return out;
+}
+function progChosen(x){
+  const all = programs(x), sel = S.progSel[x.k];
+  const ids = sel || all.filter(p => p.ref || /0$/.test(p.id)).map(p => p.id);
+  return all.filter(p => ids.includes(p.id) && S.cats.includes(p.cat)).map(p => ({ ...p, name: val(x, "pg:" + p.id + ":n", p.name), idea: val(x, "pg:" + p.id + ":d", p.idea) }));
+}
+function vProg(){
+  const sel = selected();
+  shell(`<div class="card">
+    <h2>البرامج والمبادرات المقترحة</h2><p class="sub">لكل هدف برامج مصنفة. اختر الفئات اللي تبيها، وحدد البرامج اللي تدخل الخطة. الاسم والفكرة قابلة للتعديل.</p>
+    <div class="cats" id="cats">${PCATS.map(c => `<button type="button" data-c="${c.k}" style="--cc:${c.c}" aria-pressed="${S.cats.includes(c.k)}"><i></i>${c.n}</button>`).join("")}</div>
+    ${sel.map((x, gi) => { const all = programs(x).filter(p => S.cats.includes(p.cat)), on = progChosen(x).map(p => p.id);
+      return `<div class="goalbox" data-gi="${gi}"><h3>${AR_DIG(gi + 1)}. ${esc(x.text)} <span>${AR_DIG(on.length)} برامج مختارة</span></h3>
+        <div class="progs">${all.map(p => `<div class="pg ${on.includes(p.id) ? "on" : ""}" data-p="${p.id}" style="--cc:${PC(p.cat).c}"><span class="ck">${on.includes(p.id) ? "✓" : ""}</span>
+          <span class="pc">${PC(p.cat).n}</span>${edField(x, "pg:" + p.id + ":n", p.name).replace('class="ed ', 'class="ed pn ').replace("<div", "<b").replace(/<\/div>$/, "</b>")}
+          <small>${edField(x, "pg:" + p.id + ":d", p.idea)}</small>${p.ref ? `<span class="rf">من المرجع</span>` : ""}</div>`).join("")}</div></div>`; }).join("")}
+    <div class="bar"><button class="btn sec" type="button" data-go="4">الرجوع للمؤشرات</button>
+      <button class="btn" type="button" data-go="6">التالي: التصدير</button></div></div>`);
+  $("#cats").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; const k = b.dataset.c, i = S.cats.indexOf(k);
+    if (i < 0) S.cats.push(k); else if (S.cats.length > 1) S.cats.splice(i, 1); save(); vProgKeep(); };
+  $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  $app.querySelectorAll(".goalbox[data-gi]").forEach(box => { const x = sel[+box.dataset.gi];
+    box.querySelectorAll(".pg").forEach(el => el.onclick = e => { if (e.target.closest("[contenteditable]")) return;
+      const cur = S.progSel[x.k] || programs(x).filter(p => p.ref || /0$/.test(p.id)).map(p => p.id), id = el.dataset.p, i = cur.indexOf(id);
+      i < 0 ? cur.push(id) : cur.splice(i, 1); S.progSel[x.k] = cur; save(); vProgKeep(); }); });
+  bindEd();
+}
+function vProgKeep(){ const y = window.scrollY; vProg(); window.scrollTo(0, y); }
 
 function docHTML(){
   const b = brand(), sel = selected(), p = plan(), gmn = GMODELS.find(m => m.k === S.gm).n, imn = IMODELS.find(m => m.k === S.im).n;
@@ -599,6 +706,7 @@ function docHTML(){
         <div class="fg">${esc(val(x, S.gm + ":final", f.final))}</div>
         <table><thead><tr><th style="width:24%">العنصر</th><th>الصياغة</th></tr></thead><tbody>${f.parts.map(([a, bb], j) => `<tr><td>${esc(a)}</td><td>${esc(val(x, S.gm + ":p" + j, bb))}</td></tr>`).join("")}</tbody></table>
         <table><thead><tr><th>مؤشر القياس</th><th style="width:15%">المستهدف</th><th style="width:22%">الأداة</th><th style="width:16%">الوقت</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.i)}</td><td>${esc(r.t)}</td><td>${esc(r.tool)}</td><td>${esc(r.w)}</td></tr>`).join("")}</tbody></table>
+        ${progChosen(x).length ? `<table><thead><tr><th style="width:16%">الفئة</th><th style="width:28%">البرنامج / المبادرة</th><th>الفكرة</th></tr></thead><tbody>${progChosen(x).map(pp => `<tr><td><span class="pcat" style="background:${PC(pp.cat).c}">${esc(PC(pp.cat).n)}</span></td><td>${esc(pp.name)}</td><td>${esc(pp.idea)}</td></tr>`).join("")}</tbody></table>` : ""}
         <div class="dsrc">المرجع: ${x.refs.map(r => `${esc(SRC[r.src].title)}، ص ${AR_DIG(r.page)}`).join(" · ")}</div></div>`; }).join("")}
     <div class="refs"><b>المراجع</b><ol>${used.map(k => `<li>${esc(SRC[k].title)}${SRC[k].by ? ` — ${esc(SRC[k].by)}` : ""}${SRC[k].year ? `، ${esc(SRC[k].year)}` : ""}.</li>`).join("")}</ol></div>
     <div class="foot"><span>${esc(b.org)}</span><span>أُعدّت عبر صانع الأهداف · منصة تنافس</span></div></div>`;
@@ -610,13 +718,13 @@ function vExport(){
     <div class="brandrow"><input type="text" id="title" placeholder="عنوان الخطة (اختياري)" value="${esc(S.title)}">
       <span class="sw">اللون الأساسي <input type="color" value="${esc(b.c1)}" disabled></span><span class="sw">اللون الثانوي <input type="color" value="${esc(b.c2)}" disabled></span></div>
     <div class="prev" id="prev">${docHTML()}</div>
-    <div class="bar"><button class="btn sec" type="button" data-go="4">الرجوع للمؤشرات</button>
+    <div class="bar"><button class="btn sec" type="button" data-go="5">الرجوع للبرامج</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="new">خطة جديدة</button><button class="btn gold" type="button" id="pdf">تصدير PDF</button></div></div>
     <p class="note">في نافذة الطباعة اختر «حفظ بتنسيق PDF». النصوص تبقى عربية سليمة وقابلة للنسخ.</p></div>`);
   $("#title").oninput = e => { S.title = e.target.value; save(); $("#prev").innerHTML = docHTML(); };
   $app.querySelectorAll(".bar [data-go]").forEach(x => x.onclick = () => go(+x.dataset.go));
   $("#pdf").onclick = () => { $("#printArea").innerHTML = docHTML(); const t = document.title; document.title = (S.title || "خطة الأهداف").slice(0, 80); setTimeout(() => { window.print(); document.title = t; }, 60); };
-  $("#new").onclick = () => { if (!confirm("تبدأ خطة جديدة؟ ستُمسح الاختيارات الحالية.")) return; Object.assign(S, { q: "", sel: [], edits: {}, title: "", step: 1 }); save(); render(); };
+  $("#new").onclick = () => { if (!confirm("تبدأ خطة جديدة؟ ستُمسح الاختيارات الحالية.")) return; Object.assign(S, { q: "", sel: [], edits: {}, progSel: {}, title: "", step: 1 }); save(); render(); };
 }
 
 function gate(kind){
