@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع الأهداف التربوية · تنافس</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../tanafus-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --f:"Readex Pro","IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --night:#1C252F; --night2:#26323E; --ink:#26323E; --muted:#5B656E; --line:#E4E1D8; --paper:#F7F5EF; --card:#fff;
+  --em:#12876B; --em-soft:#E3F2EE; --sand:#DDB95C; --sand-soft:#FBF3DF; --rose:#E06C5A; --sky:#3E9CC4; --vio:#7C6CB0;
+  --c1:#12876B; --c2:#DDB95C; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);line-height:1.7;font-size:15px}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--em)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{background:var(--night);color:#F1F3F5;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:#fff;text-decoration:none}
+.brand img{width:26px;height:26px}
+.top .sp{flex:1}
+.org{display:flex;align-items:center;gap:8px;font-size:13px;color:#C9D0D7}
+.org img{width:28px;height:28px;border-radius:8px;object-fit:contain;background:#fff;padding:2px}
+.back{font-size:13px;color:#C9D0D7;text-decoration:none;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.back:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:#F1F3F5;padding:34px 0 76px}
+.hero h1{margin:0 0 6px;font-size:32px;line-height:1.3;font-weight:700}
+.hero h1 b{color:var(--sand);font-weight:700}
+.hero p{margin:0;color:#B9C2CB;max-width:640px}
+.chips-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips-src span{font-size:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:3px 10px;border-radius:999px;color:#D5DBE1}
+
+/* steps */
+.steps{display:flex;gap:6px;margin:-50px 0 18px;position:relative;z-index:2;overflow-x:auto;padding-bottom:2px}
+.steps button{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:start;font-weight:500;font-size:14px;color:var(--muted)}
+.steps button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:12px;font-weight:700;flex:none}
+.steps button[aria-current="true"]{color:var(--ink);border-color:var(--em);box-shadow:0 0 0 3px var(--em-soft)}
+.steps button[aria-current="true"] i{background:var(--em);color:#fff}
+.steps button.done i{background:var(--sand);color:var(--night)}
+.steps button:disabled{opacity:.5;cursor:default}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+.lbl{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+textarea.q{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical;background:#FDFCF9;font-size:16px}
+textarea.q:focus,input:focus,select:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 3px var(--em-soft)}
+.eg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.eg button{font-size:12.5px;border:1px dashed #CFC9B8;background:none;border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+.eg button:hover{border-color:var(--em);color:var(--em)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed="true"]{border-color:var(--em);background:var(--em-soft);color:#0C5E4A;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+@media (max-width:760px){.row{grid-template-columns:1fr}.hero h1{font-size:25px}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--em);color:#fff;font-weight:600;border-radius:12px;padding:11px 20px;cursor:pointer;font-size:15px}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.gold{background:var(--sand);color:var(--night)}
+.btn:disabled{opacity:.45;cursor:default}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.note{font-size:13px;color:var(--muted)}
+
+/* results */
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters select{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;font-size:13px}
+.res{display:grid;gap:10px}
+.g{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.g:hover{border-color:#C9C2AE}
+.g.on{border-color:var(--em);box-shadow:0 0 0 3px var(--em-soft)}
+.g .n{width:32px;height:32px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-weight:700;font-size:14px}
+.g.on .n{background:var(--em);color:#fff}
+.g .t{font-weight:600;font-size:16px;line-height:1.6}
+.g .t mark{background:var(--sand-soft);color:inherit;border-radius:4px;padding:0 2px}
+.g .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;border-radius:999px;padding:1px 9px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.tag.k{background:#EEF4FA;border-color:#D6E5F1;color:#2B6C8E}
+.tag.d{background:var(--em-soft);border-color:#CBE6DE;color:#0C5E4A}
+.src{font-size:12.5px;color:var(--muted);margin-top:6px}
+.src b{color:var(--ink);font-weight:600}
+.par{font-size:12.5px;color:var(--muted);margin-top:2px}
+.g details{margin-top:6px;font-size:13px}
+.g details summary{cursor:pointer;color:var(--em);font-weight:500}
+.g details ul{margin:6px 0 0;padding-inline-start:18px;color:var(--muted)}
+.g .ck{width:22px;height:22px;border-radius:7px;border:2px solid #CFC9B8;display:grid;place-items:center;color:#fff;font-size:14px}
+.g.on .ck{background:var(--em);border-color:var(--em)}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;background:#FDFCF9}
+.more{margin-top:10px;text-align:center}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:6px}
+.model{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;text-align:start}
+.model b{display:block;font-size:15px}
+.model small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:4px}
+.model .fit{display:inline-block;margin-top:6px;font-size:11.5px;color:#8A6D1E;background:var(--sand-soft);border-radius:999px;padding:0 8px}
+.model[aria-pressed="true"]{border-color:var(--em);box-shadow:0 0 0 3px var(--em-soft)}
+.model[aria-pressed="true"] b{color:#0C5E4A}
+
+.goalbox{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;background:#FDFCF9}
+.goalbox h3{margin:0 0 8px;font-size:15.5px;display:flex;gap:8px;align-items:baseline}
+.goalbox h3 span{font-size:12px;color:var(--muted);font-weight:400}
+.ed{border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px}
+.ed:hover{border-color:var(--line);background:#fff}
+.ed:focus{outline:none;border-color:var(--em);background:#fff}
+.final{background:#fff;border-inline-start:4px solid var(--em);border-radius:8px;padding:10px 12px;font-weight:600}
+.parts{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin-top:10px;font-size:14px}
+.parts dt{color:var(--muted);font-weight:500}
+.parts dd{margin:0}
+table.ind{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;background:#fff}
+table.ind th{background:var(--paper);font-weight:600;text-align:start;padding:7px 8px;border:1px solid var(--line);font-size:12.5px}
+table.ind td{padding:6px 8px;border:1px solid var(--line);vertical-align:top}
+table.ind td.x{width:30px;text-align:center}
+table.ind td.x button{border:0;background:none;color:#B44;cursor:pointer;font-size:16px}
+.from{font-size:11px;color:#0C5E4A;background:var(--em-soft);border-radius:999px;padding:0 6px;margin-inline-start:4px;white-space:nowrap}
+tr.src td[data-c="i"]::after{content:"من المرجع";font-size:11px;color:#0C5E4A;background:var(--em-soft);border-radius:999px;padding:0 6px;margin-inline-start:6px;white-space:nowrap}
+.addrow{margin-top:6px;border:1px dashed #CFC9B8;background:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--muted)}
+
+/* export */
+.brandrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brandrow input[type=text]{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-width:260px}
+.sw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.sw input{width:34px;height:28px;border:0;padding:0;background:none}
+.prev{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px;background:#fff}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.gate{max-width:520px;margin:60px auto;text-align:center}
+.gate .card{padding:32px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--em);animation:sp 1s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+@media (max-width:600px){.org span{display:none}.back{white-space:nowrap;padding:5px 10px}.card{padding:16px}.parts{grid-template-columns:1fr}.parts dt{margin-top:6px}}
+
+/* printable plan (also used as on-screen preview) */
+.doc{font-family:var(--f);color:#1d252d;background:#fff;padding:26px 30px;font-size:12.5px;line-height:1.75}
+.doc .dh{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--c1);padding-bottom:12px}
+.doc .dh img{width:58px;height:58px;object-fit:contain}
+.doc .dh .on{font-size:13px;color:#555}
+.doc .dh h1{margin:0;font-size:20px;color:var(--c1)}
+.doc .dmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 16px;font-size:12px;color:#444}
+.doc .dmeta b{color:#1d252d}
+.doc h2{font-size:14.5px;margin:18px 0 6px;color:var(--c1);display:flex;gap:8px;align-items:center}
+.doc h2 i{font-style:normal;background:var(--c2);color:#1d252d;border-radius:6px;padding:0 8px;font-size:12px}
+.doc .fg{background:#F7F7F4;border-inline-start:4px solid var(--c2);padding:8px 12px;border-radius:6px;font-weight:600}
+.doc table{width:100%;border-collapse:collapse;margin-top:6px;page-break-inside:auto}
+.doc th{background:var(--c1);color:#fff;font-weight:600;padding:5px 7px;text-align:start;font-size:11.5px}
+.doc td{border:1px solid #DDD;padding:5px 7px;vertical-align:top}
+.doc tr{page-break-inside:avoid}
+.doc .dsrc{font-size:11px;color:#666;margin-top:4px}
+.doc .refs{margin-top:20px;border-top:1px solid #DDD;padding-top:8px;font-size:11px;color:#444}
+.doc .refs ol{margin:4px 0;padding-inline-start:18px}
+.doc .foot{margin-top:18px;font-size:10.5px;color:#888;display:flex;justify-content:space-between}
+.doc .gblock{page-break-inside:avoid}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  #printArea .doc{padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../tanafus-icon.svg" alt="">تنافس</a>
+  <span class="sp"></span>
+  <span class="org" id="orgChip" hidden></span>
+  <a class="back" href="../">العودة للمنصة</a>
+</div></header>
+
+<main id="app"><div class="spin" aria-label="جارٍ التحميل"></div></main>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../supabase-2.45.4.js"></script>
+<script>window.TN_CONFIG = {"url": "https://pcawdjzmvsdiynimgbgu.supabase.co", "key": "sb_publishable_fqP8mKShZEGlXKU2eAatFg_elP8Q257"};</script>
+<script>
+"use strict";
+/* ───────────── basics ───────────── */
+const $ = s => document.querySelector(s), $app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR_DIG = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+                set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
+
+const SESSION = store.get("tn-session", null);
+let sb = null;
+try { if (window.supabase && TN_CONFIG.url) sb = supabase.createClient(TN_CONFIG.url, TN_CONFIG.key); } catch(e){}
+
+/* ───────────── Arabic text tools ───────────── */
+const HAR = /[ً-ٰٟـ]/g;
+function norm(s){ return String(s || "").replace(HAR, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/[^ء-ي0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+const STOP = new Set(("اريد ابي ابغى ابغي نبي نريد احتاج هدف اهداف الهدف الاهداف هدفا رحله الرحله رحلات برنامج البرنامج لقاء لقاءات نشاط طلاب الطلاب لطلاب طالب للطلاب المرحله مرحله المتوسطه متوسط المتوسط ثانوي الثانويه ابتدائي الابتدائيه جامعي الجامعه الجامعيه "
+  + "عن في من علي على الي الى مع حول خاص خاصه فصلي فصليه سنوي سنويه نادي النادي شباب الشباب ل و او ثم ان التي الذي هذا هذه ذلك كل بعض عند لدي لدى بين اكثر يكون تكون مثل يعني شي شيء كذا ابي يكون صف الصف اول ثاني ثالث العام الفصل").split(" "));
+function stem(w){
+  w = norm(w); if (w.length <= 3) return w;
+  for (const p of ["وبال","وال","بال","فال","كال","لل","ال"]) if (w.startsWith(p) && w.length - p.length >= 3){ w = w.slice(p.length); break; }
+  if (w.length > 4 && /^[وف]/.test(w)) w = w.slice(1);
+  for (const s of ["يات","ات","ون","ين","ها","هم","هن","يه","ه","ي"]) if (w.endsWith(s) && w.length - s.length >= 3){ w = w.slice(0, -s.length); break; }
+  return w;
+}
+const toks = s => norm(s).split(" ").filter(Boolean);
+const stems = s => toks(s).filter(w => !STOP.has(w)).map(stem).filter(w => w.length >= 2);
+
+/* concept families: a word in the request pulls its relatives (weight 0.6) */
+const CONCEPTS = [
+  "صلاه صلوات صلي يصلي مسجد مساجد وضوء طهاره خشوع جماعه فرائض فريضه سجود ركوع اذان اقامه فجر جمعه نوافل سنن رواتب سهو",
+  "قران القران تلاوه تلاوت حفظ يحفظ تدبر تجويد مصحف تفسير سور سوره ايات اجزاء",
+  "صيام صوم رمضان اعتكاف تراويح افطار",
+  "حج عمره مكه المدينه مناسك",
+  "ذكر اذكار دعاء استغفار تسبيح",
+  "والدين والديه بر ابوين ام اب اسره اسرته اقارب رحم اخوه",
+  "اخلاق خلق صدق امانه حياء تواضع حلم ادب اداب احترام رفق عفو صبر كرم",
+  "ايمان توحيد عقيده الله ملائكه رسل كتب قدر اخر جنه نار غيب ربوبيه الوهيه اسماء صفات تعظيم",
+  "نبي النبي رسول الرسول سيره سنه صحابه هدي اقتداء محمد",
+  "علم تعلم قراءه مطالعه كتاب كتب متون معرفه فقه احكام شرعي",
+  "تفكير عقل عقلي ابداع ابداعي مشكلات ناقد تحليل استنباط ذهني منطق",
+  "قياده قائد اداره مسؤوليه مبادره فريق تخطيط قرار قرارات تنظيم انجاز",
+  "مجتمع تعاون تطوع تطوعي علاقات اصدقاء صداقه جماعي خدمه انتماء وطن وطنيه",
+  "دعوه دعوي معروف منكر نصيحه نصح",
+  "ثقه ذات نفس نفسي انفعالات مشاعر عواطف ضبط اراده توازن طموح تفاؤل اطمئنان امان",
+  "وقت اوقات تنظيم جدول اولويات",
+  "صحه رياضه غذاء غذائيه بدن نظافه سلامه",
+  "تقنيه انترنت حاسوب حاسب اجهزه برمجه رقمي",
+  "لغه حوار خطابه القاء تعبير استماع كتابه تواصل اقناع",
+  "مال ادخار انفاق كسب اقتصاد دخل",
+  "عفه شهوات بصر فواحش حياء",
+  "لسان غيبه كذب كلام نميمه",
+  "رجوله مسؤوليه تكليف بلوغ",
+  "زياره زيارات رحلات استكشاف طبيعه"
+].map(s => [...new Set(s.split(" ").map(stem))]);
+function expand(qs){
+  const extra = new Map();
+  for (const fam of CONCEPTS){
+    if (qs.some(q => fam.some(f => f === q || (q.length >= 4 && f.length >= 4 && (f.startsWith(q) || q.startsWith(f))))))
+      fam.forEach(f => { if (!qs.includes(f)) extra.set(f, 0.55); });
+  }
+  return extra;
+}
+function hitIn(q, set){
+  if (set.has(q)) return 1;
+  if (q.length >= 4) for (const s of set){ if (s.length >= 4 && (s.startsWith(q) || q.startsWith(s))) return 0.75; }
+  return 0;
+}
+
+/* verb classes for Bloom & measurement tools */
+const COG = "يعرف يتعرف تعرف يذكر يعدد يسمي يشرح يبين يوضح يميز يفرق يصف يحدد يستنتج يستنبط يفسر يقارن يحلل يدرك يفهم يستوعب يتفهم يفقه يعلل يستدل يلخص يتعلم يحكي يناقش يقيم يتعلم تعليم تعريف معرفه فهم دراسه تثقيف تعلم".split(" ");
+const AFF = "يحب يعتز يقدر يحرص يستشعر يتحلى يؤمن يعظم يوقر يرغب يهتم يبدي يشعر يتقبل يثمن يخشي يرضي ينمو يتصف يغار يخلص يعبر غرس تنميه تعزيز تعظيم الاهتمام استشعار تعميق تحقيق تقويه ترغيب تحبيب".split(" ");
+function vclass(text){
+  const w = norm(text).split(" ")[0] || "";
+  if (COG.includes(w)) return "cog"; if (AFF.includes(w)) return "aff";
+  return "psy";
+}
+const CLASS_AR = {cog:"معرفي", aff:"وجداني", psy:"مهاري/سلوكي"};
+const TOOL = {cog:"اختبار قصير أو أسئلة شفهية", aff:"استبانة اتجاه أو مقياس تقدير ذاتي", psy:"بطاقة ملاحظة أو سجل متابعة"};
+const isVerb = t => /^[يت][ء-ي]{2,}/.test(norm(t).split(" ")[0] || "") && !/^(تنميه|تعزيز|تعظيم|تعميق|تحقيق|تعليم|تعريف|تقويه|تهيئه|تثقيف|تنقيه|تربيه|ترغيب|توكيد|توجيه|تشجيع|تنويع|تقديم|تحذير|تجنب|تحبيب|تكوين|توفير|تجويد|تطوير)$/.test(norm(t).split(" ")[0]);
+function topicOf(g){
+  let w = g.trim().split(/\s+/);
+  w = w.slice(1);                                  // drop verb / masdar
+  if (w.length && /^(على|عن|في|إلى|الى|من|ب|مع)$/.test(w[0])) w = w.slice(1);
+  let t = w.join(" ").replace(/[.،]+$/,"");
+  return t || g;
+}
+
+/* ───────────── state ───────────── */
+const STAGES = [["ابتدائي أولية","الصفوف الأولية"],["ابتدائي عليا","الصفوف العليا"],["متوسط","المرحلة المتوسطة"],["ثانوي","المرحلة الثانوية"],["جامعي","المرحلة الجامعية"]];
+const AUD = {"ابتدائي أولية":"طلاب الصفوف الأولية","ابتدائي عليا":"طلاب الصفوف العليا","متوسط":"طلاب المرحلة المتوسطة","ثانوي":"طلاب المرحلة الثانوية","جامعي":"طلاب المرحلة الجامعية"};
+const PLANS = [
+  {k:"trip",  n:"رحلة", nd:"الرحلة",          when:"بنهاية الرحلة",            ctx:"خلال برامج الرحلة ومواقفها العملية", mt:"قبل الرحلة وبعدها مباشرة"},
+  {k:"meet",  n:"لقاء أو نشاط", nd:"اللقاء",   when:"بنهاية اللقاء",            ctx:"خلال اللقاء وأنشطته",               mt:"في ختام اللقاء"},
+  {k:"prog",  n:"برنامج قصير", nd:"البرنامج",     when:"بنهاية البرنامج",          ctx:"خلال لقاءات البرنامج",              mt:"بداية البرنامج ونهايته"},
+  {k:"term",  n:"خطة فصلية", nd:"الخطة الفصلية",       when:"بنهاية الفصل الدراسي",     ctx:"خلال لقاءات الفصل الدراسي وبرامجه",  mt:"منتصف الفصل ونهايته"},
+  {k:"year",  n:"خطة سنوية", nd:"الخطة السنوية",       when:"بنهاية العام",             ctx:"خلال برامج العام ولقاءاته",          mt:"نهاية كل فصل ونهاية العام"}
+];
+const GMODELS = [
+  {k:"smart", n:"SMART", d:"هدف محدد، قابل للقياس، قابل للتحقيق، واقعي، ومحدد بزمن. يعطيك جملة واحدة واضحة تُحاسَب عليها.", fit:"الأنسب للخطط الفصلية والسنوية"},
+  {k:"abcd",  n:"ABCD", d:"يحدد أربعة عناصر: المستهدَف، والسلوك المطلوب، والظرف الذي يظهر فيه، ودرجة الإتقان.", fit:"ممتاز للرحلات واللقاءات"},
+  {k:"bloom", n:"تصنيف بلوم (المجالات الثلاثة)", d:"يوزّع الهدف على مجالات: معرفي (يعرف)، ووجداني (يحب ويقتنع)، ومهاري (يطبق)، بأفعال مناسبة لكل مستوى.", fit:"للبرامج التربوية والقيمية"},
+  {k:"okr",   n:"OKR", d:"هدف طموح واحد، وتحته نتائج رئيسية قابلة للقياس تقول لك متى تحقق.", fit:"للخطط التشغيلية للنادي"},
+  {k:"logic", n:"النموذج المنطقي", d:"يربط المدخلات بالأنشطة ثم المخرجات ثم النتائج ثم الأثر. يوضح سلسلة التغيير كاملة.", fit:"للتقارير والجهات المانحة"}
+];
+const IMODELS = [
+  {k:"kpi",  n:"مؤشرات الأداء (KPIs)", d:"أرقام ونسب واضحة لكل مؤشر: المستهدف، وأداة القياس، ووقته.", fit:"الأسهل للمتابعة"},
+  {k:"kirk", n:"نموذج كيركباتريك", d:"يقيس على أربعة مستويات: رضا المشارك، وما تعلّمه، وتغيّر سلوكه، والأثر النهائي.", fit:"الأقوى لقياس أثر البرامج"},
+  {k:"ooi",  n:"المخرجات والنتائج والأثر", d:"يفرّق بين «ماذا نفّذنا» و«ماذا تغيّر فعلًا» على المدى القريب والبعيد.", fit:"للتقارير الختامية"},
+  {k:"qq",   n:"مؤشرات كمية ونوعية", d:"نِسَب وأعداد، ومعها ملاحظات المشرفين وشهادات وقصص نجاح موثقة.", fit:"صورة متوازنة"}
+];
+
+let BANK = null, SRC = {}, IDX = [];
+const S = store.get("tn-goals-draft", null) || {};
+S.q ??= ""; S.stage ??= "متوسط"; S.plan ??= "trip"; S.sel ??= []; S.gm ??= "smart"; S.im ??= "kpi"; S.edits ??= {}; S.step ??= 1;
+S.allStages ??= false; S.fSrc ??= ""; S.fDom ??= ""; S.title ??= "";
+const save = () => store.set("tn-goals-draft", S);
+const plan = () => PLANS.find(p => p.k === S.plan) || PLANS[0];
+const brand = () => ({ org: SESSION && SESSION.org || "", logo: SESSION && SESSION.logo || "", c1: (SESSION && SESSION.c1) || "#12876B", c2: (SESSION && SESSION.c2) || "#DDB95C" });
+
+/* ───────────── loading the bank (org token or owner) ───────────── */
+async function loadBank(){
+  if (!sb) throw new Error("nobackend");
+  const { data, error } = await sb.rpc("tn_goals_bank", { p_tok: (SESSION && SESSION.tok) || "" });
+  if (error) throw error;
+  return data;
+}
+function buildIndex(){
+  SRC = BANK.sources;
+  const groups = new Map();
+  for (const g of BANK.goals){
+    const key = g.stage + "|" + norm(g.text);
+    let x = groups.get(key);
+    if (!x){ x = { ...g, refs:[], ind:[...(g.ind || [])] }; groups.set(key, x); }
+    else (g.ind || []).forEach(i => { if (!x.ind.includes(i)) x.ind.push(i); });
+    x.refs.push({ src: g.src, page: g.page, kind: g.kind, parent: g.parent, extra: g.extra });
+  }
+  IDX = [...groups.values()].map(x => ({ ...x,
+    sT: new Set(stems(x.text)), sP: new Set(stems(x.refs.map(r => r.parent || "").join(" "))),
+    sI: new Set(stems(x.ind.join(" "))), sD: new Set(stems((BANK.domains[x.domain] || x.domain))) }));
+  IDX.forEach((x, i) => x.k = "g" + i);
+}
+
+/* ───────────── search ───────────── */
+function detect(q){
+  const n = norm(q);
+  if (/الاولي|الاوليه|اولي ابتدائي|الصفوف الاولي/.test(n)) S.stage = "ابتدائي أولية";
+  else if (/العليا|الصفوف العليا/.test(n)) S.stage = "ابتدائي عليا";
+  else if (/متوسط/.test(n)) S.stage = "متوسط";
+  else if (/ثانوي/.test(n)) S.stage = "ثانوي";
+  else if (/جامع/.test(n)) S.stage = "جامعي";
+  if (/رحل/.test(n)) S.plan = "trip"; else if (/فصل/.test(n)) S.plan = "term"; else if (/سنوي|سنه|العام/.test(n)) S.plan = "year";
+  else if (/لقاء|نشاط|درس/.test(n)) S.plan = "meet"; else if (/برنامج|دوره|ملتقي/.test(n)) S.plan = "prog";
+}
+function search(){
+  const qs = [...new Set(stems(S.q))];
+  if (!qs.length) return { list: [], qs };
+  const ex = expand(qs);
+  const list = [];
+  for (const x of IDX){
+    if (!S.allStages && x.stage !== S.stage) continue;
+    if (S.fSrc && !x.refs.some(r => r.src === S.fSrc)) continue;
+    if (S.fDom && x.domain !== S.fDom) continue;
+    let sc = 0, main = 0;
+    for (const q of qs){
+      const h = Math.max(3 * hitIn(q, x.sT), 1.6 * hitIn(q, x.sP), 1.1 * hitIn(q, x.sI), 1.2 * hitIn(q, x.sD));
+      if (h) main++; sc += h;
+    }
+    for (const [q, w] of ex){
+      const h = Math.max(3 * hitIn(q, x.sT), 1.2 * hitIn(q, x.sP), 0.8 * hitIn(q, x.sI));
+      sc += w * h;
+    }
+    if (sc < 1.2) continue;
+    sc += 2 * main / qs.length + Math.min(x.refs.length - 1, 2) * 0.4 + (x.ind.length ? 0.3 : 0);
+    if (S.allStages && x.stage === S.stage) sc += 1;
+    list.push({ x, sc });
+  }
+  list.sort((a, b) => b.sc - a.sc);
+  return { list, qs: qs.concat([...ex.keys()]) };
+}
+function hilite(text, qs){
+  return text.split(/(\s+)/).map(w => { const s = stem(w); return s.length >= 3 && !STOP.has(norm(w)) && qs.some(q => s === q || (q.length >= 4 && s.length >= 4 && (s.startsWith(q) || q.startsWith(s)))) ? `<mark>${esc(w)}</mark>` : esc(w); }).join("");
+}
+const srcLine = r => `<b>${esc(SRC[r.src] ? SRC[r.src].title : r.src)}</b> — ص ${AR_DIG(r.page)}`;
+const shortSrc = r => (SRC[r.src] ? SRC[r.src].short || SRC[r.src].title : r.src);
+
+/* ───────────── formulation & indicators (editable drafts) ───────────── */
+function ctx(x){
+  const p = plan(), aud = AUD[x.stage] || "الطلاب", verb = isVerb(x.text);
+  const topic = topicOf(x.text), cls = vclass(x.text);
+  const beh = verb ? x.text : x.text;
+  return { p, aud, verb, topic, cls, beh };
+}
+const MASDAR = {"فهم":"يفهم","تعلم":"يتعلم","معرفة":"يعرف","التوعية":"يعي","تقييم":"يقيّم","تقديم":"يقدّم","حفظ":"يحفظ","ربط":"يربط","التعود":"يتعود","التخلق":"يتخلق","دراسة":"يدرس","زيارة":"يزور"};
+function asVerb(t){
+  const w = t.trim().replace(/^أن\s+/, "").split(/\s+/);
+  if (w[1] === "الطالب" || w[1] === "المتدرب") w.splice(1, 1);
+  if (MASDAR[w[0]]){ w[0] = MASDAR[w[0]]; return { v: true, w }; }
+  return { v: isVerb(w.join(" ")), w };
+}
+function formulate(x, model){
+  const { p, aud, topic, cls } = ctx(x);
+  const av = asVerb(x.text), verb = av.v, v0 = av.w[0], rest = av.w.slice(1).join(" ");
+  const stu = verb ? `أن ${v0} ${aud} ${rest}` : `أن يُسهم ${p.nd} في ${x.text} لدى ${aud}`;
+  const pct = verb ? `أن ${v0} ٨٠٪ على الأقل من ${aud} المشاركين ${rest}` : `أن يُسهم ${p.nd} في ${x.text} لدى ٨٠٪ على الأقل من ${aud} المشاركين`;
+  if (model === "smart") return {
+    final: `${pct} ${p.when}، ويُقاس ذلك باستخدام ${TOOL[cls]}.`,
+    parts: [["محدد (S)", stu], ["قابل للقياس (M)", `نسبة لا تقل عن ٨٠٪ من المشاركين، تقاس باستخدام ${TOOL[cls]}`], ["قابل للتحقيق (A)", refAct(x) || `من خلال أنشطة ${p.nd} المخصصة لهذا الهدف`], ["واقعي ومرتبط (R)", `مرتبط بمجال «${BANK.domains[x.domain] || x.domain}» ومناسب لـ${aud}`], ["محدد بزمن (T)", p.when]] };
+  if (model === "abcd") return {
+    final: `${p.ctx}، ${verb ? `أن ${v0} ${aud} ${rest}` : `أن يُسهم ${p.nd} في ${x.text} لدى ${aud}`} بدرجة إتقان لا تقل عن ٨٠٪.`,
+    parts: [["A — المستهدَف", aud], ["B — السلوك", verb ? `${v0} ${rest}` : x.text], ["C — الظرف", p.ctx], ["D — الدرجة", "بنسبة إتقان لا تقل عن ٨٠٪"]] };
+  if (model === "bloom"){
+    const main = verb ? `أن ${v0} الطالب ${rest}` : `أن يُسهم ${p.nd} في ${x.text} لدى الطالب`;
+    const B = { cog: `أن يبيّن الطالب مفهوم ${topic} وأهميته بأسلوبه`, aff: `أن يُبدي الطالب اعتزازًا وحرصًا تجاه ${topic}`, psy: `أن يطبّق الطالب ${topic} عمليًا في مواقفه اليومية` };
+    B[cls] = main;
+    return { final: `الهدف الرئيس (${CLASS_AR[cls]}): ${main}.`,
+      parts: [["معرفي", B.cog], ["وجداني", B.aff], ["مهاري / سلوكي", B.psy]] };
+  }
+  if (model === "okr"){
+    const kr = (x.ind.length ? x.ind.slice(0, 3) : [`يُظهر ${topic} بصورة واضحة`, `يشارك في أنشطة ${topic}`, `يجيب إجابة صحيحة عن أسئلة ${topic}`])
+      .map((i, n) => `${["٨٠٪","٧٥٪","٩٠٪"][n]} من ${aud} ${i.replace(/^أن\s+/, "")} ${p.when}`);
+    return { final: `الهدف: ${x.text}`, parts: kr.map((k, i) => [`النتيجة الرئيسية ${AR_DIG(i + 1)}`, k]) };
+  }
+  if (model === "logic") return {
+    final: `${x.text} لدى ${aud} ${p.when}.`,
+    parts: [["المدخلات", "مشرفون مؤهلون، مواد النشاط وأدواته، المكان والوقت المناسبان"], ["الأنشطة", refAct(x) || `أنشطة ${p.nd} المرتبطة بالهدف (درس، نشاط عملي، حوار)`],
+            ["المخرجات", `تنفيذ الأنشطة المخطط لها بنسبة ١٠٠٪ وبحضور لا يقل عن ٩٠٪ من ${aud}`], ["النتائج", stu],
+            ["الأثر", x.refs.find(r => r.parent) ? x.refs.find(r => r.parent).parent : `رسوخ ${topic} في سلوك ${aud} على المدى البعيد`]] };
+}
+function refAct(x){
+  for (const r of x.refs){ if (r.extra && r.extra.act) return r.extra.act; if (r.extra && r.extra.activity) return `نشاط «${r.extra.activity}»`; }
+  return "";
+}
+function indicators(x, model){
+  const { p, aud, topic, cls } = ctx(x);
+  const fromSrc = x.ind.slice(0, 5).map(i => ({ i: `نسبة ${aud} الذين ${i.replace(/^أن\s+/, "")}`, t: "٨٠٪ فأكثر", tool: TOOL[vclass(i)], w: p.mt, src: 1 }));
+  const gen = [
+    { i: `نسبة ${aud} الذين يجيبون إجابة صحيحة عن أسئلة ${topic}`, t: "٨٠٪ فأكثر", tool: TOOL.cog, w: p.mt },
+    { i: `نسبة ${aud} الذين يظهر أثر الهدف في سلوكهم (${x.text})`, t: "٧٥٪ فأكثر", tool: TOOL.psy, w: p.mt },
+    { i: "نسبة الحضور والمشاركة في أنشطة الهدف", t: "٩٠٪ فأكثر", tool: "كشف الحضور والمشاركة", w: "كل لقاء" }
+  ];
+  if (model === "kpi") return (fromSrc.length ? fromSrc.concat(gen[2]) : gen);
+  if (model === "kirk") return [
+    { i: "المستوى ١ — الرضا: متوسط رضا المشاركين عن الأنشطة", t: "٤ من ٥ فأكثر", tool: "استبانة رضا قصيرة", w: "بعد التنفيذ مباشرة" },
+    { i: `المستوى ٢ — التعلم: ${fromSrc.find(f => vclass(f.i.split("الذين ")[1] || "") === "cog")?.i || gen[0].i}`, t: "تحسن ٢٠٪ بين القبلي والبعدي", tool: "اختبار قبلي وبعدي", w: p.mt },
+    { i: `المستوى ٣ — السلوك: ${fromSrc.find(f => vclass(f.i.split("الذين ")[1] || "") !== "cog")?.i || gen[1].i}`, t: "٧٥٪ فأكثر", tool: TOOL.psy, w: "بعد ٤ أسابيع من التنفيذ" },
+    { i: `المستوى ٤ — النتائج: أثر ملموس للهدف في البيئة (ملاحظات المشرفين وأولياء الأمور عن ${topic})`, t: "٣ شواهد موثقة على الأقل", tool: "مقابلات وتقارير المشرفين وأولياء الأمور", w: "نهاية الفترة" }];
+  if (model === "ooi") return [
+    { i: "المخرجات: عدد الأنشطة المنفذة من المخطط لها", t: "١٠٠٪", tool: "سجل التنفيذ", w: "أثناء التنفيذ" },
+    { i: "المخرجات: عدد المستفيدين ونسبة حضورهم", t: "٩٠٪ حضورًا فأكثر", tool: "كشف الحضور", w: "كل لقاء" },
+    ...(fromSrc.length ? fromSrc.slice(0, 3).map(f => ({ ...f, i: "النتائج: " + f.i })) : [{ ...gen[1], i: "النتائج: " + gen[1].i }]),
+    { i: `الأثر: استمرار ${topic} بعد انتهاء ${p.nd}`, t: "٦٠٪ فأكثر", tool: "متابعة لاحقة ومقابلات", w: "بعد شهرين" }];
+  if (model === "qq") return [
+    ...(fromSrc.length ? fromSrc.slice(0, 3) : gen.slice(0, 2)).map(f => ({ ...f, i: "كمي: " + f.i })),
+    { i: `نوعي: ملاحظات المشرفين الموثقة عن ${topic} لدى الطلاب`, t: "ملاحظة لكل طالب", tool: "بطاقة ملاحظة وصفية", w: p.mt },
+    { i: "نوعي: شهادات الطلاب وأولياء الأمور وقصص النجاح", t: "٣ قصص موثقة على الأقل", tool: "مقابلات قصيرة ونماذج كتابية", w: "نهاية الفترة" }];
+}
+/* user edits are kept per goal + model */
+const ek = (x, part) => `${x.k}|${part}`;
+const val = (x, part, def) => S.edits[ek(x, part)] ?? def;
+
+/* ───────────── rendering ───────────── */
+const STEP_N = ["اكتب هدفك", "اختر من المراجع", "الصياغة", "مؤشرات القياس", "التصدير PDF"];
+function stepsBar(){
+  return `<nav class="steps" aria-label="الخطوات">${STEP_N.map((s, i) => {
+    const n = i + 1, ok = n === 1 || (n === 2 && S.q.trim()) || (n > 2 && S.sel.length);
+    return `<button type="button" data-go="${n}" ${ok ? "" : "disabled"} aria-current="${S.step === n}" class="${S.step > n ? "done" : ""}"><i>${S.step > n ? "✓" : AR_DIG(n)}</i>${s}</button>`; }).join("")}</nav>`;
+}
+function shell(inner){
+  const nb = Object.keys(SRC).length, ng = BANK.goals.length;
+  $app.innerHTML = `<section class="hero"><div class="wrap">
+      <h1>صانع <b>الأهداف التربوية</b></h1>
+      <p>اكتب فكرتك بكلامك، ونطلع لك الأهداف المتقاطعة معها من المراجع التربوية المعتمدة، ثم نصيغها لك بالنموذج اللي تختاره ونبني مؤشرات قياسها.</p>
+      <div class="chips-src">${AR_DIG(ng.toLocaleString("en"))} هدفًا ومعيارًا من ${AR_DIG(nb)} مراجع: ${Object.values(SRC).map(s => `<span>${esc(s.short || s.title)}</span>`).join("")}</div>
+    </div></section>
+    <div class="wrap">${stepsBar()}${inner}</div>`;
+  $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function go(n){ S.step = n; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function render(){ ({1: vAsk, 2: vPick, 3: vForm, 4: vInd, 5: vExport})[S.step](); }
+
+function vAsk(){
+  shell(`<div class="card">
+    <h2>وش الهدف اللي في بالك؟</h2>
+    <p class="sub">اكتبه كأنك تكلم زميلك. نفهم منه الموضوع والمرحلة ونوع الخطة.</p>
+    <textarea class="q" id="q" placeholder="مثال: أبي هدف لرحلة عن الصلاة لطلاب المرحلة المتوسطة">${esc(S.q)}</textarea>
+    <div class="eg">${["هدف لرحلة عن الصلاة لطلاب المتوسط", "أهداف فصلية عن بر الوالدين للثانوي", "تنمية القيادة والمسؤولية لطلاب الجامعة", "حب القرآن وتلاوته للصفوف الأولية", "خطة سنوية عن الأخلاق وآفات اللسان"].map(e => `<button type="button" data-eg="${esc(e)}">${esc(e)}</button>`).join("")}</div>
+    <div class="row">
+      <div><span class="lbl">المرحلة</span><div class="seg" id="stg">${STAGES.map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${S.stage === k}">${n}</button>`).join("")}</div></div>
+      <div><span class="lbl">نوع الخطة</span><div class="seg" id="pln">${PLANS.map(p => `<button type="button" data-v="${p.k}" aria-pressed="${S.plan === p.k}">${p.n}</button>`).join("")}</div></div>
+    </div>
+    <div class="bar"><span class="note">البحث يشمل الكلمات القريبة: «الصلاة» تجيب معها المسجد والوضوء والخشوع.</span>
+      <button class="btn" id="goSearch" type="button">طلّع لي الأهداف</button></div>
+  </div>`);
+  const q = $("#q");
+  q.oninput = () => { S.q = q.value; save(); };
+  $app.querySelectorAll("[data-eg]").forEach(b => b.onclick = () => { q.value = S.q = b.dataset.eg; detect(S.q); save(); vAsk(); });
+  $("#stg").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; S.stage = b.dataset.v; save(); vAsk(); };
+  $("#pln").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; S.plan = b.dataset.v; save(); vAsk(); };
+  $("#goSearch").onclick = () => { if (!S.q.trim()){ q.focus(); toast("اكتب فكرة الهدف أولًا"); return; } detect(S.q); S.shown = 12; save(); go(2); };
+  q.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#goSearch").click(); };
+}
+
+function vPick(){
+  const { list, qs } = search(), shown = S.shown || 12;
+  const doms = [...new Set(IDX.map(x => x.domain))];
+  const card = ({ x }, i) => {
+    const on = S.sel.includes(x.k);
+    const parents = [...new Set(x.refs.map(r => r.parent).filter(Boolean))];
+    return `<div class="g ${on ? "on" : ""}" data-k="${x.k}" role="checkbox" aria-checked="${on}" tabindex="0">
+      <span class="n">${AR_DIG(i + 1)}</span>
+      <div><div class="t">${hilite(x.text, qs)}</div>
+        ${parents.length ? `<div class="par">ضمن: ${esc(parents[0])}</div>` : ""}
+        <div class="meta"><span class="tag d">${esc(BANK.domains[x.domain] || x.domain)}</span><span class="tag">${esc(STAGES.find(s => s[0] === x.stage)[1])}</span>${[...new Set(x.refs.map(r => r.kind))].map(k => `<span class="tag k">${esc(k)}</span>`).join("")}${x.refs.length > 1 ? `<span class="tag">يتقاطع في ${AR_DIG(x.refs.length)} مراجع</span>` : ""}</div>
+        <div class="src">${x.refs.map(srcLine).join("<br>")}</div>
+        ${x.ind.length ? `<details onclick="event.stopPropagation()"><summary>مؤشرات المرجع (${AR_DIG(x.ind.length)})</summary><ul>${x.ind.map(i => `<li>${esc(i)}</li>`).join("")}</ul></details>` : ""}
+      </div><span class="ck">${on ? "✓" : ""}</span></div>`;
+  };
+  shell(`<div class="card">
+    <div class="rhead"><div><h2>هذي الأهداف اللي تتقاطع مع كلامك</h2>
+      <p class="sub" style="margin:0">«${esc(S.q)}» · ${esc(STAGES.find(s => s[0] === S.stage)[1])} · ${esc(plan().n)} — اختر واحدًا أو أكثر.</p></div>
+      <div class="filters">
+        <select id="fSrc" aria-label="المرجع"><option value="">كل المراجع</option>${Object.entries(SRC).map(([k, s]) => `<option value="${k}" ${S.fSrc === k ? "selected" : ""}>${esc(s.short || s.title)}</option>`).join("")}</select>
+        <select id="fDom" aria-label="المجال"><option value="">كل المجالات</option>${doms.map(d => `<option value="${d}" ${S.fDom === d ? "selected" : ""}>${esc(BANK.domains[d] || d)}</option>`).join("")}</select>
+        <select id="fStg" aria-label="المراحل"><option value="0">المرحلة المختارة فقط</option><option value="1" ${S.allStages ? "selected" : ""}>كل المراحل</option></select>
+      </div></div>
+    <div class="res">${list.length ? list.slice(0, shown).map(card).join("") : `<div class="empty">ما لقيت في المراجع هدفًا مطابقًا لهذي الكلمات في ${esc(STAGES.find(s => s[0] === S.stage)[1])}.<br>جرّب كلمة أعم (مثل «العبادة» بدل «صلاة الضحى»)، أو اختر «كل المراحل».</div>`}</div>
+    ${list.length > shown ? `<div class="more"><button class="btn sec" id="more" type="button">عرض المزيد (${AR_DIG(list.length - shown)})</button></div>` : ""}
+    <div class="bar"><button class="btn sec" type="button" data-go="1">تعديل الطلب</button>
+      <span class="note" id="selN">${S.sel.length ? `اخترت ${AR_DIG(S.sel.length)}` : "لم تختر بعد"}</span>
+      <button class="btn" type="button" id="next" ${S.sel.length ? "" : "disabled"}>التالي: الصياغة</button></div>
+  </div>`);
+  $app.querySelectorAll(".g").forEach(el => { const t = () => { const k = el.dataset.k, i = S.sel.indexOf(k); i < 0 ? S.sel.push(k) : S.sel.splice(i, 1); save(); vPickKeep(); };
+    el.onclick = t; el.onkeydown = e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); t(); } }; });
+  $("#fSrc").onchange = e => { S.fSrc = e.target.value; save(); vPick(); };
+  $("#fDom").onchange = e => { S.fDom = e.target.value; save(); vPick(); };
+  $("#fStg").onchange = e => { S.allStages = e.target.value === "1"; save(); vPick(); };
+  const m = $("#more"); if (m) m.onclick = () => { S.shown = shown + 12; save(); vPickKeep(); };
+  $("#next").onclick = () => go(3);
+  $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function vPickKeep(){ const y = window.scrollY; vPick(); window.scrollTo(0, y); }
+
+const selected = () => S.sel.map(k => IDX.find(x => x.k === k)).filter(Boolean);
+function modelCards(arr, cur, id){
+  return `<div class="models" id="${id}">${arr.map(m => `<button type="button" class="model" data-m="${m.k}" aria-pressed="${cur === m.k}"><b>${esc(m.n)}</b><small>${esc(m.d)}</small><span class="fit">${esc(m.fit)}</span></button>`).join("")}</div>`;
+}
+function edField(x, part, def, cls = ""){
+  return `<div class="ed ${cls}" contenteditable="true" data-ek="${esc(ek(x, part))}">${esc(val(x, part, def))}</div>`;
+}
+function bindEd(){
+  $app.querySelectorAll("[data-ek]").forEach(el => el.oninput = () => { S.edits[el.dataset.ek] = el.textContent.trim(); save(); });
+}
+function vForm(){
+  const sel = selected();
+  shell(`<div class="card">
+    <h2>اختر نموذج الصياغة</h2><p class="sub">كل نموذج له فكرة. اختر الأنسب لك، والنص تحت قابل للتعديل بالضغط عليه.</p>
+    ${modelCards(GMODELS, S.gm, "gm")}
+    ${sel.map((x, i) => { const f = formulate(x, S.gm);
+      return `<div class="goalbox"><h3>${AR_DIG(i + 1)}. ${esc(x.text)} <span>${esc(shortSrc(x.refs[0]))} ص ${AR_DIG(x.refs[0].page)}</span></h3>
+        ${edField(x, S.gm + ":final", f.final, "final")}
+        <dl class="parts">${f.parts.map(([a, b], j) => `<dt>${esc(a)}</dt><dd>${edField(x, S.gm + ":p" + j, b)}</dd>`).join("")}</dl></div>`; }).join("")}
+    <div class="bar"><button class="btn sec" type="button" data-go="2">الرجوع للأهداف</button>
+      <button class="btn" type="button" data-go="4">التالي: مؤشرات القياس</button></div></div>`);
+  $("#gm").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; S.gm = b.dataset.m; save(); vForm(); };
+  $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  bindEd();
+}
+function indRows(x){
+  const key = ek(x, S.im + ":rows");
+  return S.edits[key] || indicators(x, S.im);
+}
+function vInd(){
+  const sel = selected();
+  shell(`<div class="card">
+    <h2>اختر نموذج مؤشرات القياس</h2><p class="sub">المؤشرات اللي عليها <span class="from">من المرجع</span> مأخوذة من الكتاب نفسه. عدّل أي خانة، أو أضف مؤشرًا.</p>
+    ${modelCards(IMODELS, S.im, "im")}
+    ${sel.map((x, gi) => { const rows = indRows(x);
+      return `<div class="goalbox" data-gi="${gi}"><h3>${AR_DIG(gi + 1)}. ${esc(x.text)}</h3>
+      <table class="ind"><thead><tr><th>المؤشر</th><th style="width:16%">المستهدف</th><th style="width:22%">أداة القياس</th><th style="width:16%">وقت القياس</th><th></th></tr></thead><tbody>
+      ${rows.map((r, ri) => `<tr data-ri="${ri}" class="${r.src ? "src" : ""}"><td contenteditable="true" data-c="i">${esc(r.i)}</td><td contenteditable="true" data-c="t">${esc(r.t)}</td><td contenteditable="true" data-c="tool">${esc(r.tool)}</td><td contenteditable="true" data-c="w">${esc(r.w)}</td><td class="x"><button type="button" data-del title="حذف">×</button></td></tr>`).join("")}
+      </tbody></table>${rows.some(r => r.src) ? `<div class="note" style="margin-top:4px">${rows.filter(r => r.src).length ? `<span class="from">من المرجع</span> ${esc(shortSrc(x.refs[0]))} ص ${AR_DIG(x.refs[0].page)}` : ""}</div>` : ""}
+      <button type="button" class="addrow" data-add>+ إضافة مؤشر</button></div>`; }).join("")}
+    <div class="bar"><button class="btn sec" type="button" data-go="3">الرجوع للصياغة</button>
+      <button class="btn" type="button" data-go="5">التالي: التصدير</button></div></div>`);
+  $("#im").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; S.im = b.dataset.m; save(); vInd(); };
+  $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  $app.querySelectorAll(".goalbox[data-gi]").forEach(box => {
+    const x = sel[+box.dataset.gi], key = ek(x, S.im + ":rows");
+    const rows = () => (S.edits[key] = S.edits[key] || indRows(x).map(r => ({ ...r })));
+    box.querySelectorAll("td[data-c]").forEach(td => td.oninput = () => { const r = rows()[+td.parentNode.dataset.ri]; r[td.dataset.c] = td.textContent.trim(); save(); });
+    box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { rows().splice(+b.closest("tr").dataset.ri, 1); save(); vInd(); });
+    box.querySelector("[data-add]").onclick = () => { rows().push({ i: "مؤشر جديد", t: "", tool: "", w: plan().mt }); save(); vInd(); };
+  });
+}
+
+function docHTML(){
+  const b = brand(), sel = selected(), p = plan(), gmn = GMODELS.find(m => m.k === S.gm).n, imn = IMODELS.find(m => m.k === S.im).n;
+  const used = []; sel.forEach(x => x.refs.forEach(r => { if (!used.includes(r.src)) used.push(r.src); }));
+  const date = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+  const title = S.title || `أهداف ${p.n}: ${S.q.replace(/^(أبي|ابي|أبغى|ابغى|أريد|اريد)\s+/, "")}`;
+  return `<div class="doc" style="--c1:${esc(b.c1)};--c2:${esc(b.c2)}">
+    <div class="dh">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ""}<div><div class="on">${esc(b.org || "")}</div><h1>${esc(title)}</h1></div></div>
+    <div class="dmeta"><span>المرحلة: <b>${esc(STAGES.find(s => s[0] === S.stage)[1])}</b></span><span>نوع الخطة: <b>${esc(p.n)}</b></span><span>نموذج الصياغة: <b>${esc(gmn)}</b></span><span>نموذج القياس: <b>${esc(imn)}</b></span><span>التاريخ: <b>${esc(date)}</b></span></div>
+    ${sel.map((x, i) => { const f = formulate(x, S.gm), rows = indRows(x);
+      return `<div class="gblock"><h2><i>الهدف ${AR_DIG(i + 1)}</i>${esc(x.text)}</h2>
+        <div class="fg">${esc(val(x, S.gm + ":final", f.final))}</div>
+        <table><thead><tr><th style="width:24%">العنصر</th><th>الصياغة</th></tr></thead><tbody>${f.parts.map(([a, bb], j) => `<tr><td>${esc(a)}</td><td>${esc(val(x, S.gm + ":p" + j, bb))}</td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th>مؤشر القياس</th><th style="width:15%">المستهدف</th><th style="width:22%">الأداة</th><th style="width:16%">الوقت</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.i)}</td><td>${esc(r.t)}</td><td>${esc(r.tool)}</td><td>${esc(r.w)}</td></tr>`).join("")}</tbody></table>
+        <div class="dsrc">المرجع: ${x.refs.map(r => `${esc(SRC[r.src].title)}، ص ${AR_DIG(r.page)}`).join(" · ")}</div></div>`; }).join("")}
+    <div class="refs"><b>المراجع</b><ol>${used.map(k => `<li>${esc(SRC[k].title)}${SRC[k].by ? ` — ${esc(SRC[k].by)}` : ""}${SRC[k].year ? `، ${esc(SRC[k].year)}` : ""}.</li>`).join("")}</ol></div>
+    <div class="foot"><span>${esc(b.org)}</span><span>أُعدّت عبر صانع الأهداف · منصة تنافس</span></div></div>`;
+}
+function vExport(){
+  const b = brand();
+  shell(`<div class="card">
+    <h2>تصدير الخطة PDF بهوية جهتك</h2><p class="sub">الشعار والألوان مأخوذة من حساب الجهة. تقدر تغيّر العنوان قبل التصدير.</p>
+    <div class="brandrow"><input type="text" id="title" placeholder="عنوان الخطة (اختياري)" value="${esc(S.title)}">
+      <span class="sw">اللون الأساسي <input type="color" value="${esc(b.c1)}" disabled></span><span class="sw">اللون الثانوي <input type="color" value="${esc(b.c2)}" disabled></span></div>
+    <div class="prev" id="prev">${docHTML()}</div>
+    <div class="bar"><button class="btn sec" type="button" data-go="4">الرجوع للمؤشرات</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="new">خطة جديدة</button><button class="btn gold" type="button" id="pdf">تصدير PDF</button></div></div>
+    <p class="note">في نافذة الطباعة اختر «حفظ بتنسيق PDF». النصوص تبقى عربية سليمة وقابلة للنسخ.</p></div>`);
+  $("#title").oninput = e => { S.title = e.target.value; save(); $("#prev").innerHTML = docHTML(); };
+  $app.querySelectorAll(".bar [data-go]").forEach(x => x.onclick = () => go(+x.dataset.go));
+  $("#pdf").onclick = () => { $("#printArea").innerHTML = docHTML(); const t = document.title; document.title = (S.title || "خطة الأهداف").slice(0, 80); setTimeout(() => { window.print(); document.title = t; }, 60); };
+  $("#new").onclick = () => { if (!confirm("تبدأ خطة جديدة؟ ستُمسح الاختيارات الحالية.")) return; Object.assign(S, { q: "", sel: [], edits: {}, title: "", step: 1 }); save(); render(); };
+}
+
+function gate(kind){
+  $app.innerHTML = `<div class="gate"><div class="card">
+    <h2>${kind === "auth" ? "صانع الأهداف للجهات المسجلة" : "تعذر تحميل بنك الأهداف"}</h2>
+    <p class="sub">${kind === "auth" ? "سجّل دخول جهتك في منصة تنافس، ثم ارجع لهذي الصفحة." : "تأكد من الاتصال وحاول مرة ثانية."}</p>
+    <a class="btn" href="../#login">${kind === "auth" ? "تسجيل دخول الجهة" : "العودة للمنصة"}</a></div></div>`;
+}
+
+(async function init(){
+  const b = brand();
+  if (b.org){ const c = $("#orgChip"); c.hidden = false; c.innerHTML = `${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ""}<span>${esc(b.org)}</span>`; }
+  try { BANK = await loadBank(); } catch(e){ console.warn(e); return gate("err"); }
+  if (!BANK) return gate("auth");
+  buildIndex();
+  S.sel = S.sel.filter(k => IDX.some(x => x.k === k));
+  if (S.step > 2 && !S.sel.length) S.step = S.q ? 2 : 1;
+  render();
+})();
+</script>
+</body>
+</html>

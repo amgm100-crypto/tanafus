@@ -71,6 +71,14 @@ def main():
     (out / "join" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>تنافس · دخول اللاعبين</title><script>location.replace("../#join" + (location.hash ? "=" + location.hash.replace(/\\D/g, "") : ""))</script>'
         '<a href="../#join">دخول اللاعبين</a>', encoding="utf-8")
+    goals = HERE / "goals" / "index.html"         # صانع الأهداف التربوية (TN-GOALS), bank served by tn_goals_bank
+    if goals.exists():
+        g = goals.read_text(encoding="utf-8")
+        mark = '/*__TN_CONFIG__*/{"url":"","key":""}'
+        if g.count(mark) != 1:
+            sys.exit("goals page: config marker missing")
+        (out / "goals").mkdir(exist_ok=True)
+        (out / "goals" / "index.html").write_text(g.replace(mark, json.dumps({"url": url, "key": key})), encoding="utf-8")
     shots = HERE / "shots"                       # contest-card screenshots (display + phone)
     if shots.is_dir():
         (out / "shots").mkdir(parents=True, exist_ok=True)

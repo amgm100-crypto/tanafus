@@ -5909,6 +5909,7 @@ function route(){
   if (h.startsWith("about-")){ game = null; renderLinks("contests"); return tnAbout(h.slice(6)); }
   if (h.startsWith("g-")){ game = null; renderLinks("contests"); return gmPage(h.slice(2)); }
   if (h.startsWith("order-")){ game = null; renderLinks("plans"); return tnOrder(h.slice(6)); }
+  if (h === "goals"){ location.href = "goals/"; return; }   // صانع الأهداف التربوية (TN-GOALS), separate page
   if (h === "contact"){ game = null; renderLinks("contact"); return tnContact(); }
   if (h === "me"){ game = null; renderLinks("me"); return pMe(); }
   if (h === "newpw"){ game = null; renderLinks(""); return pNewPw(); }
@@ -5928,6 +5929,7 @@ function renderLinks(cur){
   document.getElementById("links").innerHTML = `<button type="button" data-nav="contests" aria-current="${cur==="contests"}">مسابقات تنافس</button><button type="button" data-nav="plans" aria-current="${cur==="plans"}">الباقات</button><button type="button" data-nav="contact" aria-current="${cur==="contact"}">تواصل معنا</button>`
     + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>`
        : orgCanEdit() ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button>` : "")
+    + ((CAN_EDIT || orgCanEdit()) && window.TN ? `<button type="button" data-nav="goals">صانع الأهداف</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? `<button type="button" class="nav-login nav-me" data-nav="me" aria-current="${cur==="me"}">${I(P.user1)}${esc(PERSON.name || "حسابي")}</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? "" : SESSION ? `<button type="button" class="nav-out" id="acNavOut">تسجيل الخروج</button>` : (CAN_EDIT && window.TN) ? `<button type="button" class="nav-out" id="acNavOwnerOut">تسجيل الخروج</button>` : CAN_EDIT ? "" : `<button type="button" class="nav-login" data-nav="login" aria-current="${cur==="login"}">تسجيل الدخول</button>`);
   const o = document.getElementById("acNavOut"); if (o) o.onclick = acLogout;
