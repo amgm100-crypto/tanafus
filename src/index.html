@@ -214,7 +214,7 @@ footer .wrap>span:first-child::before{content:"";display:inline-block;width:6px;
 .barbtns{display:flex;gap:10px;flex:none}
 .btn.prev{display:inline-flex;align-items:center;gap:4px;padding-inline:16px 20px}
 .btn.prev svg{width:18px;height:18px}
-.nextbar span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;min-width:0}
+.nextbar .btn.sec{color:#9FE3CF;border-color:rgba(159,227,207,.55)}.nextbar span{color:rgba(255,255,255,.74);font-size:14px;font-variant-numeric:tabular-nums;min-width:0}
 .choicegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:820px;margin:0 auto}
 .choicegrid:not(.lv){grid-template-columns:repeat(3,minmax(0,1fr))}
 .opt{background:var(--bg-alt);border:0;border-radius:var(--r);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--ink);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
@@ -1171,7 +1171,7 @@ button.er-story{font:inherit;text-align:start;border:0;cursor:pointer;width:100%
 .gmc-tx{display:grid;gap:3px;min-width:0;padding:30px 16px 16px}
 .gmc-tx b{font-size:18px}.gmc-tx small{color:var(--muted);font-size:15px;line-height:1.65}
 .gmc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.gmc-tags i{font-style:normal;font-size:13px;font-weight:600;color:var(--blue-link);background:color-mix(in srgb,var(--blue) 10%,var(--tile));border-radius:980px;padding:2px 9px}
+.gmc-tags i .i{width:14px;height:14px;margin:0 0 0 3px;vertical-align:-2px}.gmc-tags i{font-style:normal;font-size:13px;font-weight:600;color:var(--blue-link);background:color-mix(in srgb,var(--blue) 10%,var(--tile));border-radius:980px;padding:2px 9px}
 .gm-wrap{max-width:760px}
 .gm-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .gm-title{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px}
@@ -1182,7 +1182,7 @@ button.er-story{font:inherit;text-align:start;border:0;cursor:pointer;width:100%
 .gm-lead{color:var(--muted);text-align:center;margin:0 0 4px}
 .gm-modes{display:grid;gap:12px}
 .gm-mode{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:start;border:1.5px solid var(--hair);background:var(--tile);border-radius:22px;padding:18px 20px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
-.gm-mode i{grid-row:1/3;font-style:normal;font-size:34px}
+.gm-mode i{grid-row:1/3;font-style:normal;color:var(--blue-link)}.gm-mode i .i{width:34px;height:34px;margin:0}
 .gm-mode b{font-size:19px}.gm-mode small{color:var(--muted)}
 .gm-mode.duo{background:linear-gradient(160deg,#2C3946,#1C252F 75%);color:#fff;border-color:transparent}.gm-mode.duo small{color:rgba(255,255,255,.7)}
 .gm-best{text-align:center;color:var(--muted);margin:0}
@@ -1959,7 +1959,7 @@ a.btn{text-decoration:none}
 .tn-cards .contest .c-meta + .go{margin-top:12px}
 .tn-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:980px;margin:0 auto 10px}
 .tn-kind{display:grid;justify-items:center;gap:2px;border:1.5px solid var(--hair);background:var(--tile);border-radius:18px;padding:14px 10px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-.tn-kind i{font-style:normal;font-size:28px;line-height:1.2}
+.tn-kind i{font-style:normal;line-height:1;color:var(--blue-link)}.tn-kind i .i{width:28px;height:28px;margin:0 0 4px}
 .tn-kind b{font-size:16.5px}
 .tn-kind small{font-size:13px;color:var(--muted)}
 .tn-kind:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--blue) 45%,var(--hair))}
@@ -2058,10 +2058,11 @@ body{font-feature-settings:"ss01"}
 .gnav .links button:hover{background:rgba(255,255,255,.08)}
 .gnav .links button[aria-current="true"]{color:#D1B871}
 .theme-t{flex:none;margin-inline-start:4px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F8F8FA;font-size:17px;cursor:pointer;display:grid;place-items:center}
-.theme-t:hover{background:rgba(255,255,255,.14)}
+.theme-t:hover{background:rgba(255,255,255,.14)}.theme-t{position:relative}.theme-t .i{width:18px;height:18px;margin:0}.theme-t::after{content:"";position:absolute;inset:-4px}
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100;background:var(--tile);color:var(--ink);padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);transform:translateY(-200%)}.skip:focus{transform:none}
 .ab-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(560px,100%)}
 .ab-mode{display:grid;justify-items:center;gap:2px;border:1.5px solid var(--hair);background:var(--tile);color:var(--ink);border-radius:22px;padding:18px 12px;font:inherit;cursor:pointer;box-shadow:var(--shadow)}
-.ab-mode i{font-style:normal;font-size:34px}.ab-mode b{font-size:19px}.ab-mode small{color:var(--muted);font-size:14px}
+.ab-mode i{font-style:normal;color:var(--blue-link)}.ab-mode i .i{width:34px;height:34px;margin:0}.ab-mode b{font-size:19px}.ab-mode small{color:var(--muted);font-size:14px}
 .ab-mode.duo{background:linear-gradient(160deg,#2C3946,#1C252F 75%);color:#fff;border-color:transparent}.ab-mode.duo small{color:rgba(255,255,255,.75)}
 .ab-mode:hover{transform:translateY(-2px)}
 /* eyebrow: a row of coloured shapes then gold text */
@@ -2277,7 +2278,7 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .ab-dev svg{width:26px;height:26px}
 .ab-dev b{font-size:17px}.ab-dev p{margin:4px 0 0;color:var(--muted)}
 .ab-tip{background:color-mix(in srgb,#D1B871 30%,var(--tile));border-radius:24px;padding:20px 24px;margin-bottom:16px}
-.ab-tip h2{font-size:19px;margin:0 0 6px}.ab-tip p{margin:0;line-height:1.8}
+.ab-tip h2{font-size:19px;margin:0 0 6px;display:flex;align-items:center;gap:8px}.ab-tip h2 .i{width:22px;height:22px;margin:0;color:var(--blue-link)}.ab-tip p{margin:0;line-height:1.8}
 @media (max-width:620px){.ab-facts{gap:8px}.ab-facts span{padding:12px 6px;border-radius:16px}.ab-facts b{font-size:14.5px}.ab-card{padding:18px}.ab-badge{top:20px;inset-inline-start:20px}}
 .ord-steps{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 22px;flex-wrap:wrap}
 .ord-steps li{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--tile)}
@@ -2335,6 +2336,7 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
   <div class="links" id="links"></div>
   <button type="button" class="theme-t" id="themeT" aria-label="الوضع الليلي أو النهاري"></button>
 </div></nav>
+<a class="skip" href="#app" onclick="event.preventDefault();var m=document.getElementById('app');m.setAttribute('tabindex','-1');m.focus()">تخطَّ إلى المحتوى</a>
 <main id="app"><div class="empty">جارٍ تحميل الأسئلة…</div></main>
 <footer class="gut"><div class="wrap"><span>تنافس · مسابقات ثقافية للأندية الشبابية والتعليمية</span><span><span id="foot"></span><span class="flink"> · </span><a href="#admin" class="flink">إدارة الأسئلة</a></span></div></footer>
 </div>
@@ -4375,7 +4377,7 @@ document.documentElement.dir = "rtl"; document.documentElement.lang = "ar";
   let saved = null; try { saved = localStorage.getItem(KEY); } catch(e){}
   const sysDark = () => window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
   const cur = () => root.dataset.theme || (sysDark() ? "dark" : "light");
-  const paint = () => { const b = document.getElementById("themeT"); if (b){ const d = cur() === "dark"; b.textContent = d ? "☀️" : "🌙"; b.title = d ? "الوضع النهاري" : "الوضع الليلي"; b.setAttribute("aria-label", b.title); } };
+  const paint = () => { const b = document.getElementById("themeT"); if (b){ const d = cur() === "dark"; b.innerHTML = d ? "<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>" : "<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg>"; b.title = d ? "الوضع النهاري" : "الوضع الليلي"; b.setAttribute("aria-label", b.title); } };
   if (saved === "dark" || saved === "light") root.dataset.theme = saved;
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#themeT"); if (!b) return;
     const next = cur() === "dark" ? "light" : "dark"; root.dataset.theme = next; try { localStorage.setItem(KEY, next); } catch(e){} paint(); });
@@ -4393,131 +4395,135 @@ const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null
 
 /* Thin line icons (24-unit grid, 1.5 stroke) */
 const I = (p, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const P = {tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', tnchat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', tvisit0:'', tnvisit:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.2c1.9.7 3.1 2.3 3.5 4.8"/>', tnscreen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', tnphone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', 
-  erdoor:`<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3.5 21h17"/><circle cx="14.5" cy="12.5" r="1"/><path d="M10 7.5h4"/>`,
-  erbulb:`<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/>`,
-  erbook:`<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5Z"/>`,
-  ersnd:`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>`,
-  ermute:`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>`,
-  erview:`<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4.5h4.5"/>`,
-  erexit:`<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8 6 12l4 4M6 12h9"/>`,
-  erbag:`<path d="M5 8h14l-1.2 11.2A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>`,
-  erkey:`<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>`,
-  erchest:`<path d="M3.5 10h17v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"/><path d="M3.5 10V8a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v2"/><rect x="10.5" y="9" width="3" height="4" rx="1"/>`,
-  eranchor:`<circle cx="12" cy="5" r="2"/><path d="M12 7v13M8 10.5h8M5 14a7 7 0 0 0 14 0"/>`,
-  erplay:`<path d="M7 5v14l12-7Z"/>`,
-  er_maptable:`<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/>`,
-  er_gears:`<circle cx="9" cy="10" r="3"/><path d="M9 4v2M9 14v2M3 10h2M13 10h2M4.8 5.8l1.4 1.4M11.8 12.8l1.4 1.4M4.8 14.2l1.4-1.4M11.8 7.2l1.4-1.4"/><circle cx="17" cy="17" r="2.2"/><path d="M17 13.5v1.3M17 19.2v1.3M13.5 17h1.3M19.2 17h1.3"/>`,
-  er_mirrors:`<path d="M4 20 20 4M8 20l-4-4"/><path d="M3 5h4l3 3" stroke-dasharray="2 2"/>`,
-  er_lectern:`<path d="M6 9h12l-2 4H8z"/><path d="M12 13v7M9 20h6"/>`,
-  er_wordladder:`<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>`,
-  er_cubetable:`<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>`,
-  er_lettertray:`<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 11v3M11 11v3M15 11v3"/>`,
-  er_stick:`<path d="M12 3v15"/><path d="M12 18l7-3" stroke-dasharray="2 2"/><circle cx="18" cy="5" r="2.5"/><path d="M5 21h14"/>`,
-  er_engine:`<rect x="4" y="8" width="13" height="9" rx="1.5"/><path d="M17 11h3v3h-3M8 8V5h5v3M7 12h7"/>`,
-  er_jerry:`<path d="M6 6h9l3 3v12H6z"/><path d="M9 3h4v3M9 12h6"/>`,
-  er_skins:`<path d="M8 4h4M10 4v2c-4 1-5 5-5 8a5 5 0 0 0 10 0c0-3-1-7-5-8"/>`,
-  er_sandword:`<path d="M3 18c3-3 6-3 9 0s6 3 9 0"/><path d="M7 11h2M11 11h2M15 11h2"/>`,
-  er_photos:`<rect x="3" y="5" width="8" height="10" rx="1"/><rect x="13" y="8" width="8" height="10" rx="1"/><path d="M3 3c6 2 12 2 18 0"/>`,
-  er_phonedesk:`<rect x="8" y="3" width="8" height="15" rx="2"/><path d="M11 15h2M4 21h16"/>`,
-  er_memorybox:`<path d="M4 10h16v10H4z"/><path d="M3 6h18v4H3zM10 14h4"/>`,
-  er_sign:`<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9a2 2 0 1 1 2 2v1.5M12 14.5v.5"/>`,
-  er_beads:`<circle cx="6" cy="8" r="2"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="17" r="2"/>`,
-  er_jugs:`<path d="M8 4h3M9.5 4v2c-3 1-4 4-4 7s1 6 4 6 4-3 4-6-1-6-4-7"/><path d="M16 9h3M17.5 9v1.5c-2 .8-2.5 2.6-2.5 4.5s.6 4 2.5 4 2.5-2 2.5-4-.5-3.7-2.5-4.5"/>`,
-  er_stall:`<path d="M3 9l2-5h14l2 5z"/><path d="M5 9v11M19 9v11M3 20h18M8 14h8v6H8z"/>`,
-  er_board:`<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M6 8h5M14 8h4M6 11h5M14 11h4M6 14h5M14 14h4M12 17v3"/>`,
-  er_telegraph:`<path d="M4 17h16M6 17v-3h12v3"/><path d="M8 14l7-3"/><circle cx="16" cy="10.5" r="1.3"/><path d="M5 7h1M8 7h3M13 7h1"/>`,
-  er_ticketbox:`<path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M13 7v12" stroke-dasharray="2 2"/>`,
-  er_postclock:`<circle cx="12" cy="8" r="5"/><path d="M12 5.5V8l1.8 1.2M12 13v8M9 21h6"/>`,
-  er_lever:`<path d="M3 13 21 9"/><path d="M12 11l-3 8h6z"/><rect x="4" y="8" width="4" height="4"/>`,
-  er_scale:`<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0Z M19 7l-2.5 6a2.5 2.5 0 0 0 5 0Z"/>`,
-  er_wallclock:`<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>`,
-  er_lantern:`<path d="M9 3h6M12 3v2M8 7h8l-1 10H9Z"/><path d="M7 20h10M12 10v4"/>`,
-  er_compass:`<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z"/>`,
-  er_cabinet:`<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/>`,
-  er_shelf:`<path d="M4 4v16M20 4v16M4 9h16M4 15h16"/><path d="M7 6v3M9 5.5V9M14 12v3M16 11.5V15"/>`,
-  er_starboard:`<rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="m7 14 3-5 4 3 3-5"/>`,
-  er_wheel:`<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/>`,
-  er_telescope:`<path d="m4 14 13-6 1.5 3.2L5.5 17.2Z"/><path d="M10 15l-2 6M12 14l3 7"/>`,
-  er_desk:`<path d="M3 9h18M5 9v11M19 9v11"/><path d="M8 9V6h5v3"/>`,
-  er_tablet:`<rect x="6" y="3" width="12" height="18" rx="5"/><path d="M9 9h6M9 12h6M9 15h4"/>`,
-  er_panel:`<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v6h6M14 9h3"/><circle cx="11" cy="9" r="1"/>`,
-  er_lockers:`<rect x="3" y="3" width="6" height="18" rx="1"/><rect x="9" y="3" width="6" height="18" rx="1"/><rect x="15" y="3" width="6" height="18" rx="1"/>`,
-  er_terminal:`<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9l2 1.5L7 12"/>`,
-  er_robot:`<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/>`,
-  er_holo:`<ellipse cx="12" cy="18" rx="8" ry="2.5"/><path d="M6 15l6-11 6 11"/><path d="M9 10h6"/>`,
-  er_server:`<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 9h14M5 15h14M8 6h.01M8 12h.01M8 18h.01"/>`,
-  grid:`<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>`,
-  letters:`<rect x="3" y="3" width="18" height="18" rx="5"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" stroke="none" font-family="-apple-system,'SF Arabic','IBM Plex Sans Arabic',sans-serif">أ</text>`,
-  levels:`<path d="M5 20v-5M12 20V10M19 20V4"/><path d="M3 20h18"/>`,
-  mcq:`<circle cx="6" cy="6.5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="17.5" r="2"/><path d="M11 6.5h9M11 12h9M11 17.5h9"/><path d="M5.2 12l.6.6 1.2-1.3"/>`,
-  tf:`<circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.6 2.6L16 9.4"/>`,
-  info:`<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>`,
-  chev:`<path d="M14.5 6l-6 6 6 6"/>`,
-  back:`<path d="M9.5 6l6 6-6 6"/>`,
-  check:`<circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8"/>`,
-  people:`<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14.6 14.4c.7-.3 1.5-.4 2.4-.4 2.3 0 4 1.4 4.5 4"/>`,
-  quran:`<path d="M12 6.5c-2-1.6-5-2-8-1.2v12.5c3-.8 6-.4 8 1.2 2-1.6 5-2 8-1.2V5.3c-3-.8-6-.4-8 1.2z"/><path d="M12 6.5v12.5"/>`,
-  mosque:`<path d="M6 20v-6.5a6 6 0 0 1 12 0V20"/><path d="M12 7.5V4.5M11 3.8a1.2 1.2 0 1 0 2 0"/><path d="M3 20V10M21 20V10M3 10l0-2M21 10V8"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/><path d="M2 20h20"/>`,
-  prophets:`<path d="M3 18c3-1.4 6-1.4 9 0 3-1.4 6-1.4 9 0"/><path d="M6 15.5 12 5l6 10.5"/><circle cx="18.5" cy="5" r="1.5"/>`,
-  companions:`<circle cx="8.5" cy="8.5" r="2.8"/><circle cx="15.5" cy="8.5" r="2.8"/><path d="M3 19c.4-3.2 2.6-5.2 5.5-5.2s5.1 2 5.5 5.2M10 19c.4-3.2 2.6-5.2 5.5-5.2S20.6 15.8 21 19"/>`,
-  history:`<path d="M6 4h11a3 3 0 0 1 0 6H8"/><path d="M6 4a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7"/><path d="M8 14h8M8 17h5"/>`,
-  geo:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18"/>`,
-  capitals:`<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>`,
-  flags:`<path d="M5 21V3.5"/><path d="M5 4.5h12l-2.5 3.8L17 12H5"/>`,
-  science:`<path d="M9.5 3h5M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3"/><path d="M7 15h10"/>`,
-  arabic:`<path d="M16.5 3.5l4 4L9 19l-5 1 1-5z"/><path d="M14 6l4 4"/>`,
-  sport:`<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.6 2.6-1.4 4.3H9.8l-1.4-4.3z"/><path d="M12 3v4.5M15.6 10.1l4.6-1.6M14.2 14.4l2.8 4.1M9.8 14.4L7 18.5M8.4 10.1 3.8 8.5"/>`,
-  tech:`<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/><path d="M9.5 8.5 7.5 10.5l2 2M14.5 8.5l2 2-2 2"/>`,
-  health:`<path d="M12 20s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.4C20 15.1 12 20 12 20z"/><path d="M7.5 12h2.5l1.2-2.2 1.8 4.4 1.2-2.2h2.3"/>`,
-  leaf:`<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/>`,
-  puzzle:`<path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z"/>`,
-  person:`<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.3-6.3 7-6.3s6.4 2.3 7 6.3"/>`,
-  hadith:`<path d="M6 3.5h10l3 3v14H6z"/><path d="M16 3.5v3h3"/><path d="M9 11.5c0-1 .6-1.6 1.5-1.8M9 13.8v-2.3M13 11.5c0-1 .6-1.6 1.5-1.8M13 13.8v-2.3"/>`,
-  aqeedah:`<path d="M15.5 4a8 8 0 1 0 4.5 13A6.5 6.5 0 0 1 15.5 4z"/><path d="M17 8.5l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/>`,
-  akhlaq:`<path d="M3 12l4-4 4 2 3-2 7 5-4 4-4-3"/><path d="M7 8l5 5M10 15l2 2M3 12l5 5"/>`,
-  quote:`<path d="M5 17c2-1 3-3 3-6H5V6h5v5c0 4-2 6.5-5 7.5M14 17c2-1 3-3 3-6h-3V6h5v5c0 4-2 6.5-5 7.5"/>`,
-  scholar:`<circle cx="12" cy="7" r="3"/><path d="M5 21l1-5c.5-2 2-3 6-3s5.5 1 6 3l1 5"/><path d="M9 17h6v4H9z"/>`,
-  palm:`<path d="M12 21c0-5 .5-9 2-12"/><path d="M14 9c-2-3-6-3-8-1 3-.5 5 .3 8 1zM14 9c1-3 4.5-4 7-2.5-3 0-5 1-7 2.5zM14 9c3-.5 6 1 6.5 4-2-2-4-3-6.5-4z"/><path d="M5 21h14"/>`,
-  landmark:`<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10"/><path d="M2.5 10 12 4l9.5 6z"/>`,
-  coin:`<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>`,
-  planet:`<circle cx="12" cy="12" r="5.5"/><path d="M4.5 15.5C1.8 18 2 19.6 5 19c2.6-.5 6.6-2.6 10-5.4s5.8-5.9 6-7.6c.2-1.6-1.6-1.7-4-.6"/>`,
-  body:`<circle cx="12" cy="4.5" r="2"/><path d="M6 9h12M12 8.5v6M9.5 21l2.5-6.5 2.5 6.5"/>`,
-  weather:`<path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 11.5 3.3 3.3 0 0 0 7 18z"/><path d="M15.5 4.5V3M19.6 6.4l1-1M21 10.5h1.5"/>`,
-  math:`<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 8.5h4M9 6.5v4M14 8.5h4M7.5 14.5l3 3M10.5 14.5l-3 3M14 15h4M14 17.5h4"/>`,
-  atom:`<circle cx="12" cy="12" r="1.3"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>`,
-  english:`<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 16.5l3-9 3 9M9 13.5h4M16 10v6.5"/>`,
-  food:`<path d="M12 7c-1-2-3-3-5-2.5"/><path d="M12 8c-4-2.5-8 0-7 5 .7 4 3.5 7.5 7 6.5 3.5 1 6.3-2.5 7-6.5 1-5-3-7.5-7-5z"/>`,
-  aid:`<rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M9 6.5V4.5h6v2M12 10v6M9 13h6"/>`,
-  chart:`<path d="M3 20h18M5 16l4-4 3 3 7-7"/><path d="M15 8h4v4"/>`,
-  briefcase:`<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5v-2a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18"/>`,
-  trophy:`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.5c0 3 1.5 4.5 3.7 4.8M16 5.5h3.5c0 3-1.5 4.5-3.7 4.8M12 13v4M8.5 20.5h7M9.5 17h5v3.5h-5z"/>`,
-  mic:`<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>`,
-  badge:`<path d="M12 3l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21l-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z"/><path d="M9 12l2 2 4-4"/>`,
-  fork:`<path d="M7 3v6a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2 1-3 4-3 8h3"/>`,
-  cup:`<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5c-1 1 1 2 0 3M12 3.5c-1 1 1 2 0 3"/>`,
-  tv:`<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8.5 2.5 12 6l3.5-3.5"/><path d="M10 10.5v4.5l4-2.25z"/>`,
-  ency:`<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M9 8h6M9 11h4"/><path d="M15.5 14.5l1 1"/>`,
-  four:`<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M15.5 17l1.5 1.5 2.5-3"/>`,
-  five:`<path d="M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="7" r=".9"/><circle cx="16.3" cy="10.3" r=".9"/><circle cx="7.7" cy="10.3" r=".9"/><circle cx="14.6" cy="15.6" r=".9"/><circle cx="9.4" cy="15.6" r=".9"/>`,
-  six:`<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><text x="12" y="14.2" text-anchor="middle" font-size="6" fill="currentColor" stroke="none" font-family="-apple-system,'IBM Plex Sans Arabic',sans-serif">6</text>`,
-  paw:`<ellipse cx="12" cy="15.6" rx="4.3" ry="3.7"/><circle cx="6.3" cy="10.2" r="1.9"/><circle cx="9.7" cy="6.4" r="1.9"/><circle cx="14.3" cy="6.4" r="1.9"/><circle cx="17.7" cy="10.2" r="1.9"/>`,
-  mine:`<circle cx="12" cy="13" r="6.5"/><path d="M12 3.5v3M12 19.5v1.5M2.5 13H5M19 13h2.5M5.3 6.3l1.8 1.8M16.9 17.9l1.6 1.6M5.3 19.7l1.8-1.8M16.9 8.1l1.8-1.8"/><path d="M9.5 11a2.5 2.5 0 0 1 2.5-2"/>`,
-  plus:`<rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke-dasharray="3 3"/><path d="M12 8.5v7M8.5 12h7"/>`,
-  sj:`<path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 1 13.5 6v4a2.5 2.5 0 0 1-2.5 2.5H8l-3 2.5v-2.8A2.5 2.5 0 0 1 3.5 10z"/><path d="M15.5 9.5H18a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-1.5 2.3V21l-3-2.5h-3a2.5 2.5 0 0 1-2.5-2.5v-1"/><text x="8.5" y="10.4" text-anchor="middle" font-size="6.5" fill="currentColor" stroke="none" font-family="-apple-system,'IBM Plex Sans Arabic',sans-serif">س</text><text x="16" y="16.6" text-anchor="middle" font-size="6.5" fill="currentColor" stroke="none" font-family="-apple-system,'IBM Plex Sans Arabic',sans-serif">ج</text>`,
-  sjcard:`<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M12 8.5l1.1 2.3 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>`,
-  sjskip:`<path d="M15 6l-6 6 6 6M9 6v12"/>`,
-  sjundo:`<path d="M15 7h-5a5 5 0 0 0 0 10h6"/><path d="M13 4l3 3-3 3"/>`,
-  sjhost:`<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V5h6V3.5M8.5 10h7M8.5 13.5h7M8.5 17h4"/>`,
-  sjfull:`<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>`,
-  sjgear:`<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>`,
-  sjprint:`<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>`,
-  ssimg:`<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/>`,
-  lock:`<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>`,
-  tkcam:`<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/>`,
-  emcity:`<path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4l9 4v13"/><path d="M13 10h3M13 13.5h3M13 17h3"/>`,
-  tkphone:`<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 7.5v4M10 9.5h4"/>`,
-  general:`<path d="M9 17h6M10 20.5h4"/><path d="M8.5 14.2A6.5 6.5 0 1 1 15.5 14.2c-.6.5-.9 1.2-.9 1.9V17H9.4v-.9c0-.7-.3-1.4-.9-1.9z"/>`,
+/* Icons: Lucide (lucide.dev, ISC license), drawn inline through I(). tnwa (WhatsApp) stays custom: Lucide has no brand icons. */
+const P = {tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>', tnchat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>', tvisit0:'', tnvisit:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', tnscreen:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>', tnphone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>', 
+  erdoor:`<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M2 21h20"/><path d="M9 12h.01"/>`,
+  erbulb:`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
+  erbook:`<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/>`,
+  ersnd:`<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>`,
+  ermute:`<path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/>`,
+  erview:`<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>`,
+  erexit:`<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>`,
+  erbag:`<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>`,
+  erkey:`<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>`,
+  erchest:`<path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/>`,
+  eranchor:`<path d="M12 6v16"/><path d="m19 13 2-1a9 9 0 0 1-18 0l2 1"/><path d="M9 11h6"/><circle cx="12" cy="4" r="2"/>`,
+  erplay:`<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>`,
+  er_maptable:`<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>`,
+  er_gears:`<path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/>`,
+  er_mirrors:`<path d="M10 12H8"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="M4 12H2"/><path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z"/><path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z"/>`,
+  er_lectern:`<path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/><path d="M6 13h2"/><path d="M6 9h2"/>`,
+  er_wordladder:`<path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/>`,
+  er_cubetable:`<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
+  er_lettertray:`<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>`,
+  er_stick:`<circle cx="12" cy="12" r="4"/><path d="M12 4h.01"/><path d="M20 12h.01"/><path d="M12 20h.01"/><path d="M4 12h.01"/><path d="M17.657 6.343h.01"/><path d="M17.657 17.657h.01"/><path d="M6.343 17.657h.01"/><path d="M6.343 6.343h.01"/>`,
+  er_engine:`<path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/>`,
+  er_jerry:`<path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16"/><path d="M2 21h13"/><path d="M3 9h11"/>`,
+  er_skins:`<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>`,
+  er_sandword:`<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/>`,
+  er_photos:`<path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/>`,
+  er_phonedesk:`<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>`,
+  er_memorybox:`<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>`,
+  er_sign:`<path d="M12 13v8"/><path d="M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/>`,
+  er_beads:`<path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/>`,
+  er_jugs:`<path d="M10 2v6.292a7 7 0 1 0 4 0V2"/><path d="M5 15h14"/><path d="M8.5 2h7"/>`,
+  er_stall:`<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>`,
+  er_board:`<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>`,
+  er_telegraph:`<path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/>`,
+  er_ticketbox:`<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>`,
+  er_postclock:`<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>`,
+  er_lever:`<circle cx="15" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/>`,
+  er_scale:`<path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/>`,
+  er_wallclock:`<circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/>`,
+  er_lantern:`<path d="M12 12v6"/><path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z"/><path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/>`,
+  er_compass:`<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>`,
+  er_cabinet:`<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/><path d="m7.9 7.9 2.7 2.7"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/><path d="m13.4 10.6 2.7-2.7"/><circle cx="7.5" cy="16.5" r=".5" fill="currentColor"/><path d="m7.9 16.1 2.7-2.7"/><circle cx="16.5" cy="16.5" r=".5" fill="currentColor"/><path d="m13.4 13.4 2.7 2.7"/><circle cx="12" cy="12" r="2"/>`,
+  er_shelf:`<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>`,
+  er_starboard:`<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>`,
+  er_wheel:`<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>`,
+  er_telescope:`<path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/>`,
+  er_desk:`<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>`,
+  er_tablet:`<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/>`,
+  er_panel:`<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M11 9h4a2 2 0 0 0 2-2V3"/><circle cx="9" cy="9" r="2"/><path d="M7 21v-4a2 2 0 0 1 2-2h4"/><circle cx="15" cy="15" r="2"/>`,
+  er_lockers:`<circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>`,
+  er_terminal:`<path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>`,
+  er_robot:`<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>`,
+  er_holo:`<path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/>`,
+  er_server:`<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>`,
+  grid:`<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`,
+  letters:`<path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16"/><path d="M15.697 14h5.606"/><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"/><path d="M3.304 13h6.392"/>`,
+  levels:`<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/>`,
+  mcq:`<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>`,
+  tf:`<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>`,
+  info:`<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
+  chev:`<path d="m15 18-6-6 6-6"/>`,
+  back:`<path d="m9 18 6-6-6-6"/>`,
+  check:`<path d="M20 6 9 17l-5-5"/>`,
+  people:`<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>`,
+  quran:`<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/>`,
+  mosque:`<path d="M12.268 2a2 2 0 003.465 2"/><path d="M14 5 L14 8"/><path d="M16 22v-3a2 2 0 00-4 0v3"/><path d="M21 13c-.662-1.497-1.666-2.753-2.9-3.63C16.825 8.47 15.422 8 14 8s-2.826.47-4.1 1.37C8.668 10.248 7.663 11.504 7 13z"/><path d="M3 9h4"/><path d="M7 22V6a5 5 0 00-2-4 5 5 0 00-2 4v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>`,
+  prophets:`<path d="M12 3v6"/><path d="M16 17a4 4 0 00-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/>`,
+  companions:`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>`,
+  history:`<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>`,
+  geo:`<path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/>`,
+  capitals:`<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>`,
+  flags:`<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>`,
+  science:`<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>`,
+  arabic:`<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>`,
+  sport:`<path d="M11 7a16 16 20 0 1 10.98 4.362"/><path d="M12 12a13 13 0 0 1-8.66 5"/><path d="M16.83 13.634a16 16 0 0 1-9.267 7.328"/><path d="M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10"/><path d="M8.17 15.366a16 16 0 0 1-1.713-11.69"/><circle cx="12" cy="12" r="10"/>`,
+  tech:`<path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/>`,
+  health:`<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>`,
+  leaf:`<path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/>`,
+  puzzle:`<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>`,
+  person:`<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>`,
+  hadith:`<path d="M14 14a2 2 0 0 0 2-2V8h-2"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M8 14a2 2 0 0 0 2-2V8H8"/>`,
+  aqeedah:`<path d="M18 5h4"/><path d="M20 3v4"/><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>`,
+  akhlaq:`<path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/>`,
+  quote:`<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>`,
+  scholar:`<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>`,
+  palm:`<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>`,
+  landmark:`<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>`,
+  coin:`<path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>`,
+  planet:`<path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/>`,
+  body:`<circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/>`,
+  weather:`<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`,
+  math:`<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>`,
+  atom:`<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>`,
+  english:`<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>`,
+  food:`<path d="M12 6.528V3a1 1 0 0 1 1-1h0"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/>`,
+  aid:`<path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/>`,
+  chart:`<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>`,
+  briefcase:`<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>`,
+  trophy:`<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>`,
+  mic:`<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>`,
+  badge:`<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/>`,
+  fork:`<path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/><path d="m2.1 21.8 6.4-6.3"/><path d="m19 5-7 7"/>`,
+  cup:`<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>`,
+  tv:`<path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/>`,
+  ency:`<rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/>`,
+  four:`<path d="M12 3v17a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1H3"/><path d="m16 19 2 2 4-4"/>`,
+  five:`<path d="M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z"/>`,
+  six:`<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>`,
+  paw:`<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>`,
+  mine:`<circle cx="11" cy="13" r="9"/><path d="M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95"/><path d="m22 2-1.5 1.5"/>`,
+  plus:`<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/>`,
+  sj:`<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/>`,
+  sjcard:`<path d="M11.035 7.69a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><rect x="3" y="3" width="18" height="18" rx="2"/>`,
+  sjskip:`<path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/>`,
+  sjundo:`<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>`,
+  sjhost:`<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>`,
+  sjfull:`<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>`,
+  sjgear:`<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>`,
+  sjprint:`<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>`,
+  ssimg:`<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
+  lock:`<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+  tkcam:`<path d="M17 12v4a1 1 0 0 1-1 1h-4"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M17 8V7"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M7 17h.01"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="5" height="5" rx="1"/>`,
+  emcity:`<path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M12 6h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/><path d="M8 6h.01"/><path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><rect x="4" y="2" width="16" height="20" rx="2"/>`,
+  tkphone:`<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>`,
+  house:`<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>`,
+  toolbox:`<path d="M16 12v4"/><path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M17 6a2 2 0 011.414.586l3 3A2 2 0 0122 11v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8a2 2 0 01.586-1.414l3-3A2 2 0 017 6z"/><path d="M2 14h20"/><path d="M8 12v4"/>`,
+  user1:`<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+  general:`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
 };
 const CAT_INFO = [
   [/حديث/, "hadith", "أحاديث النبي ﷺ ورواتها ومعانيها."],
@@ -5137,8 +5143,8 @@ function tnAbout(k){
     <div class="ab-card"><h2 class="ab-h">${isG && c.kind === "tools" ? "كيف تستخدمها؟" : "كيف تلعب؟"}</h2>${steps}</div>
     ${(isG ? c.hl : TN_ABOUT[k]) ? `<div class="ab-card"><h2 class="ab-h">أبرز ما فيها</h2><ul class="ab-list">${(isG ? c.hl : TN_ABOUT[k]).map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul></div>` : ""}
     <div class="ab-card"><h2 class="ab-h">على أي جهاز؟</h2><div class="ab-devs">${dev.map(([ic, t, d]) => `<div class="ab-dev"><span>${I(P[ic])}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div></div>
-    ${X.tip ? `<div class="ab-tip"><h2>💡 معلومة سريعة</h2><p>${X.tip}</p></div>` : ""}
-    <div class="ab-cta">${isG && c.duel ? `<div class="ab-modes"><button type="button" class="ab-mode" data-pm="solo"><i>👤</i><b>العب لحالك</b><small>${c.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك"}</small></button><button type="button" class="ab-mode duo" data-pm="duo"><i>👥</i><b>العب مع خويك</b><small>كل واحد على جواله</small></button></div>` : can ? `<button type="button" class="btn lg" id="abPlay">${isG && c.kind === "tools" ? "افتح الأداة" : isG ? "ابدأ اللعب" : free ? "العب الآن مجانًا" : "العب الآن"}</button>` : `<a class="btn lg" href="#order-one">اطلبها لجهتك · ${k === "er" ? 99 : 39} ريال</a><a class="btn sec lg" href="#plans">كل الباقات</a>`}
+    ${X.tip ? `<div class="ab-tip"><h2>${I(P.general)} معلومة سريعة</h2><p>${X.tip}</p></div>` : ""}
+    <div class="ab-cta">${isG && c.duel ? `<div class="ab-modes"><button type="button" class="ab-mode" data-pm="solo"><i>${I(P.user1)}</i><b>العب لحالك</b><small>${c.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك"}</small></button><button type="button" class="ab-mode duo" data-pm="duo"><i>${I(P.people)}</i><b>العب مع خويك</b><small>كل واحد على جواله</small></button></div>` : can ? `<button type="button" class="btn lg" id="abPlay">${isG && c.kind === "tools" ? "افتح الأداة" : isG ? "ابدأ اللعب" : free ? "العب الآن مجانًا" : "العب الآن"}</button>` : `<a class="btn lg" href="#order-one">اطلبها لجهتك · ${k === "er" ? 99 : 39} ريال</a><a class="btn sec lg" href="#plans">كل الباقات</a>`}
       <button type="button" class="btn sec lg" id="abBack2">${isG ? "عودة إلى " + KN.n : "عودة للمسابقات"}</button></div>
   </div></section>`;
   const back = () => { if (history.length > 1 && TNS.prev && TNS.prev !== "about-" + k) history.back(); else nav(isG ? c.kind : "contests"); };
@@ -5461,7 +5467,7 @@ function gmCards(kind){
   const TOP = ["baloot","million","links","xo","outsider","wolf","headsup","codes","baloot-calc","roulette"];
   const L = TN_GAMES.filter(g => g.kind === kind).map((g, i) => [g, TOP.includes(g.go) ? TOP.indexOf(g.go) : 100 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   return L.map(g => `<button type="button" class="gmc" data-gm="${g.go}"><span class="gmc-cv"><img src="covers/${g.go}.webp" alt="" loading="lazy" decoding="async"><span class="gmc-ic">${I(g.ic)}</span></span>
-    <span class="gmc-tx"><b>${g.name}</b><small>${g.desc}</small><span class="gmc-tags">${g.duel ? "<i>👥 لحالك أو مع خويك</i>" : `<i>${GM_DEVN[g.dev] || ""}</i>`}</span></span></button>`).join("");
+    <span class="gmc-tx"><b>${g.name}</b><small>${g.desc}</small><span class="gmc-tags">${g.duel ? `<i>${I(P.people)} لحالك أو مع خويك</i>` : `<i>${GM_DEVN[g.dev] || ""}</i>`}</span></span></button>`).join("");
 }
 
 /* ---------- game page ---------- */
@@ -5486,8 +5492,8 @@ function gmPage(arg){
 function gmChoose(g){
   const b = document.getElementById("gmBody");
   b.innerHTML = `<div class="gm-modes"><p class="gm-lead">${g.desc}</p>
-    <button type="button" class="gm-mode" id="gmSolo"><i>👤</i><b>العب لحالك</b><small>${g.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك وحطّم رقمك"}</small></button>
-    <button type="button" class="gm-mode duo" id="gmDuo"><i>👥</i><b>العب مع خويك</b><small>كل واحد على جواله: أرسل له رابط أو رمز، ويدخل معك فورًا</small></button>
+    <button type="button" class="gm-mode" id="gmSolo"><i>${I(P.user1)}</i><b>العب لحالك</b><small>${g.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك وحطّم رقمك"}</small></button>
+    <button type="button" class="gm-mode duo" id="gmDuo"><i>${I(P.people)}</i><b>العب مع خويك</b><small>كل واحد على جواله: أرسل له رابط أو رمز، ويدخل معك فورًا</small></button>
     ${store.get("gm-best-" + g.go, null) != null && g.duel === "race" ? `<p class="gm-best">أفضل نتيجة لك: <b>${n(store.get("gm-best-" + g.go, 0))}</b></p>` : ""}</div>`;
   document.getElementById("gmSolo").onclick = () => gmStart(g, {mode:"solo"});
   document.getElementById("gmDuo").onclick = () => gmDuelHost(g);
@@ -5896,10 +5902,10 @@ const TN_DEV = {
 };
 /* the site's three kinds of contests; a contest without `kind` is a group contest */
 const TN_KINDS = [
-  {k:"group", n:"المسابقات الجماعية", e:"👥", d:"فرق تتنافس على شاشة عرض واحدة، للأندية والمدارس والفعاليات.", slots:10},
-  {k:"solo", n:"المسابقات الفردية", e:"👤", d:"لاعب واحد على جواله أو جهازه، يتحدى نفسه أو يتحدى غيره.", slots:6},
-  {k:"gather", n:"مسابقات الجمعات", e:"🏠", d:"ألعاب خفيفة للعائلة والأصدقاء في الاستراحات والمجالس، بدون تجهيز.", slots:6},
-  {k:"tools", n:"أدوات الألعاب", e:"🧰", d:"أدوات تساعدكم في أي جلسة: حساب البلوت، القرعة، تقسيم الفرق، والنقاط.", slots:0}
+  {k:"group", n:"المسابقات الجماعية", e:"people", d:"فرق تتنافس على شاشة عرض واحدة، للأندية والمدارس والفعاليات.", slots:10},
+  {k:"solo", n:"المسابقات الفردية", e:"user1", d:"لاعب واحد على جواله أو جهازه، يتحدى نفسه أو يتحدى غيره.", slots:6},
+  {k:"gather", n:"مسابقات الجمعات", e:"house", d:"ألعاب خفيفة للعائلة والأصدقاء في الاستراحات والمجالس، بدون تجهيز.", slots:6},
+  {k:"tools", n:"أدوات الألعاب", e:"toolbox", d:"أدوات تساعدكم في أي جلسة: حساب البلوت، القرعة، تقسيم الفرق، والنقاط.", slots:0}
 ];
 const cKind = c => c.kind || "group";
 let TN_KIND = (() => { const k = store.get("tn-kind", "group"); return TN_KINDS.some(x => x.k === k) ? k : "group"; })();
@@ -6420,7 +6426,7 @@ function landing(){
       <h2 class="band-h" id="tnContests">المسابقات</h2>
       <div class="tn-kinds" role="tablist" aria-label="أقسام المسابقات">${TN_KINDS.map(K => { const c = CONTESTS.filter(x => cKind(x) === K.k && x.go).length + TN_GAMES.filter(g => g.kind === K.k).length + (K.k === "solo" ? 1 : 0);
         const w = K.k === "tools" ? ["أداة", "أداتين", "أدوات"] : K.k === "group" ? ["مسابقة", "مسابقتين", "مسابقات"] : ["لعبة", "لعبتين", "ألعاب"];
-        return `<button type="button" role="tab" class="tn-kind" data-kind="${K.k}" aria-selected="${TN_KIND === K.k}"><i>${K.e}</i><b>${K.n}</b><small>${c ? (c === 1 ? w[0] + " وحدة" : c === 2 ? w[1] : n(c) + " " + (c <= 10 ? w[2] : w[0])) : "قريبًا"}</small></button>`; }).join("")}</div>
+        return `<button type="button" role="tab" class="tn-kind" data-kind="${K.k}" aria-selected="${TN_KIND === K.k}"><i>${I(P[K.e])}</i><b>${K.n}</b><small>${c ? (c === 1 ? w[0] + " وحدة" : c === 2 ? w[1] : n(c) + " " + (c <= 10 ? w[2] : w[0])) : "قريبًا"}</small></button>`; }).join("")}</div>
       <p class="tn-kind-d">${KD.d}</p>
       ${TN_KIND !== "group" ? "" : ok ? "" : `<p class="band-sub">تعرّف على مسابقات تنافس. اللعب فيها متاح للجهات المشتركة بعد <a href="#" id="acJump">تسجيل الدخول</a>${CONTESTS.some(c => freeOn(c.go)) ? `، و${CONTESTS.filter(c => freeOn(c.go)).map(c => "«" + c.name + "»").join(" و")} مجانية للجميع لفترة محدودة` : ""}.</p>`}
       ${TN_GAMES.some(g => g.kind === TN_KIND) ? `<div class="gmc-grid">${TN_KIND === "solo" ? `<button type="button" class="gmc tn-qzc" id="tnQzGo"><span class="gmc-cv"><img src="covers/quiz.webp" alt="" loading="lazy" decoding="async"><span class="gmc-ic">${I(P.ency)}</span></span><span class="gmc-tx"><b>اختبر ثقافتك</b><small>عشرة أسئلة متنوعة، وتقييمك من عشرة. موجود فوق في الصفحة.</small><span class="gmc-tags"><i>كل لاعب على جهازه</i></span></span></button>` : ""}${gmCards(TN_KIND)}</div>` : ""}
@@ -8830,13 +8836,13 @@ const ER_ROOMS = [
     chest:[3.4, 3.4], know:[[-2.6,3.6],[4.6,-1.6]] }
 ];
 const ER_ITEMS = {
-  key:{name:"مفتاح نحاسي", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="12" r="4"/><path d="M11 12h10M17 12v3M20 12v2"/></svg>`, from:"البوصلة", opens:"خزانة النوخذة"},
-  lens:{name:"عدسة مكبّرة", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>`, from:"التلسكوب", opens:"نقش الجُمَّل"},
-  lamp:{name:"مصباح زيت", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15c3 2 13 2 16-2-3-1-6-1-8 0"/><path d="M12 13V9M12 5c1 1.4 1 2.6 0 4-1-1.4-1-2.6 0-4Z"/></svg>`, from:"سلّم الكلمات", opens:"مرايا الضوء"},
-  card:{name:"بطاقة دخول", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h7"/><circle cx="17" cy="11" r="1.6"/></svg>`, from:"الروبوت", opens:"خادم نَواة"},
-  seal:{name:"ختم العطّار", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3h6v5l3 3v3H6v-3l3-3z"/><path d="M5 18h14v3H5z"/></svg>`, from:"جرار العطّار", opens:"بسطة المقايضة"},
-  phone:{name:"هاتف ريم", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>`, from:"هاتف ريم", opens:"رسائل الأصدقاء"},
-  mirror:{name:"مرآة السيارة", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="14" height="9" rx="3"/><path d="M18 10h3M8 9l3-1"/></svg>`, from:"محرك السيارة", opens:"مرآة الإشارة"}
+  key:{name:"مفتاح نحاسي", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>`, from:"البوصلة", opens:"خزانة النوخذة"},
+  lens:{name:"عدسة مكبّرة", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>`, from:"التلسكوب", opens:"نقش الجُمَّل"},
+  lamp:{name:"مصباح زيت", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>`, from:"سلّم الكلمات", opens:"مرايا الضوء"},
+  card:{name:"بطاقة دخول", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>`, from:"الروبوت", opens:"خادم نَواة"},
+  seal:{name:"ختم العطّار", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></svg>`, from:"جرار العطّار", opens:"بسطة المقايضة"},
+  phone:{name:"هاتف ريم", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>`, from:"هاتف ريم", opens:"رسائل الأصدقاء"},
+  mirror:{name:"مرآة السيارة", icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 12H8"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="M4 12H2"/><path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z"/><path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z"/></svg>`, from:"محرك السيارة", opens:"مرآة الإشارة"}
 };
 const ER_SYMS = ["◆","●","▲","■","★","✚"];
 
