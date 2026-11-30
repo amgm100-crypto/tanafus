@@ -590,7 +590,7 @@ function docHTML(){
   const b = brand(), sel = selected(), p = plan(), gmn = GMODELS.find(m => m.k === S.gm).n, imn = IMODELS.find(m => m.k === S.im).n;
   const used = []; sel.forEach(x => x.refs.forEach(r => { if (!used.includes(r.src)) used.push(r.src); }));
   const date = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  const title = S.title || `أهداف ${p.n}: ${S.q.replace(/^(أبي|ابي|أبغى|ابغى|أريد|اريد)\s+/, "")}`;
+  const title = S.title || `أهداف ${p.n}: ${S.q.replace(/^(أبي|ابي|أبغى|ابغى|أريد|اريد|نبي|نريد)\s+/, "").replace(/^(أهداف|اهداف|هدف)\s+/, "").replace(/^(لرحلة|لرحله|للقاء|لبرنامج|لخطة)\s+/, "").replace(/^(فصلية|سنوية)\s+/, "")}`;
   return `<div class="doc" style="--c1:${esc(b.c1)};--c2:${esc(b.c2)}">
     <div class="dh">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ""}<div><div class="on">${esc(b.org || "")}</div><h1>${esc(title)}</h1></div></div>
     <div class="dmeta"><span>المرحلة: <b>${esc(STAGES.find(s => s[0] === S.stage)[1])}</b></span><span>نوع الخطة: <b>${esc(p.n)}</b></span><span>نموذج الصياغة: <b>${esc(gmn)}</b></span><span>نموذج القياس: <b>${esc(imn)}</b></span><span>التاريخ: <b>${esc(date)}</b></span></div>
