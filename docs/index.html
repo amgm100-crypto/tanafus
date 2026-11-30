@@ -705,6 +705,11 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .ac-form label,.ac-edit label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .ac-form input,.ac-edit input:not([type=checkbox]):not([type=color]):not([type=file]){font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--hair);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .ac-form input:focus,.ac-edit input:focus{outline:none;border-color:var(--blue)}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-left:48px!important}
+.pw-eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.pw-eye:hover,.pw-eye:focus-visible{color:var(--ink);background:var(--hair)}
+.pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ac-err{color:var(--bad);margin:0;min-height:1.2em;font-size:14px}
 .ac-back{text-align:center;margin-top:18px}
 .ac-hello{display:inline-flex;align-items:center;gap:10px;font-size:18px;margin:0 0 4px}
@@ -6271,6 +6276,22 @@ async function acRefresh(){
   SESSION = {user:a.user, org:a.org, logo:a.logo || "", c1:a.c1, c2:a.c2, pin:a.pin || SESSION.pin || "", host:!!SESSION.host, tok:SESSION.tok || "", games:a.games || null}; store.set("tn-session", SESSION); acBrand();
 }
 function acLogout(){ if (REAL_ADMIN && acPv()) return acPreview("guest"); SESSION = null; store.set("tn-session", null); acBrand(); renderLinks("start"); nav("start"); }
+/* show / hide password: every password field on the site gets an eye button */
+const PW_EYE = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+const PW_EYE_OFF = '<path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.4 0 10 8 10 8a17.6 17.6 0 0 1-2.16 3.19"/><path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.3 9.3 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/>';
+function pwEyes(root){
+  (root || document).querySelectorAll('input[type="password"]:not([data-eye])').forEach(inp => {
+    inp.dataset.eye = 1;
+    const w = document.createElement("span"); w.className = "pw-wrap";
+    inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    const b = document.createElement("button"); b.type = "button"; b.className = "pw-eye";
+    const set = show => { inp.type = show ? "text" : "password"; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${show ? PW_EYE_OFF : PW_EYE}</svg>`;
+      b.setAttribute("aria-label", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"); b.setAttribute("aria-pressed", show); };
+    b.onclick = () => { set(inp.type === "password"); inp.focus(); };
+    set(false); w.appendChild(b);
+  });
+}
+new MutationObserver(() => pwEyes()).observe(document.documentElement, {childList:true, subtree:true});
 /* login form, used on the landing page and as the gate in front of the contests */
 function acLoginHTML(gate){
   const per = LG_TAB === "person";
@@ -6280,13 +6301,14 @@ function acLoginHTML(gate){
   const tx = per
     ? `<p class="eyebrow">للأفراد</p><h2>${LG_MODE === "up" ? "حساب فردي جديد" : LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : "الدخول الفردي"}</h2>
        <ul class="lg-gets">${["تنحفظ نتائجك وتشوف تقدّمك", "تدخل لوحة الصدارة وتنافس غيرك", "تلعب الألعاب الفردية", "تشتري مسابقات لنفسك وتلعبها مع أهلك وربعك"].map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul>`
-    : `<p class="eyebrow">للجهات المشتركة</p><h2>${gate ? "سجّل الدخول للعب" : "دخول الجهات"}</h2>
+    : `<p class="eyebrow">للجهات المشتركة</p><h2>${LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : gate ? "سجّل الدخول للعب" : "دخول الجهات"}</h2>
        <p>${gate ? "المسابقات متاحة للجهات المشتركة في تنافس. ادخل باسم المستخدم وكلمة المرور اللي وصلتك." : "الجهات المشتركة تدخل هنا للوصول إلى مسابقاتها بهويتها وألوانها. الموسوعة مجانية للجميع بدون تسجيل."}</p>`;
   const org = `<form class="ac-form" id="acForm" autocomplete="on">
       <label><span>اسم المستخدم</span><input id="acU" name="username" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label><span>كلمة المرور</span><input id="acP" name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
       <p class="ac-err" id="acErr" role="alert"></p>
       <button class="btn lg" type="submit" id="acGo">دخول</button>
+      <p class="lg-alt"><a href="#" data-lm="forgot">نسيت كلمة المرور؟</a></p>
     </form>
     <form class="ac-form ac-pinf" id="acPinF" autocomplete="off">
       <p class="ac-pin-h"><b>مقدّم المسابقة؟</b> ادخل برمز المقدّم اللي أعطتك إياه الجهة (6 أرقام).</p>
@@ -6308,8 +6330,12 @@ function acLoginHTML(gate){
         <p class="ac-err" id="pErr" role="alert"></p><button class="btn lg" type="submit" id="pGo">دخول</button>
         <p class="lg-alt"><a href="#" data-lm="forgot">نسيت كلمة المرور؟</a></p>
         <p class="lg-alt lg-new">ما عندك حساب؟ <a href="#" data-lm="up">أنشئ حسابك مجانًا</a></p></form>`;
+  const oForgot = `<div class="ac-form"><p class="lg-note"><b>حسابات الجهات</b> (اسم مستخدم): كلمة المرور تعيد ضبطها إدارة تنافس. تواصل معها وتعطيك كلمة مرور جديدة.</p></div>
+    ${window.TN ? `<form class="ac-form" id="pForm" data-m="forgot" novalidate><p class="lg-note"><b>تدخل بالبريد الإلكتروني؟</b> اكتب بريدك، ونرسل لك رابطًا تختار منه كلمة مرور جديدة.</p>${em}
+        <p class="ac-err" id="pErr" role="alert"></p><button class="btn lg" type="submit" id="pGo">أرسل الرابط</button>
+        <p class="lg-alt"><a href="#" data-lm="in">رجوع للدخول</a></p></form>` : `<p class="lg-alt"><a href="#" data-lm="in">رجوع للدخول</a></p>`}`;
   return `<div class="ac-login${per ? " per" : ""}" id="acLogin" data-gate="${gate ? 1 : ""}">
-    <div class="ac-login-tx">${tabs}${tx}</div><div class="lg-pane">${per ? person : org}</div></div>`;
+    <div class="ac-login-tx">${tabs}${tx}</div><div class="lg-pane">${per ? person : LG_MODE === "forgot" ? oForgot : org}</div></div>`;
 }
 function acBindLogin(after){
   const box = document.getElementById("acLogin");
@@ -6439,7 +6465,7 @@ function pNewPw(){
       <p class="ac-err" id="npErr" role="alert"></p><button class="btn lg" type="submit" id="npGo">حفظ</button></form></div></section>`;
   document.getElementById("npF").onsubmit = async e => { e.preventDefault(); const pw = document.getElementById("npP").value, err = document.getElementById("npErr");
     if (pw.length < 8) return err.textContent = "كلمة المرور 8 أحرف أو أكثر.";
-    if (window.TN && await TN.pNewPw(pw)){ flash("تم تغيير كلمة المرور."); await pBoot(); nav("me"); } else err.textContent = "انتهت صلاحية الرابط. اطلب رابطًا جديدًا من «نسيت كلمة المرور»."; };
+    if (window.TN && await TN.pNewPw(pw)){ flash("تم تغيير كلمة المرور."); if (TN.isAdmin && await TN.isAdmin()){ location.hash = "start"; location.reload(); return; } await pBoot(); nav("me"); } else err.textContent = "انتهت صلاحية الرابط. اطلب رابطًا جديدًا من «نسيت كلمة المرور»."; };
 }
 function acNoGame(k){
   const c = CONTESTS.find(x => x.go === k) || {name:"هذه المسابقة"};
