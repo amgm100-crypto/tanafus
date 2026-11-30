@@ -309,6 +309,8 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .note{margin-top:14px;font-size:16px;color:var(--ink);line-height:1.6}
 .note .src{display:block;color:var(--muted);font-size:13px}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.actions .qskip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.actions .qskip .i{width:18px;height:18px;margin:0}
+.next-why{margin:10px 0 0;text-align:end;color:var(--muted);font-size:14px}
 .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .hint{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
 
@@ -7076,15 +7078,18 @@ function play(){
       <div id="ans"></div>
       <div class="actions"><span class="count">السؤال ${n(g.i+1)} · المتبقي ${n(g.qs.length - g.i - 1)}${team === g.teams ? " · آخر سؤال في الدورة" : ""}</span>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn sec" type="button" id="show">إظهار الإجابة</button>
-          <button class="btn" type="button" id="next">السؤال التالي</button></div></div>
+          <button class="btn sec qskip" type="button" id="skip"${g.i + 1 < g.qs.length ? "" : " hidden"}>${I(P.sjskip)} تخطَّ السؤال</button>
+          ${area ? "" : `<button class="btn sec" type="button" id="show">إظهار الإجابة</button>`}
+          <button class="btn" type="button" id="next" disabled>السؤال التالي</button></div></div>
+      <p class="next-why" id="nextWhy">${area ? "اختر إجابة لتنتقل إلى السؤال التالي." : "أظهر الإجابة لتنتقل إلى السؤال التالي."}</p>
     </article>
-    <p class="hint">مفاتيح سريعة: المسافة لإظهار الإجابة، والسهم ← للسؤال التالي</p>
+    <p class="hint">مفاتيح سريعة: ${area ? "1 إلى " + n(q.options.length) + " لاختيار الإجابة" : "المسافة لإظهار الإجابة"}، والسهم ← للسؤال التالي، وS للتخطي</p>
   </div></section>`;
   const now = document.querySelector("#teamStrip .now"); if (now) now.scrollIntoView({inline:"center",block:"nearest"});
   document.getElementById("end").onclick = () => finished(false);
-  document.getElementById("show").onclick = reveal;
+  const sh = document.getElementById("show"); if (sh) sh.onclick = () => reveal();
   document.getElementById("next").onclick = next;
+  document.getElementById("skip").onclick = skipQ;
   $app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => reveal(+b.dataset.k));
 }
 function reveal(picked){
@@ -7097,10 +7102,15 @@ function reveal(picked){
   }
   const extra = [q.explanation && esc(q.explanation), q.source && `<span class="src">المصدر: ${esc(q.source)}</span>`].filter(Boolean).join("");
   if (extra) document.getElementById("ans").insertAdjacentHTML("beforeend", `<div class="note">${extra}</div>`);
-  const s = document.getElementById("show"); s.disabled = true;
-  document.getElementById("next").focus({preventScroll:true});
+  const s = document.getElementById("show"); if (s) s.disabled = true;
+  const sk = document.getElementById("skip"); if (sk) sk.hidden = true;
+  const why = document.getElementById("nextWhy"); if (why) why.remove();
+  const nx = document.getElementById("next"); nx.disabled = false; nx.focus({preventScroll:true});
 }
-function next(){ game.i++; play(); window.scrollTo({top:0,behavior:"smooth"}); }
+/* the next question opens only after this one is answered (an option picked, or the answer shown) */
+function next(){ if (!game.shown) return; game.i++; play(); window.scrollTo({top:0,behavior:"smooth"}); }
+/* skip: drop this question without answering it; the same team gets the next question */
+function skipQ(){ const g = game; if (g.shown || g.i + 1 >= g.qs.length) return; g.qs.splice(g.i, 1); g.skipped = (g.skipped || 0) + 1; play(); }
 function finished(all){
   const g = game; const asked = Math.min(g.i + (g.shown ? 1 : 0), g.qs.length) || g.i;
   const ctx = g.ctx; game = null;
@@ -7108,7 +7118,7 @@ function finished(all){
   renderLinks("");
   $app.innerHTML = `<section class="done gut view"><div class="wrap">${I(P.check)}
     <h1>${all ? "انتهت أسئلة هذه الجولة." : "انتهت اللعبة."}</h1>
-    <p>${esc(ctx.label)} · ${n(asked)} سؤال · ${n(g.teams)} فرق</p>
+    <p>${esc(ctx.label)} · ${n(asked)} سؤال${g.skipped ? ` · تخطّيتم ${n(g.skipped)}` : ""} · ${n(g.teams)} فرق</p>
     <div class="cta" style="margin-top:28px"><button class="btn" type="button" id="again">جولة جديدة</button>
       <button class="btn sec" type="button" id="toHome">تغيير الاختيارات</button></div></div></section>`;
   document.getElementById("again").onclick = () => nav("teams");
@@ -8445,8 +8455,10 @@ document.addEventListener("keydown", e => {
   const map = {"1":0,"2":1,"3":2,"4":3,"١":0,"٢":1,"٣":2,"٤":3};
   const q = game.qs[game.i]; if (!q) return;
   if (e.key in map && q.kind !== "open" && !game.shown){ reveal(map[e.key]); e.preventDefault(); }
-  else if (e.key === " " && !game.shown && e.target.tagName !== "BUTTON"){ reveal(); e.preventDefault(); }
+  else if (e.key === " " && q.kind === "open" && !game.shown && e.target.tagName !== "BUTTON"){ reveal(); e.preventDefault(); }
+  else if (e.key === " " && q.kind !== "open" && e.target.tagName !== "BUTTON") e.preventDefault();
   else if (e.key === "ArrowLeft"){ next(); e.preventDefault(); }
+  else if ((e.key === "s" || e.key === "S" || e.key === "س") && !game.shown){ skipQ(); e.preventDefault(); }
 });
 /* ================= Contest: غرفة الهروب (escape room) =================
    Three story rooms played as a journey (room 1 easiest → room 3 hardest).
