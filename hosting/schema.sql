@@ -118,6 +118,6 @@ grant execute on function public.tn_free_reg(jsonb) to anon, authenticated;
 -- for plays from the last 8 hours, capped at 300. tn_counts adds 'players'; tn_play_report adds a players column.
 -- tanafus_players_baseline_124: tn_counts adds 124 contestants from the plays logged before players were counted.
 
--- tanafus_individuals (prepared 2026-11-30, apply with the release): individual accounts on Supabase Auth.
+-- 2026-11-30 migrations tanafus_individuals + tanafus_individuals_anon_revoke: individual accounts on Supabase Auth.
 -- tn_people, tn_scores, orders.uid; RPCs tn_me, tn_me_name, tn_score, tn_board, tn_people_list, tn_people_games; tn_order stores auth.uid().
 -- Full SQL: hosting/individuals.sql

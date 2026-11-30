@@ -139,3 +139,9 @@ grant execute on function public.tn_score(text, int, int) to authenticated;
 grant execute on function public.tn_board(int) to anon, authenticated;
 grant execute on function public.tn_people_list() to authenticated;
 grant execute on function public.tn_people_games(uuid, jsonb) to authenticated;
+-- tanafus_individuals_anon_revoke: anon cannot call tn_me, tn_me_name, tn_score, tn_people_list, tn_people_games
+revoke execute on function public.tn_me() from anon;
+revoke execute on function public.tn_me_name(text) from anon;
+revoke execute on function public.tn_score(text, int, int) from anon;
+revoke execute on function public.tn_people_list() from anon;
+revoke execute on function public.tn_people_games(uuid, jsonb) from anon;
