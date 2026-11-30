@@ -189,6 +189,22 @@ table.sch .tm{white-space:nowrap;font-weight:600;font-size:12.5px;color:#0C5E4A}
 .bar2 i{display:block;height:100%;background:var(--em)}
 .edt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .edt h3{margin:0;font-size:15.5px;flex:1}
+.dwtog{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:14px;cursor:pointer}
+.dwtog input{width:18px;height:18px;accent-color:var(--em)}
+.dwp{margin-top:10px;display:grid;gap:10px}
+.dwi{border:1px solid var(--line);border-inline-start:4px solid var(--sand);border-radius:12px;padding:12px 14px;background:#FDFCF9}
+.dwh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.dwh b{font-size:15px}.dwo{margin-inline-start:auto}
+.dwo button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--muted)}
+.dwr{display:flex;gap:12px;flex-wrap:wrap}.dwr label:first-child{flex:1}
+.dwi label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:6px}
+.dwi input,.dwi textarea{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;font-weight:400;font-size:14px}
+.dwf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+table.grid tr.dwb td{background:var(--sand-soft);padding:8px 12px;border-top:2px solid var(--sand)}
+table.grid tr.dwb b{font-size:14px;margin-inline-end:8px}
+table.grid tr.dwb.out td{background:#FBEDEA;color:#A4462F;font-weight:600}
+.dws{display:inline-flex;flex-wrap:wrap;gap:4px;margin-inline-start:10px}
+.dws i{font-style:normal;font-size:11.5px;background:#fff;border:1px solid #EAD9A8;border-radius:999px;padding:0 8px}
+table.grid tbody .rh .sub{display:block;font-size:11.5px;color:#8A6D1E;font-weight:500}
 .gtools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
 .gtools .btn{padding:7px 14px;font-size:13.5px}
 .gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
@@ -786,6 +802,7 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 const MIN_SLOT = 15;
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const ORD = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون"];
+const ORDF = ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة"];
 const COMM = PCATS.map(c => ({ ...c, l: c.n.replace("برنامج ", "اللجنة ").replace(/ي$/, "ية") })).concat([{ k: "oth", n: "فقرة عامة", l: "فقرات عامة", c: "#8A949D" }]);
 const CM = k => COMM.find(c => c.k === k) || COMM[COMM.length - 1];
 const DEF_COLS = {
@@ -801,6 +818,7 @@ function schInit(){
     trip: { days: 3, start: "", from: "05:00" }, link: S.sel.length > 0, cg: (SC && SC.cg) || [], title: "",
     cols: { term: DEF_COLS.term.map(n => ({ k: uid(), name: n, min: 30 })), trip: DEF_COLS.trip.map(n => ({ k: uid(), name: n, min: 60 })) },
     cells: {}, off: {}, tm: {}, ev: {}, lbl: {}, extra: [], lib: {} };
+  SC.dw ??= { on: false, list: [] }; SC.sub ??= {};
   return SC;
 }
 const saveSC = () => store.set("tn-schedule", SC);
@@ -819,14 +837,14 @@ function schRows(sc){
   if (sc.mode === "trip"){
     for (let i = 0; i < sc.trip.days; i++){ const key = "trip" + i; let date = null;
       if (sc.trip.start){ date = new Date(sc.trip.start + "T12:00:00"); date.setDate(date.getDate() + i); }
-      out.push({ key, date, def: `اليوم ${ORD[i] || AR_DIG(i + 1)}` }); }
+      out.push({ key, date, w: i + 1, def: `اليوم ${ORD[i] || AR_DIG(i + 1)}` }); }
   } else {
     const st = new Date(sc.term.start + "T12:00:00");
     if (!sc.term.manual) for (let w = 1; w <= sc.term.weeks; w++) for (const d of sc.term.days){
       const dt = new Date(st); dt.setDate(st.getDate() + (d - st.getDay() + 7) % 7 + (w - 1) * 7);
-      out.push({ key: `w${w}-d${d}`, date: dt });
+      out.push({ key: `w${w}-d${d}`, date: dt, w });
     }
-    sc.extra.forEach(e => out.push({ key: e.key, date: new Date(e.date + "T12:00:00"), extra: 1, note: e.note || "" }));
+    sc.extra.forEach(e => { const dt = new Date(e.date + "T12:00:00"); out.push({ key: e.key, date: dt, w: Math.floor((dt - st) / 864e5 / 7) + 1, extra: 1, note: e.note || "" }); });
     out.sort((a, b) => a.date - b.date);
   }
   let n = 0;
@@ -836,6 +854,17 @@ function schRows(sc){
     if (!r.off && !r.isNote) n++;
     r.ord = n; r.label = sc.lbl[r.key] || r.def || (r.isNote ? r.note.split(/\s[—\-–:]\s/)[0].trim() : r.off ? "—" : `اللقاء ${ORD[n - 1] || AR_DIG(n)}`);
   });
+  /* الدوحات: consecutive meeting-weeks (or trip days) are handed to each دوحة by its own count */
+  if (sc.dw && sc.dw.on && sc.dw.list.length){
+    const weeks = [...new Set(out.filter(r => !r.off && !r.isNote).map(r => r.w))].sort((a, b) => a - b), map = {};
+    let di = 0, used = 0;
+    weeks.forEach(w => { while (di < sc.dw.list.length && used >= Math.max(1, sc.dw.list[di].weeks)){ di++; used = 0; }
+      map[w] = di < sc.dw.list.length ? { di, wi: used } : { di: -1, wi: 0 }; used++; });
+    out.forEach(r => { const m = map[r.w]; if (!m || r.off || r.isNote) { r.dw = null; return; }
+      r.dw = m.di; r.dwi = m.wi;
+      if (m.di >= 0){ const subs = sc.dw.list[m.di].subs || []; const o = sc.sub[r.key]; r.sub = o != null ? (o === -1 ? "" : subs[o] || "") : subs[m.wi] || ""; r.subIdx = o != null ? o : (subs[m.wi] ? m.wi : -1); }
+    });
+  }
   return out;
 }
 const cellOf = (sc, r, c) => (sc.cells[r] || {})[c];
@@ -858,8 +887,15 @@ function vSched(){
   const cellH = (r, c) => { const v = cellOf(sc, r.key, c.k); num++;
     const gi = v && v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
     return `<td class="gc" data-r="${r.key}" data-c="${c.k}">${v ? `<div class="gcell" style="--cc:${CM(v.cat).c}"><span class="gn">${AR_DIG(num)}</span><b>${esc(v.name)}</b><small>${esc(CM(v.cat).n.replace("برنامج ", ""))}${gi >= 0 ? ` · الهدف ${AR_DIG(gi + 1)}` : ""}</small></div>` : `<button type="button" class="gadd" aria-label="إضافة فقرة"><span>${AR_DIG(num)}</span>+</button>`}</td>`; };
-  const rowH = r => {
-    const head = `<th class="rh" data-row="${r.key}"><b>${esc(r.label)}</b>${r.ev ? `<span class="ev">${esc(r.ev)}</span>` : ""}</th>
+  const dwOn = sc.dw.on && sc.dw.list.length;
+  let lastDw;
+  const band = r => { if (!dwOn || r.dw == null || r.dw === lastDw) return ""; lastDw = r.dw;
+    if (r.dw < 0) return `<tr class="dwb out"><td colspan="${C.length + 2}">أسابيع خارج الدوحات — زِد عدد أسابيع دوحة أو أضف دوحة جديدة</td></tr>`;
+    const d = sc.dw.list[r.dw];
+    return `<tr class="dwb"><td colspan="${C.length + 2}"><b>الدوحة ${ORDF[r.dw] || AR_DIG(r.dw + 1)}: ${esc(d.title || "بدون عنوان")}</b><span class="note">${AR_DIG(d.weeks)} ${sc.mode === "trip" ? "أيام" : "أسابيع"}</span>${(d.subs || []).length ? `<span class="dws">${d.subs.map(x => `<i>${esc(x)}</i>`).join("")}</span>` : ""}</td></tr>`; };
+  const rowH = r => band(r) + rowH0(r);
+  const rowH0 = r => {
+    const head = `<th class="rh" data-row="${r.key}"><b>${esc(r.label)}</b>${r.sub ? `<span class="sub">${esc(r.sub)}</span>` : ""}${r.ev ? `<span class="ev">${esc(r.ev)}</span>` : ""}</th>
       <td class="rd" data-row="${r.key}">${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
     if (r.off) return `<tr class="off">${head}<td colspan="${C.length}" class="span">لا يوجد لقاء</td></tr>`;
     if (r.isNote) return `<tr class="nt">${head}<td colspan="${C.length}" class="span">${esc(r.note)}</td></tr>`;
@@ -892,6 +928,8 @@ function vSched(){
       <label>الوقت المعتاد: من<input type="time" id="tFrom" value="${sc.term.from}"></label><label>إلى<input type="time" id="tTo" value="${sc.term.to}"></label></div>`
     : `<div class="setup"><label>عدد أيام الرحلة<input type="number" id="rDays" min="1" max="14" value="${sc.trip.days}" style="width:80px"></label>
       <label>تاريخ أول يوم (اختياري)<input type="date" id="rStart" value="${sc.trip.start || ""}"></label><label>بداية اليوم<input type="time" id="rFrom" value="${sc.trip.from}"></label></div>`}
+    <label class="dwtog"><input type="checkbox" id="dwOn" ${sc.dw.on ? "checked" : ""}> جدول بنظام الدوحات <span class="note">— كل دوحة لها عنوان رئيسي وعناوين فرعية وعدد ${sc.mode === "trip" ? "أيام" : "أسابيع"} خاص فيها</span></label>
+    ${sc.dw.on ? dwPanel(sc, rows) : ""}
     <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه أو تغيير وقته، واضغط رأس العمود لتعديل الفترة ومدتها.</span>
       <span><button type="button" class="btn sec" id="colAdd">+ فترة (عمود)</button>
       ${sc.mode === "term" ? `<button type="button" class="btn sec" id="rowAdd">+ لقاء أو صف بتاريخ</button>` : ""}</span></div>
@@ -933,10 +971,36 @@ function vSched(){
     $("#rStart").onchange = e => { sc.trip.start = e.target.value; keep(); };
     $("#rFrom").onchange = e => { sc.trip.from = e.target.value; keep(); };
   }
+  $("#dwOn").onchange = e => { sc.dw.on = e.target.checked; if (sc.dw.on && !sc.dw.list.length) sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
+  if (sc.dw.on){
+    $app.querySelectorAll("[data-dw]").forEach(box => { const d = sc.dw.list.find(x => x.k === box.dataset.dw), i = sc.dw.list.indexOf(d);
+      box.querySelector("[data-f=t]").onchange = e => { d.title = e.target.value.trim(); keep(); };
+      box.querySelector("[data-f=w]").onchange = e => { d.weeks = Math.max(1, Math.min(40, +e.target.value || 1)); keep(); };
+      box.querySelector("[data-f=s]").onchange = e => { d.subs = e.target.value.split("\n").map(x => x.trim()).filter(Boolean); keep(); };
+      box.querySelector("[data-a=del]").onclick = () => { if (!confirm(`تحذف «${d.title || "الدوحة"}»؟`)) return; sc.dw.list.splice(i, 1); keep(); };
+      const up = box.querySelector("[data-a=up]"); if (up) up.onclick = () => { [sc.dw.list[i - 1], sc.dw.list[i]] = [sc.dw.list[i], sc.dw.list[i - 1]]; keep(); };
+      const dn = box.querySelector("[data-a=dn]"); if (dn) dn.onclick = () => { [sc.dw.list[i + 1], sc.dw.list[i]] = [sc.dw.list[i], sc.dw.list[i + 1]]; keep(); };
+    });
+    $("#dwAdd").onclick = () => { sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
+  }
   $("#colAdd").onclick = () => { C.push({ k: uid(), name: `فترة ${AR_DIG(C.length + 1)}`, min: 30 }); keep(); colDlg(sc, C[C.length - 1].k, keep); };
   $app.querySelectorAll(".ch").forEach(th => th.onclick = () => colDlg(sc, th.dataset.col, keep));
   $app.querySelectorAll("[data-row]").forEach(th => th.onclick = () => rowDlg(sc, th.dataset.row, keep));
   $app.querySelectorAll(".gc").forEach(td => td.onclick = () => cellDlg(sc, td.dataset.r, td.dataset.c, keep));
+}
+function dwPanel(sc, rows){
+  const unit = sc.mode === "trip" ? "أيام" : "أسابيع";
+  const weeks = [...new Set(rows.filter(r => !r.off && !r.isNote).map(r => r.w))].length, tot = sc.dw.list.reduce((a, d) => a + Math.max(1, d.weeks), 0);
+  const span = di => { const rr = rows.filter(r => r.dw === di); return rr.length ? `${esc(hijri(rr[0].date || new Date()))} ← ${esc(hijri(rr[rr.length - 1].date || new Date()))}` : "ما وصلها لقاء"; };
+  return `<div class="dwp">${sc.dw.list.map((d, i) => `<div class="dwi" data-dw="${d.k}">
+      <div class="dwh"><b>الدوحة ${ORDF[i] || AR_DIG(i + 1)}</b><span class="note">${(rows.some(r => r.date) ? span(i) : "")}</span>
+        <span class="dwo"><button type="button" data-a="up" ${i ? "" : "disabled"} title="لأعلى">▲</button><button type="button" data-a="dn" ${i < sc.dw.list.length - 1 ? "" : "disabled"} title="لأسفل">▼</button><button type="button" data-a="del" title="حذف" style="color:#B44">×</button></span></div>
+      <div class="dwr"><label>العنوان الرئيسي<input data-f="t" value="${esc(d.title)}" placeholder="مثل: دوحة الصلاة"></label>
+        <label>عدد ${unit}<input type="number" data-f="w" min="1" max="40" value="${d.weeks}" style="width:90px"></label></div>
+      <label>العناوين الفرعية <span class="note">(سطر لكل عنوان، وتتوزع على ${unit} الدوحة بالترتيب)</span><textarea data-f="s" rows="3" placeholder="فضل الصلاة&#10;صفة الصلاة&#10;الخشوع">${esc((d.subs || []).join("\n"))}</textarea></label>
+    </div>`).join("")}
+    <div class="dwf"><button type="button" class="btn sec" id="dwAdd">+ دوحة جديدة</button>
+      <span class="note">مجموع ${unit} الدوحات ${AR_DIG(tot)} · ${unit} الجدول ${AR_DIG(weeks)}${tot < weeks ? ` <span class="warn">— ${AR_DIG(weeks - tot)} ${unit} خارج الدوحات</span>` : tot > weeks ? ` <span class="warn">— الدوحات أطول من الجدول بـ${AR_DIG(tot - weeks)} ${unit}</span>` : " ✓"}</span></div></div>`;
 }
 /* ── dialogs ── */
 function openDlg(html){ const d = $("#dlg"); d.innerHTML = `<div class="dlgbox" role="dialog" aria-modal="true">${html}</div>`; d.hidden = false;
@@ -1008,6 +1072,7 @@ function rowDlg(sc, rk, keep){
       <label class="lbl">النوع</label><div class="seg" id="rType"><button type="button" data-v="m" aria-pressed="${!(ex && ex.note)}">لقاء بفقرات</button><button type="button" data-v="n" aria-pressed="${!!(ex && ex.note)}">صف ملاحظة (مثل: القبول والتسجيل)</button></div>
       <input id="rNote" class="dsel" style="margin-top:6px;${ex && ex.note ? "" : "display:none"}" placeholder="نص الصف، مثل: إعلان التسجيل — القبول والتسجيل والفرز" value="${esc(ex ? ex.note || "" : "")}">` : ""}
     ${!isNew ? `<label class="lbl" for="rLbl">اسم الصف</label><input id="rLbl" class="dsel" value="${esc(sc.lbl[rk] || "")}" placeholder="${esc(r.label)}">
+      ${r.dw != null && r.dw >= 0 && (sc.dw.list[r.dw].subs || []).length ? `<label class="lbl" for="rSub">العنوان الفرعي (${esc(sc.dw.list[r.dw].title || "الدوحة")})</label><select id="rSub" class="dsel"><option value="">تلقائي حسب الترتيب</option>${sc.dw.list[r.dw].subs.map((x, i) => `<option value="${i}" ${sc.sub[rk] === i ? "selected" : ""}>${esc(x)}</option>`).join("")}<option value="-1" ${sc.sub[rk] === -1 ? "selected" : ""}>بدون عنوان فرعي</option></select>` : ""}
       <label class="lbl" for="rEv">مناسبة في هذا الأسبوع (اختياري)</label><input id="rEv" class="dsel" value="${esc(sc.ev[rk] || "")}" placeholder="مثل: اليوم الوطني">
       ${!r.isNote ? `<label class="lbl">وقت ${sc.mode === "trip" ? "هذا اليوم" : "هذا اللقاء"} (لو يختلف عن المعتاد)</label><div style="display:flex;gap:8px;align-items:center">من <input type="time" id="rFromX" class="dsel" style="width:auto" value="${r.from}">${sc.mode === "term" ? ` إلى <input type="time" id="rToX" class="dsel" style="width:auto" value="${r.to}">` : ""}</div>` : ""}
       ${!r.extra && sc.mode === "term" ? `<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="rOff" ${r.off ? "checked" : ""}> لا يوجد لقاء هذا الأسبوع</label>` : ""}` : ""}
@@ -1027,6 +1092,7 @@ function rowDlg(sc, rk, keep){
     if (f){ const df = sc.mode === "trip" ? sc.trip.from : sc.term.from, dt = sc.mode === "trip" ? "" : sc.term.to;
       if (f.value !== df || (t && t.value !== dt)) sc.tm[rk] = { from: f.value, to: t ? t.value : "" }; else delete sc.tm[rk]; }
     const off = $("#rOff"); if (off){ off.checked ? sc.off[rk] = true : delete sc.off[rk]; }
+    const sb = $("#rSub"); if (sb){ sb.value === "" ? delete sc.sub[rk] : sc.sub[rk] = +sb.value; }
     closeDlg(); keep(); };
 }
 /* ── coverage & PDF ── */
@@ -1046,15 +1112,20 @@ function schedDoc(force){
   if (!Object.values(sc.cells).some(r => Object.keys(r).length)) return "";
   const C = cols(sc), rows = schRows(sc), goals = schGoals(sc);
   let num = 0;
-  const grid = `<table class="pgrid"><thead><tr><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>اليوم والتاريخ</th>${C.map(c => `<th>${esc(c.name)}<br><small>${durTxt(c.min)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(r => {
-    const head = `<td class="pl"><b>${esc(r.label)}</b>${r.ev ? `<br><span style="color:#8A6D1E">${esc(r.ev)}</span>` : ""}</td><td>${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<br><small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
+  const dwOn = sc.dw.on && sc.dw.list.length; let lastDw;
+  const band = r => { if (!dwOn || r.dw == null || r.dw === lastDw) return ""; lastDw = r.dw; if (r.dw < 0) return `<tr><td colspan="${C.length + 2}" style="background:#FBEDEA">خارج الدوحات</td></tr>`;
+    const d = sc.dw.list[r.dw]; return `<tr><td colspan="${C.length + 2}" style="background:#F6F1E3;border-top:2px solid var(--c2)"><b>الدوحة ${ORDF[r.dw] || AR_DIG(r.dw + 1)}: ${esc(d.title || "")}</b>${(d.subs || []).length ? ` — ${esc(d.subs.join(" · "))}` : ""}</td></tr>`; };
+  const grid = `<table class="pgrid"><thead><tr><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>اليوم والتاريخ</th>${C.map(c => `<th>${esc(c.name)}<br><small>${durTxt(c.min)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(r => band(r) + (() => {
+    const head = `<td class="pl"><b>${esc(r.label)}</b>${r.sub ? `<br><small style="color:#8A6D1E">${esc(r.sub)}</small>` : ""}${r.ev ? `<br><span style="color:#8A6D1E">${esc(r.ev)}</span>` : ""}</td><td>${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<br><small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
     if (r.off) return `<tr style="color:#888">${head}<td colspan="${C.length}" style="text-align:center;background:#F7F7F4">لا يوجد لقاء</td></tr>`;
     if (r.isNote) return `<tr>${head}<td colspan="${C.length}" style="text-align:center;font-weight:600">${esc(r.note)}</td></tr>`;
     return `<tr>${head}${C.map(c => { const v = cellOf(sc, r.key, c.k); num++; const gi = v && v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
-      return `<td><span class="pnum">${AR_DIG(num)}</span>${v ? `<span class="pdot" style="background:${CM(v.cat).c}"></span>${esc(v.name)}${gi >= 0 ? `<small> (هـ${AR_DIG(gi + 1)})</small>` : ""}` : ""}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table>
+      return `<td><span class="pnum">${AR_DIG(num)}</span>${v ? `<span class="pdot" style="background:${CM(v.cat).c}"></span>${esc(v.name)}${gi >= 0 ? `<small> (هـ${AR_DIG(gi + 1)})</small>` : ""}` : ""}</td>`; }).join("")}</tr>`; })()).join("")}</tbody></table>
     <div class="dsrc">${COMM.map(c => `<span class="pdot" style="background:${c.c}"></span>${esc(c.l)}`).join(" &nbsp; ")}${goals.length ? " &nbsp;·&nbsp; (هـ١) = رقم الهدف" : ""}</div>`;
   const cov = coverage(sc);
-  return `<div class="land"><h2 style="font-size:16px"><i>${sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي"}</i>${esc(sc.title || "")}</h2>${grid}</div>
+  const dwSum = dwOn ? `<h2><i>الدوحات</i>توزيع الجدول على الدوحات</h2><table><thead><tr><th style="width:6%">#</th><th style="width:26%">الدوحة</th><th style="width:10%">${sc.mode === "trip" ? "الأيام" : "الأسابيع"}</th><th style="width:22%">من — إلى</th><th>العناوين الفرعية</th></tr></thead><tbody>${sc.dw.list.map((d, i) => { const rr = rows.filter(r => r.dw === i);
+    return `<tr><td>${AR_DIG(i + 1)}</td><td>${esc(d.title || "—")}</td><td>${AR_DIG(d.weeks)}</td><td>${rr.length && rr[0].date ? `${esc(hijri(rr[0].date))} — ${esc(hijri(rr[rr.length - 1].date))}` : "—"}</td><td>${esc((d.subs || []).join("، ")) || "—"}</td></tr>`; }).join("")}</tbody></table>` : "";
+  return `<div class="land"><h2 style="font-size:16px"><i>${sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي"}</i>${esc(sc.title || "")}</h2>${grid}</div>${dwSum}
     ${cov.length ? `<h2><i>التغطية</i>ربط الجدول بالأهداف والمؤشرات</h2><table><thead><tr><th>الهدف</th><th style="width:12%">الفقرات</th><th style="width:14%">الوقت</th><th style="width:16%">المؤشرات المرتبطة</th><th style="width:30%">البرامج</th></tr></thead><tbody>${cov.map((c, i) => `<tr><td>${AR_DIG(i + 1)}. ${esc(c.g.text)}</td><td>${AR_DIG(c.n)}</td><td>${c.min ? durTxt(c.min) : "—"}</td><td>${c.tot ? `${AR_DIG(c.ind)} من ${AR_DIG(c.tot)}` : "—"}</td><td>${esc(c.names.join("، ")) || "—"}</td></tr>`).join("")}</tbody></table>` : ""}`;
 }
 function schedOnlyDoc(){
