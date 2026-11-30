@@ -135,6 +135,21 @@
     async counts(){ const { data, error } = await sb.rpc("tn_counts"); if (error) throw error; return data; },
     async report(){ const { data, error } = await sb.rpc("tn_play_report"); if (error) throw error; return data || []; },
     async profile(u){ const { data, error } = await sb.rpc("tn_profile", { p_user: u }); if (error) return null; return data || null; },
+    /* individual accounts (TN-PERSON): e-mail + password on Supabase Auth, never admin */
+    async pSignUp(email, pw, name){ const { data, error } = await sb.auth.signUp({ email, password: pw, options: { data: { name }, emailRedirectTo: location.origin + location.pathname } });
+      if (error) return { error: error.message || "err" }; return { confirm: !(data && data.session) }; },
+    async pSignIn(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) return { error: error.message || "err" }; return { admin: await isAdmin() }; },
+    async pReset(email){ const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); return !error; },
+    async pNewPw(pw){ const { error } = await sb.auth.updateUser({ password: pw }); return !error; },
+    async pOut(){ await sb.auth.signOut(); },
+    async pUser(){ const { data } = await sb.auth.getSession(); const s = data && data.session; return s && s.user && !(s.user.app_metadata && s.user.app_metadata.role === "admin") ? { id: s.user.id, email: s.user.email } : null; },
+    onAuth(fn){ sb.auth.onAuthStateChange((ev, s) => { try { fn(ev, s); } catch(e){} }); },
+    async me(){ const { data, error } = await sb.rpc("tn_me"); if (error) throw error; return data; },
+    async meName(name){ const { data, error } = await sb.rpc("tn_me_name", { p_name: name }); if (error) throw error; return data; },
+    async score(game, score, max){ const { data, error } = await sb.rpc("tn_score", { p_game: game, p_score: score, p_max: max == null ? null : max }); if (error) throw error; return data; },
+    async board(days){ const { data, error } = await sb.rpc("tn_board", { p_days: days || null }); if (error) throw error; return data || []; },
+    async people(){ const { data, error } = await sb.rpc("tn_people_list"); if (error) throw error; return data || []; },
+    async peopleGames(id, games){ const { data, error } = await sb.rpc("tn_people_games", { p_id: id, p_games: games }); if (error) throw error; return data; },
     /* owner login (email + password, Supabase Auth) */
     async ownerLogin(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) return false; return await isAdmin(); },
     async ownerLogout(){ await sb.auth.signOut(); }
