@@ -255,7 +255,7 @@ function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on
 
 const SESSION = store.get("tn-session", null);
 let sb = null;
-try { if (window.supabase && TN_CONFIG.url) sb = supabase.createClient(TN_CONFIG.url, TN_CONFIG.key); } catch(e){}
+try { if (window.supabase && TN_CONFIG.url) sb = supabase.createClient(TN_CONFIG.url, TN_CONFIG.key, { auth: { persistSession: true, storageKey: "tn-owner" } });   /* same session as the main site (owner login) */ } catch(e){}
 
 /* ───────────── Arabic text tools ───────────── */
 const HAR = /[ً-ٰٟـ]/g;
