@@ -1,4 +1,4 @@
--- تنافس — صانع الأهداف التربوية (TN-GOALS)  — NOT APPLIED YET (waiting for «انشر»)
+-- تنافس — صانع الأهداف التربوية (TN-GOALS) — applied 2026-11-30 as migration tanafus_goals
 -- The goals bank is extracted from the owner's reference books, so it is NOT kept in this public repo
 -- and NOT readable by anon: it lives in public.goal_bank and is served only to a signed-in organisation
 -- (org token from tn_login) or to the owner (admin JWT).
@@ -58,6 +58,7 @@ grant execute on function public.tn_goals_bank(text) to anon, authenticated;
 grant execute on function public.tn_goal_plans_get(text) to anon, authenticated;
 grant execute on function public.tn_goal_plans_save(text, jsonb) to anon, authenticated;
 
--- Loading the bank (owner, once per update): run goals_bank_load.sql (generated locally, not committed):
---   insert into public.goal_bank(id, data) values ('v1', '<json>'::jsonb)
+-- The bank is stored as {"gz": base64(gzip(json))}; goals/index.html unpacks it in the browser.
+-- Loaded 2026-11-30 (1,865 entries, 8 references). To update: build the JSON locally, gzip+base64 it and
+--   insert into public.goal_bank(id, data) values ('v1', jsonb_build_object('gz', '<b64>'))
 --   on conflict (id) do update set data = excluded.data, updated = now();
