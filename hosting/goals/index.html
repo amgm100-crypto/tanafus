@@ -149,6 +149,46 @@ tr.src td[data-c="i"]::after{content:"من المرجع";font-size:11px;color:#0
 .pg.on .ck{background:var(--cc);border-color:var(--cc)}
 .pg .rf{display:inline-block;margin-top:4px;font-size:11px;color:#0C5E4A;background:var(--em-soft);border-radius:999px;padding:0 7px}
 .doc .pcat{display:inline-block;font-size:10.5px;border-radius:999px;padding:0 7px;color:#fff;white-space:nowrap}
+.mode{display:flex;gap:8px;margin-bottom:14px}
+.mode button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;text-align:start}
+.mode button b{display:block;font-size:15.5px}.mode button small{color:var(--muted);font-size:12.5px}
+.mode button[aria-pressed="true"]{border-color:var(--em);box-shadow:0 0 0 3px var(--em-soft)}
+.setup{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;background:#FDFCF9;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.setup label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.setup input,.setup select{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;font-weight:400;font-size:14px}
+.days{display:flex;gap:4px;flex-wrap:wrap}
+.days button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;cursor:pointer;font-size:13px}
+.days button[aria-pressed="true"]{border-color:var(--em);background:var(--em-soft);color:#0C5E4A;font-weight:600}
+.schwrap{display:grid;grid-template-columns:230px 1fr;gap:14px;margin-top:14px}
+@media (max-width:860px){.schwrap{grid-template-columns:1fr}}
+.slist{border:1px solid var(--line);border-radius:12px;background:#fff;max-height:560px;overflow:auto}
+.slist button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 12px;cursor:pointer;font-size:13px}
+.slist button[aria-current="true"]{background:var(--em-soft);font-weight:600}
+.slist button small{display:block;color:var(--muted);font-size:11.5px}
+.slist .sh{padding:6px 12px;background:var(--paper);font-size:12px;font-weight:700;color:var(--muted)}
+.slist .cu{color:#8A6D1E}
+table.sch{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.sch th{background:var(--paper);font-weight:600;text-align:start;padding:7px 6px;border:1px solid var(--line);font-size:12.5px}
+table.sch td{padding:6px;border:1px solid var(--line);vertical-align:top}
+table.sch input,table.sch select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:5px 7px;background:#fff;font-size:13px}
+table.sch .tm{white-space:nowrap;font-weight:600;font-size:12.5px;color:#0C5E4A}
+.dur{display:flex;align-items:center;gap:4px}
+.dur button{border:1.5px solid var(--line);background:#fff;border-radius:7px;width:26px;height:26px;cursor:pointer}
+.dur input{width:56px!important;text-align:center}
+.indc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.indc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 8px;font-size:11.5px;cursor:pointer;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.indc button[aria-pressed="true"]{background:var(--em-soft);border-color:#9BD0C2;color:#0C5E4A}
+.ops{white-space:nowrap}.ops button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--muted);padding:2px}
+.ops button.del{color:#B44}
+.stot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px}
+.warn{color:#A4462F;font-weight:600}
+.cov{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;background:#fff}
+.cov th,.cov td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+.cov th{background:var(--paper);font-size:12.5px}
+.bar2{display:inline-block;height:8px;border-radius:4px;background:var(--line);width:90px;vertical-align:middle;overflow:hidden;margin-inline-start:6px}
+.bar2 i{display:block;height:100%;background:var(--em)}
+.edt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.edt h3{margin:0;font-size:15.5px;flex:1}
 .toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 .gate{max-width:520px;margin:60px auto;text-align:center}
@@ -319,7 +359,8 @@ const IMODELS = [
 let BANK = null, SRC = {}, IDX = [];
 const S = store.get("tn-goals-draft", null) || {};
 S.q ??= ""; S.stage ??= "متوسط"; S.plan ??= "trip"; S.sel ??= []; S.gm ??= "smart"; S.im ??= "kpi"; S.edits ??= {}; S.step ??= 1;
-S.allStages ??= false; S.cats ??= ["sci","cul","spo","soc","med","mot"]; S.progSel ??= {}; S.fSrc ??= ""; S.fDom ??= ""; S.title ??= "";
+S.allStages ??= false; S.cats ??= ["sci","cul","spo","soc","med","mot"]; S.progSel ??= {};
+S.sch ??= null; S.fSrc ??= ""; S.fDom ??= ""; S.title ??= "";
 const save = () => store.set("tn-goals-draft", S);
 const plan = () => PLANS.find(p => p.k === S.plan) || PLANS[0];
 const brand = () => ({ org: SESSION && SESSION.org || "", logo: SESSION && SESSION.logo || "", c1: (SESSION && SESSION.c1) || "#12876B", c2: (SESSION && SESSION.c2) || "#DDB95C" });
@@ -466,7 +507,7 @@ const ek = (x, part) => `${x.k}|${part}`;
 const val = (x, part, def) => S.edits[ek(x, part)] ?? def;
 
 /* ───────────── rendering ───────────── */
-const STEP_N = ["اكتب هدفك", "اختر من المراجع", "الصياغة", "مؤشرات القياس", "البرامج والمبادرات", "التصدير PDF"];
+const STEP_N = ["اكتب هدفك", "اختر من المراجع", "الصياغة", "مؤشرات القياس", "البرامج والمبادرات", "الجدول", "التصدير PDF"];
 function stepsBar(){
   return `<nav class="steps" aria-label="الخطوات">${STEP_N.map((s, i) => {
     const n = i + 1, ok = n === 1 || (n === 2 && S.q.trim()) || (n > 2 && S.sel.length);
@@ -483,7 +524,7 @@ function shell(inner){
   $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
 }
 function go(n){ S.step = n; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function render(){ ({1: vAsk, 2: vPick, 3: vForm, 4: vInd, 5: vProg, 6: vExport})[S.step](); }
+function render(){ ({1: vAsk, 2: vPick, 3: vForm, 4: vInd, 5: vProg, 6: vSched, 7: vExport})[S.step](); }
 
 function vAsk(){
   shell(`<div class="card">
@@ -681,7 +722,7 @@ function vProg(){
           <span class="pc">${PC(p.cat).n}</span>${edField(x, "pg:" + p.id + ":n", p.name).replace('class="ed ', 'class="ed pn ').replace("<div", "<b").replace(/<\/div>$/, "</b>")}
           <small>${edField(x, "pg:" + p.id + ":d", p.idea)}</small>${p.ref ? `<span class="rf">من المرجع</span>` : ""}</div>`).join("")}</div></div>`; }).join("")}
     <div class="bar"><button class="btn sec" type="button" data-go="4">الرجوع للمؤشرات</button>
-      <button class="btn" type="button" data-go="6">التالي: التصدير</button></div></div>`);
+      <button class="btn" type="button" data-go="6">التالي: بناء الجدول</button></div></div>`);
   $("#cats").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; const k = b.dataset.c, i = S.cats.indexOf(k);
     if (i < 0) S.cats.push(k); else if (S.cats.length > 1) S.cats.splice(i, 1); save(); vProgKeep(); };
   $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
@@ -692,6 +733,172 @@ function vProg(){
   bindEd();
 }
 function vProgKeep(){ const y = window.scrollY; vProg(); window.scrollTo(0, y); }
+
+/* ───────────── schedule builder (TN-GOALS-SCHED) ───────────── */
+const WD = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const uid = () => Math.random().toString(36).slice(2, 9);
+const MIN_SLOT = 15;
+function schInit(){
+  if (S.sch) return S.sch;
+  const today = new Date(); const iso = d => d.toISOString().slice(0, 10);
+  S.sch = { mode: ["trip","meet"].includes(S.plan) ? "trip" : "term",
+    term: { start: iso(today), weeks: 12, days: [2, 4], from: "16:00", to: "18:00" },
+    trip: { days: 3, from: ["07:00","07:00","07:00"] },
+    tpl: {}, sess: {}, tdays: [], cur: null };
+  save(); return S.sch;
+}
+const hm = t => { const [h, m] = (t || "00:00").split(":").map(Number); return h * 60 + m; };
+function fmt12(min){ min = ((min % 1440) + 1440) % 1440; let h = Math.floor(min / 60), m = min % 60; const ap = h < 12 ? "ص" : "م"; h = h % 12 || 12;
+  return AR_DIG(`${h}:${String(m).padStart(2, "0")}`) + " " + ap; }
+const durTxt = m => m < 60 ? `${AR_DIG(m)} د` : `${AR_DIG(Math.floor(m / 60))} س${m % 60 ? ` و${AR_DIG(m % 60)} د` : ""}`;
+const hijri = d => new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { weekday: "long", day: "numeric", month: "long" }).format(d);
+function termSessions(sc){
+  const out = [], st = new Date(sc.term.start + "T12:00:00");
+  for (let w = 1; w <= sc.term.weeks; w++) for (const d of [...sc.term.days].sort()){
+    const dt = new Date(st); const off = (d - st.getDay() + 7) % 7; dt.setDate(st.getDate() + off + (w - 1) * 7);
+    out.push({ key: `w${w}-d${d}`, w, d, date: dt });
+  }
+  return out.sort((a, b) => a.date - b.date);
+}
+/* the slot list being edited: a day template (term), one customised meeting, or a trip day */
+function slotsOf(sc, ref){
+  if (ref.startsWith("tpl")) return (sc.tpl[ref.slice(3)] ||= []);
+  if (ref.startsWith("trip")) return (sc.tdays[+ref.slice(4)] ||= []);
+  return sc.sess[ref] || sc.tpl[ref.split("-d")[1]] || (sc.tpl[ref.split("-d")[1]] = []);
+}
+function startOf(sc, ref){ return ref.startsWith("trip") ? hm(sc.trip.from[+ref.slice(4)] || "07:00") : hm(sc.term.from); }
+function suggestions(){
+  const sel = selected(), out = [];
+  sel.forEach(x => progChosen(x).forEach(p => out.push({ name: p.name, cat: p.cat, goal: x.k })));
+  return out;
+}
+function vSched(){
+  const sc = schInit(), sel = selected(), sug = suggestions();
+  let sessions = [], cur = sc.cur;
+  if (sc.mode === "term"){
+    sessions = termSessions(sc);
+    if (!cur || !(cur.startsWith("tpl") ? sc.term.days.includes(+cur.slice(3)) : sessions.some(x => x.key === cur))) cur = "tpl" + sc.term.days[0];
+  } else {
+    sc.tdays.length = Math.max(sc.tdays.length, sc.trip.days);
+    if (!cur || !cur.startsWith("trip") || +cur.slice(4) >= sc.trip.days) cur = "trip0";
+  }
+  sc.cur = cur;
+  const slots = slotsOf(sc, cur), st = startOf(sc, cur);
+  const isCustom = sc.mode === "term" && !cur.startsWith("tpl") && !!sc.sess[cur];
+  const editable = !(sc.mode === "term" && !cur.startsWith("tpl") && !isCustom);
+  let t = st;
+  const rowsH = slots.map((sl, i) => { const from = t; t += sl.min; const x = IDX.find(g => g.k === sl.goal), inds = x ? indRows(x) : [];
+    return `<tr data-i="${i}"><td class="tm">${fmt12(from)}<br><small style="color:var(--muted);font-weight:400">${fmt12(t)}</small></td>
+      <td><input list="pgList" data-f="name" value="${esc(sl.name)}" placeholder="اسم البرنامج (اكتبه أو اختر مقترحًا)" ${editable ? "" : "disabled"}>
+        <select data-f="cat" style="margin-top:4px" ${editable ? "" : "disabled"}>${PCATS.map(c => `<option value="${c.k}" ${sl.cat === c.k ? "selected" : ""}>${c.n}</option>`).join("")}<option value="oth" ${sl.cat === "oth" ? "selected" : ""}>فقرة عامة (افتتاح، استراحة، صلاة…)</option></select></td>
+      <td><select data-f="goal" ${editable ? "" : "disabled"}><option value="">— بدون ربط —</option>${sel.map((g, gi) => `<option value="${g.k}" ${sl.goal === g.k ? "selected" : ""}>${AR_DIG(gi + 1)}. ${esc(g.text.slice(0, 60))}</option>`).join("")}</select>
+        ${inds.length ? `<div class="indc">${inds.map((r, ri) => `<button type="button" data-ind="${ri}" aria-pressed="${(sl.ind || []).includes(ri)}" title="${esc(r.i)}" ${editable ? "" : "disabled"}>${esc(r.i.replace(/^(المستوى \S+ — |كمي: |نوعي: |المخرجات: |النتائج: |الأثر: )/, "").replace(/^(\S+: )?نسبة .*?الذين /, "$1").slice(0, 52))}</button>`).join("")}</div>` : ""}</td>
+      <td><div class="dur"><button type="button" data-d="-15" ${editable ? "" : "disabled"}>−</button><input type="number" min="15" step="5" data-f="min" value="${sl.min}" ${editable ? "" : "disabled"}><button type="button" data-d="15" ${editable ? "" : "disabled"}>+</button></div><small style="color:var(--muted)">${durTxt(sl.min)}</small></td>
+      <td class="ops">${editable ? `<button type="button" data-mv="-1" title="لأعلى">▲</button><button type="button" data-mv="1" title="لأسفل">▼</button><button type="button" class="del" data-del title="حذف">×</button>` : ""}</td></tr>`; }).join("");
+  const endT = t, planEnd = sc.mode === "term" ? hm(sc.term.to) : null;
+  const listH = sc.mode === "term"
+    ? `<div class="sh">قوالب أيام اللقاء</div>${sc.term.days.map(d => `<button type="button" data-ref="tpl${d}" aria-current="${cur === "tpl" + d}">قالب يوم ${WD[d]}<small>${AR_DIG((sc.tpl[d] || []).length)} فقرات · يطبق على كل لقاءات ${WD[d]}</small></button>`).join("")}
+       <div class="sh">لقاءات الفصل (${AR_DIG(sessions.length)})</div>${sessions.map(x => `<button type="button" data-ref="${x.key}" aria-current="${cur === x.key}">الأسبوع ${AR_DIG(x.w)} · ${WD[x.d]}<small>${esc(hijri(x.date))}${sc.sess[x.key] ? ` · <span class="cu">مخصص</span>` : ""}</small></button>`).join("")}`
+    : `<div class="sh">أيام الرحلة</div>${Array.from({ length: sc.trip.days }, (_, i) => `<button type="button" data-ref="trip${i}" aria-current="${cur === "trip" + i}">اليوم ${AR_DIG(i + 1)}<small>${AR_DIG((sc.tdays[i] || []).length)} فقرات · من ${fmt12(hm(sc.trip.from[i] || "07:00"))}</small></button>`).join("")}`;
+  const curName = cur.startsWith("tpl") ? `قالب يوم ${WD[+cur.slice(3)]}` : cur.startsWith("trip") ? `اليوم ${AR_DIG(+cur.slice(4) + 1)} من الرحلة` : (() => { const x = sessions.find(y => y.key === cur); return `الأسبوع ${AR_DIG(x.w)} · ${hijri(x.date)}`; })();
+  shell(`<div class="card">
+    <h2>ابنِ جدولك</h2><p class="sub">قسّم وقت اللقاء أو يوم الرحلة إلى فقرات (أقل فقرة ربع ساعة)، واربط كل فقرة بهدف وبالمؤشرات اللي تحققها.</p>
+    <div class="mode" id="mode"><button type="button" data-m="term" aria-pressed="${sc.mode === "term"}"><b>جدول فصلي</b><small>أيام لقاءات ثابتة كل أسبوع، وقالب لكل يوم تقدر تخصصه للقاء معيّن</small></button>
+      <button type="button" data-m="trip" aria-pressed="${sc.mode === "trip"}"><b>جدول رحلة</b><small>أيام متتالية، لكل يوم بداية وفقرات</small></button></div>
+    ${sc.mode === "term" ? `<div class="setup">
+      <label>بداية الفصل<input type="date" id="tStart" value="${sc.term.start}"></label>
+      <label>عدد الأسابيع<input type="number" id="tWeeks" min="1" max="30" value="${sc.term.weeks}" style="width:80px"></label>
+      <label>أيام اللقاء<div class="days" id="tDays">${WD.map((n, i) => `<button type="button" data-d="${i}" aria-pressed="${sc.term.days.includes(i)}">${n}</button>`).join("")}</div></label>
+      <label>يبدأ اللقاء<input type="time" id="tFrom" value="${sc.term.from}"></label>
+      <label>ينتهي اللقاء<input type="time" id="tTo" value="${sc.term.to}"></label></div>`
+    : `<div class="setup"><label>عدد أيام الرحلة<input type="number" id="rDays" min="1" max="14" value="${sc.trip.days}" style="width:80px"></label>
+      <label>بداية ${curName}<input type="time" id="rFrom" value="${sc.trip.from[+cur.slice(4)] || "07:00"}"></label></div>`}
+    <div class="schwrap"><div class="slist" id="slist">${listH}</div>
+      <div><div class="edt"><h3>${esc(curName)}</h3>
+        ${sc.mode === "term" && !cur.startsWith("tpl") ? (isCustom ? `<button class="btn sec" type="button" id="unCustom">إرجاعه للقالب</button>` : `<button class="btn sec" type="button" id="custom">تخصيص هذا اللقاء</button>`) : ""}
+        ${sc.mode === "trip" && sc.trip.days > 1 ? `<button class="btn sec" type="button" id="copyDay">نسخ فقرات هذا اليوم لكل الأيام</button>` : ""}</div>
+        ${!editable ? `<p class="note">هذا اللقاء يتبع قالب يوم ${WD[+cur.split("-d")[1]]}. اضغط «تخصيص هذا اللقاء» إذا تبي تغيّر فقراته هو بس.</p>` : ""}
+        <table class="sch"><thead><tr><th style="width:84px">الوقت</th><th style="width:30%">البرنامج / الفقرة</th><th>الهدف والمؤشرات اللي تحققها</th><th style="width:112px">المدة</th><th style="width:66px"></th></tr></thead>
+        <tbody id="srows">${rowsH || `<tr><td colspan="5" class="note" style="text-align:center;padding:16px">ما فيه فقرات بعد. أضف أول فقرة.</td></tr>`}</tbody></table>
+        <datalist id="pgList">${[...new Set(sug.map(x => x.name))].map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+        <div class="stot">${editable ? `<button type="button" class="addrow" id="addSlot">+ إضافة فقرة</button>` : "<span></span>"}
+          <span>المجموع: <b>${durTxt(endT - st)}</b> · من ${fmt12(st)} إلى ${fmt12(endT)}${planEnd != null && endT > planEnd ? ` <span class="warn">— يتجاوز نهاية اللقاء (${fmt12(planEnd)}) بـ${durTxt(endT - planEnd)}</span>` : planEnd != null && slots.length ? ` · المتبقي ${durTxt(Math.max(0, planEnd - endT))}` : ""}</span></div>
+      </div></div>
+    <h3 style="margin:20px 0 4px;font-size:16px">تغطية الأهداف في الجدول</h3>
+    <p class="note" style="margin:0">كل هدف: كم فقرة تخدمه، وكم من وقته، وكم من مؤشراته مربوط بفقرات.</p>
+    ${coverageHTML(sc)}
+    <div class="bar"><button class="btn sec" type="button" data-go="5">الرجوع للبرامج</button>
+      <button class="btn" type="button" data-go="7">التالي: التصدير</button></div></div>`);
+  const keep = () => { save(); const y = window.scrollY; vSched(); window.scrollTo(0, y); };
+  $app.querySelectorAll(".bar [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  $("#mode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; sc.mode = b.dataset.m; sc.cur = null; keep(); };
+  $("#slist").onclick = e => { const b = e.target.closest("[data-ref]"); if (!b) return; sc.cur = b.dataset.ref; keep(); };
+  if (sc.mode === "term"){
+    $("#tStart").onchange = e => { sc.term.start = e.target.value; keep(); };
+    $("#tWeeks").onchange = e => { sc.term.weeks = Math.max(1, Math.min(30, +e.target.value || 1)); keep(); };
+    $("#tFrom").onchange = e => { sc.term.from = e.target.value; keep(); };
+    $("#tTo").onchange = e => { sc.term.to = e.target.value; keep(); };
+    $("#tDays").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; const d = +b.dataset.d, i = sc.term.days.indexOf(d);
+      if (i < 0) sc.term.days.push(d); else if (sc.term.days.length > 1) sc.term.days.splice(i, 1); sc.term.days.sort(); sc.cur = null; keep(); };
+    const c = $("#custom"); if (c) c.onclick = () => { sc.sess[cur] = JSON.parse(JSON.stringify(sc.tpl[cur.split("-d")[1]] || [])).map(x => ({ ...x, id: uid() })); keep(); };
+    const u = $("#unCustom"); if (u) u.onclick = () => { delete sc.sess[cur]; keep(); };
+  } else {
+    $("#rDays").onchange = e => { sc.trip.days = Math.max(1, Math.min(14, +e.target.value || 1)); while (sc.trip.from.length < sc.trip.days) sc.trip.from.push("07:00"); keep(); };
+    $("#rFrom").onchange = e => { sc.trip.from[+cur.slice(4)] = e.target.value; keep(); };
+    const cd = $("#copyDay"); if (cd) cd.onclick = () => { if (!confirm("تنسخ فقرات هذا اليوم لكل أيام الرحلة؟ ستستبدل فقرات الأيام الأخرى.")) return;
+      for (let i = 0; i < sc.trip.days; i++) if (i !== +cur.slice(4)) sc.tdays[i] = JSON.parse(JSON.stringify(slots)).map(x => ({ ...x, id: uid() })); keep(); };
+  }
+  if (!editable) return;
+  const add = $("#addSlot"); if (add) add.onclick = () => { slots.push({ id: uid(), name: "", cat: "sci", goal: sel.length === 1 ? sel[0].k : "", ind: [], min: 30 }); keep(); };
+  $("#srows").querySelectorAll("tr[data-i]").forEach(tr => { const sl = slots[+tr.dataset.i];
+    tr.querySelector('[data-f="name"]').onchange = e => { sl.name = e.target.value.trim(); const m = sug.find(x => x.name === sl.name); if (m){ sl.cat = m.cat; if (!sl.goal) sl.goal = m.goal; }
+      else if (/استراح|إفطار|افطار|غداء|عشاء|صلاة ال(فجر|ظهر|عصر|مغرب|عشاء)|افتتاح|ختام|تنقل|نوم/.test(sl.name)) sl.cat = "oth"; keep(); };
+    tr.querySelector('[data-f="cat"]').onchange = e => { sl.cat = e.target.value; keep(); };
+    tr.querySelector('[data-f="goal"]').onchange = e => { sl.goal = e.target.value; sl.ind = []; keep(); };
+    tr.querySelector('[data-f="min"]').onchange = e => { sl.min = Math.max(MIN_SLOT, Math.round((+e.target.value || MIN_SLOT) / 5) * 5); if (+e.target.value < MIN_SLOT) toast("أقل مدة للفقرة ربع ساعة"); keep(); };
+    tr.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const v = sl.min + +b.dataset.d; if (v < MIN_SLOT){ toast("أقل مدة للفقرة ربع ساعة"); return; } sl.min = v; keep(); });
+    tr.querySelectorAll("[data-ind]").forEach(b => b.onclick = () => { sl.ind ||= []; const r = +b.dataset.ind, i = sl.ind.indexOf(r); i < 0 ? sl.ind.push(r) : sl.ind.splice(i, 1); keep(); });
+    tr.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { const i = +tr.dataset.i, j = i + +b.dataset.mv; if (j < 0 || j >= slots.length) return; [slots[i], slots[j]] = [slots[j], slots[i]]; keep(); });
+    tr.querySelector("[data-del]").onclick = () => { slots.splice(+tr.dataset.i, 1); keep(); };
+  });
+}
+/* every slot that actually runs: term = each meeting (custom or its day template), trip = each day */
+function allRuns(sc){
+  if (sc.mode === "trip") return Array.from({ length: sc.trip.days }, (_, i) => ({ label: `اليوم ${AR_DIG(i + 1)}`, slots: sc.tdays[i] || [], start: hm(sc.trip.from[i] || "07:00") }));
+  return termSessions(sc).map(x => ({ label: `الأسبوع ${AR_DIG(x.w)} · ${hijri(x.date)}`, slots: sc.sess[x.key] || sc.tpl[x.d] || [], start: hm(sc.term.from), custom: !!sc.sess[x.key], x }));
+}
+function coverage(sc){
+  const runs = allRuns(sc);
+  return selected().map(g => { const rows = indRows(g); let n = 0, min = 0; const ind = new Set(), names = new Set();
+    runs.forEach(r => r.slots.forEach(sl => { if (sl.goal === g.k){ n++; min += sl.min; (sl.ind || []).forEach(i => ind.add(i)); sl.name && names.add(sl.name); } }));
+    return { g, n, min, ind: ind.size, tot: rows.length, names: [...names] }; });
+}
+function coverageHTML(sc){
+  return `<table class="cov"><thead><tr><th>الهدف</th><th style="width:14%">الفقرات</th><th style="width:14%">الوقت الكلي</th><th style="width:22%">المؤشرات المرتبطة</th></tr></thead><tbody>${coverage(sc).map((c, i) =>
+    `<tr><td>${AR_DIG(i + 1)}. ${esc(c.g.text)}${c.names.length ? `<div class="note">${esc(c.names.slice(0, 4).join("، "))}</div>` : ""}</td><td>${c.n ? AR_DIG(c.n) : `<span class="warn">لا شيء</span>`}</td><td>${c.min ? durTxt(c.min) : "—"}</td>
+      <td>${AR_DIG(c.ind)} من ${AR_DIG(c.tot)}<span class="bar2"><i style="width:${c.tot ? Math.round(100 * c.ind / c.tot) : 0}%"></i></span></td></tr>`).join("")}</tbody></table>`;
+}
+function schedDoc(){
+  const sc = S.sch; if (!sc) return "";
+  const hasAny = sc.mode === "trip" ? sc.tdays.some(d => d && d.length) : Object.values(sc.tpl).some(d => d && d.length) || Object.keys(sc.sess).length;
+  if (!hasAny) return "";
+  const gnum = k => { const i = selected().findIndex(g => g.k === k); return i < 0 ? "—" : AR_DIG(i + 1); };
+  const tbl = (slots, start) => { let t = start; return `<table><thead><tr><th style="width:15%">الوقت</th><th style="width:30%">البرنامج / الفقرة</th><th style="width:13%">الفئة</th><th style="width:10%">الهدف</th><th>المؤشرات</th><th style="width:10%">المدة</th></tr></thead><tbody>${slots.map(sl => { const a = t; t += sl.min;
+    const x = IDX.find(g => g.k === sl.goal), rows = x ? indRows(x) : [], c = PC(sl.cat);
+    return `<tr><td>${fmt12(a)} – ${fmt12(t)}</td><td>${esc(sl.name || "—")}</td><td>${c ? `<span class="pcat" style="background:${c.c}">${esc(c.n.replace("برنامج ", ""))}</span>` : "عام"}</td><td>${sl.goal ? "الهدف " + gnum(sl.goal) : "—"}</td><td>${(sl.ind || []).map(i => rows[i] ? esc(rows[i].i) : "").filter(Boolean).join("<br>") || "—"}</td><td>${durTxt(sl.min)}</td></tr>`; }).join("")}</tbody></table>`; };
+  let body = "";
+  if (sc.mode === "trip"){
+    body = Array.from({ length: sc.trip.days }, (_, i) => (sc.tdays[i] || []).length ? `<h2><i>اليوم ${AR_DIG(i + 1)}</i>جدول اليوم</h2>${tbl(sc.tdays[i], hm(sc.trip.from[i] || "07:00"))}` : "").join("");
+  } else {
+    body = sc.term.days.map(d => (sc.tpl[d] || []).length ? `<h2><i>يوم ${WD[d]}</i>قالب اللقاء (من ${fmt12(hm(sc.term.from))} إلى ${fmt12(hm(sc.term.to))})</h2>${tbl(sc.tpl[d], hm(sc.term.from))}` : "").join("");
+    const runs = allRuns(sc);
+    body += `<h2><i>التقويم</i>لقاءات الفصل (${AR_DIG(runs.length)} لقاءً)</h2><table><thead><tr><th style="width:30%">اللقاء</th><th>الفقرات</th></tr></thead><tbody>${runs.map(r => `<tr><td>${esc(r.label)}${r.custom ? " · مخصص" : ""}</td><td>${r.slots.map(sl => esc(sl.name || "—")).join(" · ") || "—"}</td></tr>`).join("")}</tbody></table>`;
+    runs.filter(r => r.custom && r.slots.length).forEach(r => { body += `<h2><i>لقاء مخصص</i>${esc(r.label)}</h2>${tbl(r.slots, r.start)}`; });
+  }
+  const cov = coverage(sc);
+  return `<div class="gblock" style="page-break-before:always"><h2 style="font-size:17px"><i>${sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي"}</i>${sc.mode === "trip" ? `${AR_DIG(sc.trip.days)} أيام` : `${AR_DIG(sc.term.weeks)} أسبوعًا · ${sc.term.days.map(d => WD[d]).join(" و")}`}</h2></div>${body}
+    <h2><i>التغطية</i>ربط الجدول بالأهداف والمؤشرات</h2><table><thead><tr><th>الهدف</th><th style="width:12%">الفقرات</th><th style="width:14%">الوقت</th><th style="width:16%">المؤشرات المرتبطة</th></tr></thead><tbody>${cov.map((c, i) => `<tr><td>${AR_DIG(i + 1)}. ${esc(c.g.text)}</td><td>${AR_DIG(c.n)}</td><td>${c.min ? durTxt(c.min) : "—"}</td><td>${AR_DIG(c.ind)} من ${AR_DIG(c.tot)}</td></tr>`).join("")}</tbody></table>`;
+}
 
 function docHTML(){
   const b = brand(), sel = selected(), p = plan(), gmn = GMODELS.find(m => m.k === S.gm).n, imn = IMODELS.find(m => m.k === S.im).n;
@@ -708,6 +915,7 @@ function docHTML(){
         <table><thead><tr><th>مؤشر القياس</th><th style="width:15%">المستهدف</th><th style="width:22%">الأداة</th><th style="width:16%">الوقت</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.i)}</td><td>${esc(r.t)}</td><td>${esc(r.tool)}</td><td>${esc(r.w)}</td></tr>`).join("")}</tbody></table>
         ${progChosen(x).length ? `<table><thead><tr><th style="width:16%">الفئة</th><th style="width:28%">البرنامج / المبادرة</th><th>الفكرة</th></tr></thead><tbody>${progChosen(x).map(pp => `<tr><td><span class="pcat" style="background:${PC(pp.cat).c}">${esc(PC(pp.cat).n)}</span></td><td>${esc(pp.name)}</td><td>${esc(pp.idea)}</td></tr>`).join("")}</tbody></table>` : ""}
         <div class="dsrc">المرجع: ${x.refs.map(r => `${esc(SRC[r.src].title)}، ص ${AR_DIG(r.page)}`).join(" · ")}</div></div>`; }).join("")}
+    ${schedDoc()}
     <div class="refs"><b>المراجع</b><ol>${used.map(k => `<li>${esc(SRC[k].title)}${SRC[k].by ? ` — ${esc(SRC[k].by)}` : ""}${SRC[k].year ? `، ${esc(SRC[k].year)}` : ""}.</li>`).join("")}</ol></div>
     <div class="foot"><span>${esc(b.org)}</span><span>أُعدّت عبر صانع الأهداف · منصة تنافس</span></div></div>`;
 }
@@ -718,13 +926,13 @@ function vExport(){
     <div class="brandrow"><input type="text" id="title" placeholder="عنوان الخطة (اختياري)" value="${esc(S.title)}">
       <span class="sw">اللون الأساسي <input type="color" value="${esc(b.c1)}" disabled></span><span class="sw">اللون الثانوي <input type="color" value="${esc(b.c2)}" disabled></span></div>
     <div class="prev" id="prev">${docHTML()}</div>
-    <div class="bar"><button class="btn sec" type="button" data-go="5">الرجوع للبرامج</button>
+    <div class="bar"><button class="btn sec" type="button" data-go="6">الرجوع للجدول</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="new">خطة جديدة</button><button class="btn gold" type="button" id="pdf">تصدير PDF</button></div></div>
     <p class="note">في نافذة الطباعة اختر «حفظ بتنسيق PDF». النصوص تبقى عربية سليمة وقابلة للنسخ.</p></div>`);
   $("#title").oninput = e => { S.title = e.target.value; save(); $("#prev").innerHTML = docHTML(); };
   $app.querySelectorAll(".bar [data-go]").forEach(x => x.onclick = () => go(+x.dataset.go));
   $("#pdf").onclick = () => { $("#printArea").innerHTML = docHTML(); const t = document.title; document.title = (S.title || "خطة الأهداف").slice(0, 80); setTimeout(() => { window.print(); document.title = t; }, 60); };
-  $("#new").onclick = () => { if (!confirm("تبدأ خطة جديدة؟ ستُمسح الاختيارات الحالية.")) return; Object.assign(S, { q: "", sel: [], edits: {}, progSel: {}, title: "", step: 1 }); save(); render(); };
+  $("#new").onclick = () => { if (!confirm("تبدأ خطة جديدة؟ ستُمسح الاختيارات الحالية.")) return; Object.assign(S, { q: "", sel: [], edits: {}, progSel: {}, sch: null, title: "", step: 1 }); save(); render(); };
 }
 
 function gate(kind){
