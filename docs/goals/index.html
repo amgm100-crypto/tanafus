@@ -33,6 +33,27 @@ a{color:var(--em)}
 .org img{width:28px;height:28px;border-radius:8px;object-fit:contain;background:#fff;padding:2px}
 .back{font-size:13px;color:#C9D0D7;text-decoration:none;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
 .back:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+/* خططي */
+.pbtn{display:inline-flex;align-items:center;gap:7px;background:var(--sand);color:#1C252F;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.pbtn svg{width:17px;height:17px}
+.pbtn i{font-style:normal;background:#1C252F;color:var(--sand);border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+.pchip{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#C9D0D7;max-width:260px;background:none;border:1px dashed rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-family:inherit;cursor:pointer}
+.pchip b{color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pchip b+.st{opacity:.75;border-inline-start:1px solid rgba(255,255,255,.25);padding-inline-start:7px}
+.pchip .dot{width:8px;height:8px;border-radius:50%;background:#7D8790;flex:none}
+.pchip .dot.ok{background:#3BC29A}.pchip .dot.saving{background:var(--sand)}.pchip .dot.err{background:var(--rose)}
+.pchip.new{border-style:solid;border-color:rgba(221,185,92,.55);color:var(--sand);font-weight:600}
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.pl.cur{border-color:var(--em);box-shadow:0 0 0 3px var(--em-soft)}
+.pl h3{margin:0;font-size:17px;line-height:1.45}
+.pl .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pl .acts{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.pl .acts .btn{padding:8px 14px;font-size:14px}
+.lk{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:8px 5px;white-space:nowrap}
+.lk:hover{color:var(--ink)}.lk.del:hover{color:var(--rose)}
+.pltop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+@media (max-width:760px){.org span,.back{display:none}.pchip{max-width:130px;padding:6px 10px}.pchip .st{display:none}.top .wrap{gap:8px;padding:0 12px}.pbtn{padding:7px 11px}}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:#F1F3F5;padding:34px 0 76px}
@@ -291,11 +312,14 @@ table.grid tr.nt td.span{color:#0C5E4A;background:var(--em-soft);font-weight:600
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../tanafus-icon.svg" alt="">تنافس</a>
   <span class="sp"></span>
+  <button class="pchip" id="pChip" type="button" hidden></button>
+  <a class="pbtn" id="plansBtn" href="#plans" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg>خططي<i id="pCount" hidden></i></a>
   <span class="org" id="orgChip" hidden></span>
   <a class="back" href="../">العودة للمنصة</a>
 </div></header>
 
 <main id="app"><div class="spin" aria-label="جارٍ التحميل"></div></main>
+<div id="dlg" class="dlg" hidden></div>
 <div id="printArea"></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -419,7 +443,7 @@ const S = store.get("tn-goals-draft", null) || {};
 S.q ??= ""; S.stage ??= "متوسط"; S.plan ??= "trip"; S.sel ??= []; S.gm ??= "smart"; S.im ??= "kpi"; S.edits ??= {}; S.step ??= 1;
 S.allStages ??= false; S.cats ??= ["sci","cul","spo","soc","med","mot"]; S.progSel ??= {};
 S.sch ??= null; S.fSrc ??= ""; S.fDom ??= ""; S.title ??= "";
-const save = () => store.set("tn-goals-draft", S);
+const save = () => { store.set("tn-goals-draft", S); psync(); };
 const plan = () => PLANS.find(p => p.k === S.plan) || PLANS[0];
 const brand = () => ({ org: SESSION && SESSION.org || "", logo: SESSION && SESSION.logo || "", c1: (SESSION && SESSION.c1) || "#12876B", c2: (SESSION && SESSION.c2) || "#DDB95C" });
 
@@ -826,7 +850,7 @@ function schInit(){
     SC.cols[m].forEach(c => { if (!c.from) c.from = hhmm(t); t = hm(c.from) + c.min; }); sortCols(SC.cols[m]); }
   return SC;
 }
-const saveSC = () => store.set("tn-schedule", SC);
+const saveSC = () => { store.set("tn-schedule", SC); psync(); };
 const hm = t => { const [h, m] = (t || "00:00").split(":").map(Number); return h * 60 + m; };
 const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
 const sortCols = C => C.sort((a, b) => hm(a.from) - hm(b.from));
@@ -956,7 +980,7 @@ function vSched(){
     <div class="card"><h2>تصدير الجدول PDF</h2>
       <div class="brandrow"><input type="text" id="schTitle" placeholder="عنوان الجدول، مثل: الخطة الفصلية لنادي ..." value="${esc(sc.title)}"><button class="btn gold" type="button" id="schPdf">تصدير PDF بهوية الجهة</button></div>
       <p class="note">يطلع الجدول بالعرض مثل القالب، وبعده تفاصيل الفقرات وتغطية الأهداف.</p></div>
-    </div><div id="dlg" class="dlg" hidden></div>`;
+    </div>`;
   const keep = () => { saveSC(); const y = window.scrollY, gx = ($(".gwrap") || {}).scrollLeft; vSched(); window.scrollTo(0, y); if ($(".gwrap") && gx != null) $(".gwrap").scrollLeft = gx; };
   const toG = e => { e.preventDefault(); location.hash = ""; };
   $("#toGoals").onclick = toG; const tg2 = $("#toGoals2"); if (tg2) tg2.onclick = toG;
@@ -1190,13 +1214,146 @@ function vExport(){
       <span class="sw">اللون الأساسي <input type="color" value="${esc(b.c1)}" disabled></span><span class="sw">اللون الثانوي <input type="color" value="${esc(b.c2)}" disabled></span></div>
     <div class="prev" id="prev">${docHTML()}</div>
     <div class="bar"><button class="btn sec" type="button" data-go="5">الرجوع للبرامج</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="toSch">بناء جدول لهذه الأهداف</button><button class="btn sec" type="button" id="new">خطة جديدة</button><button class="btn gold" type="button" id="pdf">تصدير PDF</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="toSch">بناء جدول لهذه الأهداف</button>${S.pid ? "" : `<button class="btn sec" type="button" id="psave">حفظ في خططي</button>`}<button class="btn sec" type="button" id="new">خطة جديدة</button><button class="btn gold" type="button" id="pdf">تصدير PDF</button></div></div>
     <p class="note">في نافذة الطباعة اختر «حفظ بتنسيق PDF». النصوص تبقى عربية سليمة وقابلة للنسخ.</p></div>`);
   $("#title").oninput = e => { S.title = e.target.value; save(); $("#prev").innerHTML = docHTML(); };
   $app.querySelectorAll(".bar [data-go]").forEach(x => x.onclick = () => go(+x.dataset.go));
   $("#pdf").onclick = () => { $("#printArea").innerHTML = docHTML(); const t = document.title; document.title = (S.title || "خطة الأهداف").slice(0, 80); setTimeout(() => { window.print(); document.title = t; }, 60); };
   $("#toSch").onclick = () => { const sc = schInit(); sc.link = true; saveSC(); location.hash = "schedule"; };
-  $("#new").onclick = () => { if (!confirm("تبدأ خطة جديدة؟ ستُمسح الاختيارات الحالية.")) return; Object.assign(S, { q: "", sel: [], edits: {}, progSel: {}, title: "", step: 1 }); save(); render(); };
+  $("#new").onclick = () => newPlan();
+  if ($("#psave")) $("#psave").onclick = () => saveAsDlg();
+}
+
+/* ───────────── خططي: several plans per org account, kept on the server ─────────────
+   A plan = the goals draft (S) + its schedule (SC). The open plan is S.pid; edits sync by themselves. */
+const PL = { list: null, st: "", t: 0 };
+const canPlans = () => !!(sb && SESSION && SESSION.tok);
+async function prpc(fn, args){ const { data, error } = await sb.rpc(fn, { p_tok: SESSION.tok, ...args }); if (error) throw error; return data; }
+const pid = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Date.now().toString(36) + uid() + uid()).slice(0, 24);
+const autoTitle = () => (S.title || "").trim() || (S.q || "").trim().replace(/\s+/g, " ").slice(0, 60) || "خطة بدون عنوان";
+const curSC = () => SC || store.get("tn-schedule", null);
+const hasWork = () => !!((S.q || "").trim() || S.sel.length || (curSC() && Object.values(curSC().cells || {}).some(r => Object.keys(r).length)));
+function pMeta(){ const sc = curSC(), cells = sc ? Object.values(sc.cells || {}).reduce((a, r) => a + Object.keys(r).length, 0) : 0;
+  return { stage: S.stage, plan: S.plan, goals: S.sel.length, step: S.step, cells, mode: sc ? sc.mode : "" }; }
+function psync(){ if (!S.pid || !canPlans()) return pHeader(); clearTimeout(PL.t); pstat("saving"); PL.t = setTimeout(pput, 1200); }
+async function pput(){
+  const id = S.pid, title = S.ptitle || autoTitle(), meta = pMeta();
+  try {
+    const r = await prpc("tn_plan_put", { p_id: id, p_title: title, p_meta: meta, p_data: { v: 1, S: JSON.parse(JSON.stringify(S)), SC: curSC() } });
+    if (r !== "ok"){ pstat("err"); toast(r === "limit" ? "وصلت الحد الأعلى (١٠٠ خطة). احذف خطة قديمة." : r === "size" ? "الخطة كبيرة جدًا للحفظ." : "تعذر الحفظ في خططي."); return false; }
+    if (PL.list){ const e = PL.list.find(x => x.id === id), row = { id, title, meta, updated: new Date().toISOString() };
+      if (e) Object.assign(e, row); else PL.list.unshift(row); }
+    pstat("ok"); return true;
+  } catch(e){ console.warn(e); pstat("err"); return false; }
+}
+async function pList(){ PL.list = (await prpc("tn_plans_list", {})) || []; pHeader(); return PL.list; }
+function pstat(s){ PL.st = s; pHeader(); }
+function pHeader(){
+  const btn = $("#plansBtn"), chip = $("#pChip"), n = $("#pCount");
+  if (!canPlans()){ btn.hidden = chip.hidden = true; return; }
+  btn.hidden = false;
+  if (PL.list){ n.hidden = !PL.list.length; n.textContent = AR_DIG(PL.list.length); }
+  const onPlans = location.hash === "#plans";
+  chip.hidden = onPlans || (!S.pid && !hasWork());
+  if (S.pid){
+    const t = { ok: "محفوظة", saving: "جارٍ الحفظ…", err: "لم تُحفظ" }[PL.st] || "محفوظة";
+    chip.className = "pchip"; chip.title = "إعادة تسمية الخطة";
+    chip.innerHTML = `<span class="dot ${PL.st || "ok"}"></span><b>${esc(S.ptitle || autoTitle())}</b><span class="st">${t}</span>`;
+    chip.onclick = () => renameDlg(S.pid, S.ptitle || autoTitle());
+  } else {
+    chip.className = "pchip new"; chip.title = "";
+    chip.innerHTML = `<span>＋ حفظ<span class="st"> في خططي</span></span>`; chip.onclick = () => saveAsDlg();
+  }
+}
+function nameDlg(head, val, okTxt, cb){
+  openDlg(`<h3>${head}</h3><label class="lbl" for="pName">اسم الخطة</label>
+    <input id="pName" class="dsel" maxlength="120" value="${esc(val)}" placeholder="مثال: رحلة الصلاة — المتوسط">
+    <div class="bar" style="margin-top:16px"><button class="btn sec" type="button" id="pNo">إلغاء</button><button class="btn" type="button" id="pOk">${okTxt}</button></div>`);
+  const ok = async () => { const v = $("#pName").value.trim(); if (!v) return $("#pName").focus(); $("#pOk").disabled = true; await cb(v); closeDlg(); };
+  $("#pOk").onclick = ok; $("#pNo").onclick = closeDlg; $("#pName").onkeydown = e => { if (e.key === "Enter") ok(); };
+  $("#pName").select();
+}
+function saveAsDlg(){
+  if (!canPlans()) return toast("خططي متاحة لحسابات الجهات المسجلة.");
+  nameDlg("حفظ الخطة في خططي", autoTitle(), "حفظ", async v => {
+    S.pid = pid(); S.ptitle = v; store.set("tn-goals-draft", S);
+    if (await pput()){ toast("انحفظت في خططي"); if (!PL.list) pList().catch(() => {}); if (location.hash === "#plans") vPlans(); else rerender(); }
+    else { S.pid = null; store.set("tn-goals-draft", S); pHeader(); } });
+}
+function renameDlg(id, cur){
+  nameDlg("إعادة تسمية الخطة", cur, "حفظ الاسم", async v => {
+    if (id === S.pid){ S.ptitle = v; store.set("tn-goals-draft", S); await pput(); }
+    else { const p = await prpc("tn_plan_get", { p_id: id }); if (!p) return;
+      const sv = (p.data && p.data.S) || {}; sv.ptitle = v;
+      await prpc("tn_plan_put", { p_id: id, p_title: v, p_meta: (PL.list.find(x => x.id === id) || {}).meta || {}, p_data: { ...p.data, S: sv } }); await pList(); }
+    if (location.hash === "#plans") vPlans(); else pHeader(); });
+}
+const rerender = () => location.hash === "#schedule" ? vSched() : location.hash === "#plans" ? vPlans() : render();
+/* swap the working copy for another plan (or a blank one) */
+function loadWork(sv, sc, id, title){
+  clearTimeout(PL.t);
+  for (const k of Object.keys(S)) delete S[k];
+  Object.assign(S, { q: "", stage: "متوسط", plan: "trip", sel: [], gm: "smart", im: "kpi", edits: {}, step: 1, allStages: false,
+    cats: ["sci","cul","spo","soc","med","mot"], progSel: {}, sch: null, fSrc: "", fDom: "", title: "" }, sv || {});
+  S.sel = S.sel.filter(k => IDX.some(x => x.k === k));
+  S.pid = id || null; S.ptitle = id ? title : "";
+  store.set("tn-goals-draft", S);
+  SC = sc && sc.cols ? sc : null; store.set("tn-schedule", SC); PL.st = "ok"; pHeader();
+}
+async function pflush(){ if (S.pid && PL.st === "saving"){ clearTimeout(PL.t); await pput(); } }
+const leaveOk = () => S.pid || !hasWork() || confirm("الخطة الحالية ما انحفظت في خططي. تكمل وتتركها؟");
+async function newPlan(){
+  if (!leaveOk()) return;
+  await pflush(); loadWork({ stage: S.stage, plan: S.plan }, null); toast("خطة جديدة");
+  if (location.hash) location.hash = ""; else render();
+}
+async function openPlan(id, where){
+  if (id !== S.pid && !leaveOk()) return;
+  await pflush();
+  if (id !== S.pid){ const p = await prpc("tn_plan_get", { p_id: id }); if (!p) return toast("ما لقيت الخطة.");
+    loadWork(p.data && p.data.S, p.data && p.data.SC, id, p.title); }
+  const h = where === "sch" ? "#schedule" : "";
+  if (location.hash === h) rerender(); else location.hash = h;
+}
+const fmtWhen = s => { try { return new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(s)); } catch(e){ return ""; } };
+async function vPlans(){
+  $app.innerHTML = `<section class="hero"><div class="wrap"><h1><b>خططي</b></h1>
+      <p>كل خطط جهتك محفوظة هنا: الأهداف والصياغة والمؤشرات والبرامج والجدول المرتبط بها. افتح أي خطة وكمّل عليها من أي جهاز، وكل تعديل ينحفظ تلقائيًا.</p>
+      <div class="chips-src"><span><a href="#" id="toGoals" style="color:inherit">← صانع الأهداف</a></span><span><a href="#schedule" style="color:inherit">بناء الجدول</a></span></div></div></section>
+    <div class="wrap" style="margin-top:-50px;position:relative;z-index:2">
+      <div class="card"><div class="pltop"><div><h2 style="margin:0">خطط ${esc(brand().org || "الجهة")}</h2><p class="note" id="plN" style="margin:4px 0 0"></p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${!S.pid && hasWork() ? `<button class="btn sec" type="button" id="plSave">حفظ الخطة الحالية</button>` : ""}<button class="btn" type="button" id="plNew">＋ خطة جديدة</button></div></div>
+      <div id="plBody"><div class="spin" aria-label="جارٍ التحميل"></div></div></div></div>`;
+  $("#toGoals").onclick = e => { e.preventDefault(); location.hash = ""; };
+  $("#plNew").onclick = newPlan; if ($("#plSave")) $("#plSave").onclick = saveAsDlg;
+  pHeader();
+  let list; try { list = await pList(); } catch(e){ console.warn(e); $("#plBody").innerHTML = `<div class="empty">تعذر تحميل خططك. تأكد من الاتصال وحاول مرة ثانية.</div>`; return; }
+  if (location.hash !== "#plans") return;
+  $("#plN").textContent = list.length ? `${AR_DIG(list.length)} ${list.length === 1 ? "خطة" : list.length === 2 ? "خطتان" : list.length <= 10 ? "خطط" : "خطة"}` : "";
+  if (!list.length){ $("#plBody").innerHTML = `<div class="empty">ما عندك خطط محفوظة للحين. اكتب هدفك في صانع الأهداف، واضغط «حفظ في خططي» من أعلى الصفحة.</div>`; return; }
+  const stN = k => (STAGES.find(x => x[0] === k) || [, k])[1], plN = k => (PLANS.find(x => x.k === k) || {}).n || "";
+  $("#plBody").innerHTML = `<div class="plgrid">${list.map(p => { const m = p.meta || {}, cur = p.id === S.pid;
+    return `<div class="pl${cur ? " cur" : ""}" data-id="${esc(p.id)}">
+      <h3>${esc(p.title)}</h3>
+      <div class="tags">${cur ? `<span class="tag d">مفتوحة الآن</span>` : ""}${m.stage ? `<span class="tag">${esc(stN(m.stage))}</span>` : ""}${m.plan ? `<span class="tag">${esc(plN(m.plan))}</span>` : ""}
+        <span class="tag">${m.goals ? `${AR_DIG(m.goals)} ${m.goals === 1 ? "هدف" : m.goals === 2 ? "هدفان" : m.goals <= 10 ? "أهداف" : "هدفًا"}` : "بدون أهداف"}</span>
+        ${m.cells ? `<span class="tag d">في الجدول ${AR_DIG(m.cells)} فقرة</span>` : ""}</div>
+      <p class="note" style="margin:0">آخر تعديل: ${esc(fmtWhen(p.updated))}</p>
+      <div class="acts"><button class="btn" type="button" data-a="open">فتح</button>${m.cells ? `<button class="btn sec" type="button" data-a="sch">الجدول</button>` : ""}
+        <span style="flex:1"></span><button class="lk" type="button" data-a="ren">إعادة تسمية</button><button class="lk" type="button" data-a="dup">نسخة</button><button class="lk del" type="button" data-a="del">حذف</button></div></div>`; }).join("")}</div>`;
+  $("#plBody").querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+    const id = b.closest(".pl").dataset.id, p = list.find(x => x.id === id), a = b.dataset.a;
+    if (a === "open" || a === "sch") return openPlan(id, a);
+    if (a === "ren") return renameDlg(id, p.title);
+    if (a === "dup"){ const g = id === S.pid ? { data: { S: JSON.parse(JSON.stringify(S)), SC: curSC() } } : await prpc("tn_plan_get", { p_id: id }); if (!g) return;
+      const t = (p.title + " (نسخة)").slice(0, 120), sv = { ...(g.data.S || {}), pid: null, ptitle: t };
+      const r = await prpc("tn_plan_put", { p_id: pid(), p_title: t, p_meta: p.meta || {}, p_data: { v: 1, S: sv, SC: g.data.SC || null } });
+      toast(r === "ok" ? "انعملت نسخة" : r === "limit" ? "وصلت الحد الأعلى (١٠٠ خطة)." : "تعذر النسخ"); return vPlans(); }
+    if (a === "del"){ if (!confirm(`تحذف «${p.title}» نهائيًا؟`)) return;
+      await prpc("tn_plan_del", { p_id: id });
+      if (id === S.pid){ S.pid = null; S.ptitle = ""; store.set("tn-goals-draft", S); }
+      toast("انحذفت الخطة"); return vPlans(); }
+  });
 }
 
 function gate(kind){
@@ -1214,7 +1371,8 @@ function gate(kind){
   buildIndex();
   S.sel = S.sel.filter(k => IDX.some(x => x.k === k));
   if (S.step > 2 && !S.sel.length) S.step = S.q ? 2 : 1;
-  const route = () => { window.scrollTo(0, 0); location.hash === "#schedule" ? vSched() : render(); };
+  const route = () => { window.scrollTo(0, 0); closeDlg(); const h = location.hash; h === "#schedule" ? vSched() : h === "#plans" ? vPlans() : render(); pHeader(); };
+  pHeader(); if (canPlans()) pList().catch(e => console.warn(e));
   window.addEventListener("hashchange", route);
   route();
 })();
