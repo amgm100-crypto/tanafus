@@ -1,4 +1,5 @@
 -- «خططي»: each registered organization keeps several goal plans (goals + programs + linked schedule).
+-- The system admin (owner login) gets a plan space of its own too.
 -- One row per plan. Reached only through the security-definer functions below, with the org's session token.
 -- Replaces the unused single-row public.goal_plans (it held no rows).
 
@@ -20,10 +21,18 @@ alter table public.goal_plan_docs enable row level security;
 drop policy if exists goal_plan_docs_admin on public.goal_plan_docs;
 create policy goal_plan_docs_admin on public.goal_plan_docs for select using ((select public.tn_is_admin()));
 
+-- whose plans: the org of the session token, or the signed-in system admin (own space: 'admin:<uid>')
+create or replace function public.tn_plan_acct(p_tok text) returns text
+language sql stable security definer set search_path = '' as $$
+  select coalesce(public.tn_tok_acct(coalesce(p_tok, ''), true),
+                  case when public.tn_is_admin() and auth.uid() is not null then 'admin:' || auth.uid()::text end)
+$$;
+revoke all on function public.tn_plan_acct(text) from public;
+
 -- list (no plan bodies), newest first
 create or replace function public.tn_plans_list(p_tok text) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
-declare a text := public.tn_tok_acct(coalesce(p_tok, ''), true);
+declare a text := public.tn_plan_acct(p_tok);
 begin
   if a is null then return null; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'title', title, 'meta', meta, 'updated', updated) order by updated desc)
@@ -32,7 +41,7 @@ end $$;
 
 create or replace function public.tn_plan_get(p_tok text, p_id text) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
-declare a text := public.tn_tok_acct(coalesce(p_tok, ''), true);
+declare a text := public.tn_plan_acct(p_tok);
 begin
   if a is null then return null; end if;
   return (select jsonb_build_object('id', id, 'title', title, 'data', data, 'updated', updated)
@@ -42,7 +51,7 @@ end $$;
 -- create or update one plan: 'ok' | 'auth' | 'bad' | 'size' | 'limit'
 create or replace function public.tn_plan_put(p_tok text, p_id text, p_title text, p_meta jsonb, p_data jsonb) returns text
 language plpgsql security definer set search_path = '' as $$
-declare a text := public.tn_tok_acct(coalesce(p_tok, ''), true);
+declare a text := public.tn_plan_acct(p_tok);
 begin
   if a is null then return 'auth'; end if;
   if p_id is null or p_id !~ '^[A-Za-z0-9_-]{6,40}$' then return 'bad'; end if;
@@ -58,7 +67,7 @@ end $$;
 
 create or replace function public.tn_plan_del(p_tok text, p_id text) returns text
 language plpgsql security definer set search_path = '' as $$
-declare a text := public.tn_tok_acct(coalesce(p_tok, ''), true);
+declare a text := public.tn_plan_acct(p_tok);
 begin
   if a is null then return 'auth'; end if;
   delete from public.goal_plan_docs where acct = a and id = p_id;

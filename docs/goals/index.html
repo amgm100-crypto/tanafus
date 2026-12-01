@@ -1226,9 +1226,14 @@ function vExport(){
 
 /* ───────────── خططي: several plans per org account, kept on the server ─────────────
    A plan = the goals draft (S) + its schedule (SC). The open plan is S.pid; edits sync by themselves. */
-const PL = { list: null, st: "", t: 0 };
-const canPlans = () => !!(sb && SESSION && SESSION.tok);
-async function prpc(fn, args){ const { data, error } = await sb.rpc(fn, { p_tok: SESSION.tok, ...args }); if (error) throw error; return data; }
+const PL = { list: null, st: "", t: 0, admin: false };
+const canPlans = () => !!(sb && ((SESSION && SESSION.tok) || PL.admin));
+async function prpc(fn, args){ const { data, error } = await sb.rpc(fn, { p_tok: (SESSION && SESSION.tok) || "", ...args }); if (error) throw error; return data; }
+/* the system admin signed in on the main site (no org token) keeps a plan space of its own */
+async function pAdmin(){ if (!sb || (SESSION && SESSION.tok)) return;
+  try { const { data } = await sb.auth.getSession(), u = data && data.session && data.session.user;
+    PL.admin = !!(u && u.app_metadata && u.app_metadata.role === "admin"); } catch(e){} }
+const planOwner = () => (SESSION && SESSION.tok && brand().org) || (PL.admin ? "مدير النظام" : brand().org || "الجهة");
 const pid = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Date.now().toString(36) + uid() + uid()).slice(0, 24);
 const autoTitle = () => (S.title || "").trim() || (S.q || "").trim().replace(/\s+/g, " ").slice(0, 60) || "خطة بدون عنوان";
 const curSC = () => SC || store.get("tn-schedule", null);
@@ -1274,7 +1279,7 @@ function nameDlg(head, val, okTxt, cb){
   $("#pName").select();
 }
 function saveAsDlg(){
-  if (!canPlans()) return toast("خططي متاحة لحسابات الجهات المسجلة.");
+  if (!canPlans()) return toast("خططي متاحة لحسابات الجهات المسجلة ومدير النظام.");
   nameDlg("حفظ الخطة في خططي", autoTitle(), "حفظ", async v => {
     S.pid = pid(); S.ptitle = v; store.set("tn-goals-draft", S);
     if (await pput()){ toast("انحفظت في خططي"); if (!PL.list) pList().catch(() => {}); if (location.hash === "#plans") vPlans(); else rerender(); }
@@ -1318,10 +1323,10 @@ async function openPlan(id, where){
 const fmtWhen = s => { try { return new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(s)); } catch(e){ return ""; } };
 async function vPlans(){
   $app.innerHTML = `<section class="hero"><div class="wrap"><h1><b>خططي</b></h1>
-      <p>كل خطط جهتك محفوظة هنا: الأهداف والصياغة والمؤشرات والبرامج والجدول المرتبط بها. افتح أي خطة وكمّل عليها من أي جهاز، وكل تعديل ينحفظ تلقائيًا.</p>
+      <p>كل ${SESSION && SESSION.tok ? "خطط جهتك" : "خططك"} محفوظة هنا: الأهداف والصياغة والمؤشرات والبرامج والجدول المرتبط بها. افتح أي خطة وكمّل عليها من أي جهاز، وكل تعديل ينحفظ تلقائيًا.</p>
       <div class="chips-src"><span><a href="#" id="toGoals" style="color:inherit">← صانع الأهداف</a></span><span><a href="#schedule" style="color:inherit">بناء الجدول</a></span></div></div></section>
     <div class="wrap" style="margin-top:-50px;position:relative;z-index:2">
-      <div class="card"><div class="pltop"><div><h2 style="margin:0">خطط ${esc(brand().org || "الجهة")}</h2><p class="note" id="plN" style="margin:4px 0 0"></p></div>
+      <div class="card"><div class="pltop"><div><h2 style="margin:0">خطط ${esc(planOwner())}</h2><p class="note" id="plN" style="margin:4px 0 0"></p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${!S.pid && hasWork() ? `<button class="btn sec" type="button" id="plSave">حفظ الخطة الحالية</button>` : ""}<button class="btn" type="button" id="plNew">＋ خطة جديدة</button></div></div>
       <div id="plBody"><div class="spin" aria-label="جارٍ التحميل"></div></div></div></div>`;
   $("#toGoals").onclick = e => { e.preventDefault(); location.hash = ""; };
@@ -1372,7 +1377,7 @@ function gate(kind){
   S.sel = S.sel.filter(k => IDX.some(x => x.k === k));
   if (S.step > 2 && !S.sel.length) S.step = S.q ? 2 : 1;
   const route = () => { window.scrollTo(0, 0); closeDlg(); const h = location.hash; h === "#schedule" ? vSched() : h === "#plans" ? vPlans() : render(); pHeader(); };
-  pHeader(); if (canPlans()) pList().catch(e => console.warn(e));
+  await pAdmin(); pHeader(); if (canPlans()) pList().catch(e => console.warn(e));
   window.addEventListener("hashchange", route);
   route();
 })();
