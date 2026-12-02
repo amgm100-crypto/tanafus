@@ -2345,6 +2345,8 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .ab-how{margin:0;font-size:17px;line-height:1.9}
 .ab-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .ab-steps li{display:flex;gap:14px;align-items:flex-start}
+.tn-site-h{margin:18px 0 8px;font-size:1rem}
+.ab-lock{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:14px 18px;border-radius:14px;background:var(--bg-alt);color:var(--muted);font-weight:600}.ab-lock svg{width:20px;height:20px}
 .ab-steps i{flex:none;font-style:normal;font-weight:700;font-size:20px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--gold,#D1B871);color:#26323E}
 .ab-steps b{font-size:18px}.ab-steps p{margin:4px 0 0;color:var(--muted);line-height:1.8}
 .ab-devs{display:grid;gap:10px}
@@ -2537,6 +2539,7 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
     isAdmin,
     /* org login: the server checks the password, the hash never reaches the browser */
     async login(u, pw){ const { data, error } = await sb.rpc("tn_login", { p_user: u, p_pw: pw }); if (error) throw error; return data || null; },
+    async orgSignUp(d){ const { data, error } = await sb.rpc("tn_org_signup", { p: d }); if (error) throw error; return data; },
     async pinLogin(pin){ const { data, error } = await sb.rpc("tn_pin_login", { p_pin: pin }); if (error) throw error; return data || null; },
     async setPin(u, pw, pin){ const { data, error } = await sb.rpc("tn_set_pin", { p_user: u, p_pw: pw, p_pin: pin }); if (error) throw error; return data; },
     /* organisation's own questions (TN-ORGQ): token from TN.login / TN.pinLogin */
@@ -4947,7 +4950,9 @@ async function load(){
   // 1) the copy kept in this browser: later visits have the whole bank before the first paint
   const cached = DB ? await bankCache.get() : null;
   if (cached){ CHUNKS = cached.chunks; SOURCE = "db"; RAW = Object.keys(CHUNKS).sort().flatMap(k => CHUNKS[k]); BANK_READY = true; }
-  if (!hadFree) await freeP;                 // first visit only: one small read, so free contests show right
+  const hadSite = store.get("tn-site", null) != null, siteP = siteLoad();
+  if (!hadFree) await freeP;
+  if (!hadSite) await siteP; else siteP.then(ch => { if (ch) route(); });                 // first visit only: one small read, so free contests show right
   // 2) show the page now
   rebuild();
   acBrand(); acPvBar(); acRefresh().then(() => acPvBar()).then(() => { if (!SESSION && !CAN_EDIT && /^#(sj|b4|ss|tk$|tkplay|er$|erhost|erplay|em$|emplay)/.test(location.hash)) route(); });
@@ -5360,7 +5365,7 @@ const TN_ABOUT = {
 function tnAbout(k){
   const isG = !!GM[k], c = isG ? GM[k] : CONTESTS.find(x => x.go === k); if (!c) return tn404();
   window.scrollTo({top:0}); document.body.dataset.ct = k;
-  const X = isG ? c : (TN_INFO[k] || {}), duo = !isG && ["tk", "em", "er"].includes(k), can = isG || gameOk(k), free = !isG && freeOn(k) && !SESSION && !CAN_EDIT;
+  const X = isG ? c : (TN_INFO[k] || {}), duo = !isG && ["tk", "em", "er"].includes(k), can = !tnLocked(k) && (isG || gameOk(k)), free = !isG && freeOn(k) && !SESSION && !CAN_EDIT;
   const KN = isG ? TN_KINDS.find(K => K.k === c.kind) : null;
   const price = isG ? "مجانية" : c.price || (free ? "مجانية لفترة" : `${k === "er" ? 99 : 39} ريال`), priceSub = isG ? (c.kind === "tools" || !window.TN ? "بدون تسجيل" : "بحساب فردي مجاني") : c.price ? "السعر" : free ? `حتى ${freeDate(k)}` : "للجهة، مرة واحدة";
   const img = (f, a, cls) => `<figure class="ab-fig ${cls}"><img src="shots/${f}.webp" alt="${a}" loading="lazy" decoding="async"><figcaption>${a}</figcaption></figure>`;
@@ -5381,7 +5386,7 @@ function tnAbout(k){
     ${(isG ? c.hl : TN_ABOUT[k]) ? `<div class="ab-card"><h2 class="ab-h">أبرز ما فيها</h2><ul class="ab-list">${(isG ? c.hl : TN_ABOUT[k]).map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul></div>` : ""}
     <div class="ab-card"><h2 class="ab-h">على أي جهاز؟</h2><div class="ab-devs">${dev.map(([ic, t, d]) => `<div class="ab-dev"><span>${I(P[ic])}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div></div>
     ${X.tip ? `<div class="ab-tip"><h2>${I(P.general)} معلومة سريعة</h2><p>${X.tip}</p></div>` : ""}
-    <div class="ab-cta">${isG && c.duel ? `<div class="ab-modes"><button type="button" class="ab-mode" data-pm="solo"><i>${I(P.user1)}</i><b>العب لحالك</b><small>${c.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك"}</small></button><button type="button" class="ab-mode duo" data-pm="duo"><i>${I(P.people)}</i><b>العب مع خويك</b><small>كل واحد على جواله</small></button></div>` : can ? `<button type="button" class="btn lg" id="abPlay">${isG && c.kind === "tools" ? "افتح الأداة" : isG ? "ابدأ اللعب" : free ? "العب الآن مجانًا" : "العب الآن"}</button>` : `<a class="btn lg" href="#order-one">اطلبها لجهتك · ${k === "er" ? 99 : 39} ريال</a><a class="btn sec lg" href="#plans">كل الباقات</a>`}
+    <div class="ab-cta">${tnLocked(k) ? `<p class="ab-lock">${I(P.lock || P.check)}${isG ? "هذي اللعبة" : "هذي المسابقة"} مقفلة حاليًا، وبتنفتح قريبًا بإذن الله.</p>` : isG && c.duel ? `<div class="ab-modes"><button type="button" class="ab-mode" data-pm="solo"><i>${I(P.user1)}</i><b>العب لحالك</b><small>${c.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك"}</small></button><button type="button" class="ab-mode duo" data-pm="duo"><i>${I(P.people)}</i><b>العب مع خويك</b><small>كل واحد على جواله</small></button></div>` : can ? `<button type="button" class="btn lg" id="abPlay">${isG && c.kind === "tools" ? "افتح الأداة" : isG ? "ابدأ اللعب" : free ? "العب الآن مجانًا" : "العب الآن"}</button>` : plansOn() ? `<a class="btn lg" href="#order-one">اطلبها لجهتك · ${k === "er" ? 99 : 39} ريال</a><a class="btn sec lg" href="#plans">كل الباقات</a>` : ""}
       <button type="button" class="btn sec lg" id="abBack2">${isG ? "عودة إلى " + KN.n : "عودة للمسابقات"}</button></div>
   </div></section>`;
   const back = () => { if (history.length > 1 && TNS.prev && TNS.prev !== "about-" + k) history.back(); else nav(isG ? c.kind : "contests"); };
@@ -5611,6 +5616,29 @@ async function tnInbox(){
     acEdit = {user:"", org:o.org || "", pw:acGenPw(), pin:acGenPin(), logo:o.logo || "", c1:o.c1 || AC_BASE.c1, c2:o.c2 || AC_BASE.c2, active:true, games:null, isNew:true};
     await route(); requestAnimationFrame(() => { const u = document.getElementById("aeUser") || document.querySelector(".ac-admin input"); if (u){ u.scrollIntoView({block:"center"}); u.focus({preventScroll:true}); } }); });
   sec.querySelectorAll("[data-mst]").forEach(cb => cb.onchange = async () => { const st = cb.checked ? "done" : "new"; try { await setSt("messages", cb.dataset.mst, st, "tn-msgs"); cb.closest(".inb-card").className = "inb-card st-" + st; } catch(e){ cb.checked = !cb.checked; } });
+}
+async function tnSiteBox(){
+  if (!CAN_EDIT) return; const host = document.querySelector(".ac-admin"); if (!host) return;
+  const sec = document.createElement("section"); sec.className = "tn-rep tn-free tn-site";
+  const row = (key, ic, t, on, onT, offT) => `<label class="tn-free-row${on ? " on" : ""}"><span class="tn-free-n">${ic ? I(P[ic]) : ""}<b>${t}</b><small>${on ? onT : offT}</small></span>
+      <button type="button" class="${on ? "mini" : "btn"}" data-site="${key}">${key === "plans" ? (on ? "أخفِ" : "أظهر") : on ? "اقفل" : "افتح"}</button></label>`;
+  const draw = () => { const O = SITE.open || {}, G = SITE.gc || {};
+    sec.innerHTML = `<h2>إعدادات الموقع</h2><p class="lead">المقفول ما يفتح لأحد (جهات وأفراد وزوار). المفتوح يرجع يشتغل حسب صلاحيات كل حساب. «اختبر ثقافتك» والموسوعة مفتوحة دائمًا، وأنت كمدير تشوف كل شي.</p>
+    <h3 class="tn-site-h">أقسام الألعاب</h3>
+    <div class="tn-free-list">${TN_KINDS.filter(K => K.k !== "group").map(K => row("open:" + K.k, K.e, K.n, !!O[K.k], "مفتوحة كلها", "مقفلة كلها")).join("")}</div>
+    <h3 class="tn-site-h">المسابقات الجماعية (كل وحدة لحالها)</h3>
+    <div class="tn-free-list">${CONTESTS.filter(c => c.go).map(c => row("gc:" + c.go, c.icon, c.name, !!G[c.go], "مفتوحة", "مقفلة")).join("")}</div>
+    <h3 class="tn-site-h">الباقات</h3>
+    <div class="tn-free-list">${row("plans", "", "الباقات والشراء", plansOn(), "ظاهرة للزوار والحسابات", "مخفية من القائمة والصفحات")}</div>
+    <p class="amsg" id="tnSiteMsg" role="status"></p>`;
+    sec.querySelectorAll("[data-site]").forEach(b => b.onclick = async () => {
+      const [a, k] = b.dataset.site.split(":"), nx = JSON.parse(JSON.stringify(SITE)); nx.open = nx.open || {}; nx.gc = nx.gc || {};
+      if (a === "plans") nx.plans = !plansOn(); else { const m = a === "open" ? nx.open : nx.gc; if (m[k]) delete m[k]; else m[k] = true; }
+      delete nx.lock;
+      const msg = sec.querySelector("#tnSiteMsg"); msg.textContent = "جارٍ الحفظ…"; b.disabled = true;
+      try { if (DB) await DB.doc("meta/site").set(nx); SITE = nx; store.set("tn-site", SITE); draw(); renderLinks("accounts"); sec.querySelector("#tnSiteMsg").textContent = "تم الحفظ."; }
+      catch(e){ msg.textContent = "تعذّر الحفظ. حاول مرة ثانية."; b.disabled = false; } }); };
+  draw(); host.appendChild(sec);
 }
 async function tnFreeBox(){
   if (!CAN_EDIT) return; const host = document.querySelector(".ac-admin"); if (!host) return;
@@ -6039,7 +6067,8 @@ function route(){
     if (orgCanEdit()){ orgqEnter(); renderLinks("admin"); return admin(); }
     renderLinks(""); return acGate(); }
   orgqLeave();
-  if (h === "accounts"){ game = null; renderLinks("accounts"); return acAdmin().then(tnFreeBox).then(tnInbox).then(tnReport).then(tnPeopleBox); }
+  if (h === "accounts"){ game = null; renderLinks("accounts"); return acAdmin().then(tnSiteBox).then(tnFreeBox).then(tnInbox).then(tnReport).then(tnPeopleBox); }
+  if ((h.startsWith("g-") && tnLocked(h.slice(2).split("~")[0])) || (/^(sj|sjgame|b4|b4game|b4host.*|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay)$/.test(h) && tnLocked(tnCt(h)))){ game = null; renderLinks("contests"); return tnLockPage(); }
   if (/^(sj|b4|ss|mf|tk|em|er)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
   if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
   if (h.startsWith("join")){ game = null; renderLinks(""); return joinPage(); }
@@ -6073,6 +6102,7 @@ function route(){
   if (TN_KINDS.some(K => K.k === h)){ game = null; TN_KIND = h; store.set("tn-kind", h); renderLinks("contests"); landing(); tnJump("contests"); return tnCounts(); }
   if (h.startsWith("about-")){ game = null; renderLinks("contests"); return tnAbout(h.slice(6)); }
   if (h.startsWith("g-")){ game = null; renderLinks("contests"); return gmPage(h.slice(2)); }
+  if (!plansOn() && (h === "plans" || h.startsWith("order-"))){ return nav("contests"); }
   if (h.startsWith("order-")){ game = null; renderLinks("plans"); return tnOrder(h.slice(6)); }
   if (h === "goals"){ location.href = "goals/"; return; }   // صانع الأهداف التربوية (TN-GOALS), separate page
   if (h === "schedule"){ location.href = "goals/#schedule"; return; }   // بناء الجدول (TN-GOALS-SCHED)
@@ -6092,7 +6122,7 @@ function route(){
   return home();  // #cats and anything unknown inside the encyclopedia
 }
 function renderLinks(cur){
-  document.getElementById("links").innerHTML = `<button type="button" data-nav="contests" aria-current="${cur==="contests"}">مسابقات تنافس</button><button type="button" data-nav="plans" aria-current="${cur==="plans"}">الباقات</button><button type="button" data-nav="contact" aria-current="${cur==="contact"}">تواصل معنا</button>`
+  document.getElementById("links").innerHTML = `<button type="button" data-nav="contests" aria-current="${cur==="contests"}">مسابقات تنافس</button>${plansOn() ? `<button type="button" data-nav="plans" aria-current="${cur==="plans"}">الباقات</button>` : ""}<button type="button" data-nav="contact" aria-current="${cur==="contact"}">تواصل معنا</button>`
     + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>`
        : orgCanEdit() ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button>` : "")
     + ((CAN_EDIT || orgCanEdit()) && window.TN ? `<button type="button" data-nav="goals">صانع الأهداف</button><button type="button" data-nav="schedule">بناء الجدول</button>` : "")
@@ -6121,8 +6151,22 @@ $app.addEventListener("click", e => { const b = e.target.closest("[data-prev]");
 /* contests open to everyone for a limited time (TN-FREE). The owner sets an end date per contest in the
    control panel; it lives in meta/free (public read) or, in a standalone copy, in this browser. */
 let FREE = store.get("tn-free", {});
+/* TN-SITE: إعدادات يتحكم بها مدير النظام من «حسابات الجهات» (meta/site):
+   open = أقسام الألعاب المفتوحة {solo, gather, tools}، gc = المسابقات الجماعية المفتوحة واحدة واحدة {sj:true, ...}،
+   plans = إظهار الباقات والشراء. المقفول ما يفتح لأحد غير المدير. «اختبر ثقافتك» والموسوعة مفتوحة دائمًا. */
+const SITE0 = () => ({open:{}, gc:{}, plans:false});
+let SITE = Object.assign(SITE0(), store.get("tn-site", {}));
+const tnLocked = k => { if (CAN_EDIT || !k) return false; const g = typeof GM !== "undefined" && GM[k];
+  return g ? !(SITE.open || {})[g.kind] : !(SITE.gc || {})[k]; };
+const kindLocked = K => CAN_EDIT ? false : K === "group" ? !CONTESTS.some(c => c.go && (SITE.gc || {})[c.go]) : !(SITE.open || {})[K];
+const plansOn = () => SITE.plans === true;
+async function siteLoad(){
+  if (!DB) return false;
+  try { const d = await DB.doc("meta/site").get(), nx = Object.assign(SITE0(), d.exists ? (d.data() || {}) : {});
+    const ch = JSON.stringify(nx) !== JSON.stringify(SITE); SITE = nx; store.set("tn-site", SITE); return ch; } catch(e){ return false; }
+}
 const freeEnd = k => FREE && FREE[k] ? Date.parse(FREE[k] + "T23:59:59+03:00") : 0;
-const freeOn = k => !!k && Date.now() <= freeEnd(k);
+const freeOn = k => !!k && !tnLocked(k) && Date.now() <= freeEnd(k);
 const freeDate = k => { const d = new Date(freeEnd(k)); return isNaN(d) ? "" : d.toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", {day:"numeric", month:"long", timeZone:"Asia/Riyadh"}); };
 /* TN-FREEREG: before a visitor plays a free contest they register their organisation once (per contest);
    its logo and colours then dress the site for them while the free window lasts. */
@@ -6211,7 +6255,7 @@ function acPvBar(){
 const AC_BASE = {c1:"#0B7D65", c2:"#D1B871"};
 const acHas = () => CAN_EDIT || !!SESSION;
 /* TN-GAMES: may this visitor play contest k? owner: all; org: its games (none listed = all); anyone: free window */
-const gameOk = k => CAN_EDIT || freeOn(k) || !!(SESSION && (!Array.isArray(SESSION.games) || SESSION.games.includes(k))) || !!(PERSON && Array.isArray(PERSON.games) && PERSON.games.includes(k));
+const gameOk = k => !tnLocked(k) && (CAN_EDIT || freeOn(k) || !!(SESSION && (!Array.isArray(SESSION.games) || SESSION.games.includes(k))) || !!(PERSON && Array.isArray(PERSON.games) && PERSON.games.includes(k)));
 const acKey = u => String(u || "").trim().toLowerCase();
 const acValidUser = u => /^[a-z0-9._-]{3,24}$/.test(u);
 async function acHash(salt, pw){
@@ -6302,6 +6346,8 @@ function acLoginHTML(gate){
   const tx = per
     ? `<p class="eyebrow">للأفراد</p><h2>${LG_MODE === "up" ? "حساب فردي جديد" : LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : "الدخول الفردي"}</h2>
        <ul class="lg-gets">${["تنحفظ نتائجك وتشوف تقدّمك", "تدخل لوحة الصدارة وتنافس غيرك", "تلعب الألعاب الفردية", "تشتري مسابقات لنفسك وتلعبها مع أهلك وربعك"].map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul>`
+    : LG_MODE === "up" ? `<p class="eyebrow">للجهات</p><h2>حساب جهة جديد</h2>
+       <ul class="lg-gets">${["صانع الأهداف التربوية بالمؤشرات والبرامج", "بناء الجدول للفصل أو الرحلة", "خططي: كل خططك محفوظة وتكمّلها من أي جهاز", "ملفات PDF بشعار جهتك وألوانها"].map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul>`
     : `<p class="eyebrow">للجهات المشتركة</p><h2>${LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : gate ? "سجّل الدخول للعب" : "دخول الجهات"}</h2>
        <p>${gate ? "المسابقات متاحة للجهات المشتركة في تنافس. ادخل باسم المستخدم وكلمة المرور اللي وصلتك." : "الجهات المشتركة تدخل هنا للوصول إلى مسابقاتها بهويتها وألوانها. الموسوعة مجانية للجميع بدون تسجيل."}</p>`;
   const org = `<form class="ac-form" id="acForm" autocomplete="on">
@@ -6310,6 +6356,7 @@ function acLoginHTML(gate){
       <p class="ac-err" id="acErr" role="alert"></p>
       <button class="btn lg" type="submit" id="acGo">دخول</button>
       <p class="lg-alt"><a href="#" data-lm="forgot">نسيت كلمة المرور؟</a></p>
+      ${window.TN ? `<p class="lg-alt lg-new">جهتك جديدة؟ <a href="#" data-lm="up">أنشئ حساب جهة</a></p>` : ""}
     </form>
     <form class="ac-form ac-pinf" id="acPinF" autocomplete="off">
       <p class="ac-pin-h"><b>مقدّم المسابقة؟</b> ادخل برمز المقدّم اللي أعطتك إياه الجهة (6 أرقام).</p>
@@ -6335,8 +6382,17 @@ function acLoginHTML(gate){
     ${window.TN ? `<form class="ac-form" id="pForm" data-m="forgot" novalidate><p class="lg-note"><b>تدخل بالبريد الإلكتروني؟</b> اكتب بريدك، ونرسل لك رابطًا تختار منه كلمة مرور جديدة.</p>${em}
         <p class="ac-err" id="pErr" role="alert"></p><button class="btn lg" type="submit" id="pGo">أرسل الرابط</button>
         <p class="lg-alt"><a href="#" data-lm="in">رجوع للدخول</a></p></form>` : `<p class="lg-alt"><a href="#" data-lm="in">رجوع للدخول</a></p>`}`;
+  const oUp = `<form class="ac-form" id="oUpF" novalidate>
+      <label><span>اسم الجهة</span><input id="ouOrg" maxlength="80" placeholder="مثال: نادي غراس" required></label>
+      <label><span>اسم المسؤول</span><input id="ouPerson" maxlength="80" autocomplete="name" required></label>
+      <label><span>رقم الجوال (واتساب)</span><input id="ouPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05xxxxxxxx" required></label>
+      <label><span>اسم المستخدم (حروف إنجليزية وأرقام)</span><input id="ouU" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="ghras" required></label>
+      <label><span>كلمة المرور (8 أحرف أو أكثر)</span><input id="ouP" type="password" dir="ltr" autocomplete="new-password" required></label>
+      <p class="ac-err" id="ouErr" role="alert"></p>
+      <button class="btn lg" type="submit" id="ouGo">إنشاء حساب الجهة</button>
+      <p class="lg-alt">عند جهتك حساب؟ <a href="#" data-lm="in">سجّل دخولك</a></p></form>`;
   return `<div class="ac-login${per ? " per" : ""}" id="acLogin" data-gate="${gate ? 1 : ""}">
-    <div class="ac-login-tx">${tabs}${tx}</div><div class="lg-pane">${per ? person : LG_MODE === "forgot" ? oForgot : org}</div></div>`;
+    <div class="ac-login-tx">${tabs}${tx}</div><div class="lg-pane">${per ? person : LG_MODE === "forgot" ? oForgot : LG_MODE === "up" && window.TN ? oUp : org}</div></div>`;
 }
 function acBindLogin(after){
   const box = document.getElementById("acLogin");
@@ -6363,6 +6419,23 @@ function acBindLogin(after){
       if (r.error) return err.textContent = /confirm/i.test(r.error) ? "فعّل حسابك أولًا من الرابط اللي وصل بريدك." : "البريد أو كلمة المرور غير صحيحة.";
       if (r.admin){ location.reload(); return; }
       await pBoot(); nav("me");
+    } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
+    finally { if (go.isConnected) go.disabled = false; } };
+  const ouf = document.getElementById("oUpF");
+  if (ouf) ouf.onsubmit = async e => { e.preventDefault();
+    const v = id => (document.getElementById(id) || {}).value || "", err = document.getElementById("ouErr"), go = document.getElementById("ouGo"); err.textContent = "";
+    const d = {org:v("ouOrg").trim(), person:v("ouPerson").trim(), phone:normPhone(v("ouPhone")), user:acKey(v("ouU")), pw:v("ouP")};
+    if (d.org.length < 2) return err.textContent = "اكتب اسم الجهة.";
+    if (d.person.length < 2) return err.textContent = "اكتب اسم المسؤول.";
+    if (!/^\d{8,15}$/.test(d.phone)) return err.textContent = "رقم الجوال غير صحيح. مثال: 0512345678";
+    if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(d.user)) return err.textContent = "اسم المستخدم 3 أحرف أو أكثر، بالإنجليزي والأرقام فقط.";
+    if (d.pw.length < 8) return err.textContent = "كلمة المرور 8 أحرف أو أكثر.";
+    go.disabled = true;
+    try { const a = await TN.orgSignUp(d);
+      if (!a || typeof a === "string"){ const m = a || "";
+        return err.textContent = m === "taken" ? "اسم المستخدم مأخوذ، اختر غيره." : m === "limit" ? "سجّلت بهذا الرقم أكثر من مرة اليوم. تواصل معنا إذا احتجت مساعدة." : m === "busy" ? "التسجيل مزدحم الآن. حاول بعد قليل." : "تعذّر إنشاء الحساب الآن. حاول مرة ثانية."; }
+      SESSION = {user:a.user, org:a.org, logo:a.logo || "", c1:a.c1, c2:a.c2, pin:a.pin || "", tok:a.tok || "", games:a.games || []}; store.set("tn-session", SESSION); acBrand();
+      LG_MODE = "in"; flash("تم إنشاء حساب الجهة. صانع الأهداف وبناء الجدول جاهزة لك."); nav("start");
     } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
     finally { if (go.isConnected) go.disabled = false; } };
   const pf = document.getElementById("acPinF");
@@ -6439,7 +6512,7 @@ async function pMe(){
     </div>
     <article class="me-card me-own"><h2>مسابقاتي</h2>
       ${mine.length ? `<div class="me-own-g">${mine.map(c => `<button type="button" class="me-own-i" data-go="${c.go}"><img src="shots/${c.go}.webp" alt="" loading="lazy"><span>${I(P[c.icon])}<b>${c.name}</b><em>العب الآن</em></span></button>`).join("")}</div>`
-        : `<p class="me-empty">تقدر تشتري أي مسابقة جماعية لنفسك، وتلعبها مع أهلك وربعك على شاشة البيت أو الاستراحة.</p><a class="btn sec" href="#plans">شوف الباقات</a>`}</article>
+        : `<p class="me-empty">تقدر تشتري أي مسابقة جماعية لنفسك، وتلعبها مع أهلك وربعك على شاشة البيت أو الاستراحة.</p>${plansOn() ? `<a class="btn sec" href="#plans">شوف الباقات</a>` : ""}`}</article>
   </div></section>`;
   document.getElementById("meOut").onclick = pOut;
   document.getElementById("meQuiz").onclick = e => { e.preventDefault(); nav("start"); setTimeout(() => { const q = document.querySelector(".qz-panel"); if (q) q.scrollIntoView({behavior:"smooth", block:"center"}); }, 350); };
@@ -6467,6 +6540,15 @@ function pNewPw(){
   document.getElementById("npF").onsubmit = async e => { e.preventDefault(); const pw = document.getElementById("npP").value, err = document.getElementById("npErr");
     if (pw.length < 8) return err.textContent = "كلمة المرور 8 أحرف أو أكثر.";
     if (window.TN && await TN.pNewPw(pw)){ flash("تم تغيير كلمة المرور."); if (TN.isAdmin && await TN.isAdmin()){ location.hash = "start"; location.reload(); return; } await pBoot(); nav("me"); } else err.textContent = "انتهت صلاحية الرابط. اطلب رابطًا جديدًا من «نسيت كلمة المرور»."; };
+}
+function tnLockPage(){
+  window.scrollTo({top:0});
+  const org = SESSION && !SESSION.host;
+  $app.innerHTML = `<section class="section gut view"><div class="wrap" style="max-width:640px;text-align:center">
+    <p class="eyebrow">تنافس</p><h1>المسابقات مقفلة حاليًا</h1>
+    <p class="lead">نجهّز المسابقات والألعاب، وبتنفتح قريبًا بإذن الله. ${org ? "حساب جهتك يقدر الآن يستخدم صانع الأهداف التربوية وبناء الجدول وخططي." : "سجّل حساب جهتك واستخدم صانع الأهداف التربوية وبناء الجدول."}</p>
+    <p class="ac-btns" style="justify-content:center">${org ? `<a class="btn" href="goals/">صانع الأهداف</a><a class="btn sec" href="goals/#schedule">بناء الجدول</a>` : `<button type="button" class="btn" data-nav="login">حساب الجهة</button>`}<button type="button" class="btn sec" data-nav="start">الرئيسية</button></p></div></section>`;
+  $app.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => nav(b.dataset.nav));
 }
 function acNoGame(k){
   const c = CONTESTS.find(x => x.go === k) || {name:"هذه المسابقة"};
@@ -6728,6 +6810,7 @@ function tnHeroBind(){
   addEventListener("scroll", onScroll, {passive:true});
 }
 function tnPlans(){
+  if (!plansOn()) return "";
   const P = [
     {n:"الموسوعة", who:"للجميع، بدون تسجيل", price:"مجانًا", f:[`${bkN()} سؤال في ${bkC()} مجالًا`, "ثلاث مستويات وثلاثة أنواع أسئلة", "من فريقين إلى 50 فريقًا"], cta:"ادخل الموسوعة", go:"cats"},
     {n:"مسابقة واحدة", plan:"one", who:"اختر المسابقة اللي تناسبك", price:`39 <small>ريال · دفعة واحدة</small>`, f:["غرفة الهروب: 99 ريال", "تبقى لجهتك دائمًا", "شعار الجهة وألوانها وأسئلتها الخاصة", "رمز مقدّم ودخول اللاعبين بالباركود"], cta:"دخول الجهات"},
@@ -6862,7 +6945,7 @@ function landing(){
         const w = K.k === "tools" ? ["أداة", "أداتين", "أدوات"] : K.k === "group" ? ["مسابقة", "مسابقتين", "مسابقات"] : ["لعبة", "لعبتين", "ألعاب"];
         return `<button type="button" role="tab" class="tn-kind" data-kind="${K.k}" aria-selected="${TN_KIND === K.k}"><i>${I(P[K.e])}</i><b>${K.n}</b><small>${c ? (c === 1 ? w[0] + " وحدة" : c === 2 ? w[1] : n(c) + " " + (c <= 10 ? w[2] : w[0])) : "قريبًا"}</small></button>`; }).join("")}</div>
       <p class="tn-kind-d">${KD.d}</p>
-      ${TN_KIND !== "group" ? "" : ok ? "" : `<p class="band-sub">تعرّف على مسابقات تنافس. اللعب فيها متاح للجهات المشتركة بعد <a href="#" id="acJump">تسجيل الدخول</a>${CONTESTS.some(c => freeOn(c.go)) ? `، و${CONTESTS.filter(c => freeOn(c.go)).map(c => "«" + c.name + "»").join(" و")} مجانية للجميع لفترة محدودة` : ""}.</p>`}
+      ${kindLocked(TN_KIND) ? `<p class="band-sub">${TN_KIND === "group" ? "المسابقات الجماعية مقفلة حاليًا" : TN_KIND === "tools" ? "الأدوات مقفلة حاليًا" : "هذي الألعاب مقفلة حاليًا"}، وتقدر تتعرّف عليها وتشوف صورها${TN_KIND === "solo" ? "، و«اختبر ثقافتك» مفتوحة للجميع" : ""}. لحسابات الجهات: صانع الأهداف التربوية وبناء الجدول وخططي متاحة الآن.</p>` : TN_KIND !== "group" ? "" : ok ? "" : `<p class="band-sub">تعرّف على مسابقات تنافس. اللعب فيها متاح للجهات المشتركة بعد <a href="#" id="acJump">تسجيل الدخول</a>${CONTESTS.some(c => freeOn(c.go)) ? `، و${CONTESTS.filter(c => freeOn(c.go)).map(c => "«" + c.name + "»").join(" و")} مجانية للجميع لفترة محدودة` : ""}.</p>`}
       ${TN_GAMES.some(g => g.kind === TN_KIND) ? `<div class="gmc-grid">${TN_KIND === "solo" ? `<button type="button" class="gmc tn-qzc" id="tnQzGo"><span class="gmc-cv"><img src="covers/quiz.webp" alt="" loading="lazy" decoding="async"><span class="gmc-ic">${I(P.ency)}</span></span><span class="gmc-tx"><b>اختبر ثقافتك</b><small>عشرة أسئلة متنوعة، وتقييمك من عشرة. موجود فوق في الصفحة.</small><span class="gmc-tags"><i>كل لاعب على جهازه</i></span></span></button>` : ""}${gmCards(TN_KIND)}</div>` : ""}
       <div class="contests tn-cards"${TN_GAMES.some(g => g.kind === TN_KIND) ? " hidden" : ""}>
         ${TN_KIND === "solo" && !TN_GAMES.some(g => g.kind === "solo") ? `<button type="button" class="contest live tn-qzc" id="tnQzGo"><span class="c-body"><span class="c-badge free">مجانية للجميع</span><span class="c-head">${I(P.ency)}<b>اختبر ثقافتك</b></span><small>عشرة أسئلة متنوعة من مجالات مختلفة، 20 ثانية لكل سؤال، وفي النهاية تقييمك من عشرة.</small><span class="go">العب الآن</span></span></button>` : ""}
@@ -6871,7 +6954,7 @@ function landing(){
           const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال المتسابق في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
           const views = `<span class="c-views"><span>${I(P.tnscreen)}شاشة العرض</span>${duo ? `<span>${I(P.tnphone)}جوال المتسابق</span>` : `<span class="muted">بدون جوالات</span>`}</span>`;
           const free = freeOn(c.go) && !(ok && gameOk(c.go) && !CAN_EDIT && SESSION && !Array.isArray(SESSION.games)), live = gameOk(c.go), locked = ok && !live;
-          const body = `${c.go === "er" ? `<span class="c-badge">جديد · غرف ثلاثية الأبعاد</span>` : free ? `<span class="c-badge free">مجانية للجميع حتى ${freeDate(c.go)}</span>` : locked ? `<span class="c-badge lock">غير مشمولة في اشتراككم</span>` : ""}<span class="c-head">${I(P[c.icon])}<b>${c.name}</b></span>${views}<small>${c.how || c.desc}</small>${c.meta ? `<span class="c-meta">${c.meta}</span>` : ""}`;
+          const body = `${tnLocked(c.go) ? `<span class="c-badge lock">مقفلة حاليًا</span>` : c.go === "er" ? `<span class="c-badge">جديد · غرف ثلاثية الأبعاد</span>` : free ? `<span class="c-badge free">مجانية للجميع حتى ${freeDate(c.go)}</span>` : (locked || tnLocked()) ? `<span class="c-badge lock">${tnLocked() ? "مقفلة حاليًا" : "غير مشمولة في اشتراككم"}</span>` : ""}<span class="c-head">${I(P[c.icon])}<b>${c.name}</b></span>${views}<small>${c.how || c.desc}</small>${c.meta ? `<span class="c-meta">${c.meta}</span>` : ""}`;
           return live ? `<button type="button" class="contest live${c.go === "er" ? " feat" : ""}" data-go="${c.go}">${shot}<span class="c-body">${body}<span class="go">العب الآن</span></span></button>`
                     : `<button type="button" class="contest info${c.go === "er" ? " feat" : ""}" data-about="${c.go}">${shot}<span class="c-body">${body}<span class="go sec">التفاصيل والصور</span></span></button>`; }).join("")}
       </div>
