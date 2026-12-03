@@ -32,9 +32,8 @@ textarea{min-height:76px;resize:vertical}
 .seg button{border:1.5px solid var(--hair);background:#fff;border-radius:12px;padding:7px 12px;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted);min-width:44px}
 .seg button.on.y{background:var(--pd);border-color:var(--pd);color:#fff}
 .seg button.on.n{background:var(--bd);border-color:var(--bd);color:#fff}
-.seg button.on.s0{background:#8A8FA8;border-color:#8A8FA8;color:#fff}
-.seg button.on.s1{background:var(--mid);border-color:var(--mid);color:#fff}
-.seg button.on.s2{background:var(--ok);border-color:var(--ok);color:#fff}
+.rate{flex-wrap:wrap}.rate button{flex:1 1 auto}
+.seg button.on.r0{background:var(--ok);border-color:var(--ok);color:#fff}.seg button.on.r1{background:var(--mid);border-color:var(--mid);color:#fff}.seg button.on.r2{background:var(--no);border-color:var(--no);color:#fff}
 /* act2/3 */
 .pcard{border-radius:20px;background:#fff;margin-bottom:14px;box-shadow:0 1px 0 var(--hair),0 8px 24px rgba(40,40,90,.05);overflow:hidden}
 .phead{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:16px 18px;cursor:pointer;text-align:start}
@@ -43,21 +42,6 @@ textarea{min-height:76px;resize:vertical}
 .phead .pill{font-size:.8rem}
 .pbody{padding:0 18px 18px}
 .pcard:not(.open) .pbody{display:none}
-.sec-h{font-weight:700;margin:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sec-h small{color:var(--muted);font-weight:600}
-.cond{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1.5px solid var(--hair);margin-bottom:8px;cursor:pointer;font-size:.95rem;background:#fff}
-.cond input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--ok)}
-.cond.on{border-color:var(--ok);background:var(--ok-bg)}
-.crit{padding:10px 0;border-bottom:1px dashed var(--hair)}
-.crit:last-child{border-bottom:0}
-.crit p{margin:0 0 8px;font-size:.95rem}
-.crit .seg{justify-content:flex-start}
-.crit .seg button{flex:1}
-.score{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
-.score div{background:#F4F4FB;border-radius:14px;padding:10px;text-align:center}
-.score b{display:block;font-size:1.3rem}
-.score small{color:var(--muted)}
-.score .vd{border-radius:14px}
 /* bottom bar */
 .dock{position:fixed;inset:auto 0 0 0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--hair);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
 .dock .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
@@ -102,21 +86,10 @@ document.getElementById("ttl").textContent = act.t;
 document.getElementById("sub").textContent = act.sub;
 document.title = act.n + " · " + act.t;
 
-const blankP = () => ({name:"", need:"", goal:"", c:[0,0,0,0,0], s:Array(10).fill(-1)});
-let D = ls.get(KEY, null) || (A === 1 ? {name:"", a:Array(W.programs.length).fill("")} : A === 2 ? {grp:"", p:[blankP(), blankP(), blankP()], open:0} : {grp:"", prog:"", f:{}, c:[0,0,0,0,0], s:Array(10).fill(-1)});
+const blankP = () => ({name:"", now:"", rate:"", why:"", dev:""});
+let D = ls.get(KEY + "-v3", null) || (A === 1 ? {name:"", a:Array(W.programs.length).fill("")} : A === 2 ? {grp:"", p:[blankP(), blankP(), blankP()], open:0} : {grp:"", prog:"", f:{}, rate:""});
 let SENT = ls.get(KEY + "-sent", false);
-const save = () => ls.set(KEY, D);
-const tot = p => ({c:p.c.reduce((a, b) => a + b, 0), s:p.s.reduce((a, b) => a + Math.max(b, 0), 0), rated:p.s.filter(x => x >= 0).length});
-
-function scoring(p, pre){
-  const t = tot(p), v = W.verdict(t.c, t.s);
-  return `<div class="sec-h">الشروط الأساسية<small>${ar(t.c)} من ٥</small></div>
-    ${W.conds.map((c, i) => `<label class="cond${p.c[i] ? " on" : ""}"><input type="checkbox" data-c="${pre}${i}" ${p.c[i] ? "checked" : ""}><span>${esc(c)}</span></label>`).join("")}
-    <div class="sec-h">معايير التميّز<small>٠ غير متحقق · ١ جزئي · ٢ بوضوح</small></div>
-    ${W.crit.map((c, i) => `<div class="crit"><p><b>${ar(i + 1)}.</b> ${esc(c)}</p><div class="seg">${[0, 1, 2].map(k => `<button type="button" class="s${k}${p.s[i] === k ? " on" : ""}" data-s="${pre}${i}:${k}">${["٠ غير متحقق", "١ جزئي", "٢ بوضوح"][k]}</button>`).join("")}</div></div>`).join("")}
-    <div class="score"><div><b>${ar(t.c)}/٥</b><small>الشروط</small></div><div><b>${ar(t.s)}/٢٠</b><small>التميّز</small></div><div class="vd ${W.vcls(v)}"><b>${v}</b><small>الحكم</small></div></div>`;
-}
-
+const save = () => ls.set(KEY + "-v3", D);
 function render(){
   if (SENT){ return done(); }
   let h = "";
@@ -126,21 +99,21 @@ function render(){
         <div class="seg"><button type="button" class="y${D.a[i] === "y" ? " on" : ""}" data-a="${i}:y">نوعي</button><button type="button" class="n${D.a[i] === "n" ? " on" : ""}" data-a="${i}:n">غير نوعي</button></div></div>`).join("")}</div>`;
   } else if (A === 2){
     h = `<div class="card"><label class="lbl" for="grp">اسم المجموعة</label><input type="text" id="grp" maxlength="40" value="${esc(D.grp)}" placeholder="مثال: مجموعة ١ أو نادي الريان"></div>
-      <p class="hint" style="margin:4px 6px 12px">اكتبوا ٣ برامج تعدّونها «نوعية» في ناديكم، ثم قيسوها بأداة الحكم.</p>
-      ${D.p.map((p, j) => { const t = tot(p), v = W.verdict(t.c, t.s);
-        return `<section class="pcard${D.open === j ? " open" : ""}"><button type="button" class="phead" data-open="${j}"><span class="no">${ar(j + 1)}</span><b>${esc(p.name) || "البرنامج " + ar(j + 1)}</b>${p.name ? `<span class="pill ${W.vcls(v)}">${v} · ${ar(t.s)}/٢٠</span>` : ""}</button>
+      <p class="hint" style="margin:4px 6px 12px">اكتبوا ٣ برامج ترونها مناسبة في ناديكم، وقيّموها بتصوّركم: وش تسوون فيها الحين؟ وكيف تطوّرونها عشان تصير نوعية؟</p>
+      ${D.p.map((p, j) => `<section class="pcard${D.open === j ? " open" : ""}"><button type="button" class="phead" data-open="${j}"><span class="no">${ar(j + 1)}</span><b>${esc(p.name) || "البرنامج " + ar(j + 1)}</b>${p.rate ? `<span class="pill ${W.rcls(p.rate)}">${p.rate}</span>` : ""}</button>
         <div class="pbody">
           <div class="field"><label class="lbl">اسم البرنامج</label><input type="text" data-f="${j}:name" maxlength="80" value="${esc(p.name)}"></div>
-          <div class="field"><label class="lbl">الاحتياج الذي ينطلق منه</label><textarea data-f="${j}:need" maxlength="400">${esc(p.need)}</textarea></div>
-          <div class="field"><label class="lbl">الهدف ومؤشره</label><textarea data-f="${j}:goal" maxlength="400">${esc(p.goal)}</textarea></div>
-          ${scoring(p, j + ":")}
-        </div></section>`; }).join("")}`;
+          <div class="field"><label class="lbl">وش نسوي فيه الحين؟</label><p class="hint">كيف ننفّذه عادة، باختصار.</p><textarea data-f="${j}:now" maxlength="500">${esc(p.now)}</textarea></div>
+          <div class="field"><label class="lbl">تقييمكم له الحين</label><div class="seg rate">${W.rates.map((r, k) => `<button type="button" class="r${k}${p.rate === r ? " on" : ""}" data-r="${j}:${k}">${r}</button>`).join("")}</div></div>
+          <div class="field"><label class="lbl">ليش قيّمتوه كذا؟ <small style="color:var(--muted);font-weight:500">(اختياري)</small></label><textarea data-f="${j}:why" maxlength="400">${esc(p.why)}</textarea></div>
+          <div class="field" style="margin:0"><label class="lbl">كيف نطوّره عشان يصير برنامج نوعي؟</label><textarea data-f="${j}:dev" maxlength="600" placeholder="مثال: نبدأ باستبانة للطلاب، ونحدد هدف قابل للقياس، ونخلي الطلاب يشاركون في التنظيم">${esc(p.dev)}</textarea></div>
+        </div></section>`).join("")}`;
   } else {
     h = `<div class="card"><label class="lbl" for="grp">اسم المجموعة</label><input type="text" id="grp" maxlength="40" value="${esc(D.grp)}" placeholder="مثال: مجموعة ١">
         <div class="field" style="margin:14px 0 0"><label class="lbl" for="prog">البرنامج «المألوف» اللي اخترتوه</label><p class="hint">من برامج نشاط ١، وتعيدون تصميمه ليصبح نوعيًا.</p>
         <select id="prog"><option value="">اختر البرنامج</option>${W.programs.map(p => `<option${D.prog === p ? " selected" : ""}>${esc(p)}</option>`).join("")}<option value="أخرى"${D.prog === "أخرى" ? " selected" : ""}>برنامج آخر</option></select></div></div>
       <div class="card">${W.d3.map(([k, l, ph]) => `<div class="field"><label class="lbl">${l}</label><textarea data-g="${k}" maxlength="500" placeholder="${esc(ph)}">${esc(D.f[k] || "")}</textarea></div>`).join("")}</div>
-      <div class="card"><h3 style="font-size:1.1rem">درجة النوعية بأداة الحكم</h3>${scoring(D, "x:")}</div>`;
+      <div class="card"><label class="lbl">تقييمكم العام للبرنامج بعد إعادة التصميم</label><div class="seg rate">${W.rates.map((r, k) => `<button type="button" class="r${k}${D.rate === r ? " on" : ""}" data-r="x:${k}">${r}</button>`).join("")}</div></div>`;
   }
   $app.innerHTML = h; bind(); status();
 }
@@ -164,10 +137,8 @@ function bind(){
     const c = $app.querySelectorAll(".pcard")[j]; if (c && D.open === j) c.scrollIntoView({behavior:"smooth", block:"start"}); });
   on("[data-f]", "input", e => { const [j, k] = e.currentTarget.dataset.f.split(":"); D.p[j][k] = e.currentTarget.value; save(); status();
     if (k === "name"){ const b = $app.querySelectorAll(".phead b")[j]; if (b) b.textContent = e.currentTarget.value || "البرنامج " + ar(+j + 1); } });
+  on("[data-r]", "click", e => { const [j, k] = e.currentTarget.dataset.r.split(":"), r = W.rates[k], t = j === "x" ? D : D.p[j]; t.rate = t.rate === r ? "" : r; save(); keep(render); });
   on("[data-g]", "input", e => { D.f[e.currentTarget.dataset.g] = e.currentTarget.value; save(); status(); });
-  const tgt = pre => pre === "x" ? D : D.p[pre];
-  on("[data-c]", "change", e => { const [pre, i] = e.currentTarget.dataset.c.split(":"); tgt(pre).c[i] = e.currentTarget.checked ? 1 : 0; save(); keep(render); });
-  on("[data-s]", "click", e => { const [pre, i, k] = e.currentTarget.dataset.s.split(":"); const p = tgt(pre); p.s[i] = p.s[i] === +k ? -1 : +k; save(); keep(render); });
 }
 function keep(fn){ const y = window.scrollY; fn(); window.scrollTo(0, y); }
 
@@ -175,8 +146,8 @@ function done(){
   $dock.hidden = true;
   let extra = "";
   if (A === 1){ const y = D.a.filter(x => x === "y").length; extra = `صنّفت ${ar(y)} برامج «نوعية» و${ar(D.a.length - y)} «غير نوعية». تابع النتائج على الشاشة.`; }
-  else if (A === 2){ extra = D.p.filter(p => p.name.trim()).map(p => { const t = tot(p); return `${esc(p.name)}: ${W.verdict(t.c, t.s)}`; }).join(" · "); }
-  else { const t = tot(D); extra = `«${esc(D.prog)}» بعد إعادة التصميم: ${W.verdict(t.c, t.s)} (${ar(t.c)}/٥ · ${ar(t.s)}/٢٠)`; }
+  else if (A === 2){ extra = D.p.filter(p => p.name.trim()).map(p => `${esc(p.name)}${p.rate ? ": " + p.rate : ""}`).join(" · ") + "<br>تابعوا النتائج على الشاشة."; }
+  else { extra = `«${esc(D.prog)}» بعد إعادة التصميم${D.rate ? ": " + D.rate : ""}. تابعوا النتائج على الشاشة.`; }
   $app.innerHTML = `<div class="card done"><div class="ic">✓</div><h2>وصلت إجاباتكم</h2><p>${extra}</p>
     <p style="margin-top:22px"><button class="btn sec" type="button" id="edit">تعديل الإجابات</button></p></div>`;
   document.getElementById("edit").onclick = () => { SENT = false; ls.set(KEY + "-sent", false); render(); };
@@ -184,8 +155,8 @@ function done(){
 
 $send.onclick = async () => {
   if ($send.disabled) return; $send.disabled = true; const old = $send.textContent; $send.textContent = "جارٍ الإرسال…";
-  const data = A === 1 ? {a:D.a} : A === 2 ? {p:D.p.filter(p => p.name.trim()).map(p => ({name:p.name, need:p.need, goal:p.goal, c:p.c, s:p.s.map(x => Math.max(x, 0))}))}
-    : {prog:D.prog, f:D.f, c:D.c, s:D.s.map(x => Math.max(x, 0))};
+  const data = A === 1 ? {a:D.a} : A === 2 ? {p:D.p.filter(p => p.name.trim()).map(p => ({name:p.name, now:p.now, rate:p.rate, why:p.why, dev:p.dev}))}
+    : {prog:D.prog, f:D.f, rate:D.rate};
   const grp = (A === 1 ? D.name : D.grp).trim().slice(0, 40);
   try {
     const { data: r, error } = await sb.rpc("ws_submit", {p_code:S, p_act:A, p_dev:DEV, p_grp:grp, p_data:data});

@@ -97,6 +97,7 @@ body{background:#14152A;color:#fff;overflow:hidden;display:flex;flex-direction:c
 .mini i{display:block;height:100%;background:var(--grad);border-radius:6px;transition:width .6s}
 .pp p{margin:6px 0 0;font-size:.85rem;color:var(--muted);line-height:1.6}
 .pp p b{color:var(--ink)}
+.pp p.dev{background:#F1EFFC;color:var(--ink);border-radius:10px;padding:8px 10px}
 /* act3 */
 .g3{cursor:pointer}
 .g3:hover{border-color:var(--p1)}
@@ -105,8 +106,6 @@ body{background:#14152A;color:#fff;overflow:hidden;display:flex;flex-direction:c
 .fl{display:grid;gap:8px}
 .fl div{background:#F7F7FC;border-radius:12px;padding:8px 12px;font-size:.88rem;line-height:1.6}
 .fl small{display:block;color:var(--muted);font-weight:700;font-size:.75rem}
-.scr{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.scr span:not(.pill){font-weight:700;font-size:.85rem;background:#F0EFFA;color:var(--pd);border-radius:999px;padding:3px 10px}
 .modal{position:fixed;inset:0;background:rgba(10,10,30,.7);display:grid;place-items:center;z-index:20;padding:30px}
 .modal .box{background:#fff;color:var(--ink);border-radius:26px;max-width:1000px;width:100%;max-height:90vh;overflow:auto;padding:28px}
 .modal .box h3{font-size:1.6rem;margin-bottom:6px}
@@ -137,12 +136,12 @@ body{background:#14152A;color:#fff;overflow:hidden;display:flex;flex-direction:c
 <script>
 (function(){
 const CFG = {"url": "https://pcawdjzmvsdiynimgbgu.supabase.co", "key": "sb_publishable_fqP8mKShZEGlXKU2eAatFg_elP8Q257"};
-const W = window.WS, esc = W.esc, ar = W.ar, N = 15, ACT_SLIDE = {2:1, 9:2, 14:3};
+const W = window.WS, esc = W.esc, ar = W.ar, FILES = Array.from({length:14}, (_, i) => "v3-" + String(i + 1).padStart(2, "0")), N = FILES.length, ACT_SLIDE = {2:1, 8:2, 13:3};   // حُذفت شرائح الشروط ومعايير التميّز وأداة الحكم
 const $view = document.getElementById("view"), $tb = document.getElementById("tb");
 const ls = { get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
 const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("demo");
 let sb = null; try { sb = supabase.createClient(CFG.url, CFG.key, {auth:{persistSession:true, storageKey:"tn-owner"}}); } catch(e){}
-let CODE = ls.get("ws-sess", ""), OPEN = true, SLIDE = ls.get("ws-slide", 1), MODE = "slides", ACT = 1, ROWS = [], TIMER = null, ZOOM = null;
+let CODE = ls.get("ws-sess", ""), OPEN = true, SLIDE = Math.min(ls.get("ws-slide", 1), 14), MODE = "slides", ACT = 1, ROWS = [], TIMER = null, ZOOM = null;
 
 async function rpc(fn, args){ const { data, error } = await sb.rpc(fn, args || {}); if (error) throw error; return data; }
 
@@ -167,7 +166,7 @@ document.getElementById("newBtn").onclick = async e => { const b = e.currentTarg
   if (!DEMO) try { await newSession(); } catch(x){ return; } drawTb(); if (MODE === "act") act(ACT); };
 document.getElementById("fsBtn").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
 
-const src = i => `s/${String(i).padStart(2, "0")}.webp`;
+const src = i => `s/${FILES[i - 1]}.webp`;
 function slides(){
   MODE = "slides"; stop();
   const a = ACT_SLIDE[SLIDE];
@@ -221,7 +220,6 @@ async function poll(){
 }
 
 const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
-const tot = p => ({c:(p.c || []).reduce((a, b) => a + (+b || 0), 0), s:(p.s || []).reduce((a, b) => a + (+b || 0), 0)});
 function paint(){
   const out = document.getElementById("out"); if (!out) return;
   document.getElementById("cnt").textContent = ar(ROWS.length);
@@ -245,21 +243,18 @@ function r1(){
 }
 function r2(){
   const all = []; ROWS.forEach(r => (r.data.p || []).forEach(p => all.push(p)));
-  const cnt = v => all.filter(p => { const t = tot(p); return W.verdict(t.c, t.s) === v; }).length;
-  const miss = W.conds.map((c, i) => ({c, m:all.filter(p => !(p.c || [])[i]).length})).sort((a, b) => b.m - a.m)[0];
-  return `<div class="sum"><div class="v-ok"><b>${ar(cnt("نوعي"))}</b><small>برنامج نوعي</small></div><div class="v-mid"><b>${ar(cnt("يُطوَّر"))}</b><small>جيد يُطوَّر</small></div><div class="v-no"><b>${ar(cnt("معتاد"))}</b><small>معتاد</small></div>
-      <div class="miss"><small style="color:var(--muted)">الشرط الأكثر غيابًا</small><b>${all.length && miss.m ? esc(miss.c) : "—"}</b></div></div>
+  const cnt = v => all.filter(p => p.rate === v).length;
+  return `<div class="sum">${W.rates.map(r => `<div class="${W.rcls(r)}"><b>${ar(cnt(r))}</b><small>${r}</small></div>`).join("")}
+      <div class="miss"><small style="color:var(--muted)">مجموع البرامج</small><b style="font-size:2rem">${ar(all.length)}</b></div></div>
     <div class="grid">${ROWS.map(r => `<div class="g"><h3><span class="chip">${esc(r.grp || "مجموعة")}</span></h3>
-      ${(r.data.p || []).map(p => { const t = tot(p), v = W.verdict(t.c, t.s);
-        return `<div class="pp"><div class="pp-top"><b>${esc(p.name)}</b><span class="pill ${W.vcls(v)}">${v}</span></div>
-          <div class="meta"><span>الشروط ${ar(t.c)}/٥</span><div class="mini"><i style="width:${t.s * 5}%"></i></div><span>التميّز ${ar(t.s)}/٢٠</span></div>
-          ${p.need ? `<p><b>الاحتياج:</b> ${esc(p.need)}</p>` : ""}${p.goal ? `<p><b>الهدف:</b> ${esc(p.goal)}</p>` : ""}</div>`; }).join("")}</div>`).join("")}</div>`;
+      ${(r.data.p || []).map(p => `<div class="pp"><div class="pp-top"><b>${esc(p.name)}</b>${p.rate ? `<span class="pill ${W.rcls(p.rate)}">${esc(p.rate)}</span>` : ""}</div>
+          ${p.now ? `<p><b>الحين:</b> ${esc(p.now)}</p>` : ""}${p.why ? `<p><b>ليش:</b> ${esc(p.why)}</p>` : ""}
+          ${p.dev ? `<p class="dev"><b>التطوير:</b> ${esc(p.dev)}</p>` : ""}</div>`).join("")}</div>`).join("")}</div>`;
 }
 function card3(r, big){
-  const d = r.data || {}, f = d.f || {}, t = tot(d), v = W.verdict(t.c, t.s);
-  return `<h3><span class="chip">${esc(r.grp || "مجموعة")}</span></h3>
+  const d = r.data || {}, f = d.f || {};
+  return `<h3><span class="chip">${esc(r.grp || "مجموعة")}</span>${d.rate ? `<span class="pill ${W.rcls(d.rate)}">${esc(d.rate)}</span>` : ""}</h3>
     <div class="from">إعادة تصميم <b>${esc(d.prog || "")}</b> ليصبح نوعيًا</div>
-    <div class="scr"><span class="pill ${W.vcls(v)}">${v}</span><span>الشروط ${ar(t.c)}/٥</span><span>التميّز ${ar(t.s)}/٢٠</span></div>
     <div class="fl">${W.d3.filter(([k]) => big || (f[k] || "").trim()).map(([k, l]) => `<div><small>${l}</small>${esc(f[k] || "—")}</div>`).join("")}</div>`;
 }
 function r3(){ return `<div class="grid">${ROWS.map((r, i) => `<div class="g g3" data-z="${i}">${card3(r)}</div>`).join("")}</div>`; }
@@ -275,12 +270,14 @@ function demo(a){
   const rnd = (i, k) => Math.abs(Math.sin(i * 9.7 + k * 3.3));
   if (a === 1) return Array.from({length:23}, (_, k) => ({grp:"", data:{a:W.programs.map((p, i) => rnd(i, k) < [.3,.1,.1,.75,.7,.5,.35,.4,.2,.8,.55,.25,.45,.55,.6,.85,.5,.15,.7][i] ? "y" : "n")}}));
   if (a === 2) return [
-    {grp:"نادي الريان", data:{p:[{name:"مسابقة الإنشاد السنوية", need:"", goal:"اكتشاف ٥ مواهب جديدة", c:[0,1,1,1,0], s:[1,1,0,2,1,1,2,1,1,1]}, {name:"دوري القيم", need:"كثرة المخالفات في المباريات", goal:"خفض المخالفات ٥٠٪", c:[1,1,1,1,1], s:[2,2,2,1,2,1,2,1,1,2]}, {name:"سؤال اليوم", need:"", goal:"", c:[0,0,0,1,0], s:[0,0,1,2,1,2,1,0,0,0]}]}},
-    {grp:"نادي الصفوة", data:{p:[{name:"ملتقى الإلقاء", need:"٦٠٪ لا يتحدثون أمام زملائهم", goal:"٨٠٪ يتحدثون دقيقتين بثقة", c:[1,1,1,1,1], s:[2,2,1,2,2,1,2,1,1,1]}, {name:"رحلة العمرة", need:"", goal:"تعظيم الصلاة", c:[0,1,1,1,1], s:[1,1,2,1,1,1,2,1,1,2]}]}},
-    {grp:"المجموعة الرابعة", data:{p:[{name:"مبادرة سقيا", need:"ضعف روح التطوع", goal:"٣٠ ساعة تطوع لكل طالب", c:[1,1,1,1,0], s:[2,1,2,1,2,1,1,1,2,1]}]}}];
-  return [{grp:"نادي الريان", data:{prog:"مسابقة طبخ", c:[1,1,1,1,1], s:[2,2,1,1,2,1,2,2,1,2], f:{need:"ضعف الاعتماد على النفس لدى طلاب المتوسط (استبانة لأولياء الأمور)", who:"٢٤ طالبًا من المرحلة المتوسطة", goal:"أن يُعدّ ٨٠٪ منهم وجبة كاملة دون مساعدة", new:"كل فريق يخطط الميزانية ويتسوّق بنفسه، وأدوار تتبدّل كل أسبوع", run:"٤ أسابيع، مطبخ النادي، مشرف لكل فريق", eval:"بطاقة ملاحظة قبل وبعد + منتج نهائي"}}},
-    {grp:"نادي الصفوة", data:{prog:"دوري كرة قدم", c:[1,1,1,1,1], s:[2,1,2,1,2,1,2,1,2,2], f:{need:"كثرة المخالفات والشد بين الطلاب", who:"٤٠ طالبًا، ٤ فرق", goal:"خفض المخالفات ٥٠٪ خلال الدوري", new:"نقاط للّعب النظيف، وقائد مدرّب من الطلاب لكل فريق", run:"٦ أسابيع، ملعب الحي", eval:"سجل المخالفات أسبوعيًا"}}},
-    {grp:"المجموعة الثالثة", data:{prog:"سؤال اليوم", c:[1,1,1,0,1], s:[1,1,1,2,2,1,1,1,0,1], f:{need:"ضعف مهارة البحث", who:"طلاب الثانوي", goal:"", new:"", run:"", eval:"اختبار في أول الشهر وآخره"}}}];
+    {grp:"نادي الريان", data:{p:[{name:"مسابقة الإنشاد السنوية", now:"مسابقة مفتوحة ولجنة تحكيم وجوائز", rate:"قريب من النوعي", why:"جاذبة بس ما نقيس أثرها", dev:"نختار ٥ مواهب ونتابعهم بتدريب شهري، ونقيس تطورهم آخر الفصل"},
+      {name:"دوري القيم", now:"دوري كرة مع نقاط للعب النظيف", rate:"نوعي", why:"قلّت المخالفات فعلاً", dev:"نشرك الطلاب في لجنة الانضباط"},
+      {name:"سؤال اليوم", now:"سؤال يومي في القروب", rate:"يحتاج تطوير", why:"", dev:"نربطه بمهارة البحث ونسوي اختبار قبل وبعد"}]}},
+    {grp:"نادي الصفوة", data:{p:[{name:"ملتقى الإلقاء", now:"ورشة إلقاء مرة بالفصل", rate:"قريب من النوعي", why:"", dev:"نخليها ٤ لقاءات مع تسجيل فيديو وتغذية راجعة لكل طالب"},
+      {name:"رحلة العمرة", now:"رحلة سنوية", rate:"يحتاج تطوير", why:"تتكرر بنفس الشكل", dev:"نبني لها برنامج قيمي قبل الرحلة ونقيس الأثر بعدها"}]}}];
+  return [{grp:"نادي الريان", data:{prog:"مسابقة طبخ", rate:"نوعي", f:{need:"ضعف الاعتماد على النفس لدى طلاب المتوسط (استبانة لأولياء الأمور)", who:"٢٤ طالبًا من المرحلة المتوسطة", goal:"أن يُعدّ ٨٠٪ منهم وجبة كاملة دون مساعدة", new:"كل فريق يخطط الميزانية ويتسوّق بنفسه، وأدوار تتبدّل كل أسبوع", run:"٤ أسابيع، مطبخ النادي، مشرف لكل فريق", eval:"بطاقة ملاحظة قبل وبعد + منتج نهائي"}}},
+    {grp:"نادي الصفوة", data:{prog:"دوري كرة قدم", rate:"قريب من النوعي", f:{need:"كثرة المخالفات والشد بين الطلاب", who:"٤٠ طالبًا، ٤ فرق", goal:"خفض المخالفات ٥٠٪ خلال الدوري", new:"نقاط للّعب النظيف، وقائد مدرّب من الطلاب لكل فريق", run:"٦ أسابيع، ملعب الحي", eval:"سجل المخالفات أسبوعيًا"}}},
+    {grp:"المجموعة الثالثة", data:{prog:"سؤال اليوم", rate:"يحتاج تطوير", f:{need:"ضعف مهارة البحث", who:"طلاب الثانوي", goal:"", new:"", run:"", eval:"اختبار في أول الشهر وآخره"}}}];
 }
 boot();
 })();
