@@ -136,7 +136,7 @@ body{background:#14152A;color:#fff;overflow:hidden;display:flex;flex-direction:c
 <script>
 (function(){
 const CFG = {"url": "https://pcawdjzmvsdiynimgbgu.supabase.co", "key": "sb_publishable_fqP8mKShZEGlXKU2eAatFg_elP8Q257"};
-const W = window.WS, esc = W.esc, ar = W.ar, FILES = Array.from({length:14}, (_, i) => "v3-" + String(i + 1).padStart(2, "0")), N = FILES.length, ACT_SLIDE = {2:1, 8:2, 13:3};   // حُذفت شرائح الشروط ومعايير التميّز وأداة الحكم
+const W = window.WS, esc = W.esc, ar = W.ar, FILES = Array.from({length:14}, (_, i) => "v4-" + String(i + 1).padStart(2, "0")), N = FILES.length, ACT_SLIDE = {2:1, 10:2, 13:3};   // حُذفت شرائح الشروط ومعايير التميّز وأداة الحكم
 const $view = document.getElementById("view"), $tb = document.getElementById("tb");
 const ls = { get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
 const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("demo");
