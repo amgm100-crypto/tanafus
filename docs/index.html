@@ -2345,6 +2345,18 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .ab-how{margin:0;font-size:17px;line-height:1.9}
 .ab-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .ab-steps li{display:flex;gap:14px;align-items:flex-start}
+.nav-tool{display:inline-flex;align-items:center;gap:6px}.nav-tool svg{width:17px;height:17px;flex:none}
+@media (max-width:560px){.gnav .links{flex-wrap:wrap;justify-content:center;row-gap:4px;overflow:visible}}
+.tn-tools-band{padding-block:34px 10px;text-align:center}
+.tn-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px;text-align:start}
+.tn-tool{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;border:1.5px solid var(--hair);background:var(--tile);color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.tn-tool:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.tn-tool-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}.tn-tool-ic svg{width:30px;height:30px}
+.tn-tool b{font-size:1.3rem}.tn-tool>span:not(.tn-tool-ic){color:var(--muted);line-height:1.8}
+.tn-tool ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}.tn-tool li{display:flex;gap:8px;align-items:center;font-size:.95rem}.tn-tool li svg{width:18px;height:18px;color:var(--blue);flex:none}
+.tn-tool em{font-style:normal;font-weight:700;color:var(--gold-ink,#A88B42);margin-top:auto;padding-top:6px}
+.tn-tools-note{margin-top:14px;color:var(--muted)}
+.lg-for{margin:.4em 0 0;color:var(--muted);line-height:1.8}
 .tn-site-h{margin:18px 0 8px;font-size:1rem}
 .ab-lock{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:14px 18px;border-radius:14px;background:var(--bg-alt);color:var(--muted);font-weight:600}.ab-lock svg{width:20px;height:20px}
 .ab-steps i{flex:none;font-style:normal;font-weight:700;font-size:20px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--gold,#D1B871);color:#26323E}
@@ -4763,6 +4775,8 @@ const P = {tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 
   user1:`<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
   general:`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
 };
+P.tngoal = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>';
+P.tncal = '<rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18M8 14h3M13 14h3M8 17.5h3"/>';
 const CAT_INFO = [
   [/حديث/, "hadith", "أحاديث النبي ﷺ ورواتها ومعانيها."],
   [/عقيدة/, "aqeedah", "أركان الإيمان وأصول العقيدة."],
@@ -6125,14 +6139,22 @@ function renderLinks(cur){
   document.getElementById("links").innerHTML = `<button type="button" data-nav="contests" aria-current="${cur==="contests"}">مسابقات تنافس</button>${plansOn() ? `<button type="button" data-nav="plans" aria-current="${cur==="plans"}">الباقات</button>` : ""}<button type="button" data-nav="contact" aria-current="${cur==="contact"}">تواصل معنا</button>`
     + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>`
        : orgCanEdit() ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button>` : "")
-    + ((CAN_EDIT || orgCanEdit()) && window.TN ? `<button type="button" data-nav="goals">صانع الأهداف</button><button type="button" data-nav="schedule">بناء الجدول</button>` : "")
+    + (window.TN ? `<button type="button" class="nav-tool" data-tool="goals">${I(P.tngoal)}بناء الخطط</button><button type="button" class="nav-tool" data-tool="schedule">${I(P.tncal)}بناء الجدول</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? `<button type="button" class="nav-login nav-me" data-nav="me" aria-current="${cur==="me"}">${I(P.user1)}${esc(PERSON.name || "حسابي")}</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? "" : SESSION ? `<button type="button" class="nav-out" id="acNavOut">تسجيل الخروج</button>` : (CAN_EDIT && window.TN) ? `<button type="button" class="nav-out" id="acNavOwnerOut">تسجيل الخروج</button>` : CAN_EDIT ? "" : `<button type="button" class="nav-login" data-nav="login" aria-current="${cur==="login"}">تسجيل الدخول</button>`);
   const o = document.getElementById("acNavOut"); if (o) o.onclick = acLogout;
   const oo = document.getElementById("acNavOwnerOut"); if (oo) oo.onclick = () => TN.ownerLogout().then(() => { location.hash = ""; location.reload(); });
   document.querySelectorAll(".flink").forEach(x => x.hidden = !(CAN_EDIT || orgCanEdit()));
   document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => nav(b.dataset.nav));
+  document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => orgTool(b.dataset.tool));
 }
+/* TN-TOOLS: بناء الخطط (صانع الأهداف) وبناء الجدول. بدون حساب جهة: يفتح تسجيل الجهة، وبعد التسجيل أو الدخول يروح للأداة مباشرة */
+function orgTool(t){
+  if (CAN_EDIT || orgCanEdit()) return nav(t);
+  store.set("tn-after", t); LG_TAB = "org"; LG_MODE = "up"; LG_FOR = t;
+  if (location.hash === "#login") route(); else nav("login");
+}
+function orgAfter(){ const t = store.get("tn-after", null); if (!t || !orgCanEdit()) return false; store.set("tn-after", null); LG_FOR = ""; nav(t); return true; }
 document.getElementById("logo").onclick = () => { game = null; nav("start"); };
 
 function steps(cur){
@@ -6236,7 +6258,7 @@ const CONTESTS = [
    Subscribers log in to reach the contests; the encyclopedia stays free for everyone.
    Artifact: accounts in db "accounts/<username>" (owner writes). Standalone: localStorage. */
 let SESSION = store.get("tn-session", null), REAL_ADMIN = false;
-let PERSON = null, LG_TAB = "org", LG_MODE = "in";   /* TN-PERSON: signed-in individual {id,email,name,games,...} */
+let PERSON = null, LG_TAB = "org", LG_MODE = "in", LG_FOR = "";   /* TN-PERSON: signed-in individual {id,email,name,games,...} */
 const acPv = () => { try { return sessionStorage.getItem("tn-preview") || ""; } catch(e){ return ""; } };
 function acPreview(mode){
   try { mode ? sessionStorage.setItem("tn-preview", mode) : sessionStorage.removeItem("tn-preview"); } catch(e){}
@@ -6346,7 +6368,8 @@ function acLoginHTML(gate){
   const tx = per
     ? `<p class="eyebrow">للأفراد</p><h2>${LG_MODE === "up" ? "حساب فردي جديد" : LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : "الدخول الفردي"}</h2>
        <ul class="lg-gets">${["تنحفظ نتائجك وتشوف تقدّمك", "تدخل لوحة الصدارة وتنافس غيرك", "تلعب الألعاب الفردية", "تشتري مسابقات لنفسك وتلعبها مع أهلك وربعك"].map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul>`
-    : LG_MODE === "up" ? `<p class="eyebrow">للجهات</p><h2>حساب جهة جديد</h2>
+    : LG_MODE === "up" ? `<p class="eyebrow">للجهات</p><h2>${LG_FOR ? `سجّل حساب جهتك عشان يفتح لك ${LG_FOR === "schedule" ? "بناء الجدول" : "بناء الخطط"}` : "حساب جهة جديد"}</h2>
+       ${LG_FOR ? `<p class="lg-for">التسجيل مجاني وياخذ دقيقة، وبعده يفتح لك ${LG_FOR === "schedule" ? "بناء الجدول" : "بناء الخطط"} مباشرة. عندك حساب؟ سجّل دخولك من «دخول الجهات».</p>` : ""}
        <ul class="lg-gets">${["صانع الأهداف التربوية بالمؤشرات والبرامج", "بناء الجدول للفصل أو الرحلة", "خططي: كل خططك محفوظة وتكمّلها من أي جهاز", "ملفات PDF بشعار جهتك وألوانها"].map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul>`
     : `<p class="eyebrow">للجهات المشتركة</p><h2>${LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : gate ? "سجّل الدخول للعب" : "دخول الجهات"}</h2>
        <p>${gate ? "المسابقات متاحة للجهات المشتركة في تنافس. ادخل باسم المستخدم وكلمة المرور اللي وصلتك." : "الجهات المشتركة تدخل هنا للوصول إلى مسابقاتها بهويتها وألوانها. الموسوعة مجانية للجميع بدون تسجيل."}</p>`;
@@ -6435,7 +6458,7 @@ function acBindLogin(after){
       if (!a || typeof a === "string"){ const m = a || "";
         return err.textContent = m === "taken" ? "اسم المستخدم مأخوذ، اختر غيره." : m === "limit" ? "سجّلت بهذا الرقم أكثر من مرة اليوم. تواصل معنا إذا احتجت مساعدة." : m === "busy" ? "التسجيل مزدحم الآن. حاول بعد قليل." : "تعذّر إنشاء الحساب الآن. حاول مرة ثانية."; }
       SESSION = {user:a.user, org:a.org, logo:a.logo || "", c1:a.c1, c2:a.c2, pin:a.pin || "", tok:a.tok || "", games:a.games || []}; store.set("tn-session", SESSION); acBrand();
-      LG_MODE = "in"; flash("تم إنشاء حساب الجهة. صانع الأهداف وبناء الجدول جاهزة لك."); nav("start");
+      LG_MODE = "in"; if (orgAfter()) return; flash("تم إنشاء حساب الجهة. بناء الخطط وبناء الجدول جاهزة لك."); nav("start");
     } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
     finally { if (go.isConnected) go.disabled = false; } };
   const pf = document.getElementById("acPinF");
@@ -6461,6 +6484,7 @@ function acBindLogin(after){
       if (!a || (!window.TN && await acHash(a.salt, pw) !== a.hash)){ err.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة."; return; }
       if (a.active === false){ err.textContent = "هذا الحساب موقوف. تواصل مع إدارة تنافس."; return; }
       SESSION = {user:a.user, org:a.org, logo:a.logo || "", c1:a.c1, c2:a.c2, pin:a.pin || "", tok:a.tok || "", games:a.games || null}; store.set("tn-session", SESSION); acBrand();
+      if (orgAfter()) return;
       after ? after() : route();
     } catch(x){ err.textContent = "تعذّر تسجيل الدخول الآن. حاول مرة ثانية."; }
     finally { if (go.isConnected) go.disabled = false; }
@@ -6932,6 +6956,22 @@ function landing(){
         <div class="qz-facts"><span><b>${n(QZ_N)}</b><small>أسئلة متنوعة</small></span><span><b>${n(QZ_SECS)} ث</b><small>لكل سؤال</small></span><span><b>بلا تسجيل</b><small>العب مباشرة</small></span></div></div>
       <div class="qz-stage"><span class="qz-tag">⚡ نقطة لكل إجابة صحيحة</span><div id="qzBox" class="qz-box"></div></div>
     </div></div></div>
+    <div class="gut tn-tools-band"><div class="wrap">
+      <p class="eyebrow">للجهات التربوية · مجانًا</p>
+      <h2 class="band-h">ابنِ خططك وجداولك في تنافس</h2>
+      <p class="band-sub">مع المسابقات، تنافس فيها أدوات تخدم الأندية والمدارس والحلقات والمحاضن التربوية.</p>
+      <div class="tn-tools">
+        <button type="button" class="tn-tool" data-tool="goals"><span class="tn-tool-ic">${I(P.tngoal)}</span>
+          <b>بناء الخطط</b><span>اكتب فكرتك، وتطلع لك أهداف تربوية مصاغة من مراجع موثوقة، ومعها مؤشرات القياس والبرامج المقترحة.</span>
+          <ul><li>${I(P.check)}أهداف لكل مرحلة: من الابتدائي إلى الجامعي</li><li>${I(P.check)}مؤشرات قياس وبرامج لكل هدف</li><li>${I(P.check)}ملف PDF بشعار جهتك وألوانها</li></ul>
+          <em>ابدأ بناء الخطة ‹</em></button>
+        <button type="button" class="tn-tool" data-tool="schedule"><span class="tn-tool-ic">${I(P.tncal)}</span>
+          <b>بناء الجدول</b><span>جدول الفصل أو الرحلة: حدّد أيام اللقاءات وأوقاتها، ووزّع البرامج على الفترات بسهولة.</span>
+          <ul><li>${I(P.check)}فترات من 15 دقيقة إلى ساعات</li><li>${I(P.check)}برامج لكل لجنة، وتطبيقها على كل الأسابيع</li><li>${I(P.check)}ربط البرامج بالأهداف ومؤشراتها</li></ul>
+          <em>ابدأ بناء الجدول ‹</em></button>
+      </div>
+      ${CAN_EDIT || orgCanEdit() ? "" : `<p class="tn-tools-note">تحتاج حساب جهة، والتسجيل مجاني وياخذ دقيقة.</p>`}
+    </div></div>
     <div class="gut tn-st-band"><div class="wrap">${tnIntro()}</div></div>
     <div class="tiles-band gut" style="padding-block:28px 40px"><div class="wrap">
       <button type="button" class="ency" id="ency">
@@ -6975,6 +7015,7 @@ function landing(){
       ${!s && !CAN_EDIT && !PERSON ? acLoginHTML(false) : ""}
     </div></div></section>`;
   document.getElementById("ency").onclick = () => nav("cats");
+  $app.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => orgTool(b.dataset.tool));
   qzMount();
   tnReveal(); tnHeroBind(); tnCountUp($app);
   document.querySelectorAll("[data-tnplan]").forEach(b => b.onclick = () => { const f = document.getElementById("acLogin"); if (f){ f.scrollIntoView({behavior:"smooth", block:"center"}); } else nav("cats"); });
