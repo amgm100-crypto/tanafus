@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7C70D0">
+<title>نشاط · ورشة البرامج النوعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ws.css">
+<style>
+body{padding-bottom:110px}
+.top{background:linear-gradient(160deg,#2A2550,#23395A);color:#fff;padding:0 0 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -60px -90px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#9A90DA88,transparent 70%)}
+.top .in{max-width:680px;margin:0 auto;padding:18px 20px 0;position:relative;z-index:1}
+.org{font-size:.85rem;opacity:.75;margin-bottom:14px}
+.top h1{font-size:1.55rem;margin:10px 0 4px}
+.top .sub{opacity:.8;font-size:.95rem}
+main{max-width:680px;margin:0 auto;padding:18px 16px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 1px 0 var(--hair),0 8px 24px rgba(40,40,90,.05);margin-bottom:14px}
+.lbl{display:block;font-weight:700;margin:0 0 6px}
+.hint{color:var(--muted);font-size:.88rem;margin:-2px 0 8px}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--hair);border-radius:14px;padding:12px 14px;background:#FBFBFE;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--p1);background:#fff}
+textarea{min-height:76px;resize:vertical}
+.field{margin-bottom:14px}
+/* act1 */
+.prog{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--hair)}
+.prog:last-child{border-bottom:0}
+.prog .no{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#EEEDF9;color:var(--pd);font-weight:700;font-size:.85rem}
+.prog .nm{flex:1;font-weight:600}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{border:1.5px solid var(--hair);background:#fff;border-radius:12px;padding:7px 12px;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted);min-width:44px}
+.seg button.on.y{background:var(--pd);border-color:var(--pd);color:#fff}
+.seg button.on.n{background:var(--bd);border-color:var(--bd);color:#fff}
+.seg button.on.s0{background:#8A8FA8;border-color:#8A8FA8;color:#fff}
+.seg button.on.s1{background:var(--mid);border-color:var(--mid);color:#fff}
+.seg button.on.s2{background:var(--ok);border-color:var(--ok);color:#fff}
+/* act2/3 */
+.pcard{border-radius:20px;background:#fff;margin-bottom:14px;box-shadow:0 1px 0 var(--hair),0 8px 24px rgba(40,40,90,.05);overflow:hidden}
+.phead{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:16px 18px;cursor:pointer;text-align:start}
+.phead .no{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:700}
+.phead b{flex:1;font-size:1.05rem}
+.phead .pill{font-size:.8rem}
+.pbody{padding:0 18px 18px}
+.pcard:not(.open) .pbody{display:none}
+.sec-h{font-weight:700;margin:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec-h small{color:var(--muted);font-weight:600}
+.cond{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1.5px solid var(--hair);margin-bottom:8px;cursor:pointer;font-size:.95rem;background:#fff}
+.cond input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--ok)}
+.cond.on{border-color:var(--ok);background:var(--ok-bg)}
+.crit{padding:10px 0;border-bottom:1px dashed var(--hair)}
+.crit:last-child{border-bottom:0}
+.crit p{margin:0 0 8px;font-size:.95rem}
+.crit .seg{justify-content:flex-start}
+.crit .seg button{flex:1}
+.score{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.score div{background:#F4F4FB;border-radius:14px;padding:10px;text-align:center}
+.score b{display:block;font-size:1.3rem}
+.score small{color:var(--muted)}
+.score .vd{border-radius:14px}
+/* bottom bar */
+.dock{position:fixed;inset:auto 0 0 0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--hair);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.dock .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.dock .st{flex:1;font-size:.92rem;color:var(--muted)}
+.dock .st b{color:var(--ink)}
+.prog-bar{height:6px;border-radius:6px;background:#E9E8F5;margin-top:6px;overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--grad);border-radius:6px;transition:width .25s}
+.done{text-align:center;padding:40px 20px}
+.done .ic{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--ok-bg);color:var(--ok);font-size:44px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.done h2{font-size:1.5rem;margin-bottom:6px}
+.done p{color:var(--muted)}
+.msg{color:var(--no);font-weight:600;min-height:1.4em;margin:8px 0 0}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+</style></head>
+<body>
+<div class="bar"></div>
+<header class="top"><div class="in">
+  <div class="org">أندية النخبة المسائية · ورشة البرامج النوعية</div>
+  <span class="chip" id="chip">نشاط</span>
+  <h1 id="ttl">…</h1><div class="sub" id="sub"></div>
+</div></header>
+<main id="app"><p class="empty">جارٍ التحميل…</p></main>
+<div class="dock" id="dock" hidden><div class="in"><div class="st" id="st"></div><button class="btn grad" id="send" type="button">إرسال</button></div></div>
+
+<script src="../../supabase-2.45.4.js"></script>
+<script src="../data.js"></script>
+<script>
+(function(){
+const CFG = {"url": "https://pcawdjzmvsdiynimgbgu.supabase.co", "key": "sb_publishable_fqP8mKShZEGlXKU2eAatFg_elP8Q257"};
+const W = window.WS, esc = W.esc, ar = W.ar;
+const qs = new URLSearchParams(location.search), S = (qs.get("s") || "").toUpperCase(), A = +qs.get("n");
+const $app = document.getElementById("app"), $dock = document.getElementById("dock"), $st = document.getElementById("st"), $send = document.getElementById("send");
+let sb = null; try { sb = supabase.createClient(CFG.url, CFG.key, {auth:{persistSession:false}}); } catch(e){}
+const ls = { get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+let DEV = ls.get("ws-dev", ""); if (!/^[a-z0-9]{16,40}$/.test(DEV)){ DEV = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join(""); ls.set("ws-dev", DEV); }
+const KEY = "ws-" + S + "-" + A;
+const act = W.acts[A];
+if (!act || !/^[A-Z0-9]{4,8}$/.test(S)){ document.getElementById("ttl").textContent = "الرابط غير صحيح"; $app.innerHTML = `<p class="empty">امسح الباركود من الشاشة مرة ثانية.</p>`; document.getElementById("chip").hidden = true; return; }
+document.getElementById("chip").textContent = act.n;
+document.getElementById("ttl").textContent = act.t;
+document.getElementById("sub").textContent = act.sub;
+document.title = act.n + " · " + act.t;
+
+const blankP = () => ({name:"", need:"", goal:"", c:[0,0,0,0,0], s:Array(10).fill(-1)});
+let D = ls.get(KEY, null) || (A === 1 ? {name:"", a:Array(W.programs.length).fill("")} : A === 2 ? {grp:"", p:[blankP(), blankP(), blankP()], open:0} : {grp:"", prog:"", f:{}, c:[0,0,0,0,0], s:Array(10).fill(-1)});
+let SENT = ls.get(KEY + "-sent", false);
+const save = () => ls.set(KEY, D);
+const tot = p => ({c:p.c.reduce((a, b) => a + b, 0), s:p.s.reduce((a, b) => a + Math.max(b, 0), 0), rated:p.s.filter(x => x >= 0).length});
+
+function scoring(p, pre){
+  const t = tot(p), v = W.verdict(t.c, t.s);
+  return `<div class="sec-h">الشروط الأساسية<small>${ar(t.c)} من ٥</small></div>
+    ${W.conds.map((c, i) => `<label class="cond${p.c[i] ? " on" : ""}"><input type="checkbox" data-c="${pre}${i}" ${p.c[i] ? "checked" : ""}><span>${esc(c)}</span></label>`).join("")}
+    <div class="sec-h">معايير التميّز<small>٠ غير متحقق · ١ جزئي · ٢ بوضوح</small></div>
+    ${W.crit.map((c, i) => `<div class="crit"><p><b>${ar(i + 1)}.</b> ${esc(c)}</p><div class="seg">${[0, 1, 2].map(k => `<button type="button" class="s${k}${p.s[i] === k ? " on" : ""}" data-s="${pre}${i}:${k}">${["٠ غير متحقق", "١ جزئي", "٢ بوضوح"][k]}</button>`).join("")}</div></div>`).join("")}
+    <div class="score"><div><b>${ar(t.c)}/٥</b><small>الشروط</small></div><div><b>${ar(t.s)}/٢٠</b><small>التميّز</small></div><div class="vd ${W.vcls(v)}"><b>${v}</b><small>الحكم</small></div></div>`;
+}
+
+function render(){
+  if (SENT){ return done(); }
+  let h = "";
+  if (A === 1){
+    h = `<div class="card"><label class="lbl" for="nm">اسمك (اختياري)</label><input type="text" id="nm" maxlength="40" value="${esc(D.name)}" placeholder="مثال: أبو عبدالله"></div>
+      <div class="card">${W.programs.map((p, i) => `<div class="prog"><span class="no">${ar(i + 1)}</span><span class="nm">${esc(p)}</span>
+        <div class="seg"><button type="button" class="y${D.a[i] === "y" ? " on" : ""}" data-a="${i}:y">نوعي</button><button type="button" class="n${D.a[i] === "n" ? " on" : ""}" data-a="${i}:n">غير نوعي</button></div></div>`).join("")}</div>`;
+  } else if (A === 2){
+    h = `<div class="card"><label class="lbl" for="grp">اسم المجموعة</label><input type="text" id="grp" maxlength="40" value="${esc(D.grp)}" placeholder="مثال: مجموعة ١ أو نادي الريان"></div>
+      <p class="hint" style="margin:4px 6px 12px">اكتبوا ٣ برامج تعدّونها «نوعية» في ناديكم، ثم قيسوها بأداة الحكم.</p>
+      ${D.p.map((p, j) => { const t = tot(p), v = W.verdict(t.c, t.s);
+        return `<section class="pcard${D.open === j ? " open" : ""}"><button type="button" class="phead" data-open="${j}"><span class="no">${ar(j + 1)}</span><b>${esc(p.name) || "البرنامج " + ar(j + 1)}</b>${p.name ? `<span class="pill ${W.vcls(v)}">${v} · ${ar(t.s)}/٢٠</span>` : ""}</button>
+        <div class="pbody">
+          <div class="field"><label class="lbl">اسم البرنامج</label><input type="text" data-f="${j}:name" maxlength="80" value="${esc(p.name)}"></div>
+          <div class="field"><label class="lbl">الاحتياج الذي ينطلق منه</label><textarea data-f="${j}:need" maxlength="400">${esc(p.need)}</textarea></div>
+          <div class="field"><label class="lbl">الهدف ومؤشره</label><textarea data-f="${j}:goal" maxlength="400">${esc(p.goal)}</textarea></div>
+          ${scoring(p, j + ":")}
+        </div></section>`; }).join("")}`;
+  } else {
+    h = `<div class="card"><label class="lbl" for="grp">اسم المجموعة</label><input type="text" id="grp" maxlength="40" value="${esc(D.grp)}" placeholder="مثال: مجموعة ١">
+        <div class="field" style="margin:14px 0 0"><label class="lbl" for="prog">البرنامج «المألوف» اللي اخترتوه</label><p class="hint">من برامج نشاط ١، وتعيدون تصميمه ليصبح نوعيًا.</p>
+        <select id="prog"><option value="">اختر البرنامج</option>${W.programs.map(p => `<option${D.prog === p ? " selected" : ""}>${esc(p)}</option>`).join("")}<option value="أخرى"${D.prog === "أخرى" ? " selected" : ""}>برنامج آخر</option></select></div></div>
+      <div class="card">${W.d3.map(([k, l, ph]) => `<div class="field"><label class="lbl">${l}</label><textarea data-g="${k}" maxlength="500" placeholder="${esc(ph)}">${esc(D.f[k] || "")}</textarea></div>`).join("")}</div>
+      <div class="card"><h3 style="font-size:1.1rem">درجة النوعية بأداة الحكم</h3>${scoring(D, "x:")}</div>`;
+  }
+  $app.innerHTML = h; bind(); status();
+}
+
+function status(){
+  $dock.hidden = false; let ok = false, txt = "", pct = 0;
+  if (A === 1){ const n = D.a.filter(Boolean).length; ok = n === D.a.length; pct = n / D.a.length; txt = `صنّفت <b>${ar(n)}</b> من ${ar(D.a.length)}`; }
+  else if (A === 2){ const n = D.p.filter(p => p.name.trim()).length; ok = D.grp.trim().length > 1 && n > 0; pct = n / 3; txt = D.grp.trim() ? `<b>${ar(n)}</b> من ٣ برامج` : "اكتب اسم المجموعة"; }
+  else { const n = W.d3.filter(([k]) => (D.f[k] || "").trim()).length; ok = D.grp.trim().length > 1 && !!D.prog && n >= 3; pct = n / W.d3.length; txt = !D.grp.trim() ? "اكتب اسم المجموعة" : !D.prog ? "اختر البرنامج" : `عبّيت <b>${ar(n)}</b> من ${ar(W.d3.length)} خانات`; }
+  $st.innerHTML = txt + `<div class="prog-bar"><i style="width:${Math.round(pct * 100)}%"></i></div>`; $send.disabled = !ok;
+}
+
+function bind(){
+  const on = (sel, ev, fn) => $app.querySelectorAll(sel).forEach(x => x.addEventListener(ev, fn));
+  on("[data-a]", "click", e => { const [i, v] = e.currentTarget.dataset.a.split(":"); D.a[i] = D.a[i] === v ? "" : v; save();
+    const row = e.currentTarget.parentNode; row.querySelectorAll("button").forEach(b => b.classList.toggle("on", D.a[i] && b.classList.contains(D.a[i]))); status(); });
+  const nm = document.getElementById("nm"); if (nm) nm.oninput = () => { D.name = nm.value; save(); };
+  const g = document.getElementById("grp"); if (g) g.oninput = () => { D.grp = g.value; save(); status(); };
+  const pr = document.getElementById("prog"); if (pr) pr.onchange = () => { D.prog = pr.value; save(); status(); };
+  on("[data-open]", "click", e => { const j = +e.currentTarget.dataset.open; D.open = D.open === j ? -1 : j; save(); render();
+    const c = $app.querySelectorAll(".pcard")[j]; if (c && D.open === j) c.scrollIntoView({behavior:"smooth", block:"start"}); });
+  on("[data-f]", "input", e => { const [j, k] = e.currentTarget.dataset.f.split(":"); D.p[j][k] = e.currentTarget.value; save(); status();
+    if (k === "name"){ const b = $app.querySelectorAll(".phead b")[j]; if (b) b.textContent = e.currentTarget.value || "البرنامج " + ar(+j + 1); } });
+  on("[data-g]", "input", e => { D.f[e.currentTarget.dataset.g] = e.currentTarget.value; save(); status(); });
+  const tgt = pre => pre === "x" ? D : D.p[pre];
+  on("[data-c]", "change", e => { const [pre, i] = e.currentTarget.dataset.c.split(":"); tgt(pre).c[i] = e.currentTarget.checked ? 1 : 0; save(); keep(render); });
+  on("[data-s]", "click", e => { const [pre, i, k] = e.currentTarget.dataset.s.split(":"); const p = tgt(pre); p.s[i] = p.s[i] === +k ? -1 : +k; save(); keep(render); });
+}
+function keep(fn){ const y = window.scrollY; fn(); window.scrollTo(0, y); }
+
+function done(){
+  $dock.hidden = true;
+  let extra = "";
+  if (A === 1){ const y = D.a.filter(x => x === "y").length; extra = `صنّفت ${ar(y)} برامج «نوعية» و${ar(D.a.length - y)} «غير نوعية». تابع النتائج على الشاشة.`; }
+  else if (A === 2){ extra = D.p.filter(p => p.name.trim()).map(p => { const t = tot(p); return `${esc(p.name)}: ${W.verdict(t.c, t.s)}`; }).join(" · "); }
+  else { const t = tot(D); extra = `«${esc(D.prog)}» بعد إعادة التصميم: ${W.verdict(t.c, t.s)} (${ar(t.c)}/٥ · ${ar(t.s)}/٢٠)`; }
+  $app.innerHTML = `<div class="card done"><div class="ic">✓</div><h2>وصلت إجاباتكم</h2><p>${extra}</p>
+    <p style="margin-top:22px"><button class="btn sec" type="button" id="edit">تعديل الإجابات</button></p></div>`;
+  document.getElementById("edit").onclick = () => { SENT = false; ls.set(KEY + "-sent", false); render(); };
+}
+
+$send.onclick = async () => {
+  if ($send.disabled) return; $send.disabled = true; const old = $send.textContent; $send.textContent = "جارٍ الإرسال…";
+  const data = A === 1 ? {a:D.a} : A === 2 ? {p:D.p.filter(p => p.name.trim()).map(p => ({name:p.name, need:p.need, goal:p.goal, c:p.c, s:p.s.map(x => Math.max(x, 0))}))}
+    : {prog:D.prog, f:D.f, c:D.c, s:D.s.map(x => Math.max(x, 0))};
+  const grp = (A === 1 ? D.name : D.grp).trim().slice(0, 40);
+  try {
+    const { data: r, error } = await sb.rpc("ws_submit", {p_code:S, p_act:A, p_dev:DEV, p_grp:grp, p_data:data});
+    if (error) throw error;
+    if (r !== "ok"){ alertMsg(r === "closed" ? "النشاط مقفل الآن. انتظر المدرب يفتحه." : r === "session" ? "الجلسة انتهت. امسح الباركود الجديد من الشاشة." : "تعذّر الإرسال. حاول مرة ثانية."); return; }
+    SENT = true; ls.set(KEY + "-sent", true); done();
+  } catch(e){ alertMsg("تعذّر الاتصال. تأكد من الإنترنت وحاول مرة ثانية."); }
+  finally { $send.textContent = old; if (!SENT) status(); }
+};
+function alertMsg(t){ $st.innerHTML = `<span style="color:var(--no);font-weight:700">${t}</span>`; setTimeout(status, 4000); }
+
+render();
+})();
+</script>
+</body></html>

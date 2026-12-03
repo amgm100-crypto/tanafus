@@ -6120,6 +6120,7 @@ function route(){
   if (h.startsWith("order-")){ game = null; renderLinks("plans"); return tnOrder(h.slice(6)); }
   if (h === "goals"){ location.href = "goals/"; return; }   // صانع الأهداف التربوية (TN-GOALS), separate page
   if (h === "schedule"){ location.href = "goals/#schedule"; return; }   // بناء الجدول (TN-GOALS-SCHED)
+  if (h === "ws" && CAN_EDIT){ location.href = "ws/"; return; }   // ورشة البرامج النوعية: لمدير النظام فقط
   if (h === "contact"){ game = null; renderLinks("contact"); return tnContact(); }
   if (h === "me"){ game = null; renderLinks("me"); return pMe(); }
   if (h === "newpw"){ game = null; renderLinks(""); return pNewPw(); }
@@ -6137,7 +6138,7 @@ function route(){
 }
 function renderLinks(cur){
   document.getElementById("links").innerHTML = `<button type="button" data-nav="contests" aria-current="${cur==="contests"}">مسابقات تنافس</button>${plansOn() ? `<button type="button" data-nav="plans" aria-current="${cur==="plans"}">الباقات</button>` : ""}<button type="button" data-nav="contact" aria-current="${cur==="contact"}">تواصل معنا</button>`
-    + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>`
+    + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>${window.TN ? `<button type="button" data-nav="ws">ورشة البرامج النوعية</button>` : ""}`
        : orgCanEdit() ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button>` : "")
     + (window.TN ? `<button type="button" class="nav-tool" data-tool="goals">${I(P.tngoal)}بناء الخطط</button><button type="button" class="nav-tool" data-tool="schedule">${I(P.tncal)}بناء الجدول</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? `<button type="button" class="nav-login nav-me" data-nav="me" aria-current="${cur==="me"}">${I(P.user1)}${esc(PERSON.name || "حسابي")}</button>` : "")
