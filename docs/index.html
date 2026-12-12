@@ -2172,6 +2172,101 @@ body[data-ct="mf"]{--ct:var(--id-rose)}
 body[data-ct="tk"]{--ct:var(--id-saf)}
 body[data-ct="em"]{--ct:var(--id-mint)}
 body[data-ct="er"]{--ct:#509CB5}
+/* ---- لعبة الكنز (TN-KZ) ---- */
+body[data-ct="kz"]{--ct:#1FA7B8}
+.kz-hero{background:linear-gradient(160deg,color-mix(in srgb,#36c4cc 22%,var(--bg)),var(--bg))}
+.kz-word{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--hair);background:var(--tile);color:var(--ink);font:inherit;font-size:20px;padding:0 14px;text-align:center}
+.kz-pin{font:800 30px/1.2 'Readex Pro',sans-serif;letter-spacing:.2em;direction:ltr;text-align:start;margin-bottom:6px}
+.kz-isls{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.kz-isl{display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--hair)}
+.kz-isl b{font-size:17px}
+.kz-tsel{display:grid;gap:6px}
+.kz-isl select,.kz-isl input{min-height:40px;border-radius:10px;border:1px solid var(--hair);background:var(--tile);color:var(--ink);font:inherit;font-size:15px;padding:0 10px;width:100%}
+/* printable cards */
+.kz-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.kz-card{background:#fff;color:#16323F;border:2px dashed #9fd7dc;border-radius:20px;padding:16px;text-align:center;display:grid;gap:4px;justify-items:center;break-inside:avoid}
+.kz-card.gold{border-color:#E8B84A;background:#FFFBEA}
+.kz-cq{width:170px;max-width:100%}.kz-cq svg{width:100%;height:auto;display:block}
+.kz-card b{font:800 22px/1.3 'Readex Pro',sans-serif}
+.kz-card span{font-size:13px;color:#5C7480}
+.kz-card em{font-style:normal;font:800 26px/1 'Readex Pro',sans-serif;letter-spacing:.08em}
+.kz-card small{font-size:13px;color:#5C7480}
+@media print{body.kz-printing .gnav,body.kz-printing .subnav,body.kz-printing footer,body.kz-printing .kz-noprint,body.kz-printing .nextbar{display:none!important}
+  body.kz-printing{background:#fff!important}.kz-cards{grid-template-columns:repeat(3,1fr)}}
+/* big screen */
+.kz-stage{padding-block:16px 24px}
+.kz-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.kz-top>div:first-child{flex:1;min-width:220px}.kz-top h1{font-size:clamp(28px,4vw,44px);margin:0}
+.kz-clock{display:flex;align-items:center;gap:12px;background:#06324A;color:#fff;border-radius:18px;padding:8px 20px}
+.kz-clock small{opacity:.75;font-weight:700}
+.kz-clock b{font:800 clamp(40px,6vw,66px)/1 'Readex Pro',sans-serif;color:#FFD23F;font-variant-numeric:tabular-nums}
+.kz-map{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#0a5a86}
+.kz-sea{display:block;width:100%;height:auto;font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif}
+.kz-boat{transition:transform 1.6s cubic-bezier(.45,0,.25,1)}
+.kz-bob{animation:kzBob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes kzBob{50%{transform:rotate(4deg) translateY(1.5px)}}
+.kz-drift{animation:kzDrift 30s linear infinite alternate}@keyframes kzDrift{to{transform:translate(50px,25px)}}
+.kz-twk{animation:kzTwk 3s ease-in-out infinite}@keyframes kzTwk{0%,100%{opacity:.15}50%{opacity:1}}
+.kz-pulse{animation:kzPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes kzPulse{50%{transform:scale(1.35);opacity:.6}}
+.kz-clouds{animation:kzCl 60s linear infinite alternate}@keyframes kzCl{to{transform:translateX(140px)}}
+.kz-feed{position:absolute;top:12px;inset-inline-start:12px;margin:0;padding:0;list-style:none;display:grid;gap:6px;max-width:min(360px,60%)}
+.kz-feed li{background:rgba(3,32,46,.72);color:#fff;border-radius:12px;padding:6px 12px;font-weight:600;font-size:14px;border-inline-start:4px solid var(--tc);animation:kzIn .5s ease-out}
+@keyframes kzIn{from{opacity:0;transform:translateY(-6px)}}
+.kz-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+.kz-tm{background:var(--tile);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;box-shadow:var(--shadow);border-inline-start:6px solid var(--tc)}
+.kz-rk{font:800 28px/1 'Readex Pro',sans-serif;color:var(--tc);grid-row:span 2}
+.kz-tm b{font-size:17px}.kz-tm small{display:block;color:var(--muted);font-size:13px}
+.kz-pips{display:flex;gap:4px;grid-column:2}.kz-pips i{width:14px;height:6px;border-radius:3px;background:var(--hair)}.kz-pips i.on{background:var(--tc)}
+.kz-off{grid-column:2;font-style:normal;font-size:12px;color:#D93025;font-weight:700}
+.kz-wordbig{font:800 30px/1.2 'Readex Pro',sans-serif;color:var(--blue)}
+/* team phone */
+.kz-phone{padding:0 0 28px}
+.kz-ph{max-width:520px;margin-inline:auto;min-height:calc(100vh - 60px);display:flex;flex-direction:column}
+.kz-phh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;background:linear-gradient(180deg,#0a6a8a,#0b5d7d);color:#fff}
+.kz-phh b{font:800 22px/1.3 'Readex Pro',sans-serif;display:flex;align-items:center;gap:8px}
+.kz-phh b i{width:14px;height:14px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 2px #fff}
+.kz-phh span{font:700 18px/1 'Readex Pro',sans-serif;font-variant-numeric:tabular-nums;opacity:.9}
+.kz-bag{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px 14px 16px;background:#0b5d7d;color:#fff}
+.kz-bag span{min-width:34px;height:40px;padding:0 6px;border-radius:9px;background:#F2D49B;color:#3B2A08;display:grid;place-items:center;font:800 20px/1 'Readex Pro',sans-serif}
+.kz-bag em{font-style:normal;background:rgba(255,255,255,.14);border-radius:9px;padding:6px 10px;font-weight:700}
+.kz-bag small{opacity:.8;font-size:13px}
+.kz-body{flex:1;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-10px;padding:20px 16px;display:grid;gap:14px;align-content:start}
+.kz-dest{background:var(--tile);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.kz-dest small{color:var(--muted);font-weight:700}.kz-dest h2{font-size:clamp(28px,8vw,38px);margin:4px 0 8px}
+.kz-hint{background:#FFF4D6;color:#4A3A10;border-radius:12px;padding:10px 12px;font-weight:600;margin:0 0 8px}
+.kz-c{text-align:center;color:var(--muted);margin:0}
+.kz-row{display:flex;gap:10px;flex-wrap:wrap}.kz-row>.btn{flex:1}
+.kz-msg{text-align:center;display:grid;gap:8px;justify-items:center}
+.kz-msg h2{font-size:clamp(24px,7vw,32px);margin:0}.kz-msg p{margin:0}
+.kz-msg .btn{width:100%}
+.kz-msg.lock{background:#FFE1D8;color:#8A2A0C;border-radius:16px;padding:14px}
+.kz-ic{font-size:56px;line-height:1}
+.kz-sym{display:grid;place-items:center;width:86px;height:86px;border-radius:18px;background:#F2D49B;color:#3B2A08;font:800 48px/1 'Readex Pro',sans-serif;box-shadow:var(--shadow)}
+.kz-sail svg{animation:kzSail 1.6s ease-in-out infinite alternate}@keyframes kzSail{from{transform:translateX(-24px) rotate(-3deg)}to{transform:translateX(24px) rotate(3deg)}}
+.kz-qh{display:flex;justify-content:space-between;align-items:center}.kz-qh small{color:var(--muted);font-weight:700}
+.kz-pip3{display:flex;gap:5px}.kz-pip3 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:var(--hair);color:var(--ink)}
+.kz-pip3 i.ok{background:#2F9E6E;color:#fff}.kz-pip3 i.cur{background:var(--tc);color:#fff}
+.kz-who{background:#0A6A8A;color:#fff;border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px}
+.kz-chal{display:grid;gap:12px}
+.kz-tag{justify-self:start;background:color-mix(in srgb,#1FA7B8 18%,var(--tile));color:#0A6A8A;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
+.kz-d{margin:0;font-weight:600}.kz-q{margin:0;font-weight:700}
+.kz-bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px}
+.kz-big{font:800 28px/1 'Readex Pro',sans-serif}
+.kz-grid{display:grid;gap:8px}.kz-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kz-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.kz-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kz-nb{min-height:54px;border-radius:12px;border:2px solid var(--hair);background:var(--tile);color:var(--ink);font:700 20px/1.2 'Readex Pro',sans-serif;cursor:pointer;padding:6px}
+.kz-nb.sel{background:#F2D49B;color:#3B2A08;border-color:#F2D49B}.kz-nb.gone{visibility:hidden}
+.kz-eb{aspect-ratio:1;min-height:0;font-size:26px}
+.kz-mc{aspect-ratio:1;border:0;border-radius:12px;background:#0A6A8A;color:#fff;font-size:28px;font-weight:800;cursor:pointer}
+.kz-mc.up{background:#F2D49B;color:#3B2A08}.kz-mc.ok{background:#2F9E6E}
+.kz-pad{aspect-ratio:1.4;border:0;border-radius:16px;cursor:pointer;opacity:.45;transition:opacity .15s,transform .15s}.kz-pad.lit{opacity:1;transform:scale(1.05)}
+.kz-ans{min-height:56px;border:2px dashed var(--hair);border-radius:14px;display:grid;place-items:center;font:800 28px/1.2 'Readex Pro',sans-serif;padding:6px;text-align:center}
+.kz-ans span{font:600 14px/1.4 inherit;color:var(--muted)}
+.kz-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kz-tiles button{min-width:48px;height:52px;padding:0 10px;border:0;border-radius:12px;background:#F2D49B;color:#3B2A08;font:800 24px/1 'Readex Pro',sans-serif;cursor:pointer}
+.kz-tiles.w button{font-size:19px}.kz-tiles button:disabled{opacity:.25}
+.kz-task{background:#FFF4D6;color:#4A3A10;border-radius:14px;padding:14px;font-weight:700;font-size:18px;text-align:center}
+.kz-tokin{font-size:24px!important;letter-spacing:.12em}.kz-tokin::placeholder{font-size:17px;letter-spacing:0}
+.kz-hl{margin:0;padding:12px 30px 12px 14px;background:#FFF4D6;color:#4A3A10;border-radius:14px;font-weight:600;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){.kz-bob,.kz-drift,.kz-twk,.kz-pulse,.kz-clouds,.kz-sail svg{animation:none!important}.kz-boat{transition:none}}
 body[data-ct] .eyebrow{color:color-mix(in srgb,var(--ct) 62%,var(--ink))!important}
 body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 /* home about band */
@@ -4654,6 +4749,7 @@ const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null
 const I = (p, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 /* Icons: Lucide (lucide.dev, ISC license), drawn inline through I(). tnwa (WhatsApp) stays custom: Lucide has no brand icons. */
 const P = {tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>', tnchat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>', tvisit0:'', tnvisit:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', tnscreen:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>', tnphone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>', 
+  kzisle:`<path d="M3 18.5c2 1.3 4 1.3 6 0s4-1.3 6 0 4 1.3 6 0"/><path d="M6.5 15.5c1.4-2.6 3.4-3.8 5.5-3.8s4.1 1.2 5.5 3.8"/><path d="M12 11.7V4.5"/><path d="M12 4.5c-1.5-1.3-3.6-1.5-5.2-.6M12 4.5c1.5-1.3 3.6-1.5 5.2-.6M12 4.5c-.7 1.6-2.2 2.7-3.9 3M12 4.5c.7 1.6 2.2 2.7 3.9 3"/>`,
   erdoor:`<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M2 21h20"/><path d="M9 12h.01"/>`,
   erbulb:`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
   erbook:`<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/>`,
@@ -5287,10 +5383,10 @@ window.addEventListener("orientationchange", () => setTimeout(dispCheck, 200));
 
 /* TN-ID: contest tint, play log, visitor count, owner report (hosted backend only for the numbers) */
 const TNS = {prev:"", vid:null, cnt:null, cntAt:0};
-const TNS_SETUP = {sj:"sj", b4:"b4", ss:"ss", mf:"mf", tk:"tk", em:"em", er:"er", teams:"enc"};
-const TNS_START = {sjgame:"sj", b4game:"b4", ssgame:"ss", mfplay:"mf", tkplay:"tk", emplay:"em", erhost:"er", erplay:"er", play:"enc"};
-const TNS_NAMES = [["enc","الموسوعة"],["sj","سين جيم"],["b4","بالأربع تربح"],["ss","6×6"],["mf","حقل الألغام"],["tk","تكبيس"],["em","إعمار"],["er","غرفة الهروب"]];
-function tnCt(h){ if (/^(cats|level|type|teams|play)$/.test(h)) return "enc"; const m = /^(sj|b4|ss|mf|tk|em|er)/.exec(h); return m ? m[1] : ""; }
+const TNS_SETUP = {sj:"sj", b4:"b4", ss:"ss", mf:"mf", tk:"tk", em:"em", er:"er", kz:"kz", teams:"enc"};
+const TNS_START = {sjgame:"sj", b4game:"b4", ssgame:"ss", mfplay:"mf", tkplay:"tk", emplay:"em", erhost:"er", erplay:"er", kzhost:"kz", play:"enc"};
+const TNS_NAMES = [["enc","الموسوعة"],["sj","سين جيم"],["b4","بالأربع تربح"],["ss","6×6"],["mf","حقل الألغام"],["tk","تكبيس"],["em","إعمار"],["er","غرفة الهروب"],["kz","لعبة الكنز"]];
+function tnCt(h){ if (/^(cats|level|type|teams|play)$/.test(h)) return "enc"; const m = /^(sj|b4|ss|mf|tk|em|er|kz)/.exec(h); return m ? m[1] : ""; }
 function tnTrack(h){
   if (!TNS.seen){ TNS.seen = true; tnVisit(); }
   const ct = tnCt(h); if (ct) document.body.dataset.ct = ct; else delete document.body.dataset.ct;
@@ -5305,7 +5401,7 @@ function tnTrack(h){
 }
 /* TN-PLAYERS: contestants per play. Phone contests count the phones that joined (automatically, only ever up).
    Screen contests count the teams at first, and the presenter can type the real number from the display screen. */
-const TNS_PHONE = {tk:1, em:1, er:1};
+const TNS_PHONE = {tk:1, em:1, er:1, kz:1};
 function tnTeamsOf(ct){
   try { return ct === "enc" ? (game && game.teams) || 0 : ct === "sj" ? SJ.teams.length : ct === "b4" ? B4.T : ct === "ss" ? SS.n : ct === "mf" ? MF.teams.length : 0; } catch(e){ return 0; }
 }
@@ -5315,6 +5411,7 @@ function tnPhoneCount(ct){
     if (ct === "tk") return flat(tkDevices());
     if (ct === "em") return flat(emDevices());
     if (ct === "er") return location.hash === "#erplay" ? 1 : ERH ? erHostTeams().devs.reduce((a, b) => a + b, 0) : 0;
+    if (ct === "kz") return KZH ? kzRows(KZH).reduce((a, x) => a + x.devs, 0) : 0;
   } catch(e){} return 0;
 }
 function tnPlrSend(P0, k, set){ if (!P0.id || !TN.players) return; TN.players(P0.id, k, set).catch(() => {}); TNS.cnt = null; }
@@ -5378,6 +5475,7 @@ const TN_ABOUT = {
   sj:["لوحة مجالات بأسئلة قيمتها 200 و400 و600", "كل فريق يختار مجالاته ويختار سؤاله في دوره", "وسائل مساعدة يختارها المقدّم من ست وسائل", "أسئلة مفتوحة من موسوعة تنافس أو من أسئلة جهتك"],
   b4:["لوحة حروف من 3×3 إلى 5×5", "مربعات ذهبية بنقاط مضاعفة", "أربع بطاقات حظ تقلب النتيجة", "ورقة المقدّم تفتح على جواله"],
   ss:["كل فريق يرفع صوره بنفسه", "كل إجابة صحيحة تزيل 10% من التغبيش", "التخمين المبكر يكسب نقاطًا أكثر", "شعار جهتك على شريحة العرض"],
+  kz:["جوال واحد لكل فريق وشاشة عرض بخريطة جزر حيّة", "بطاقات باركود تخبّونها في المكان", "عشرة أنواع تحديات: ذهنية ولغة عربية وسرعة وحركية", "كلمة سر تُجمع رموزها وتُرتَّب بالتلميحات"],
   mf:["شاشة واحدة بدون جوالات", "كل فريق يزرع ألغامه بالسر", "كاشف ودرع لكل فريق", "مكافأة «أخطر زارع» في النهاية"],
   tk:["اللاعبون يدخلون بالباركود من جوالاتهم", "خمس ثوانٍ تكبيس قبل كل سؤال", "عدد الكبسات هو قيمة السؤال", "تكبيس جماعي يحسم نهاية الجولة"],
   em:["خمسة تحديات قصيرة على جوال كل لاعب", "مدن مكعّبات ثلاثية الأبعاد على طريقة ألعاب البناء، وكل فريق يختار شكل أرضه", "نشرة أرصاد تعلن الأزمة، أو تلمّح لها، أو تخفيها", "إضافات للمتقدمين: التجارة والمشاريع المشتركة"],
@@ -5386,7 +5484,7 @@ const TN_ABOUT = {
 function tnAbout(k){
   const isG = !!GM[k], c = isG ? GM[k] : CONTESTS.find(x => x.go === k); if (!c) return tn404();
   window.scrollTo({top:0}); document.body.dataset.ct = k;
-  const X = isG ? c : (TN_INFO[k] || {}), duo = !isG && ["tk", "em", "er"].includes(k), can = !tnLocked(k) && (isG || gameOk(k)), free = !isG && freeOn(k) && !SESSION && !CAN_EDIT;
+  const X = isG ? c : (TN_INFO[k] || {}), duo = !isG && ["tk", "em", "er", "kz"].includes(k), can = !tnLocked(k) && (isG || gameOk(k)), free = !isG && freeOn(k) && !SESSION && !CAN_EDIT;
   const KN = isG ? TN_KINDS.find(K => K.k === c.kind) : null;
   const price = isG ? "مجانية" : c.price || (free ? "مجانية لفترة" : `${k === "er" ? 99 : 39} ريال`), priceSub = isG ? (c.kind === "tools" || !window.TN ? "بدون تسجيل" : "بحساب فردي مجاني") : c.price ? "السعر" : free ? `حتى ${freeDate(k)}` : "للجهة، مرة واحدة";
   const img = (f, a, cls) => `<figure class="ab-fig ${cls}"><img src="shots/${f}.webp" alt="${a}" loading="lazy" decoding="async"><figcaption>${a}</figcaption></figure>`;
@@ -5395,7 +5493,7 @@ function tnAbout(k){
   const dev = TN_DEV[X.dev || (duo ? "phones" : "screen")].concat(isG && c.duel ? [["tnwa", "مع خويك", "اختر «العب مع خويك»، وأرسل له الرابط أو خله يصوّر الباركود. يدخل من جواله فورًا بدون تسجيل."]] : []);
   $app.innerHTML = `<section class="section gut view tn-about"><div class="wrap">
     <nav class="ab-crumb"><a href="#${isG ? c.kind : "contests"}">${isG ? KN.n : "المسابقات"}</a><span>‹</span><b>${c.name}</b></nav>
-    ${isG || ["sj", "b4", "ss", "er", "tk", "em", "mf"].includes(k) ? `<div class="ab-cover has-img"><img src="covers/${k}.webp" alt="${c.name}" decoding="async"><div class="ab-cv-row"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1></div>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>` : `<div class="ab-cover"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>`}
+    ${isG || ["sj", "b4", "ss", "er", "tk", "em", "mf", "kz"].includes(k) ? `<div class="ab-cover has-img"><img src="covers/${k}.webp" alt="${c.name}" decoding="async"><div class="ab-cv-row"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1></div>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>` : `<div class="ab-cover"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>`}
     <div class="ab-title">${X.tag ? `<p class="ab-eye">${X.tag}</p>` : ""}<p class="lead">${c.desc}</p></div>
     <div class="ab-facts">
       <span>${I(AB_IC.people)}<b>${X.players || c.meta || "—"}</b><small>عدد اللاعبين</small></span>
@@ -6079,6 +6177,7 @@ function route(){
   if (!h.startsWith("tk")) tkStop();
   if (!h.startsWith("em")) emStop();
   if (!h.startsWith("mf")) mfStop();
+  if (!h.startsWith("kz")) kzStop();
   if (!h.startsWith("tkjoin")) tkCamStop();
   if (!/^er(play|join)/.test(h)) erStop();
   if (h !== "erhost") erHostStop();
@@ -6089,10 +6188,15 @@ function route(){
     renderLinks(""); return acGate(); }
   orgqLeave();
   if (h === "accounts"){ game = null; renderLinks("accounts"); return acAdmin().then(tnSiteBox).then(tnFreeBox).then(tnInbox).then(tnReport).then(tnPeopleBox); }
-  if ((h.startsWith("g-") && tnLocked(h.slice(2).split("~")[0])) || (/^(sj|sjgame|b4|b4game|b4host.*|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay)$/.test(h) && tnLocked(tnCt(h)))){ game = null; renderLinks("contests"); return tnLockPage(); }
-  if (/^(sj|b4|ss|mf|tk|em|er)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
-  if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
+  if ((h.startsWith("g-") && tnLocked(h.slice(2).split("~")[0])) || (/^(sj|sjgame|b4|b4game|b4host.*|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards)$/.test(h) && tnLocked(tnCt(h)))){ game = null; renderLinks("contests"); return tnLockPage(); }
+  if (/^(sj|b4|ss|mf|tk|em|er|kz)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
+  if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
   if (h.startsWith("join")){ game = null; renderLinks(""); return joinPage(); }
+  if (h === "kz" || h === "kzhost" || h === "kzcards" || h.startsWith("kzjoin")){ game = null; renderLinks("");
+    if (h.startsWith("kzjoin")) return kzJoin();
+    if (h === "kzhost") return kzHost();
+    if (h === "kzcards") return kzCards();
+    return kzSetup(); }
   if (/^(em|emplay|emjoin.*|tk|tkplay|tkjoin.*|er|erhost|erplay|erjoin.*|mf|mfplay|ss|ssgame|b4|b4game|b4host.*|sj|sjgame|cats|level|type|teams|play)$/.test(h) && bankWait()) return;
   if (h === "em" || h === "emplay" || h.startsWith("emjoin")){ game = null; renderLinks("");
     if (h.startsWith("emjoin")) return emJoin();
@@ -6227,6 +6331,13 @@ const TN_INFO = {
     tip:"أطول مسابقة عندنا: خصّصوا لكل غرفة وقتها كامل، وخلّوا الفريق يتوزع على أركانها. اختاروا من الإعدادات الغرف اللي تناسب وقتكم: المختبر الأخير غرفة رعب وإثارة، وكشتة الغضا ألغازها من واقع البر في عنيزة، وغرفة ريم قصة إنسانية عن الوقوف مع صديق يمر بضيقة."},
   tk:{tag:"فرق بالجوالات وشاشة عرض", players:"2–6 فرق", dur:"3 أو 5 أو 10 جولات، أو مفتوحة", dev:"phones", tip:"تأكدوا إن جوالات اللاعبين متصلة بالإنترنت قبل البداية، لأن الكبسة تنحسب بالثانية."},
   em:{tag:"فرق بالجوالات وشاشة عرض", players:"2–10 فرق", dur:"5 أو 7 أو 10 جولات، أو مفتوحة", dev:"phones", tip:"مع الطلاب الكبار جرّبوا نشرة الأرصاد بخيار «تلميح»، يخليهم يستنتجون الأزمة قبل وقتها."},
+  kz:{tag:"فرق بالجوالات وشاشة عرض", players:"2–6 فرق · جوال لكل فريق", dur:"3–10 جزر · 30–60 دقيقة", dev:"phones",
+    steps:[["جهّزوا الجزر","اختاروا عدد الجزر وأنواع تحدياتها، واطبعوا بطاقات الباركود وخبّوا كل بطاقة في مكان تكتبون تلميحه."],
+      ["اركبوا القوارب","كل فريق يصوّر باركود شاشة العرض بجوال واحد ويختار اسمه، وكل فريق له ترتيب جزر مختلف."],
+      ["ابحثوا وامسحوا","يظهر للفريق اسم جزيرته الجاية وتلميح مكانها، ولما يلقى البطاقة يمسحها فتنفتح تحدياتها الثلاثة."],
+      ["حلّوا التحديات","كل تحدٍّ يحله طالب مختلف: ألغاز ذهنية وتحديات لغة عربية وسرعة وتحدٍّ حركي يعتمده المشرف، وبعضها يعطي رمزًا أو تلميحًا."],
+      ["افتحوا الكنز","بعد آخر جزيرة يرتّب الفريق رموز كلمة السر بمساعدة التلميحات، وأول فريق يفتح الصندوق يفوز."]],
+    tip:"خبّوا البطاقات في أماكن متباعدة، وخلّوا كل مشرف عند جزيرة فيها تحدٍّ حركي ومعه رمز المشرف."},
   mf:{tag:"فرق على شاشة واحدة", players:"2–8 فرق", dur:"مفتوحة أو 10–30 دقيقة", dev:"screen", tip:"أول مرة ابدأوا بـ 3 ألغام لكل فريق، وبعدها زيدوها لين تصير المخاطرة أكبر."}
 };
 const AB_IC = {
@@ -6258,6 +6369,7 @@ const CONTESTS = [
   {name:"تكبيس", icon:"tkphone", go:"tk", desc:"أسرع فريق يكبس من جواله يكسب السؤال", how:"اللاعبون يكبسون من جوالاتهم خلال ثوانٍ، وعدد الكبسات قيمة السؤال: الصحيحة تضيفها والخاطئة تخصمها.", meta:"⁦2–6⁩ فرق · جوالات"},
   {name:"إعمار", icon:"emcity", go:"em", desc:"كل فريق يبني مدينته بالمكعّبات وينافس على أكبر عدد سكان", how:"اللاعبون يحلّون تحديات قصيرة من جوالاتهم ليجمعوا الموارد، ثم يبنون مدينتهم ويحمونها من الأزمة اللي تعلنها نشرة الأرصاد. المدينة الأكثر سكانًا تفوز.", meta:"⁦2–10⁩ فرق · جوالات"},
   {name:"حقل الألغام", icon:"mine", go:"mf", desc:"كل فريق يزرع ألغامه بالسر، ومن يدوس لغمًا ينفجر عليه", how:"كل فريق يزرع ألغامه بالسر في لوحة المربعات، ثم تتناوب الفرق على كشف المربعات بالأسئلة. المربع الآمن يكشف كم لغمًا حوله، واللغم ينفجر على من يدوسه ويكسب صاحبه.", meta:"⁦2–8⁩ فرق · شاشة واحدة"},
+  {name:"لعبة الكنز", icon:"kzisle", go:"kz", desc:"الفرق تبحر من جزيرة لجزيرة وتحل التحديات لين تفتح صندوق الكنز", how:"تخبّون بطاقات باركود للجزر في المكان، وكل فريق يبحث عن جزره بترتيب خاص فيه ويحل في كل جزيرة ثلاث تحديات ذهنية ولغوية وحركية. التحديات تعطي رموز كلمة السر وتلميحات ترتيبها، وأول فريق يفتح الكنز يفوز.", meta:"⁦2–6⁩ فرق · جوال لكل فريق"},
   {name:"خريطة العالم", icon:"geo", soon:"wm", desc:"الكرة الأرضية كاملة على شاشة العرض، وكل فريق يحاول يستولي على دول العالم ويوسّع مساحته", tags:["شاشة عرض فقط", "فرق تتنافس", "كل دول العالم"]},
   {name:"الاستيلاء على الغابة", icon:"paw", soon:"jg", desc:"كل فريق يخبّي حيواناته في أقفاصه بالسر، ثم تبدأ الهجمات على أقفاص الفرق الثانية. الأسد ملك الغابة وقيمته الأعلى", tags:["شاشة عرض فقط", "4 فرق", "أقفاص 4×4 إلى 6×6"]},
 ];
@@ -6998,7 +7110,7 @@ function landing(){
       <div class="contests tn-cards"${TN_GAMES.some(g => g.kind === TN_KIND) ? " hidden" : ""}>
         ${TN_KIND === "solo" && !TN_GAMES.some(g => g.kind === "solo") ? `<button type="button" class="contest live tn-qzc" id="tnQzGo"><span class="c-body"><span class="c-badge free">مجانية للجميع</span><span class="c-head">${I(P.ency)}<b>اختبر ثقافتك</b></span><small>عشرة أسئلة متنوعة من مجالات مختلفة، 20 ثانية لكل سؤال، وفي النهاية تقييمك من عشرة.</small><span class="go">العب الآن</span></span></button>` : ""}
         ${mine.filter(c => c.go).map(c => {
-          const duo = ["tk", "em", "er"].includes(c.go), img = (f, a, wd, ht) => `<img src="shots/${f}.webp" alt="${a}" width="${wd}" height="${ht}" loading="lazy" decoding="async">`;
+          const duo = ["tk", "em", "er", "kz"].includes(c.go), img = (f, a, wd, ht) => `<img src="shots/${f}.webp" alt="${a}" width="${wd}" height="${ht}" loading="lazy" decoding="async">`;
           const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال المتسابق في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
           const views = `<span class="c-views"><span>${I(P.tnscreen)}شاشة العرض</span>${duo ? `<span>${I(P.tnphone)}جوال المتسابق</span>` : `<span class="muted">بدون جوالات</span>`}</span>`;
           const free = freeOn(c.go) && !(ok && gameOk(c.go) && !CAN_EDIT && SESSION && !Array.isArray(SESSION.games)), live = gameOk(c.go), locked = ok && !live;
@@ -8588,7 +8700,15 @@ const JOIN_INFO = {
       "قائد الفريق يختار مبنى ويضغط مكانًا فاضيًا على الخريطة، فيطلع المبنى بالمكعّبات في مكانه، والباقون يقترحون عليه (يظهر اقتراحهم شفافًا). كل مبنى يزيد سكان المدينة 👥.",
       "أول كل جولة تطلع <b>نشرة الأرصاد</b> بالأزمة الجاية: ☀️ جفاف يحمي منه 🚰 محطة تحلية، و🌋 زلزال يحمي منه 🚒 دفاع مدني، و🦠 وباء يحمي منه 🏥 مستشفى. بدون حماية يتهدّم آخر مبنيين بنيتوهم، وتحدي الإنقاذ يخففها لمبنى واحد.",
       "تفوز المدينة صاحبة أكثر سكان في النهاية."],
-    note:"الحديقة جنب البيوت تجيب سكان زيادة، فمكان المبنى مهم." }
+    note:"الحديقة جنب البيوت تجيب سكان زيادة، فمكان المبنى مهم." },
+  kz: { name:"لعبة الكنز", go:"kzjoin", icon:"kzisle", tag:"جزر وتحديات وكلمة سر",
+    lead:"فريقكم يبحر من جزيرة لجزيرة، يدوّر بطاقاتها المخبّاة ويحل تحدياتها، لين يوصل جزيرة الكنز ويفتح الصندوق.",
+    steps:["جوال واحد يكفي للفريق. اختاروا اسم فريقكم.",
+      "يظهر لكم اسم جزيرتكم الجاية وتلميح عن مكان بطاقتها. <b>ابحثوا عنها وامسحوا الباركود</b> من زر المسح في الصفحة.",
+      "في كل جزيرة <b>ثلاث تحديات</b>، وكل تحدٍّ يحله طالب مختلف. الخسارة توقفكم شوي ثم تحاولون من جديد.",
+      "بعض التحديات تعطي <b>رمزًا</b> من كلمة السر، وبعضها <b>تلميحًا</b> عن ترتيبها، وبعضها لا شيء.",
+      "في جزيرة الكنز رتّبوا الرموز بمساعدة التلميحات، و<b>أول فريق يفتح الصندوق يفوز</b>."],
+    note:"لا تقفلون صفحة المسابقة، وخلّوا الجوال متصل بالإنترنت طول الرحلة." }
 };
 let joinMe = { typed:"", tried:false, seen:{}, at:0 };
 const joinHashCode = () => { const m = decodeURIComponent(location.hash).match(/^#join\D?(\d{6})/); return m ? m[1] : ""; };
@@ -8635,7 +8755,7 @@ async function joinPage(){
   if (ROOM && !joinPage.wired){ joinPage.wired = true;
     const saw = kind => m => { const s = m.data || {}; if (!s.code) return; const fresh = joinMe.seen[s.code] !== kind; joinMe.seen[s.code] = kind;
       if (fresh && joinMe.tried && joinMe.typed === s.code && location.hash.startsWith("#join")) draw(); };
-    ROOM.on("tk.state", saw("tk"), () => {}); ROOM.on("er.state", saw("er"), () => {}); ROOM.on("em.g", saw("em"), () => {});
+    ROOM.on("tk.state", saw("tk"), () => {}); ROOM.on("er.state", saw("er"), () => {}); ROOM.on("em.g", saw("em"), () => {}); ROOM.on("kz.state", saw("kz"), () => {});
   }
   draw();
 }
@@ -10934,6 +11054,503 @@ async function erJoin(){
   draw();
 }
 
+
+/*KZ-JS-START*/
+/* ================= Contest: لعبة الكنز (treasure hunt, TN-KZ) =================
+   Teams start on «جزيرة البداية» and sail island to island until «جزيرة الكنز». Each team gets
+   its own island order. Every island has a printed QR card hidden in the venue; scanning it on
+   the team's phone opens the island's three challenges (mind games, Arabic, speed, a physical task
+   approved with the supervisor's PIN), each played by a different student. A challenge may give a
+   symbol of the treasure password, an order hint, or nothing; the counts are the same for every
+   team and every island gives something. At the treasure island the team arranges the symbols
+   (their order is never given) and the first team to open the chest wins.
+   Host: setup (#kz) → lobby/big screen (#kzhost, aerial island map, timer from 0) and printable
+   island cards (#kzcards). Phones: #kzjoin. Island content, routes and rewards come from the game
+   seed, so the host and every phone compute the same game; phones publish their progress as
+   presence {kz:{g,t,j,st,sb,dn}} and the big screen follows it. */
+const KZ_ISL = ["جزيرة المرجان","جزيرة النخيل","جزيرة البركان","جزيرة الصدف","جزيرة المنارة","جزيرة الحيتان","جزيرة اللؤلؤ","جزيرة السلاحف","جزيرة الرياح","جزيرة الشلال"];
+const KZ_HINT = ["قرب أكثر مكان فيه كتب","تحت شيء نجلس عليه كل يوم","قرب مصدر الماء","عند باب الضيوف","بجانب أعلى نقطة في المكان","خلف لوحة معلّقة","في المكان اللي فيه أكثر ضوء","قرب سلة المهملات الكبيرة","على شيء لونه أخضر","تحت الساعة"];
+const KZ_WORDS = {3:"نور",4:"علوم",5:"تنافس",6:"مغامرة",7:"المعرفة",8:"الاكتشاف",9:"المغامرات",10:"المستكشفون"};
+const KZ_WL = ["مكتبة","حاسوب","مغامرة","بوصلة","منارة","شراع","خريطة","محيط","مجداف","نخلة","سفينة","جزيرة","مرجان","لؤلؤة"];
+const KZ_SAY = ["من جد وجد","العلم نور","الصبر مفتاح الفرج","من سار على الدرب وصل","خير الأمور أوسطها","في التأني السلامة","الوقت أثمن من الذهب","اطلبوا العلم من المهد إلى اللحد"];
+const KZ_ODD = [["أسد","نمر","فهد","تفاحة"],["مكة","الرياض","جدة","القاهرة"],["أحمر","أزرق","أخضر","كرسي"],["قلم","دفتر","مسطرة","سمكة"],["المريخ","زحل","عطارد","الشمس"],["كتب","قرأ","ذهب","جميل"],["مثلث","مربع","مستطيل","قمر"],["تمر","رمان","عنب","ملعقة"],["صقر","حمامة","نسر","حوت"],["الأحد","الاثنين","الخميس","يناير"]];
+const KZ_SPELL = [["شيء","شئ","شيئ"],["مستشفى","مستشفا","مستشفي"],["هؤلاء","هاؤلاء","هئولاء"],["إنسان","انسان","أنسان"],["لكن","لاكن","لكين"],["هذا","هاذا","هازا"],["مسائل","مساأل","مسائيل"],["رأى","راى","رءا"],["سماء","سماأ","سمائ"],["مدرسة","مدرسه","مدرصة"]];
+const KZ_TASKS = ["ابنوا برجًا من 10 أكواب يثبت 5 ثوانٍ","سمّوا 8 عواصم عربية خلال 30 ثانية بدون تكرار","شكّلوا بأجسامكم حرف «ت» والمشرف يحكم","كل عضو يقول حكمة أو مثلًا بدون تكرار","انقلوا 5 كرات بملعقة من سلة لسلة خلال دقيقة","سمّوا 10 سور من القرآن خلال 30 ثانية","قفوا مرتبين حسب تاريخ الميلاد بدون كلام","ارسموا على ورقة خريطة المكان خلال دقيقة"];
+const KZ_EYE = [["ب","ت"],["ح","خ"],["ع","غ"],["س","ش"],["ص","ض"],["ط","ظ"],["ر","ز"],["د","ذ"],["ف","ق"]];
+const KZ_MSYM = ["★","●","▲","◆","♥","☀"];
+const KZ_SCOL = ["#FF6A3D","#FFD23F","#20C997","#3FA9FF"];
+const KZ_T = {
+  letters:{n:"ترتيب الحروف", d:"رتّبوا الحروف المبعثرة لتكوين الكلمة"},
+  words:{n:"رتّب الحكمة", d:"رتّبوا الكلمات لتكوين حكمة أو مثل"},
+  memory:{n:"لعبة الذاكرة", d:"طابقوا الأزواج الستة خلال 60 ثانية"},
+  simon:{n:"تسلسل الألوان", d:"احفظوا تسلسل الألوان الخمسة وكرّروه"},
+  speed:{n:"سباق الأرقام", d:"اضغطوا الأرقام من 1 إلى 12 بالترتيب خلال 25 ثانية"},
+  odd:{n:"الكلمة الدخيلة", d:"اكتشفوا الكلمة الغريبة في 3 جولات متتالية"},
+  spell:{n:"عين الإملاء", d:"اختاروا الكتابة الصحيحة في 3 جولات متتالية"},
+  sum:{n:"صيد الرقم", d:"اختاروا بطاقات مجموعها يساوي الرقم المطلوب"},
+  eye:{n:"عين الصقر", d:"اكتشفوا الحرف المختلف بين الحروف في 3 جولات"},
+  task:{n:"تحدٍّ حركي", d:"تحدٍّ عملي ينفّذه الفريق ويعتمده المشرف برمزه"}};
+const KZ_ORDER = Object.keys(KZ_T);
+const kzDefName = i => "الفريق " + ["الأول","الثاني","الثالث","الرابع","الخامس","السادس"][i];
+const kzRand = k => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % k; };
+let kzCfg = Object.assign({isl:5, teams:4, names:Array(6).fill(""), word:"", wait:60, pin:"", key:"", types:[], hints:[]}, store.get("kz-cfg", {}));
+let KZH = store.get("kz-host", null);
+const kzSaveCfg = () => store.set("kz-cfg", kzCfg);
+const kzHostSave = () => store.set("kz-host", KZH);
+const kzName = i => (kzCfg.names[i] || "").trim() || kzDefName(i);
+const kzTok = (key, i) => String(100000 + erHash(key + "#kz#" + i) % 900000);      // i = island index, or "T" for the treasure
+const kzLink = extra => (window.claude && window.claude.use ? TK_ART : location.href.split("#")[0]) + "#" + extra;
+function kzAutoTypes(key, n){ const R = erRng(key + "|types"), o = erShuf(R, KZ_ORDER); return Array.from({length:n}, (_, i) => [0,1,2].map(k => o[(i * 3 + k) % o.length])); }
+function kzTidy(){
+  const c = kzCfg;
+  c.isl = Math.min(10, Math.max(3, +c.isl || 5)); c.teams = Math.min(6, Math.max(2, +c.teams || 4));
+  c.wait = [15,30,60].includes(+c.wait) ? +c.wait : 60;
+  if (!/^\d{4}$/.test(String(c.pin))) c.pin = String(1000 + kzRand(9000));
+  if (!c.key) c.key = String(Date.now()) + kzRand(1e6);
+  while (c.names.length < 6) c.names.push("");
+  const auto = kzAutoTypes(c.key, 10);
+  c.types = Array.from({length:10}, (_, i) => Array.isArray(c.types[i]) && c.types[i].length === 3 && c.types[i].every(t => KZ_T[t]) ? c.types[i] : auto[i]);
+  c.hints = Array.from({length:10}, (_, i) => typeof c.hints[i] === "string" ? c.hints[i] : KZ_HINT[i]);
+}
+const kzWord = c => { const w = String(c.word || "").replace(/\s+/g, ""); return [...w].length === c.isl ? w : KZ_WORDS[c.isl]; };
+
+/* ---------- the game from its seed (same on host and phones) ---------- */
+function kzMake(type, R){
+  const c = {type};
+  if (type === "letters") c.w = erPick(R, KZ_WL);
+  if (type === "words") c.w = erPick(R, KZ_SAY);
+  if (type === "odd") c.rounds = erShuf(R, KZ_ODD).slice(0, 3).map(o => ({a:o[3], o:erShuf(R, o)}));
+  if (type === "spell") c.rounds = erShuf(R, KZ_SPELL).slice(0, 3).map(o => ({a:o[0], o:erShuf(R, o)}));
+  if (type === "eye") c.rounds = erShuf(R, KZ_EYE).slice(0, 3).map(([x, y]) => R() < .5 ? {b:x, d:y, pos:erRi(R, 0, 15)} : {b:y, d:x, pos:erRi(R, 0, 15)});
+  if (type === "sum"){ c.cards = Array.from({length:8}, () => erRi(R, 1, 9)); c.target = erShuf(R, [0,1,2,3,4,5,6,7]).slice(0, 3).reduce((x, i) => x + c.cards[i], 0); }
+  if (type === "task") c.text = erPick(R, KZ_TASKS);
+  return c;
+}
+const kzChal = (G, i, k) => kzMake(G.types[i][k], erRng(G.seed + "|c|" + i + "|" + k));
+function kzRoute(G, t){ const n = G.n, T = G.names.length; let r = [...Array(n).keys()]; const off = (t * Math.max(1, Math.floor(n / T))) % n; r = r.slice(off).concat(r.slice(0, off)); if (t % 2) r.reverse(); return r; }
+function kzHints(w){ const L = [...w], adj = [];
+  for (let i = 0; i < L.length - 1; i++) adj.push(`الرمز «${L[i]}» يجي مباشرة قبل «${L[i+1]}»`);
+  return [`كلمة السر تبدأ بالرمز «${L[0]}»`, `آخر رمز في كلمة السر هو «${L[L.length-1]}»`].concat(adj); }
+function kzRewards(G, t){
+  const n = G.n, R = erRng(G.seed + "|r|" + t), L = erShuf(R, [...G.word]), H0 = kzHints(G.word), H = H0.slice(0, 2).concat(erShuf(R, H0.slice(2)).slice(0, Math.max(0, n - 2)));
+  let kinds;
+  for (let k = 0; k < 200; k++){ kinds = erShuf(R, Array(n).fill("L").concat(Array(n).fill("H"), Array(n).fill("N")));
+    if (Array.from({length:n}, (_, i) => kinds.slice(i * 3, i * 3 + 3).filter(x => x === "N").length).every(x => x < 3)) break; }
+  const hs = erShuf(R, H); let li = 0, hi = 0;
+  return kinds.map(k => k === "L" ? {t:"L", v:L[li++]} : k === "H" ? {t:"H", v:hs[hi++]} : {t:"N"});
+}
+const kzProg = s => s ? (s.dn ? 1e6 - (s.dn % 1e6) / 1e6 : 0) + (s.st || 0) * 3 + (s.sb || 0) : 0;
+function kzBag(G, t, st, sb, dn){ const R = kzRewards(G, t), k = dn ? R.length : st * 3 + sb; const got = R.slice(0, k);
+  return {L:got.filter(r => r.t === "L").map(r => r.v), H:got.filter(r => r.t === "H").map(r => r.v)}; }
+
+/* ---------- aerial island map (big screen) ---------- */
+function kzPos(n){ const P = [{x:895, y:240}];
+  for (let i = 0; i < n; i++) P.push({x:790 - i * (600 / Math.max(1, n - 1)), y:i % 2 ? 345 : 135});
+  P.push({x:100, y:240}); return P; }
+function kzBlob(cx, cy, R, seed){
+  const r = erRng("isle" + seed), a = r() * 6, b = r() * 6, c = r() * 6, N = 28, pts = [];
+  for (let i = 0; i < N; i++){ const t = i / N * Math.PI * 2, k = 1 + .2 * Math.sin(3 * t + a) + .11 * Math.sin(5 * t + b) + .06 * Math.sin(8 * t + c); pts.push([Math.cos(t) * R * k, Math.sin(t) * R * k * .8]); }
+  return (s, dx = 0, dy = 0) => { const p = pts.map(([x, y]) => [cx + dx + x * s, cy + dy + y * s]), m = p.length, f = v => v.toFixed(1); let d = "M" + f(p[0][0]) + " " + f(p[0][1]);
+    for (let i = 0; i < m; i++){ const p0 = p[(i - 1 + m) % m], p1 = p[i], p2 = p[(i + 1) % m], p3 = p[(i + 2) % m];
+      d += "C" + f(p1[0] + (p2[0] - p0[0]) / 6) + " " + f(p1[1] + (p2[1] - p0[1]) / 6) + " " + f(p2[0] - (p3[0] - p1[0]) / 6) + " " + f(p2[1] - (p3[1] - p1[1]) / 6) + " " + f(p2[0]) + " " + f(p2[1]); }
+    return d + "Z"; };
+}
+function kzIsland(p, R, seed, kind){
+  const B = kzBlob(p.x, p.y, R, seed), r = erRng("tree" + seed);
+  let g = `<g><path d="${B(2.25)}" fill="url(#kzReef)" filter="url(#kzB18)"/><path d="${B(1.6, 4, 6)}" fill="#4fd9d2" opacity=".85" filter="url(#kzB9)"/>
+    <path d="${B(1.28, 2, 3)}" fill="#9cefe2" opacity=".85" filter="url(#kzB4)"/><path d="${B(1.12)}" fill="#f4e7c3"/>
+    <path d="${B(1.12)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" filter="url(#kzB2)"/>
+    <path d="${B(.98, 3, 4)}" fill="#1d4f2a" opacity=".55" filter="url(#kzB4)"/><path d="${B(.96)}" fill="#2f7d3b"/>`;
+  if (kind === "T") g += `<path d="${B(.42, 0, 2)}" fill="#f1dca2"/>`;
+  let crowns = "", shade = ""; const cnt = Math.round(R * .9);
+  for (let j = 0; j < cnt; j++){ const t = r() * Math.PI * 2, d = Math.sqrt(r()) * R * .78, x = p.x + Math.cos(t) * d, y = p.y + Math.sin(t) * d * .78, rad = R * (.1 + r() * .12);
+    if (kind === "T" && Math.hypot(x - p.x, (y - p.y) / .8) < R * .45) continue;
+    shade += `<circle cx="${(x + rad * .35).toFixed(1)}" cy="${(y + rad * .4).toFixed(1)}" r="${rad.toFixed(1)}"/>`;
+    crowns += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="url(#kzLeaf${j % 3})"/>`; }
+  g += `<g fill="#123a1c" opacity=".45">${shade}</g>${crowns}`;
+  const houses = kind === "T" ? 0 : 2 + Math.floor(r() * 3);
+  for (let h = 0; h < houses; h++){ const t = r() * Math.PI * 2, x = p.x + Math.cos(t) * R * .72, y = p.y + Math.sin(t) * R * .6, w = 7 + r() * 6, rot = (r() * 60 - 30).toFixed(0);
+    g += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><rect x="${-w/2 + 1.5}" y="-3.5" width="${w}" height="9" fill="#000" opacity=".25"/><rect x="${-w/2}" y="-5" width="${w}" height="9" rx="1.5" fill="${h % 2 ? "#c8683d" : "#efe6d6"}"/></g>`; }
+  if (kind === "T"){
+    g += `<circle cx="${p.x}" cy="${p.y}" r="${R * .38}" fill="url(#kzGlow)" class="kz-pulse"/><g transform="translate(${p.x} ${p.y})"><path d="M-17 -15L17 15M17 -15L-17 15" stroke="#b3261e" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+      <rect x="-15" y="-9" width="30" height="20" rx="3" fill="#7a4a22"/><rect x="-15" y="-13" width="30" height="9" rx="4" fill="#9c6332"/><rect x="-15" y="-4" width="30" height="2.5" fill="#e8b84a"/><rect x="-3.5" y="-6" width="7" height="8" rx="1.5" fill="#ffd23f"/></g>`
+      + [[-26,-20],[24,-18],[30,14],[-28,16]].map(([a, b], i) => `<path class="kz-twk" style="animation-delay:${i * .5}s" transform="translate(${p.x + a} ${p.y + b})" d="M0 -6L1.6 -1.6 6 0 1.6 1.6 0 6 -1.6 1.6 -6 0 -1.6 -1.6Z" fill="#fff6c8"/>`).join(""); }
+  return g + "</g>";
+}
+const kzLabel = (x, y, t, big) => { const w = [...t].length * (big ? 10.5 : 9) + 30;
+  return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-15" width="${w}" height="30" rx="15" fill="#03202e" fill-opacity=".62"/><text y="6" text-anchor="middle" fill="#fff" font-size="${big ? 18 : 16}" font-weight="700">${esc(t)}</text></g>`; };
+const kzBoat = c => `<g class="kz-bob"><ellipse cx="3" cy="6" rx="22" ry="8" fill="#032536" opacity=".35"/><path d="M20 0 L52 -9 M20 0 L52 9" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M-22 0 Q-8 -9 16 -7 L22 0 L16 7 Q-8 9 -22 0Z" fill="${c}" stroke="#fff" stroke-width="1.6"/><path d="M-12 0 Q-4 -5 12 -4 L15 0 L12 4 Q-4 5 -12 0Z" fill="#fff" opacity=".25"/>
+  <path d="M-2 -13 L-2 13 L14 0Z" fill="#fff" stroke="#0003"/><circle cx="-2" cy="0" r="2" fill="#5b3a1a"/></g>`;
+const kzCol = i => (getComputedStyle(document.documentElement).getPropertyValue("--c" + (i + 1)) || "").trim() || ["#0071E3","#34A853","#E8710A","#9334E6","#D93025","#00A3BF"][i % 6];
+function kzMapBase(G){
+  const P = kzPos(G.n), sz = 47 - Math.max(0, G.n - 6) * 2, rr = erRng("spark");
+  let sp = ""; for (let i = 0; i < 40; i++) sp += `<circle class="kz-twk" style="animation-delay:${(rr() * 4).toFixed(2)}s" cx="${(rr() * 1000).toFixed(0)}" cy="${(rr() * 500).toFixed(0)}" r="${(1 + rr() * 1.6).toFixed(1)}" fill="#fff"/>`;
+  return `<svg class="kz-sea" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة الجزر وقوارب الفرق"><defs>
+    <linearGradient id="kzSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a5a86"/><stop offset=".55" stop-color="#0b78a3"/><stop offset="1" stop-color="#095274"/></linearGradient>
+    <radialGradient id="kzReef"><stop offset="0" stop-color="#9ff2ea"/><stop offset=".65" stop-color="#36c4cc"/><stop offset="1" stop-color="#1a8fae" stop-opacity="0"/></radialGradient>
+    <radialGradient id="kzVig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#021b28" stop-opacity="0"/><stop offset="1" stop-color="#021b28" stop-opacity=".55"/></radialGradient>
+    <radialGradient id="kzGlow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+    ${["#5fb34f","#4a9c44","#6fc25a"].map((c, i) => `<radialGradient id="kzLeaf${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${c}"/><stop offset=".6" stop-color="#2f7d3b"/><stop offset="1" stop-color="#1f5a2b"/></radialGradient>`).join("")}
+    ${[2,4,9,18].map(s => `<filter id="kzB${s}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${s}"/></filter>`).join("")}
+    <filter id="kzCaus" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/></filter>
+    <filter id="kzCloud" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <rect width="1000" height="500" fill="url(#kzSea)"/><g class="kz-drift"><rect x="-60" y="-30" width="1120" height="560" filter="url(#kzCaus)" opacity=".16"/></g><g opacity=".7">${sp}</g>
+    ${kzIsland(P[0], 64, 11, "S")}${Array.from({length:G.n}, (_, i) => kzIsland(P[i + 1], sz, 31 + i * 17, "M")).join("")}${kzIsland(P[P.length - 1], 66, 97, "T")}
+    <g id="kzTrails"></g><g id="kzBoats">${G.names.map((t, k) => `<g class="kz-boat" data-kzb="${k}">${kzBoat(kzCol(k))}</g>`).join("")}</g>
+    <g class="kz-clouds" opacity=".22"><ellipse cx="200" cy="90" rx="120" ry="38" fill="#fff" filter="url(#kzCloud)"/><ellipse cx="640" cy="420" rx="150" ry="42" fill="#fff" filter="url(#kzCloud)"/></g>
+    ${kzLabel(P[0].x, P[0].y + 86, "جزيرة البداية", 1)}${Array.from({length:G.n}, (_, i) => kzLabel(P[i + 1].x, P[i + 1].y + 64, KZ_ISL[i].replace("جزيرة ", ""))).join("")}${kzLabel(P[P.length - 1].x, P[P.length - 1].y + 88, "جزيرة الكنز", 1)}
+    <rect width="1000" height="500" fill="url(#kzVig)" pointer-events="none"/></svg>`;
+}
+function kzMapUpdate(G, rows){
+  const P = kzPos(G.n), tr = document.getElementById("kzTrails"); if (!tr) return;
+  const at = x => x.dn ? P[P.length - 1] : x.st ? P[x.route[x.st - 1] + 1] : P[0];
+  tr.innerHTML = rows.map(x => { const pts = [P[0]].concat(x.route.slice(0, Math.min(x.st, G.n)).map(i => P[i + 1])); if (x.dn) pts.push(P[P.length - 1]);
+    return pts.length < 2 ? "" : `<polyline points="${pts.map(p => p.x + "," + p.y).join(" ")}" fill="none" stroke="${kzCol(x.i)}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>`; }).join("");
+  rows.forEach(x => { const e = document.querySelector(`[data-kzb="${x.i}"]`); if (!e) return; const a = at(x), ang = x.i / G.names.length * Math.PI * 2 + .6;
+    const v = `translate(${(a.x + Math.cos(ang) * 58).toFixed(1)}px,${(a.y + Math.sin(ang) * 40).toFixed(1)}px)`;
+    if (!e.dataset.p){ e.style.transition = "none"; e.dataset.p = 1; e.style.transform = v; requestAnimationFrame(() => requestAnimationFrame(() => { e.style.transition = ""; })); } else if (e.style.transform !== v) e.style.transform = v; });
+}
+
+/* ---------- setup (#kz) ---------- */
+let kzTimer = null;
+function kzStop(){ if (kzTimer){ clearInterval(kzTimer); kzTimer = null; } document.body.classList.remove("kz-printing"); }
+function kzSetup(keepScroll){
+  kzStop(); tkStop(); kzTidy();
+  const canHost = DB ? (CAN_EDIT || (!!window.TN && !!SESSION)) : true;
+  if (!canHost) return kzJoin();
+  const c = kzCfg, y = window.scrollY, word = kzWord(c), wl = [...String(c.word || "").replace(/\s+/g, "")].length;
+  $app.innerHTML = `<section class="view">
+    <div class="hero gut kz-hero" style="padding-block:36px 26px"><div class="wrap">
+      <p class="eyebrow">مسابقة مغامرة جماعية بالجوالات</p><h1>لعبة الكنز.</h1>
+      <p>تبدأ الفرق من جزيرة البداية، وتبحر بالقارب من جزيرة لجزيرة: تدوّر بطاقة كل جزيرة المخبّاة في المكان، وتمسحها بالجوال، وتحل تحدياتها الثلاثة، لين توصل جزيرة الكنز وتفتح الصندوق بكلمة السر.</p>
+      <div class="cta"><button type="button" class="btn sec" id="kzCardsBtn">بطاقات الجزر للطباعة</button><button type="button" class="btn sec" id="kzJoinBtn">دخول الفرق</button></div>
+    </div></div>
+    <div class="gut" style="padding-bottom:28px"><div class="wrap sj-setup">
+      ${KZH && KZH.phase !== "end" ? `<div class="sj-resume"><span>عندك مسابقة جارية (${n(KZH.names.length)} فرق، رمز الدخول ${KZH.code}).</span><button class="btn" type="button" id="kzResume">متابعة</button></div>` : ""}
+      <div class="sj-box"><h2 class="sjh">طريقة اللعب</h2>
+        <ol class="b4-rules">
+          <li><b>جوال واحد لكل فريق:</b> يدخل الفريق من الباركود على شاشة العرض ويختار اسمه. كل فريق له ترتيب جزر مختلف.</li>
+          <li><b>ابحثوا عن الجزيرة:</b> يظهر في الجوال اسم الجزيرة الجاية وتلميح عن مكان بطاقتها. امسحوا باركود البطاقة عشان تنفتح تحدياتها، والجزيرة اللي مو في طريقكم تطلع مقفلة.</li>
+          <li><b>ثلاث تحديات لكل جزيرة:</b> ألعاب ذهنية وتحديات لغة عربية وسرعة وتحدٍّ حركي، وكل تحدٍّ يحله طالب مختلف. الخسارة توقف الفريق ${c.wait === 60 ? "دقيقة" : n(c.wait) + " ثانية"} ثم يحاول من جديد.</li>
+          <li><b>رموز وتلميحات:</b> بعض التحديات تعطي رمزًا من كلمة السر، وبعضها تلميحًا عن ترتيبها، وبعضها لا شيء. العدد متساوٍ لكل الفرق، وكل جزيرة تعطي شيئًا على الأقل.</li>
+          <li><b>جزيرة الكنز:</b> بعد آخر جزيرة يمسح الفريق بطاقة الكنز ويرتّب الرموز بمساعدة التلميحات. أول فريق يفتح الصندوق يفوز، وشاشة العرض تتابع القوارب ووقت المسابقة من الصفر.</li>
+        </ol></div>
+      <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 6</small></h2>
+        ${sjSeg("data-kzt", c.teams, [2,3,4,5,6].map(k => [k, n(k)]))}
+        <div class="sj-names">${Array.from({length:c.teams}, (_, i) => `<input type="text" maxlength="24" data-kzn="${i}" style="--tc:var(--c${i + 1})" value="${esc(c.names[i])}" placeholder="${kzDefName(i)}" aria-label="اسم ${kzDefName(i)}">`).join("")}</div></div>
+      <div class="sj-box sj-two">
+        <div><h2 class="h4">عدد الجزر بين البداية والكنز</h2>${sjSeg("data-kzi", c.isl, [3,4,5,6,7,8,9,10].map(k => [k, n(k)]))}<p class="sj-sub">كل جزيرة ثلاث تحديات، يعني ${n(c.isl * 3)} تحديًا لكل فريق.</p></div>
+        <div><h2 class="h4">الانتظار بعد خسارة التحدي</h2>${sjSeg("data-kzw", c.wait, [[15,"15 ث"],[30,"30 ث"],[60,"دقيقة"]])}</div>
+        <div><h2 class="h4">كلمة سر الكنز</h2><input type="text" class="kz-word" id="kzWord" maxlength="12" value="${esc(c.word)}" placeholder="${KZ_WORDS[c.isl]}" aria-label="كلمة سر الكنز">
+          <p class="sj-sub" id="kzWordMsg">${wl && wl !== c.isl ? `عدد حروفها ${n(wl)} ولازم يكون ${n(c.isl)} (بعدد الجزر)، وإلا تُستخدم «${KZ_WORDS[c.isl]}».` : `الكلمة المستخدمة: «${esc(word)}». حروفها بعدد الجزر وتتوزع على التحديات عشوائيًا.`}</p></div>
+        <div><h2 class="h4">رمز المشرف</h2><div class="kz-pin">${esc(c.pin)}</div><p class="sj-sub">يكتبه المشرف في جوال الفريق ليعتمد التحدي الحركي. أعطوه للمشرفين فقط.</p><button type="button" class="mini" id="kzPinNew">رمز جديد</button></div>
+      </div>
+      <div class="sj-box"><h2 class="sjh">الجزر وتحدياتها<small>${n(KZ_ORDER.length)} أنواع</small></h2>
+        <p class="sj-sub">اختر أنواع التحديات الثلاثة لكل جزيرة، واكتب تلميحًا عن مكان بطاقتها يظهر للفرق. المحتوى نفسه (الكلمات والأرقام) يتولد لكل مسابقة.</p>
+        <div class="kz-isls">${Array.from({length:c.isl}, (_, i) => `<div class="kz-isl"><b>${KZ_ISL[i]}</b>
+          <div class="kz-tsel">${[0,1,2].map(k => `<select data-kzty="${i}-${k}" aria-label="التحدي ${n(k + 1)} في ${KZ_ISL[i]}">${KZ_ORDER.map(t => `<option value="${t}"${c.types[i][k] === t ? " selected" : ""}>${KZ_T[t].n}</option>`).join("")}</select>`).join("")}</div>
+          <input type="text" maxlength="60" data-kzh="${i}" value="${esc(c.hints[i])}" placeholder="تلميح عن مكان البطاقة" aria-label="تلميح مكان بطاقة ${KZ_ISL[i]}"></div>`).join("")}</div>
+        <button type="button" class="mini" id="kzAuto" style="margin-top:10px">توزيع تلقائي للتحديات</button></div>
+    </div></div>
+    ${bar(`${n(c.teams)} فرق · ${n(c.isl)} جزر · ${n(c.isl * 3)} تحديًا`, KZH && KZH.phase !== "end" ? "مسابقة جديدة" : "افتح غرفة المسابقة", "kzGo", false, "start")}</section>`;
+  window.scrollTo({top: keepScroll ? y : 0});
+  const re = () => { kzSaveCfg(); kzSetup(true); };
+  const seg = (attr, key) => $app.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { c[key] = +b.getAttribute(attr); re(); });
+  seg("data-kzt", "teams"); seg("data-kzi", "isl"); seg("data-kzw", "wait");
+  $app.querySelectorAll("[data-kzn]").forEach(inp => inp.oninput = () => { c.names[+inp.dataset.kzn] = inp.value; kzSaveCfg(); });
+  $app.querySelectorAll("[data-kzh]").forEach(inp => inp.oninput = () => { c.hints[+inp.dataset.kzh] = inp.value; kzSaveCfg(); });
+  $app.querySelectorAll("[data-kzty]").forEach(s => s.onchange = () => { const [i, k] = s.dataset.kzty.split("-").map(Number); c.types[i][k] = s.value; kzSaveCfg(); });
+  const wi = document.getElementById("kzWord");
+  wi.oninput = () => { c.word = wi.value; kzSaveCfg(); const l = [...wi.value.replace(/\s+/g, "")].length;
+    document.getElementById("kzWordMsg").textContent = l && l !== c.isl ? `عدد حروفها ${n(l)} ولازم يكون ${n(c.isl)} (بعدد الجزر)، وإلا تُستخدم «${KZ_WORDS[c.isl]}».` : `الكلمة المستخدمة: «${kzWord(c)}». حروفها بعدد الجزر وتتوزع على التحديات عشوائيًا.`; };
+  document.getElementById("kzPinNew").onclick = () => { c.pin = ""; re(); };
+  document.getElementById("kzAuto").onclick = () => { c.types = kzAutoTypes(String(Date.now()), 10); re(); };
+  document.getElementById("kzCardsBtn").onclick = () => nav("kzcards");
+  document.getElementById("kzJoinBtn").onclick = () => nav("kzjoin");
+  const rs = document.getElementById("kzResume"); if (rs) rs.onclick = () => nav("kzhost");
+  document.getElementById("kzGo").onclick = () => { kzTidy();
+    KZH = {id:String(Date.now()) + kzRand(1000), seed:String(kzRand(1e9)), key:c.key, n:c.isl, names:Array.from({length:c.teams}, (_, i) => kzName(i)), word:kzWord(c), wait:c.wait, pin:c.pin,
+      types:c.types.slice(0, c.isl), hints:c.hints.slice(0, c.isl), code:tkNewCode(), phase:"lobby", startAt:0, endAt:0, seen:{}, feed:[]};
+    kzHostSave(); nav("kzhost"); };
+}
+
+/* ---------- printable island cards (#kzcards) ---------- */
+function kzCards(){
+  kzStop(); kzTidy();
+  const c = kzCfg, isl = Array.from({length:c.isl}, (_, i) => ({name:KZ_ISL[i], tok:kzTok(c.key, i), hint:c.hints[i]})).concat({name:"جزيرة الكنز", tok:kzTok(c.key, "T"), hint:"عند المنظّم أو مكان الختام", gold:1});
+  document.body.classList.add("kz-printing");
+  $app.innerHTML = `<section class="section gut view"><div class="wrap">
+    <div class="kz-noprint"><p class="eyebrow">لعبة الكنز</p><h1>بطاقات الجزر</h1>
+      <p class="lead">اطبعوا البطاقات وخبّوا كل بطاقة في المكان اللي كتبتوا تلميحه. الفريق يمسح الباركود من داخل صفحة المسابقة في جواله، أو يكتب رمز الجزيرة. البطاقات تصلح لكل مسابقة جديدة ما دام ما ولّدتوا بطاقات جديدة.</p>
+      <div class="cta" style="margin-bottom:20px"><button type="button" class="btn" id="kzPrint">طباعة</button><button type="button" class="btn sec" id="kzBack">رجوع للإعدادات</button><button type="button" class="mini" id="kzNewKey">توليد بطاقات جديدة</button></div></div>
+    <div class="kz-cards">${isl.map(x => `<div class="kz-card${x.gold ? " gold" : ""}"><div class="kz-cq">${tkQR(kzLink("kzjoin&i=" + x.tok))}</div><b>${x.name}</b><span>رمز الجزيرة</span><em dir="ltr">${x.tok.slice(0, 3)} ${x.tok.slice(3)}</em><small class="kz-noprint">${esc(x.hint)}</small></div>`).join("")}</div>
+  </div></section>`;
+  document.getElementById("kzPrint").onclick = () => { try { window.print(); } catch(e){} };
+  document.getElementById("kzBack").onclick = () => nav("kz");
+  const nk = document.getElementById("kzNewKey");
+  nk.onclick = () => { if (!nk.dataset.sure){ nk.dataset.sure = 1; nk.textContent = "البطاقات المطبوعة ما تعود تشتغل. متأكد؟"; return; } kzCfg.key = ""; kzTidy(); kzSaveCfg(); kzCards(); };
+}
+
+/* ---------- host: lobby, big screen, results (#kzhost) ---------- */
+function kzEmit(){ if (!ROOM || !KZH) return; const H = KZH;
+  ROOM.emit("kz.state", {g:H.id, code:H.code, seed:H.seed, key:H.key, n:H.n, names:H.names, word:H.word, wait:H.wait, pin:H.pin, types:H.types, hints:H.hints, phase:H.phase, startAt:H.startAt, endAt:H.endAt, now:Date.now()}).catch(() => {}); }
+function kzRows(H){
+  const best = H.names.map(() => null), devs = H.names.map(() => 0);
+  if (ROOM) ROOM.peers().forEach(p => { const s = p.presence && p.presence.kz; if (!s || p.sameTab || s.g !== H.id || !Number.isInteger(s.t) || s.t < 0 || s.t >= H.names.length) return;
+    devs[s.t]++; if (kzProg(s) > kzProg(best[s.t])) best[s.t] = s; });
+  return H.names.map((t, i) => { const s = best[i] || {}, hold = (H.seen || {})[i] || {}; const st = Math.max(s.st || 0, hold.st || 0), sb = (s.st || 0) >= (hold.st || 0) ? (s.sb || 0) : (hold.sb || 0), dn = s.dn || hold.dn || 0;
+    return {i, t, st, sb, dn, devs:devs[i], route:kzRoute(H, i)}; });
+}
+const kzClock = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+async function kzHost(){
+  kzStop(); tkStop(); if (!KZH) return nav("kz");
+  await tkRoom(); const H = KZH; H.seen = H.seen || {}; H.feed = H.feed || [];
+  const link = kzLink("join=" + H.code);
+  const set = (id, html) => { const el = document.getElementById(id); if (el && el.dataset.h !== html){ el.dataset.h = html; el.innerHTML = html; } };
+  const draw = () => {
+    if (location.hash !== "#kzhost") return kzStop();
+    const rows = kzRows(H), now = Date.now();
+    rows.forEach(x => { const o = H.seen[x.i] || {st:0, sb:0, dn:0};
+      if (H.phase === "play" && (x.st > o.st || (x.dn && !o.dn))){ const isl = x.dn ? "جزيرة الكنز وفتح الصندوق!" : x.st >= H.n ? "كل الجزر، وأبحر إلى جزيرة الكنز" : KZ_ISL[x.route[x.st - 1]];
+        H.feed.unshift({t:now, i:x.i, m:x.dn ? `${H.names[x.i]} وصل ${isl}` : x.st >= H.n ? `${H.names[x.i]} أنهى ${isl}` : `${H.names[x.i]} أنهى ${isl}`}); H.feed = H.feed.slice(0, 6); }
+      H.seen[x.i] = {st:x.st, sb:x.sb, dn:x.dn}; });
+    if (H.phase === "lobby"){
+      if (draw.shell !== "lobby"){ draw.shell = "lobby";
+        $app.innerHTML = `<section class="er-host view gut kz-host"><div class="wrap">
+          <div class="er-hh"><div><p class="eyebrow">لعبة الكنز · ${n(H.n)} جزر · ${n(H.names.length)} فرق</p><h1>اركبوا القوارب</h1></div>
+            <div class="er-hb"><button type="button" class="mini" id="kzHBack">الإعدادات</button></div></div>
+          ${ROOM ? "" : `<p class="ss-warn">لا يمكن ربط الجوالات من هنا. افتح الموقع المنشور وأنت مسجّل الدخول.</p>`}
+          <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>كل فريق يصوّر الباركود بجوال واحد، أو يفتح الموقع ويختار «دخول اللاعبين» ويكتب الرمز، ثم يختار فريقه.</p></div></div>
+          <div class="er-teams" id="kzHTeams"></div>
+          <div class="er-hfoot"><span id="kzHCount"></span><button type="button" class="btn lg" id="kzHStart">ابدأ الرحلة</button></div></div></section>`;
+        document.getElementById("kzHBack").onclick = () => nav("kz");
+        document.getElementById("kzHStart").onclick = () => { H.phase = "play"; H.startAt = Date.now(); H.feed = []; kzHostSave(); kzEmit(); draw.shell = null; draw(); }; }
+      set("kzHTeams", rows.map(x => `<div class="er-tcard" style="--tc:var(--c${x.i + 1})"><b>${esc(x.t)}</b><span>${x.devs ? "✓ الجوال متصل" : "بانتظار جوال الفريق"}</span></div>`).join(""));
+      set("kzHCount", `${n(rows.filter(x => x.devs).length)} من ${n(rows.length)} فرق متصلة`);
+      return; }
+    const allDone = rows.every(x => x.dn);
+    if (H.phase === "play" && allDone){ H.phase = "end"; H.endAt = Math.max(...rows.map(x => x.dn)); kzHostSave(); kzEmit(); }
+    const rank = rows.slice().sort((a, b) => (a.dn || 9e15) - (b.dn || 9e15) || (b.st * 3 + b.sb) - (a.st * 3 + a.sb));
+    if (H.phase === "end"){
+      if (draw.shell === "end") return; draw.shell = "end";
+      const w = rank[0];
+      $app.innerHTML = `<section class="er-host view gut kz-host"><div class="wrap"><div class="done" style="padding-block:28px 10px">${I(P.trophy)}
+        <h1>${w.dn ? `${esc(w.t)} فتح الكنز أولًا!` : "انتهت المسابقة"}</h1><p>كلمة السر: <b class="kz-wordbig">${esc(H.word)}</b></p>
+        <ol class="sj-rank">${rank.map((x, k) => `<li style="--tc:var(--c${x.i + 1})"><i>${n(k + 1)}</i><b>${esc(x.t)}</b><span>${x.dn ? kzClock(x.dn - H.startAt) : `${n(Math.min(x.st, H.n))} من ${n(H.n)} جزر`}</span></li>`).join("")}</ol>
+        <div class="cta"><button type="button" class="btn" id="kzHNew">مسابقة جديدة</button></div></div></div></section>`;
+      document.getElementById("kzHNew").onclick = () => { KZH = null; kzHostSave(); nav("kz"); }; return; }
+    if (draw.shell !== "play"){ draw.shell = "play";
+      $app.innerHTML = `<section class="view gut kz-host kz-stage"><div class="wrap">
+        <div class="kz-top"><div><p class="eyebrow">لعبة الكنز · رمز الدخول ${H.code}</p><h1>سباق جزيرة الكنز</h1></div>
+          <div class="kz-clock"><small>الوقت</small><b id="kzClock" dir="ltr">00:00</b></div>
+          <div class="er-hb"><button type="button" class="mini" id="kzHQr">الباركود</button><button type="button" class="mini danger" id="kzHEnd">إنهاء المسابقة</button></div></div>
+        <div class="er-qrpop" id="kzQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}</div></div></div>
+        <div class="kz-map">${kzMapBase(H)}<ul class="kz-feed" id="kzFeed" aria-live="polite"></ul></div>
+        <div class="kz-board" id="kzBoard"></div></div></section>`;
+      document.getElementById("kzHQr").onclick = () => { const q = document.getElementById("kzQrPop"); q.hidden = !q.hidden; };
+      const e = document.getElementById("kzHEnd"); e.onclick = () => { if (!e.dataset.sure){ e.dataset.sure = 1; e.textContent = "متأكد؟"; return; } H.phase = "end"; H.endAt = Date.now(); kzHostSave(); kzEmit(); draw.shell = null; draw(); }; }
+    const ck = document.getElementById("kzClock"); if (ck) ck.textContent = kzClock(now - H.startAt);
+    kzMapUpdate(H, rows);
+    set("kzBoard", rank.map((x, k) => `<div class="kz-tm" style="--tc:var(--c${x.i + 1})"><span class="kz-rk">${n(k + 1)}</span><div><b>${esc(x.t)}</b><small>${x.dn ? "فتح الكنز · " + kzClock(x.dn - H.startAt) : x.st >= H.n ? "يبحث عن جزيرة الكنز" : `الجزر ${n(x.st)}/${n(H.n)} · التحدي ${n(x.sb + 1)}/3`}</small></div>
+      <div class="kz-pips">${Array.from({length:H.n}, (_, j) => `<i class="${j < x.st ? "on" : ""}"></i>`).join("")}</div>${x.devs ? "" : `<em class="kz-off">الجوال غير متصل</em>`}</div>`).join(""));
+    set("kzFeed", H.feed.slice(0, 4).map(f => `<li style="--tc:var(--c${f.i + 1})">${esc(f.m)}</li>`).join(""));
+  };
+  draw.shell = null; draw(); kzEmit(); kzHostSave();
+  let k = 0; kzTimer = setInterval(() => { if (location.hash !== "#kzhost") return kzStop(); k++; if (k % 4 === 0){ kzEmit(); kzHostSave(); } draw(); }, 500);
+}
+
+/* ---------- the team's phone (#kzjoin) ---------- */
+const kzMe2 = {code:store.get("kz-code", ""), typed:"", tried:false, state:null, pend:""};
+let KZM = store.get("kz-me", null);          // {g, t, j, st, sb, dn, lock}
+let KZV = {v:"home"};                        // phone view state (not saved)
+const kzMeSave = () => store.set("kz-me", KZM);
+const kzNow = () => Date.now() + (kzMe2.off || 0);
+function kzPub(){ if (!ROOM || !KZM) return; ROOM.presence({kz:{g:KZM.g, t:KZM.t, j:KZM.j, st:KZM.st, sb:KZM.sb, dn:KZM.dn || 0}}).catch(() => {}); }
+function kzAdopt(){        // a teammate's phone is further ahead (a second phone, or a replaced one): catch up
+  const s = kzMe2.state; if (!ROOM || !KZM || !s) return false; let best = null;
+  ROOM.peers().forEach(p => { const x = p.presence && p.presence.kz; if (!x || p.sameTab || x.g !== KZM.g || x.t !== KZM.t) return; if (kzProg(x) > kzProg(best)) best = x; });
+  if (best && kzProg(best) > kzProg(KZM)){ KZM.st = best.st; KZM.sb = best.sb; KZM.dn = best.dn || 0; kzMeSave(); KZV = {v:"home"}; return true; }
+  return false;
+}
+function kzG(){ const s = kzMe2.state; return s ? {seed:s.seed, n:s.n, names:s.names, word:s.word, types:s.types} : null; }
+const kzTarget = (G, me) => me.st < G.n ? kzRoute(G, me.t)[me.st] : -1;
+function kzScanned(raw){
+  const s = kzMe2.state, me = KZM; if (!s || !me) return;
+  const tok = String(raw || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").slice(-6), G = kzG(), tg = kzTarget(G, me);
+  if (s.phase !== "play"){ KZV = {v:"msg", ic:"⛵", h:"الرحلة ما بدأت", m:"انتظروا إشارة البداية من المقدّم."}; return kzPhone(); }
+  if (tok === kzTok(s.key, "T")){ KZV = tg < 0 ? {v:"treasure", pick:[]} : {v:"msg", ic:"🔒", h:"جزيرة الكنز مقفلة", m:"ما توصلون الكنز إلا بعد ما تنهون كل جزركم."}; return kzPhone(); }
+  const i = Array.from({length:s.n}, (_, k) => kzTok(s.key, k)).indexOf(tok);
+  if (i < 0){ KZV = {v:"msg", ic:"❔", h:"رمز غير معروف", m:"هذا الباركود مو من بطاقات هذه المسابقة. تأكدوا من البطاقة أو اكتبوا رمز الجزيرة."}; return kzPhone(); }
+  if (i === tg){ KZV = {v:"q", g:me.lock > kzNow() ? null : kzInit(kzChal(G, i, me.sb))}; return kzPhone(); }
+  const done = kzRoute(G, me.t).slice(0, me.st).includes(i);
+  KZV = {v:"msg", ic:done ? "✓" : "🔒", h:done ? `أنهيتوا ${KZ_ISL[i]}` : `${KZ_ISL[i]} مقفلة`, m:done ? "هذي الجزيرة خلصت. ارجعوا للخريطة وابحثوا عن جزيرتكم الجاية." : "هذي الجزيرة مو في طريقكم الحين. ارجعوا للتلميح وابحثوا عن جزيرتكم."};
+  kzPhone();
+}
+function kzInit(c){
+  const g = {};
+  if (c.type === "letters" || c.type === "words"){ g.u = c.type === "letters" ? [...c.w] : c.w.split(" "); let o; do { o = shuffle(g.u.map((_, i) => i)); } while (o.every((v, i) => g.u[v] === g.u[i])); g.o = o; g.p = []; }
+  if (c.type === "memory"){ g.cards = shuffle(KZ_MSYM.concat(KZ_MSYM)); g.open = []; g.done = []; g.end = Date.now() + 60000; }
+  if (c.type === "simon"){ g.seq = Array.from({length:5}, () => kzRand(4)); g.ph = "idle"; g.lit = -1; g.k = 0; }
+  if (c.type === "speed"){ g.nums = shuffle([1,2,3,4,5,6,7,8,9,10,11,12]); g.next = 1; g.end = 0; }
+  if (c.type === "odd" || c.type === "spell" || c.type === "eye") g.r = 0;
+  if (c.type === "sum") g.sel = [];
+  if (c.type === "task"){ g.pin = ""; g.bad = 0; }
+  return g;
+}
+const kzB = (a, v, label, cls, extra) => `<button type="button" class="${cls || ""}" data-kzc="${a}" data-v="${v}"${extra || ""}>${label}</button>`;
+function kzChalHTML(c, g){
+  const left = g.end ? Math.max(0, Math.ceil((g.end - Date.now()) / 1000)) : 0;
+  if (c.type === "letters" || c.type === "words"){ const sep = c.type === "letters" ? "" : " ";
+    return `<div class="kz-ans">${g.p.length ? esc(g.p.map(i => g.u[i]).join(sep)) : `<span>اضغطوا ${sep ? "الكلمات" : "الحروف"} بالترتيب</span>`}</div>
+      <div class="kz-tiles${sep ? " w" : ""}">${g.o.map(i => kzB("pk", i, esc(g.u[i]), "", g.p.includes(i) ? " disabled" : "")).join("")}</div>
+      <div class="kz-row">${kzB("chk", 0, "تحقق", "btn lg")}${kzB("clr", 0, "مسح", "btn sec lg")}</div>`; }
+  if (c.type === "memory") return `<div class="kz-bar"><span>أزواج: ${n(g.done.length / 2)}/6</span><span>⏱ ${n(left)}</span></div><div class="kz-grid c4">${g.cards.map((s, i) => { const up = g.open.includes(i), ok = g.done.includes(i); return kzB("flip", i, up || ok ? s : "?", "kz-mc" + (ok ? " ok" : up ? " up" : "")); }).join("")}</div>`;
+  if (c.type === "simon") return `<div class="kz-grid c2">${KZ_SCOL.map((col, i) => kzB("pad", i, "", "kz-pad" + (g.lit === i ? " lit" : ""), ` style="background:${col}" aria-label="لون ${n(i + 1)}"${g.ph !== "input" ? " disabled" : ""}`)).join("")}</div>
+    ${g.ph === "idle" ? kzB("show", 0, "شاهدوا التسلسل", "btn lg") : g.ph === "show" ? `<p class="kz-c">ركّزوا…</p>` : `<p class="kz-c">كرّروا التسلسل: ${n(g.k)}/5</p>`}`;
+  if (c.type === "speed") return g.end ? `<div class="kz-bar"><span>التالي: ${n(g.next)}</span><span>⏱ ${n(left)}</span></div><div class="kz-grid c3">${g.nums.map(x => kzB("num", x, n(x), "kz-nb" + (x < g.next ? " gone" : ""))).join("")}</div>` : kzB("go", 0, "ابدأوا السباق", "btn lg");
+  if (c.type === "odd" || c.type === "spell"){ const r = c.rounds[g.r]; return `<div class="kz-bar"><span>الجولة ${n(g.r + 1)} من 3</span></div><p class="kz-q">${c.type === "odd" ? "أي كلمة ما تنتمي للمجموعة؟" : "أي كتابة صحيحة؟"}</p><div class="kz-grid c2">${r.o.map(o => kzB("rd", esc(o), esc(o), "kz-nb")).join("")}</div>`; }
+  if (c.type === "eye"){ const r = c.rounds[g.r]; return `<div class="kz-bar"><span>الجولة ${n(g.r + 1)} من 3</span><span>اضغطوا الحرف المختلف</span></div><div class="kz-grid c4">${Array.from({length:16}, (_, i) => kzB("eye", i, i === r.pos ? r.d : r.b, "kz-nb kz-eb")).join("")}</div>`; }
+  if (c.type === "sum"){ const sum = g.sel.reduce((x, i) => x + c.cards[i], 0); return `<div class="kz-bar"><span>المطلوب: <b class="kz-big">${n(c.target)}</b></span><span>مجموعكم: ${n(sum)}</span></div><div class="kz-grid c4">${c.cards.map((x, i) => kzB("sel", i, n(x), "kz-nb" + (g.sel.includes(i) ? " sel" : ""))).join("")}</div>${kzB("chk", 0, "تحقق", "btn lg")}`; }
+  if (c.type === "task") return `<div class="kz-task">${esc(c.text)}</div><p class="kz-c">بعد ما تنفّذون التحدي، نادوا المشرف يكتب رمزه:</p>
+    <input id="kzPinIn" class="tk-in" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(g.pin)}" aria-label="رمز المشرف">${g.bad ? `<p class="ss-warn">رمز المشرف غير صحيح</p>` : ""}${kzB("pin", 0, "اعتماد المشرف", "btn lg")}`;
+  return "";
+}
+function kzPhone(){
+  const s = kzMe2.state, me = KZM; if (!s || !me || !location.hash.startsWith("#kzjoin")) return;
+  const G = kzG(), team = s.names[me.t] || "", bag = kzBag(G, me.t, me.st, me.sb, me.dn), now = kzNow(), lockLeft = Math.ceil((me.lock - now) / 1000);
+  if (document.getElementById("kzPinIn") && document.activeElement && document.activeElement.id === "kzPinIn" && KZV.v === "q") return;
+  let b = "";
+  const scanBox = `<div class="kz-row">${kzB("scan", 0, `${I(P.tkcam)} امسح باركود الجزيرة`, "btn lg tk-scan")}</div>
+    <form class="tk-form" id="kzTokF"><input id="kzTokIn" class="tk-in kz-tokin" dir="ltr" inputmode="numeric" maxlength="6" placeholder="رمز الجزيرة" aria-label="رمز الجزيرة"><button type="submit" class="btn lg">فتح</button></form>`;
+  if (s.phase === "lobby") b = `<div class="kz-msg"><span class="kz-ic">⛵</span><h2>بانتظار إشارة البداية</h2><p>أول ما يبدأ المقدّم الرحلة يظهر لكم اسم جزيرتكم الأولى وتلميح مكانها.</p></div>`;
+  else if (me.dn){ const rank = 1 + kzRowsPhone().filter(x => x.dn && x.dn < me.dn).length;
+    b = `<div class="kz-msg win"><span class="kz-ic">🏆</span><h2>فتحتم الكنز!</h2><p>كلمة السر: <b>${esc(G.word)}</b></p><p>ترتيبكم: <b>${n(rank)}</b> · الوقت ${kzClock(me.dn - s.startAt)}</p></div>`; }
+  else if (s.phase === "end") b = `<div class="kz-msg"><span class="kz-ic">⚓</span><h2>انتهت المسابقة</h2><p>كلمة السر كانت «${esc(G.word)}».</p></div>`;
+  else if (KZV.v === "msg") b = `<div class="kz-msg"><span class="kz-ic">${KZV.ic}</span><h2>${esc(KZV.h)}</h2><p>${esc(KZV.m)}</p>${kzB("home", 0, "رجوع للخريطة", "btn lg")}</div>`;
+  else if (KZV.v === "q"){
+    const i = kzTarget(G, me), c = kzChal(G, i, me.sb);
+    b = `<div class="kz-qh"><small>${KZ_ISL[i]}</small><div class="kz-pip3">${[0,1,2].map(k => `<i class="${k < me.sb ? "ok" : k === me.sb ? "cur" : ""}">${n(k + 1)}</i>`).join("")}</div></div>
+      <div class="kz-who">اللاعب رقم ${n(me.sb + 1)} يحل هذا التحدي${me.sb ? "، سلّموا الجوال لزميل ما لعب" : ""}</div>
+      <div class="kz-chal"><span class="kz-tag">${KZ_T[c.type].n}</span><p class="kz-d">${KZ_T[c.type].d}</p>
+      ${lockLeft > 0 ? `<div class="kz-msg lock"><span class="kz-ic">⏳</span><p>ما نجحتم هالمرة. تقدرون تحاولون بعد <b>${n(lockLeft)}</b> ثانية</p></div>` : !KZV.g ? kzB("retry", 0, "حاولوا مرة ثانية", "btn lg") : kzChalHTML(c, KZV.g)}</div>`; }
+  else if (KZV.v === "rw"){
+    const r = KZV.r;
+    b = `<div class="kz-msg">${r.t === "L" ? `<h2>حصلتم على رمز جديد!</h2><span class="kz-sym">${esc(r.v)}</span><p>مكانه في كلمة السر؟ هذا عليكم تكتشفونه.</p>`
+      : r.t === "H" ? `<h2>تلميح لترتيب كلمة السر</h2><div class="kz-task">💡 ${esc(r.v)}</div><p>احفظوه، بتحتاجونه في جزيرة الكنز.</p>`
+      : `<h2>أحسنتم! بس ما فيه رمز هالمرة</h2><span class="kz-ic">🌊</span><p>الرموز مخبّأة في التحديات الجاية… واصلوا.</p>`}
+      ${KZV.sailed ? `<div class="kz-sail"><svg viewBox="-60 -30 120 60" width="150">${kzBoat(kzCol(me.t))}</svg></div><p>أنهيتم ${KZ_ISL[KZV.i]}! القارب يبحر…</p>${kzB("home", 0, "تابع الرحلة", "btn lg")}` : kzB("next", 0, `التحدي التالي (${n(me.sb + 1)} من 3)`, "btn lg")}</div>`; }
+  else if (KZV.v === "treasure"){
+    const pk = KZV.pick || [], ans = pk.map(i => bag.L[i]).join("");
+    b = `<div class="kz-msg"><span class="kz-ic">🗝️</span><h2>جزيرة الكنز</h2><p>رتّبوا الرموز بمساعدة التلميحات وافتحوا الصندوق.</p></div>
+      ${bag.H.length ? `<ul class="kz-hl">${bag.H.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+      <div class="kz-ans">${ans ? esc(ans) : "<span>…</span>"}</div>
+      <div class="kz-tiles">${bag.L.map((l, i) => kzB("tile", i, esc(l), "", pk.includes(i) ? " disabled" : "")).join("")}</div>
+      ${KZV.err ? `<p class="ss-warn">الترتيب غير صحيح، جرّبوا ترتيبًا ثانيًا</p>` : ""}
+      <div class="kz-row">${kzB("open", 0, "افتح الكنز", "btn lg")}${kzB("tclr", 0, "مسح", "btn sec lg")}</div>`; }
+  else {
+    const tg = kzTarget(G, me);
+    b = tg < 0 ? `<div class="kz-dest"><small>وجهتكم الأخيرة</small><h2>جزيرة الكنز</h2><p class="kz-hint">جمعتم كل الرموز! ابحثوا عن بطاقة جزيرة الكنز وامسحوها.</p></div>${scanBox}`
+      : `<div class="kz-dest"><small>${me.st ? "أبحر قاربكم إلى" : "تنطلقون من جزيرة البداية إلى"}</small><h2>${KZ_ISL[tg]}</h2>${s.hints && s.hints[tg] ? `<p class="kz-hint">📍 ${esc(s.hints[tg])}</p>` : ""}<p class="kz-c">في كل جزيرة 3 تحديات، كل تحدٍّ يحله طالب مختلف.</p></div>${scanBox}`;
+  }
+  const vk = [KZV.v, me.st, me.sb, s.phase, !!me.dn].join("|"); if (kzPhone.vk !== vk){ kzPhone.vk = vk; window.scrollTo({top:0}); }
+  $app.innerHTML = `<section class="view kz-phone" style="--tc:var(--c${me.t + 1})"><div class="kz-ph">
+    <div class="kz-phh"><b><i></i>${esc(team)}</b><span dir="ltr">${s.phase === "play" && s.startAt ? kzClock(now - s.startAt) : ""}</span></div>
+    <div class="kz-bag">${bag.L.length ? bag.L.map(l => `<span>${esc(l)}</span>`).join("") : `<small>لا رموز بعد</small>`}<em>💡 ${n(bag.H.length)}</em><small>${n(bag.L.length)}/${n(G.n)} رموز</small></div>
+    <div class="kz-body">${b}</div></div></section>`;
+  const f = document.getElementById("kzTokF"); if (f) f.onsubmit = e => { e.preventDefault(); kzScanned(document.getElementById("kzTokIn").value); };
+}
+function kzRowsPhone(){ const s = kzMe2.state, out = []; if (!ROOM || !s) return out;
+  ROOM.peers().forEach(p => { const x = p.presence && p.presence.kz; if (x && x.g === s.g) out.push(x); }); return out; }
+function kzWin(){ const G = kzG(), me = KZM, i = kzTarget(G, me), r = kzRewards(G, me.t)[me.st * 3 + me.sb];
+  me.sb++; let sailed = false; if (me.sb === 3){ me.sb = 0; me.st++; sailed = true; } kzMeSave(); kzPub(); KZV = {v:"rw", r, i, sailed}; kzPhone(); }
+function kzFail(){ KZM.lock = kzNow() + ((kzMe2.state && kzMe2.state.wait) || 60) * 1000; kzMeSave(); KZV = {v:"q", g:null}; kzPhone(); }
+function kzAct(a, v){
+  const s = kzMe2.state, me = KZM; if (!s || !me) return; const G = kzG();
+  if (a === "home"){ KZV = {v:"home"}; return kzPhone(); }
+  if (a === "scan") return tkScan(code => kzScanned(code));
+  if (a === "next"){ KZV = {v:"q", g:kzInit(kzChal(G, kzTarget(G, me), me.sb))}; return kzPhone(); }
+  if (a === "tile"){ KZV.pick = (KZV.pick || []).concat(+v); KZV.err = 0; return kzPhone(); }
+  if (a === "tclr"){ KZV.pick = []; return kzPhone(); }
+  if (a === "open"){ const bag = kzBag(G, me.t, me.st, me.sb, me.dn), w = (KZV.pick || []).map(i => bag.L[i]).join("");
+    if (w === G.word){ me.dn = kzNow(); kzMeSave(); kzPub(); return kzPhone(); } KZV = {v:"treasure", pick:[], err:1}; return kzPhone(); }
+  if (KZV.v !== "q") return;
+  const i = kzTarget(G, me); if (i < 0) return; const c = kzChal(G, i, me.sb);
+  if (a === "retry"){ if (me.lock <= kzNow()){ KZV.g = kzInit(c); kzPhone(); } return; }
+  const g = KZV.g; if (!g) return;
+  const rp = () => { if (KZV.g === g) kzPhone(); };
+  if (a === "pk") g.p.push(+v);
+  else if (a === "clr"){ g.p = []; }
+  else if (a === "chk"){ if (c.type === "sum") return g.sel.reduce((x, k) => x + c.cards[k], 0) === c.target ? kzWin() : kzFail();
+    if (g.p.length < g.u.length) return; return g.p.every((x, k) => g.u[x] === g.u[k]) ? kzWin() : kzFail(); }
+  else if (a === "flip"){ const k = +v; if (g.busy || g.open.includes(k) || g.done.includes(k)) return; g.open.push(k);
+    if (g.open.length === 2){ const [x, y] = g.open; if (g.cards[x] === g.cards[y]){ g.done.push(x, y); g.open = []; if (g.done.length === 12) return kzWin(); }
+      else { g.busy = 1; setTimeout(() => { g.open = []; g.busy = 0; rp(); }, 800); } } }
+  else if (a === "show"){ g.ph = "show"; g.seq.forEach((col, k) => { setTimeout(() => { g.lit = col; rp(); }, k * 750 + 300); setTimeout(() => { g.lit = -1; rp(); }, k * 750 + 800); }); setTimeout(() => { g.ph = "input"; rp(); }, g.seq.length * 750 + 400); }
+  else if (a === "pad"){ const k = +v; g.lit = k; setTimeout(() => { g.lit = -1; rp(); }, 200); if (k !== g.seq[g.k]) return kzFail(); g.k++; if (g.k === g.seq.length) return setTimeout(kzWin, 250); }
+  else if (a === "go") g.end = Date.now() + 25000;
+  else if (a === "num"){ if (+v === g.next){ g.next++; if (g.next > 12) return kzWin(); } }
+  else if (a === "rd"){ if (v !== c.rounds[g.r].a) return kzFail(); g.r++; if (g.r === 3) return kzWin(); }
+  else if (a === "eye"){ if (+v !== c.rounds[g.r].pos) return kzFail(); g.r++; if (g.r === 3) return kzWin(); }
+  else if (a === "sel"){ const k = +v, j = g.sel.indexOf(k); j < 0 ? g.sel.push(k) : g.sel.splice(j, 1); }
+  else if (a === "pin"){ const el = document.getElementById("kzPinIn"); g.pin = el ? el.value.trim() : ""; if (g.pin === String(s.pin)) return kzWin(); g.bad = 1; }
+  kzPhone();
+}
+$app.addEventListener("click", e => { const b = e.target.closest("[data-kzc]"); if (!b || b.disabled || !location.hash.startsWith("#kzjoin")) return; kzAct(b.dataset.kzc, b.dataset.v); });
+$app.addEventListener("input", e => { if (e.target.id === "kzPinIn" && KZV.g) KZV.g.pin = e.target.value; });
+const kzHashCode = () => { const m = decodeURIComponent(location.hash).match(/^#kzjoin\D?(\d{6})/); return m ? m[1] : ""; };
+const kzHashIsl = () => { const m = decodeURIComponent(location.hash).match(/[&?]i=(\d{6})/); return m ? m[1] : ""; };
+async function kzJoin(){
+  kzStop(); tkStop(); await tkRoom();
+  const hc = kzHashCode(); if (hc){ kzMe2.typed = hc; kzMe2.tried = true; }
+  const hi = kzHashIsl(); if (hi){ kzMe2.pend = hi; history.replaceState(null, "", "#kzjoin"); }
+  const draw = () => {
+    if (!location.hash.startsWith("#kzjoin")) return;
+    const s = kzMe2.state;
+    if (!ROOM){ $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><h1>دخول الفرق</h1><p class="lead">تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حدّث الصفحة.</p></div></section>`; return; }
+    const inRoom = s && s.code && kzMe2.code === s.code;
+    if (!inRoom){
+      if (s && kzMe2.tried && kzMe2.typed === s.code){ kzMe2.code = s.code; store.set("kz-code", s.code); kzMe2.tried = false; return draw(); }
+      const bad = s && kzMe2.tried && kzMe2.typed.length === 6 && kzMe2.typed !== s.code, wait = kzMe2.tried && !s;
+      $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join">
+        <p class="eyebrow">لعبة الكنز</p><h1>اركبوا القارب</h1><p class="lead">امسح الباركود الظاهر على شاشة المسابقة، أو اكتب رمز الدخول.</p>
+        <button type="button" class="btn lg tk-scan" id="kzScanJ">${I(P.tkcam)} مسح الباركود</button><div class="tk-or"><span>أو</span></div>
+        <form class="tk-form" id="kzForm"><input id="kzCodeIn" class="tk-in" dir="ltr" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="••••••" value="${esc(kzMe2.typed)}" aria-label="رمز الدخول"><button type="submit" class="btn lg">دخول</button></form>
+        ${bad ? `<p class="ss-warn">الرمز غير صحيح. تأكد منه من شاشة المسابقة.</p>` : wait ? `<p class="sj-sub">جاري البحث عن الغرفة…</p>` : ""}</div></section>`;
+      const inp = document.getElementById("kzCodeIn");
+      inp.oninput = () => { const v = inp.value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").slice(0, 6); if (v !== inp.value) inp.value = v; kzMe2.typed = v; if (v.length === 6){ kzMe2.tried = true; draw(); } };
+      document.getElementById("kzForm").onsubmit = e => { e.preventDefault(); kzMe2.tried = true; draw(); };
+      document.getElementById("kzScanJ").onclick = () => tkScan(c => { kzMe2.typed = c; kzMe2.tried = true; draw(); });
+      return; }
+    if (!KZM || KZM.g !== s.g || KZM.t >= s.names.length){
+      const taken = {}; ROOM.peers().forEach(p => { const x = p.presence && p.presence.kz; if (x && !p.sameTab && x.g === s.g) taken[x.t] = 1; });
+      $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><p class="eyebrow">دخلت الغرفة ${tkCodeHTML(s.code)}</p><h1>اختر فريقك</h1>
+        <p class="lead">جوال واحد يكفي للفريق. إذا كان لفريقك جوال متصل، هذا الجوال يتابع معه نفس التقدم.</p>
+        <div class="tk-pick er-pick">${s.names.map((t, i) => `<button type="button" class="btn lg" data-kzme="${i}" style="--tc:var(--c${i + 1})">${esc(t)}${taken[i] ? ` <small>· متصل</small>` : ""}</button>`).join("")}</div></div></section>`;
+      $app.querySelectorAll("[data-kzme]").forEach(b => b.onclick = () => { KZM = {g:s.g, t:+b.dataset.kzme, j:Date.now(), st:0, sb:0, dn:0, lock:0}; kzAdopt(); kzMeSave(); kzPub(); KZV = {v:"home"}; draw(); });
+      return; }
+    if (kzMe2.pend && s.phase === "play"){ const t = kzMe2.pend; kzMe2.pend = ""; return kzScanned(t); }
+    kzPhone();
+  };
+  kzJoin.draw = draw;
+  if (!kzJoin.wired && ROOM){ kzJoin.wired = true;
+    ROOM.on("kz.state", m => { if (m.sameTab) return; const s = m.data || {}; if (!Array.isArray(s.names) || !s.g) return;
+      const old = kzMe2.state; kzMe2.state = s; kzMe2.off = s.now ? s.now - Date.now() : 0;
+      if (!location.hash.startsWith("#kzjoin")) return;
+      const sig = [s.g, s.code, s.names.join("|"), s.phase].join("#"); if (old && sig === kzJoin.sig) return; kzJoin.sig = sig; draw(); }, () => {});
+    ROOM.onPeers(() => { if (location.hash.startsWith("#kzjoin") && KZM && kzAdopt()) draw(); }, () => {});
+  }
+  draw();
+  if (KZM) kzPub();
+  kzTimer = setInterval(() => { if (!location.hash.startsWith("#kzjoin")) return kzStop();
+    if (KZM) kzPub();
+    const me = KZM; if (!me || !kzMe2.state || kzMe2.state.phase !== "play") return;
+    if (KZV.v === "q" && KZV.g && KZV.g.end && Date.now() > KZV.g.end) return kzFail();
+    if (document.activeElement && /^(kzPinIn|kzTokIn)$/.test(document.activeElement.id)) return;
+    if (KZV.v === "home" || KZV.v === "q" || (me.lock && me.lock > kzNow() - 1500)) kzPhone();
+  }, 1000);
+}
+/*KZ-JS-END*/
 
 /*EM-JS-START*/
 /* ================= Contest: إعمار =================
