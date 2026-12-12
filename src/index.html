@@ -1741,6 +1741,7 @@ button.mf-cell:hover:not([disabled]){filter:brightness(1.1);transform:translateY
 .mf-cell.open{background:var(--tile);color:var(--ink);box-shadow:inset 0 0 0 2px var(--hair)}
 .mf-cell.open b{font-size:clamp(20px,3.6vw,40px);font-weight:800}
 .mf-cell.open .mf-by{position:absolute;bottom:6px;inset-inline-start:6px;width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.mf-cell.open.lost .mf-by{background:transparent;box-shadow:inset 0 0 0 2px var(--tc)}
 .mf-cell.n1 b{color:var(--c1)}.mf-cell.n2 b{color:var(--c2)}.mf-cell.n3 b{color:var(--c5)}.mf-cell.n4 b{color:var(--c4)}.mf-cell.n5 b,.mf-cell.n6 b,.mf-cell.n7 b,.mf-cell.n8 b{color:var(--c3)}
 .mf-cell.boom{background:radial-gradient(circle at 50% 50%,#FFB340 0 22%,#FF6B3D 45%,#D30F45 100%);color:#26323E}
 .mf-cell.boom.fresh{animation:mfShake .5s ease-out}
@@ -11525,7 +11526,7 @@ async function emInvite(){
    time runs out, or the host ends it. Bonus «أخطر زارع» for the team whose mines
    caught the most victims. */
 const MF_NAME = "حقل الألغام";
-const MF_PTS = {safe:10, boom:20, own:40, owner:20, bonus:30};
+const MF_PTS = {safe:10, boom:20, own:40, owner:20, bonus:30, wrong:10};
 const MF_SIZES = {"4x5":[5,4], "5x5":[5,5], "6x6":[6,6]};   // [columns, rows]
 const MF_KINDS = [["mcq","اختيار من متعدد"],["tf","صح وخطأ"],["open","سؤال وجواب"]];
 const mfDefName = i => "الفريق " + ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن"][i];
@@ -11577,9 +11578,9 @@ function mfSetup(keepScroll){
           <li>إذا اختار فريقان أو أكثر نفس المربع صار <b>لغمًا مشتركًا</b>، وإذا انفجر يأخذ كل أصحابه النقاط.</li>
           <li><b>اللعب بالدور:</b> الفريق يختار مربعًا، ويجيب عن سؤال من الموسوعة.</li>
           <li>إذا أجاب صحيحًا انكشف المربع: الآمن يعطيه النقاط ويُظهر كم لغمًا حوله، واللغم ينفجر عليه ويكسب صاحبه. ولغم الفريق نفسه خسارته مضاعفة.</li>
-          <li>إذا أخطأ يبقى المربع مغطّى وينتقل الدور. تنتهي المسابقة بكشف كل المربعات الآمنة أو بانتهاء الوقت.</li>
+          <li><b>الخطأ ما ينقذك:</b> إذا أخطأ يُخصم منه ${n(MF_PTS.wrong)} نقاط، وينكشف المربع عليه برضو: الآمن بدون نقاط، واللغم ينفجر عليه بخصمه المعتاد، ثم ينتقل الدور. تنتهي المسابقة بكشف كل المربعات الآمنة أو بانتهاء الوقت.</li>
         </ol>
-        <div class="b4-pts mf-pts"><span><b>+${MF_PTS.safe}</b>مربع آمن</span><span class="bad"><b>−${MF_PTS.boom}</b>لغم فريق ثاني</span><span class="bad"><b>−${MF_PTS.own}</b>لغم الفريق نفسه</span><span><b>+${MF_PTS.owner}</b>لصاحب اللغم المنفجر</span></div>
+        <div class="b4-pts mf-pts"><span><b>+${MF_PTS.safe}</b>مربع آمن</span><span class="bad"><b>−${MF_PTS.boom}</b>لغم فريق ثاني</span><span class="bad"><b>−${MF_PTS.own}</b>لغم الفريق نفسه</span><span class="bad"><b>−${MF_PTS.wrong}</b>إجابة خاطئة</span><span><b>+${MF_PTS.owner}</b>لصاحب اللغم المنفجر</span></div>
         <p class="sj-sub" style="margin:0">وفي النهاية يأخذ «أخطر زارع» (الفريق الذي أوقعت ألغامه أكثر الفرق) ${n(MF_PTS.bonus)} نقطة إضافية.</p>
       </div>
       <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 8</small></h2>
@@ -11697,7 +11698,7 @@ function mfGrid(mode){
     if (mode === "plant"){ const on = sel.includes(c);
       return `<button type="button" class="mf-cell ${on ? "planted" : ""}" data-mfp="${c}" aria-pressed="${on}" style="--tc:var(--c${me+1})" aria-label="مربع ${num}">${on ? MF_MINE : `<span class="mf-n">${num}</span>`}</button>`; }
     if (o && o.boom) return `<div class="mf-cell boom ${o.fresh ? "fresh" : ""}" aria-label="مربع ${num}: لغم انفجر">${MF_MINE}${mfDots(o.owners)}</div>`;
-    if (o) return `<div class="mf-cell open n${o.n}" style="--tc:var(--c${o.by+1})" aria-label="مربع ${num}: آمن، حوله ${o.n}"><b>${o.n ? n(o.n) : ""}</b><i class="mf-by"></i></div>`;
+    if (o) return `<div class="mf-cell open n${o.n}${o.lost ? " lost" : ""}" style="--tc:var(--c${o.by+1})" aria-label="مربع ${num}: آمن، حوله ${o.n}"><b>${o.n ? n(o.n) : ""}</b><i class="mf-by"></i></div>`;
     if (mode === "reveal"){ const ow = mfOwners(c);
       return ow.length ? `<div class="mf-cell hidden-mine">${MF_MINE}${mfDots(ow)}</div>` : `<div class="mf-cell shut"><span class="mf-n">${num}</span></div>`; }
     const d = MF.det[c];
@@ -11778,7 +11779,7 @@ function mfClock(){
 }
 function mfBoard(){
   window.scrollTo({top:0});
-  const T = MF.teams.length, safeLeft = mfSafeTotal() - mfSafeOpen(), canDet = MF.cfg.det && !MF.detUsed[MF.turn];
+  const T = MF.teams.length, canDet = MF.cfg.det && !MF.detUsed[MF.turn];
   $app.innerHTML = `<section class="game gut view mf-play"><div class="wrap">
     <div class="gbar"><div class="turn"><small>الدور على</small><b style="color:var(--c${MF.turn+1})">${esc(MF.teams[MF.turn])}</b><small>· ${MF.detMode ? "اختر المربع اللي تبي تكشفه بالكاشف" : "اختر مربعًا"}</small></div>
       <div class="mf-tbar">${MF.end ? `<span class="mf-clock" id="mfClock">${mfClock()}</span>` : ""}
@@ -11788,7 +11789,7 @@ function mfBoard(){
         <button class="end" type="button" id="mfEnd">إنهاء المسابقة</button></div></div>
     <div class="mf-main">
       <div class="mf-center ${MF.detMode ? "detecting" : ""}">${mfGrid("play")}
-        <p class="hint">المربعات الآمنة الباقية: ${n(safeLeft)} · الرقم في المربع المكشوف = عدد المربعات الملغومة حوله</p></div>
+        <p class="hint">الرقم في المربع المكشوف = عدد المربعات الملغومة حوله</p></div>
       <aside>${mfTeams()}</aside>
     </div>
   </div></section>${MF.last ? mfPop() : ""}`;
@@ -11811,12 +11812,12 @@ function mfPop(){
   let ic = "", h = "", body = "", cls = L.kind;
   if (L.kind === "safe"){ ic = `<span class="mf-big n${L.n}">${n(L.n)}</span>`; h = "مربع آمن!";
     body = `<p>${L.n === 0 ? "ولا لغم حوله." : L.n === 1 ? "حوله لغم واحد." : L.n === 2 ? "حوله لغمان." : `حوله ${n(L.n)} ألغام.`}</p><p class="mf-delta">${nm(L.t)} +${n(MF_PTS.safe)}</p>`; }
-  else if (L.kind === "boom"){ ic = `<span class="mf-burst">${MF_MINE}</span>`; h = "انفجار!";
+  else if (L.kind === "boom"){ ic = `<span class="mf-burst">${MF_MINE}</span>`; h = L.wrong ? "إجابة خاطئة… وانفجار!" : "انفجار!";
     const others = L.owners.filter(o => o !== L.t);
     body = `<p>${L.own && !others.length ? `داس ${nm(L.t)} على لغمه نفسه! نسيتوا وين زرعتوه؟` : L.own ? `داس ${nm(L.t)} على لغم مشترك بينه وبين ${mfJoin(others.map(nm))}!` : L.owners.length > 1 ? `لغم مشترك زرعه ${mfJoin(L.owners.map(nm))}.` : `هذا لغم ${nm(L.owners[0])}.`}</p>
-      <p class="mf-delta">${L.shielded ? `🛡 الدرع حمى ${nm(L.t)} من الخسارة` : `${nm(L.t)} <span class="bad">−${n(L.loss)}</span>`}${others.map(o => ` · ${nm(o)} +${n(MF_PTS.owner)}`).join("")}</p>`; }
+      <p class="mf-delta">${L.wrong ? `${nm(L.t)} <span class="bad">−${n(MF_PTS.wrong)}</span> للإجابة الخاطئة · ` : ""}${L.shielded ? `🛡 الدرع حمى ${nm(L.t)} من الخسارة` : `${nm(L.t)} <span class="bad">−${n(L.loss)}</span>`}${others.map(o => ` · ${nm(o)} +${n(MF_PTS.owner)}`).join("")}</p>`; }
   else if (L.kind === "wrong"){ ic = `<span class="mf-big x">✕</span>`; h = "إجابة خاطئة";
-    body = `<p>المربع ${n(L.c + 1)} يبقى مغطّى، والدور ينتقل إلى ${nm(MF.turn)}.</p>`; }
+    body = `<p>انكشف المربع ${n(L.c + 1)} وطلع آمن، لكن بدون نقاط لـ${nm(L.t)}. ${L.n === 0 ? "ولا لغم حوله." : L.n === 1 ? "حوله لغم واحد." : L.n === 2 ? "حوله لغمان." : `حوله ${n(L.n)} ألغام.`}</p><p class="mf-delta">${nm(L.t)} <span class="bad">−${n(MF_PTS.wrong)}</span></p><p>الدور ينتقل إلى ${nm(MF.turn)}.</p>`; }
   else if (L.kind === "det"){ cls = "det " + L.res; ic = `<span class="mf-big">${L.res === "mine" ? "⚠" : "✓"}</span>`; h = L.res === "mine" ? "انتبه! فيه لغم" : "المربع آمن";
     body = `<p>الكاشف فحص المربع ${n(L.c + 1)} لـ${nm(L.t)}. ${L.res === "mine" ? "لا تدوسه!" : "تقدر تختاره بأمان."}</p><p>أكمل دورك واختر مربعًا.</p>`; }
   const over = L.kind !== "det" && (mfSafeOpen() >= mfSafeTotal() || (MF.end && Date.now() >= MF.end));
@@ -11866,7 +11867,7 @@ function mfQuestion(){
           ? (cur.shown ? `<span class="count">هل أجاب ${esc(MF.teams[me])} صحيحًا؟</span><div class="mf-judge"><button class="btn" type="button" data-mfj="1">صح، اكشف المربع</button><button class="btn sec" type="button" data-mfj="0">خطأ</button></div>`
                        : `<span class="count">يجيب الفريق شفهيًا، ثم أظهر الإجابة.</span><button class="btn" type="button" id="mfShowA">إظهار الإجابة</button>`)
           : (cur.pick < 0 ? `<span class="count">اضغط على الخيار الذي اختاره الفريق.</span>`
-                         : `<span class="count ${right ? "ok" : "no"}">${right ? "إجابة صحيحة!" : "إجابة خاطئة"}</span><button class="btn" type="button" data-mfj="${right ? 1 : 0}">${right ? "اكشف المربع" : "انقل الدور"}</button>`)}</div>
+                         : `<span class="count ${right ? "ok" : "no"}">${right ? "إجابة صحيحة!" : "إجابة خاطئة"}</span><button class="btn" type="button" data-mfj="${right ? 1 : 0}">${right ? "اكشف المربع" : "اكشف المربع بدون نقاط"}</button>`)}</div>
       </article>
       <div class="mf-mini">${mfGrid("play")}</div>
     </div>
@@ -11883,10 +11884,13 @@ function mfResolve(ok){
   const c = MF.cur.c, t = MF.turn, T = MF.teams.length;
   MF.cur = null; mfSnap();
   MF.played++;
-  if (!ok){ MF.turn = (t + 1) % T; MF.last = {kind:"wrong", c, t}; mfSound("wrong"); }
-  else {
+  // الإجابة الخاطئة لا تنقذ الفريق: يُخصم منه ١٠ والمربع ينكشف عليه في الحالتين، والآمن بدون نقاط
+  if (!ok) MF.scores[t] -= MF_PTS.wrong;
+  {
     const owners = mfOwners(c);
-    if (!owners.length){ const k = mfAdj(c); MF.open[c] = {by:t, n:k, fresh:1}; MF.scores[t] += MF_PTS.safe; MF.last = {kind:"safe", c, t, n:k}; mfSound("safe"); }
+    if (!owners.length){ const k = mfAdj(c);
+      if (ok){ MF.open[c] = {by:t, n:k, fresh:1}; MF.scores[t] += MF_PTS.safe; MF.last = {kind:"safe", c, t, n:k}; mfSound("safe"); }
+      else { MF.open[c] = {by:t, n:k, fresh:1, lost:1}; MF.last = {kind:"wrong", c, t, n:k}; mfSound("wrong"); } }
     else {
       const own = owners.includes(t), others = owners.filter(o => o !== t);
       let loss = own ? MF_PTS.own : MF_PTS.boom, shielded = false;
@@ -11894,7 +11898,7 @@ function mfResolve(ok){
       MF.scores[t] -= loss;
       others.forEach(o => { MF.scores[o] += MF_PTS.owner; MF.victims[o]++; });
       MF.open[c] = {by:t, boom:true, owners:owners.slice(), fresh:1};
-      MF.last = {kind:"boom", c, t, owners:owners.slice(), own, loss, shielded}; mfSound("boom");
+      MF.last = {kind:"boom", c, t, owners:owners.slice(), own, loss, shielded, wrong:!ok}; mfSound("boom");
     }
     MF.turn = (t + 1) % T;
   }
