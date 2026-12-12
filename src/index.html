@@ -627,6 +627,12 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .tk-q .b4-qt{font-size:clamp(26px,3.6vw,42px);line-height:1.5;color:var(--ink);margin:6px 0}
 .tk-qb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tk-qb .btn{font-size:18px;padding:12px 24px}
+.tk-q .tk-ch{margin:4px 0 6px}.tk-q .tk-ch .choice{font-size:clamp(18px,2vw,24px)}
+.tk-qb .count{font-weight:700;font-size:18px}.tk-qb .count.ok{color:var(--good)}.tk-qb .count.no{color:var(--bad)}
+.tk-clock.tk-cd{width:clamp(150px,20vw,220px);height:clamp(150px,20vw,220px);font-size:clamp(84px,12vw,130px);line-height:1;font-weight:800;color:var(--blue);animation:tkCdPop 1s ease-in-out infinite}
+.tk-me-cd{display:block;font-size:96px;line-height:1;font-weight:800;color:var(--tc)}
+@keyframes tkCdPop{0%{transform:scale(1.12)}60%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.tk-cd{animation:none}}
 .tk-pick{display:grid;gap:12px;margin-top:20px}
 .tk-pick .btn{font-size:22px;padding:18px}
 .tk-wait h1{font-size:clamp(36px,9vw,56px)}
@@ -7843,10 +7849,11 @@ function ssFinal(){
 const TK_COL = ["var(--c5)","var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c6)"];
 const TK_KEYS = ["a","l","q","p","z","m"];
 const tkDefName = i => "الفريق " + ["الأول","الثاني","الثالث","الرابع","الخامس","السادس"][i];
-let tkCfg = Object.assign({teams:4, names:["","","","","",""], dev:5, dur:5, rounds:5, level:"*", cats:[]}, store.get("tk-cfg", {}));
+let tkCfg = Object.assign({teams:4, names:["","","","","",""], dev:5, dur:5, rounds:5, level:"*", cats:[], kind:"mcq", allStart:"click"}, store.get("tk-cfg", {}));
 let TK = store.get("tk-game", null);
 if (TK && !(TK.scores && TK.names)) TK = null;
-let ROOM = null, tkRoomTried = false, tkBeat = null, tkWinTimer = null, tkTick = null;
+let ROOM = null, tkRoomTried = false, tkBeat = null, tkWinTimer = null, tkTick = null, tkCdTimer = null;
+const TK_CD = 5;                  // seconds of countdown before the automatic all-teams tap
 let tkLocal = {};                 // host on-screen pad taps for the open window: {team: n}
 const tkFirstSeen = {};           // peer -> first time seen (device order per team)
 const tkSaveCfg = () => store.set("tk-cfg", tkCfg);
@@ -7860,10 +7867,12 @@ function tkTidy(){
   tkCfg.dur = [3,5,7,10].includes(+tkCfg.dur) ? +tkCfg.dur : 5;
   tkCfg.rounds = [3,5,10,0].includes(+tkCfg.rounds) ? +tkCfg.rounds : 5;
   if (!["*", ...LEVELS].includes(tkCfg.level)) tkCfg.level = "*";
+  if (!MF_KINDS.some(k => k[0] === tkCfg.kind)) tkCfg.kind = "mcq";
+  if (!["click","count"].includes(tkCfg.allStart)) tkCfg.allStart = "click";
   const cats = allCats(); tkCfg.cats = (tkCfg.cats || []).filter(c => cats.includes(c));
   while (tkCfg.names.length < 6) tkCfg.names.push("");
 }
-const tkPool = () => BANK.filter(q => q.kind === "open" && (!tkCfg.cats.length || tkCfg.cats.includes(q.category)) && (tkCfg.level === "*" || q.difficulty === tkCfg.level));
+const tkPool = () => BANK.filter(q => q.kind === tkCfg.kind && (q.kind === "open" || (q.options && q.options.length >= 2 && q.ai >= 0)) && (!tkCfg.cats.length || tkCfg.cats.includes(q.category)) && (tkCfg.level === "*" || q.difficulty === tkCfg.level));
 /* ---------- devices: who counts for which team ---------- */
 function tkDevices(){
   const by = {}; if (!ROOM || !TK) return by;
@@ -7885,7 +7894,8 @@ function tkBroadcast(){
   const by = tkDevices(), acc = {};
   Object.keys(by).forEach(t => by[t].forEach(p => acc[p.peer] = +t));
   const w = TK.win;
-  ROOM.emit("tk.state", { game: TK.id, names: TK.names, acc, win: w ? {id:w.id, teams:w.teams, dur:TK.dur, open: TK.phase === "tap" || TK.phase === "rtap"} : null,
+  ROOM.emit("tk.state", { game: TK.id, names: TK.names, acc, win: w ? {id:w.id, teams:w.teams, dur:TK.dur, left: Math.max(0, (TK.endsAt || 0) - Date.now()), open: TK.phase === "tap" || TK.phase === "rtap"} : null,
+    cd: TK.phase === "rcount" ? Math.max(0, (TK.cdEnd || 0) - Date.now()) : 0,
     msg: TK.phase === "q" || TK.phase === "rq" ? `يجيب ${TK.names[TK.ans]}` : "",
     code: TK.code, orient: dispGet("tk").player, phase: TK.phase, turn: TK.turn, ans: TK.ans, val: TK.val, round: TK.round, rounds: TK.rounds, dev: TK.dev, scores: TK.scores,
     teamTaps: TK.win ? null : TK.taps }).catch(() => {});
@@ -7909,7 +7919,7 @@ async function tkSetup(keepScroll){
           <li>عند فتح الغرفة يظهر رمز دخول من ست أرقام وباركود. يصوّر اللاعبون الباركود أو يكتبون الرمز، ثم يختار كل لاعب فريقه، ولا يرى في جواله إلا ما يخص فريقه.</li>
           <li>في دور الفريق تظهر على جوالات أعضائه صفحة تكبيس لمدة ${n(tkCfg.dur)} ثوانٍ، ومجموع كبساتهم هو قيمة سؤالهم.</li>
           <li>يظهر السؤال على الشاشة: الإجابة الصحيحة تضيف الكبسات نقاطًا، والخاطئة تخصمها.</li>
-          <li>بعد أن يأخذ كل فريق دوره يُفتح التكبيس لجميع الفرق معًا، والفريق الأكثر كبسًا يأخذ السؤال بنفس الطريقة. وعند التعادل يُعاد التكبيس للجميع.</li>
+          <li>بعد أن يأخذ كل فريق دوره يُفتح التكبيس لجميع الفرق معًا ${tkCfg.allStart === "count" ? `تلقائيًا بعد عدّ تنازلي (${n(TK_CD)} ثوانٍ)` : "عند ضغط المقدّم"}، والفريق الأكثر كبسًا يأخذ السؤال بنفس الطريقة. وعند التعادل يُعاد التكبيس للجميع.</li>
         </ol>
       </div>
       <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 6</small></h2>
@@ -7923,6 +7933,10 @@ async function tkSetup(keepScroll){
         <div><h2 class="h4">مدة التكبيس</h2>${sjSeg("data-tkd", tkCfg.dur, [3,5,7,10].map(k => [k, n(k) + " ث"]))}</div>
         <div><h2 class="h4">عدد الجولات</h2>${sjSeg("data-tkr", tkCfg.rounds, [[3,"3"],[5,"5"],[10,"10"],[0,"مفتوح"]])}</div>
         <div><h2 class="h4">مستوى الأسئلة</h2>${sjSeg("data-tkl", tkCfg.level, [["سهل","سهل"],["متوسط","متوسط"],["صعب","صعب"],["*","مختلط"]])}</div>
+        <div><h2 class="h4">نوع الإجابات</h2>${sjSeg("data-tkk", tkCfg.kind, MF_KINDS)}
+          <p class="sj-sub">${tkCfg.kind === "open" ? "يظهر السؤال وحده، ويجيب الفريق شفهيًا ثم تُظهر الإجابة." : tkCfg.kind === "tf" ? "يظهر السؤال مع خياري صح وخطأ." : "يظهر السؤال مع أربعة خيارات."}</p></div>
+        <div><h2 class="h4">بدء التكبيس للجميع</h2>${sjSeg("data-tka", tkCfg.allStart, [["click","بالنقر"],["count","عدّ تنازلي"]])}
+          <p class="sj-sub">${tkCfg.allStart === "count" ? `بعد آخر فريق في الجولة يبدأ عدّ تنازلي ${n(TK_CD)} ثوانٍ على الشاشة والجوالات، ثم يُفتح التكبيس تلقائيًا.` : "يبدأ التكبيس للجميع عندما يضغط المقدّم الزر."}</p></div>
       </div>
       <div class="sj-box"><h2 class="sjh">المجالات<small>${tkCfg.cats.length ? n(tkCfg.cats.length) + " مختارة" : "كل المجالات"} · ${n(pool)} سؤال</small></h2>
         <div class="sj-cats" style="--tc:var(--blue)">${cats.map((c,i) => { const m = catMeta(c), on = tkCfg.cats.includes(c);
@@ -7937,6 +7951,8 @@ async function tkSetup(keepScroll){
   $app.querySelectorAll("[data-tkd]").forEach(b => b.onclick = () => { tkCfg.dur = +b.dataset.tkd; re(); });
   $app.querySelectorAll("[data-tkr]").forEach(b => b.onclick = () => { tkCfg.rounds = +b.dataset.tkr; re(); });
   $app.querySelectorAll("[data-tkl]").forEach(b => b.onclick = () => { tkCfg.level = b.dataset.tkl; re(); });
+  $app.querySelectorAll("[data-tkk]").forEach(b => b.onclick = () => { tkCfg.kind = b.dataset.tkk; re(); });
+  $app.querySelectorAll("[data-tka]").forEach(b => b.onclick = () => { tkCfg.allStart = b.dataset.tka; if (TK){ TK.allStart = tkCfg.allStart; tkSave(); } re(); });
   $app.querySelectorAll("[data-tkc]").forEach(b => b.onclick = () => { const c = cats[+b.dataset.tkc], a = tkCfg.cats; a.includes(c) ? a.splice(a.indexOf(c), 1) : a.push(c); re(); });
   document.getElementById("tkDevPlus").onclick = () => { tkCfg.dev++; re(); };
   document.getElementById("tkDevMinus").onclick = () => { tkCfg.dev--; re(); };
@@ -7944,17 +7960,18 @@ async function tkSetup(keepScroll){
   const r = document.getElementById("tkResume"); if (r) r.onclick = () => nav("tkplay");
   document.getElementById("tkMeBtn").onclick = () => nav("tkjoin");
   document.getElementById("tkGo").onclick = () => { tkTidy();
-    TK = { id: Math.random().toString(36).slice(2, 10), names: Array.from({length:tkCfg.teams}, (_,i) => tkName(i)), dev:tkCfg.dev, dur:tkCfg.dur, rounds:tkCfg.rounds,
+    TK = { id: Math.random().toString(36).slice(2, 10), names: Array.from({length:tkCfg.teams}, (_,i) => tkName(i)), dev:tkCfg.dev, dur:tkCfg.dur, rounds:tkCfg.rounds, allStart:tkCfg.allStart,
       scores: Array(tkCfg.teams).fill(0), code: tkNewCode(), round:1, turn:0, phase:"lobby", win:null, taps:{}, q:null, ans:null, val:0, used:[], hist:[], log:"" };
     tkSave(); nav("tkplay"); };
 }
 /* ---------- host game ---------- */
-function tkStop(){ [tkBeat, tkTick].forEach(t => t && clearInterval(t)); tkBeat = tkTick = null; if (tkWinTimer){ clearTimeout(tkWinTimer); tkWinTimer = null; } }
+function tkStop(){ [tkBeat, tkTick].forEach(t => t && clearInterval(t)); tkBeat = tkTick = null; if (tkWinTimer){ clearTimeout(tkWinTimer); tkWinTimer = null; } if (tkCdTimer){ clearTimeout(tkCdTimer); tkCdTimer = null; } }
 function tkSnap(){ const s = JSON.parse(JSON.stringify(TK)); delete s.hist; TK.hist.push(s); if (TK.hist.length > 30) TK.hist.shift(); }
 function tkNextQ(){
   const pool = tkPool().filter(q => !TK.used.includes(q.id)), all = tkPool();
   const q = (pool.length ? pool : all)[Math.floor(Math.random() * (pool.length ? pool.length : all.length))];
-  if (q) TK.used.push(q.id); return q ? {id:q.id, question:q.question, answer:q.answerText, category:q.category, level:q.difficulty} : null;
+  if (!q) return null; TK.used.push(q.id); const x = sjPrep(q);
+  return {id:q.id, question:q.question, answer:q.answerText, category:q.category, level:q.difficulty, kind:q.kind, options: q.kind === "open" ? null : x.options, ai: q.kind === "open" ? -1 : x.ai, pick:-1};
 }
 function tkOpen(teams, phase){
   tkSnap(); tkLocal = {};
@@ -7962,6 +7979,9 @@ function tkOpen(teams, phase){
   TK.endsAt = Date.now() + TK.dur * 1000;
   tkSave(); tkBroadcast(); tkRender();
   tkWinTimer = setTimeout(tkClose, TK.dur * 1000 + 1500);   // a short grace for the last phone reports
+}
+function tkCountAll(){
+  tkSnap(); TK.phase = "rcount"; TK.cdEnd = Date.now() + TK_CD * 1000; TK.tie = []; tkSave(); tkBroadcast(); tkRender();
 }
 function tkClose(){
   tkWinTimer = null; if (!TK || !TK.win) return;
@@ -8001,6 +8021,11 @@ async function tkRender(){
   await tkRoom(); tkStop();
   if (TK.win && TK.endsAt && Date.now() < TK.endsAt + 1500) tkWinTimer = setTimeout(tkClose, Math.max(0, TK.endsAt + 1500 - Date.now()));
   else if (TK.win) { tkClose(); return; }
+  if (TK.phase === "rready" && TK.allStart === "count"){ TK.phase = "rcount"; TK.cdEnd = Date.now() + TK_CD * 1000; tkSave(); }
+  if (TK.phase === "rcount"){ const l = (TK.cdEnd || 0) - Date.now();
+    if (l <= 0){ tkOpen(TK.names.map((_,i) => i), "rtap"); return; }
+    tkCdTimer = setTimeout(() => { tkCdTimer = null; if (TK && TK.phase === "rcount") tkOpen(TK.names.map((_,i) => i), "rtap"); }, l);
+    tkTick = setInterval(() => { const e = document.getElementById("tkCd"); if (e) e.textContent = Math.max(1, Math.ceil((((TK && TK.cdEnd) || 0) - Date.now()) / 1000)); }, 150); }
   tkBeat = setInterval(tkBroadcast, 2000); tkBroadcast();
   if (TK.win) tkTick = setInterval(tkLive, 150);
   const T = TK.names.length, ph = TK.phase, cur = TK.turn;
@@ -8023,6 +8048,10 @@ async function tkRender(){
     main = `<div class="tk-panel"><small>نهاية الجولة ${n(TK.round)}</small><h2>تكبيس للجميع</h2>
       <p>كل الفرق تكبس معًا ${n(TK.dur)} ثوانٍ، والفريق الأكثر كبسًا يأخذ السؤال.</p>
       <button class="btn lg" type="button" id="tkAll">ابدأ التكبيس للجميع</button></div>`;
+  } else if (ph === "rcount"){
+    main = `<div class="tk-panel tk-go"><small>نهاية الجولة ${n(TK.round)}</small><h2>تكبيس للجميع بعد</h2>
+      <div class="tk-clock tk-cd" id="tkCd">${Math.max(1, Math.ceil((TK.cdEnd - Date.now()) / 1000))}</div>
+      <p>استعدوا! كل الفرق تكبس معًا ${n(TK.dur)} ثوانٍ، والأكثر كبسًا يأخذ السؤال.</p></div>`;
   } else if (ph === "rtie"){
     main = `<div class="tk-panel"><h2>${TK.tie.length ? "تعادل!" : "لم يكبس أحد"}</h2>
       <p>${TK.tie.length ? TK.tie.map(t => esc(TK.names[t])).join(" و") + " بنفس عدد الكبسات (" + TK.taps[TK.tie[0]] + "). يُعاد التكبيس للجميع." : "يُعاد التكبيس للجميع."}</p>
@@ -8038,11 +8067,18 @@ async function tkRender(){
     const q = TK.q || {question:"انتهت الأسئلة المتاحة.", answer:"", category:""}, t = TK.ans;
     main = `<div class="tk-panel tk-q"><div class="tk-qh"><span class="sj-val" style="background:${TK_COL[t]}">${TK.val} نقطة</span><span>${esc(TK.names[t])} يجيب${ph === "rq" ? " · سؤال نهاية الجولة" : ""}</span><span class="tk-cat">${esc(q.category || "")}</span></div>
       <p class="b4-qt">${esc(q.question)}</p>
-      ${TK.shown ? `<div class="answer"><small>الإجابة</small><b>${esc(q.answer)}</b></div>` : ""}
-      <div class="tk-qb"><button class="btn" type="button" id="tkOk" style="background:var(--good)">إجابة صحيحة +${TK.val}</button>
+      ${q.options ? `<div class="choices tk-ch ${q.kind === "tf" ? "two" : ""}">${q.options.map((o,k) => { const pk = q.pick == null ? -1 : q.pick;
+        const cls = pk < 0 ? "" : k === q.ai ? "correct" : k === pk ? "wrong" : "dim";
+        return `<button type="button" class="choice ${cls}" data-tko="${k}" ${pk >= 0 ? "disabled" : ""}><span class="k">${KEYS[k] || k+1}</span><span>${esc(o)}</span></button>`; }).join("")}</div>` : ""}
+      ${!q.options && TK.shown ? `<div class="answer"><small>الإجابة</small><b>${esc(q.answer)}</b></div>` : ""}
+      ${q.options && q.pick >= 0 ? `<div class="tk-qb"><span class="count ${q.pick === q.ai ? "ok" : "no"}">${q.pick === q.ai ? "إجابة صحيحة!" : "إجابة خاطئة"}</span>
+          <button class="btn" type="button" id="${q.pick === q.ai ? "tkOk" : "tkNo"}" style="background:var(${q.pick === q.ai ? "--good" : "--bad"})">${q.pick === q.ai ? "احسب +" : "احسب −"}${TK.val}</button>
+          <button class="mini" type="button" id="tkRepick">تراجع عن الاختيار</button></div>`
+      : q.options ? `<div class="tk-qb"><span class="count">اضغط على الخيار الذي اختاره الفريق.</span><button class="mini" type="button" id="tkSwap">سؤال آخر</button></div>`
+      : `<div class="tk-qb"><button class="btn" type="button" id="tkOk" style="background:var(--good)">إجابة صحيحة +${TK.val}</button>
         <button class="btn" type="button" id="tkNo" style="background:var(--bad)">إجابة خاطئة −${TK.val}</button>
         <button class="mini" type="button" id="tkShow" ${TK.shown ? "disabled" : ""}>إظهار الإجابة</button>
-        <button class="mini" type="button" id="tkSwap">سؤال آخر</button></div>
+        <button class="mini" type="button" id="tkSwap">سؤال آخر</button></div>`}
       ${Object.keys(TK.taps).length > 1 ? `<p class="sj-sub">الكبسات: ${Object.keys(TK.taps).map(k => esc(TK.names[k]) + " " + TK.taps[k]).join(" · ")}</p>` : ""}</div>`;
   } else if (ph === "end") return tkFinal();
   $app.innerHTML = `<section class="b4 gut view"><div class="wrap">
@@ -8058,11 +8094,13 @@ async function tkRender(){
   on("tkCopy", async () => { const b = $("tkCopy"); try { await navigator.clipboard.writeText(tkLink(TK.code)); b.textContent = "تم النسخ"; } catch(e){ b.textContent = "انسخه من فوق"; } });
   on("tkStart", () => { tkSnap(); TK.phase = "ready"; tkSave(); tkRender(); });
   on("tkTap", () => tkOpen([TK.turn], "tap"));
-  on("tkAll", () => tkOpen(TK.names.map((_,i) => i), "rtap"));
+  on("tkAll", () => TK.allStart === "count" ? tkCountAll() : tkOpen(TK.names.map((_,i) => i), "rtap"));
   on("tkOk", () => tkJudge(true)); on("tkNo", () => tkJudge(false));
   on("tkShow", () => { TK.shown = true; tkSave(); tkRender(); });
+  $app.querySelectorAll("[data-tko]").forEach(b => b.onclick = () => { if (!TK.q || TK.q.pick >= 0) return; TK.q.pick = +b.dataset.tko; tkSave(); tkRender(); });
+  on("tkRepick", () => { if (TK.q){ TK.q.pick = -1; tkSave(); tkRender(); } });
   on("tkSwap", () => { TK.q = tkNextQ(); TK.shown = false; tkSave(); tkRender(); });
-  on("tkUndo", () => { const s = TK.hist.pop(); if (!s) return; tkStop(); const h = TK.hist; TK = Object.assign(s, {hist:h, win:null}); if (TK.phase === "tap" || TK.phase === "rtap") TK.phase = TK.phase === "tap" ? "ready" : "rready"; tkSave(); tkBroadcast(); tkRender(); });
+  on("tkUndo", () => { const s = TK.hist.pop(); if (!s) return; tkStop(); const h = TK.hist; TK = Object.assign(s, {hist:h, win:null}); if (TK.phase === "tap" || TK.phase === "rtap") TK.phase = TK.phase === "tap" ? "ready" : "rready"; if (TK.phase === "rcount" || TK.phase === "rready") TK.phase = "rready"; tkSave(); tkBroadcast(); tkRender(); });
   on("tkFull", () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch(e){} });
   on("tkMenu", () => nav("tk"));
   on("tkNext", () => { tkSnap(); TK.round++; TK.turn = 0; TK.phase = TK.rounds && TK.round > TK.rounds ? "end" : "ready"; TK.tie = []; TK.log = "تُجووز سؤال نهاية الجولة"; tkSave(); tkBroadcast(); tkRender(); });
@@ -8188,13 +8226,14 @@ async function tkJoin(){
     else if (ph === "ready"){ big = s.turn === me ? "دوركم الآن!" : "انتظروا دوركم"; sub = s.turn === me ? "استعدوا، التكبيس يبدأ بعد لحظات." : "فريق آخر يلعب الآن."; }
     else if (ph === "tap"){ big = s.turn === me ? "انتهى تكبيسكم" : "انتظروا دوركم"; sub = s.turn === me ? "" : "فريق آخر يكبس الآن."; }
     else if (ph === "rready"){ big = "استعدوا!"; sub = "تكبيس لجميع الفرق، والأكثر كبسًا يأخذ السؤال."; }
+    else if (ph === "rcount"){ big = `<span class="tk-me-cd" id="tkMeCd">${Math.max(1, Math.ceil((tkMe.cdEnd - Date.now()) / 1000))}</span>`; sub = "استعدوا! تكبيس لجميع الفرق بعد العدّ."; }
     else if (ph === "rtie"){ big = "تعادل!"; sub = "استعدوا لإعادة التكبيس للجميع."; }
     else if (ph === "rtap"){ big = "انتهى التكبيس"; sub = "بانتظار النتيجة…"; }
     else if (ph === "q" || ph === "rq"){ big = s.ans === me ? "سؤالكم على الشاشة" : "انتظروا"; sub = s.ans === me ? `قيمته ${s.val} نقطة: الصحيحة تضيفها والخاطئة تخصمها.` : (ph === "rq" ? "فريق آخر كسب تكبيس الجولة." : "فريق آخر يجيب الآن."); }
     else if (ph === "end"){ big = rank === 1 ? "مبروك! أنتم الفائزون" : "انتهت المسابقة"; sub = `مركزكم ${n(rank)} من ${n(T)}.`; }
     $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-me" style="--tc:${col}">
       <div class="tk-me-head"><div><small>فريقك</small><b>${esc(names[me])}</b></div><div class="tk-me-score"><small>نقاطكم</small><strong>${score}</strong>${tkMe.delta ? `<em class="${tkMe.delta > 0 ? "up" : "down"}">${tkMe.delta > 0 ? "+" : "−"}${Math.abs(tkMe.delta)}</em>` : ""}</div></div>
-      <div class="tk-me-card${(ph === "ready" && s.turn === me) || ((ph === "q" || ph === "rq") && s.ans === me) || ph === "rready" || ph === "rtie" ? " hot" : ""}"><h2>${big}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
+      <div class="tk-me-card${(ph === "ready" && s.turn === me) || ((ph === "q" || ph === "rq") && s.ans === me) || ph === "rready" || ph === "rcount" || ph === "rtie" ? " hot" : ""}"><h2>${big}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
       ${!counted ? `<p class="ss-warn">اكتمل عدد أجهزة فريقك (${n(s.dev || 0)})، فكبساتك من هذا الجهاز لن تُحسب.</p>` : ""}
       <div class="tk-me-stats">
         <div><small>الجولة</small><b>${n(Math.min(s.round || 1, s.rounds || s.round || 1))}${s.rounds ? " / " + n(s.rounds) : ""}</b></div>
@@ -8207,9 +8246,14 @@ async function tkJoin(){
   };
   function leave(){ tkMe.code = ""; tkMe.typed = ""; tkMe.tried = false; tkMe.team = null; store.set("tk-code", ""); store.set("tk-team", null); send({tk:null}); if (location.hash !== "#tkjoin") history.replaceState(null, "", "#tkjoin"); draw(); }
   tkJoin.draw = draw;
+  // keep the phone awake while in the room: a sleeping phone drops the live connection and misses the all-teams tap
+  const wake = async () => { try { if (navigator.wakeLock && document.visibilityState === "visible" && tkOnJoin() && !(tkJoin.lock && !tkJoin.lock.released)) tkJoin.lock = await navigator.wakeLock.request("screen"); } catch(e){} };
+  wake(); if (!tkJoin.wakeWired){ tkJoin.wakeWired = true; document.addEventListener("visibilitychange", wake); document.addEventListener("pointerdown", wake, {passive:true}); }
+  if (!tkJoin.cdTick) tkJoin.cdTick = setInterval(() => { const e = document.getElementById("tkMeCd"); if (e && tkMe.cdEnd) e.textContent = Math.max(1, Math.ceil((tkMe.cdEnd - Date.now()) / 1000)); }, 200);
   if (ROOM && !tkJoin.wired){ tkJoin.wired = true;
     ROOM.on("tk.state", m => { if (m.sameTab) return; const s = m.data || {}; if (!Array.isArray(s.names)) return;
       const prev = tkMe.state; tkMe.state = s;
+      if (s.phase === "rcount" && s.cd > 0) tkMe.cdEnd = Date.now() + s.cd;
       if (prev && prev.game !== s.game){ tkMe.last = null; }
       const inRoom = s.code && tkMe.code === s.code;
       if (inRoom) dispPlayer("tk", s.orient);
@@ -8218,7 +8262,7 @@ async function tkJoin(){
         tkMe.last = sc; }
       const w = s.win;
       if (inRoom && w && w.open && w.id !== tkMe.win && tkMe.team != null && w.teams.includes(tkMe.team)){
-        tkMe.win = w.id; tkMe.taps = 0; tkMe.end = Date.now() + Math.min(10, +w.dur || 5) * 1000;
+        const ms = Math.min(10, +w.dur || 5) * 1000; tkMe.win = w.id; tkMe.taps = 0; tkMe.end = Date.now() + (w.left > 0 ? Math.min(ms, w.left) : ms);
         send({tk:{team:tkMe.team, win:w.id, taps:0}}); try { navigator.vibrate && navigator.vibrate(120); } catch(e){}
         draw(); return; }
       if (!(tkMe.win && Date.now() < tkMe.end)) draw(); }, () => {});
