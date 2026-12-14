@@ -870,7 +870,7 @@ function schInit(){
     trip: { days: 3, start: "", from: "05:00" }, link: S.sel.length > 0, cg: (SC && SC.cg) || [], title: "",
     cols: { term: Array.from({ length: 7 }, () => ({ k: uid(), name: "", min: 30 })), trip: Array.from({ length: 7 }, () => ({ k: uid(), name: "", min: 60 })) },
     cells: {}, off: {}, tm: {}, ev: {}, lbl: {}, extra: [], lib: {} };
-  SC.dw ??= { on: false, list: [] }; SC.sub ??= {};
+  SC.dw ??= { on: false, list: [] }; SC.sub ??= {}; SC.del ??= {};
   /* every column is a time slot: give old/new columns a start time, laid end to end from the meeting start */
   for (const m of ["term", "trip"]){ let t = hm(m === "trip" ? SC.trip.from : SC.term.from);
     SC.cols[m].forEach(c => { if (!c.from) c.from = hhmm(t); t = hm(c.from) + c.min; }); sortCols(SC.cols[m]); }
@@ -909,6 +909,8 @@ function schRows(sc){
     sc.extra.forEach(e => { const dt = new Date(e.date + "T12:00:00"); out.push({ key: e.key, date: dt, w: Math.floor((dt - st) / 864e5 / 7) + 1, extra: 1, note: e.note || "" }); });
     out.sort((a, b) => a.date - b.date);
   }
+  /* rows the user deleted (weekly rows come back with «استرجاع الصفوف المحذوفة») */
+  if (sc.del) for (let i = out.length - 1; i >= 0; i--) if (sc.del[out[i].key]) out.splice(i, 1);
   let n = 0;
   out.forEach(r => { const o = sc.tm[r.key] || {};
     r.from = o.from || (sc.mode === "trip" ? sc.trip.from : sc.term.from); r.to = o.to || (sc.mode === "trip" ? "" : sc.term.to); r.timed = !!sc.tm[r.key];
@@ -1010,9 +1012,10 @@ function vSched(){
       <span class="sbtns"><button type="button" class="btn sec" id="sUndo" ${dirty ? "" : "hidden"}>تراجع</button><button type="button" class="btn" id="sSave" ${dirty ? "" : "disabled"}>حفظ الإعدادات</button></span></div>
     <label class="dwtog"><input type="checkbox" id="dwOn" ${sc.dw.on ? "checked" : ""}> جدول بنظام الدوحات <span class="note">— كل دوحة لها عنوان رئيسي وعناوين فرعية وعدد ${sc.mode === "trip" ? "أيام" : "أسابيع"} خاص فيها</span></label>
     ${sc.dw.on ? dwPanel(sc, rows) : ""}
-    <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه، واضغط وقت العمود لتغيير بدايته ونهايته (أقل فترة ربع ساعة).</span>
+    <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه أو حذفه، واضغط وقت العمود لتغيير بدايته ونهايته (أقل فترة ربع ساعة).</span>
       <span><button type="button" class="btn sec" id="colAdd">+ فترة (عمود)</button>
-      ${sc.mode === "term" ? `<button type="button" class="btn sec" id="rowAdd">+ لقاء أو صف بتاريخ</button>` : ""}</span></div>
+      ${sc.mode === "term" ? `<button type="button" class="btn sec" id="rowAdd">+ لقاء أو صف بتاريخ</button>` : ""}
+      ${Object.keys(sc.del || {}).length ? `<button type="button" class="btn sec" id="rowBack">استرجاع الصفوف المحذوفة (${AR_DIG(Object.keys(sc.del).length)})</button>` : ""}</span></div>
     <div class="gwrap"><table class="grid">
       <thead><tr><th class="rh">${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th class="rd">اليوم والتاريخ</th>${C.map(c => `<th class="ch" data-col="${c.k}"><span class="ct">${colTimeS(c)}</span><small>${c.name ? esc(c.name) + " · " : ""}${durTxt(c.min)}</small></th>`).join("")}</tr></thead>
       <tbody>${rows.map(rowH).join("") || `<tr><td colspan="${C.length + 2}" class="span">ما فيه لقاءات. حدد أيام اللقاء أو أضف لقاءً بتاريخه.</td></tr>`}</tbody></table></div>
@@ -1067,6 +1070,7 @@ function vSched(){
     $("#rStart").oninput = e => { D.trip.start = e.target.value; mark(); };
     $("#rFrom").oninput = e => { if (e.target.value){ D.trip.from = e.target.value; mark(); } };
   }
+  const rb = $("#rowBack"); if (rb) rb.onclick = () => { sc.del = {}; keep(); toast("رجعت الصفوف المحذوفة"); };
   $("#dwOn").onchange = e => { sc.dw.on = e.target.checked; if (sc.dw.on && !sc.dw.list.length) sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
   if (sc.dw.on){
     $app.querySelectorAll("[data-dw]").forEach(box => { const d = sc.dw.list.find(x => x.k === box.dataset.dw), i = sc.dw.list.indexOf(d);
@@ -1186,12 +1190,17 @@ function rowDlg(sc, rk, keep){
       ${!r.isNote ? `<label class="lbl">وقت ${sc.mode === "trip" ? "هذا اليوم" : "هذا اللقاء"} (لو يختلف عن المعتاد)</label><div style="display:flex;gap:8px;align-items:center">من <input type="time" id="rFromX" class="dsel" style="width:auto" value="${r.from}">${sc.mode === "term" ? ` إلى <input type="time" id="rToX" class="dsel" style="width:auto" value="${r.to}">` : ""}</div>` : ""}
       ${!r.extra && sc.mode === "term" ? `<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="rOff" ${r.off ? "checked" : ""}> لا يوجد لقاء هذا الأسبوع</label>${r.hol ? `<p class="note" style="margin:4px 0 0">هذا اليوم في «${esc(r.hol)}» حسب التقويم الدراسي. شيل العلامة إذا عندكم لقاء فيه.</p>` : ""}` : ""}` : ""}
     <div class="dbtns"><button type="button" class="btn" id="rSave">${isNew ? "إضافة" : "حفظ"}</button>
-      ${ex ? `<button type="button" class="btn sec" id="rDel" style="color:#B44">حذف الصف</button>` : ""}<button type="button" class="btn sec" id="rX">إلغاء</button></div>`);
+      ${!isNew ? `<button type="button" class="btn sec" id="rDel" style="color:#B44">حذف الصف</button>` : ""}<button type="button" class="btn sec" id="rX">إلغاء</button></div>`);
   let type = ex && ex.note ? "n" : "m";
   const rt = $("#rType"); if (rt) rt.onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; type = b.dataset.v;
     rt.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#rNote").style.display = type === "n" ? "" : "none"; };
   $("#rX").onclick = closeDlg;
-  const rd = $("#rDel"); if (rd) rd.onclick = () => { if (!confirm("تحذف هذا الصف؟")) return; sc.extra = sc.extra.filter(e => e.key !== rk); delete sc.cells[rk]; closeDlg(); keep(); };
+  const rd = $("#rDel"); if (rd) rd.onclick = () => {
+    const has = Object.keys(sc.cells[rk] || {}).length;
+    if (!confirm(`تحذف صف «${r.label}»؟${has ? ` فيه ${has} فقرة ${ex ? "بتنحذف معه" : "تختفي معه، وترجع لو استرجعت الصف"}.` : ""}`)) return;
+    if (ex){ sc.extra = sc.extra.filter(e => e.key !== rk); delete sc.cells[rk]; }
+    else { sc.del[rk] = true; }   /* a weekly row is hidden, so it can come back */
+    closeDlg(); keep(); toast("انحذف الصف"); };
   $("#rSave").onclick = () => {
     if (isNew || ex){ const d = $("#rDate").value; if (!d){ toast("اختر التاريخ"); return; } const note = type === "n" ? ($("#rNote").value.trim() || "ملاحظة") : "";
       if (isNew){ sc.extra.push({ key: "x" + uid(), date: d, note }); closeDlg(); keep(); return; } ex.date = d; ex.note = note; }
