@@ -116,6 +116,9 @@ textarea.q:focus,input:focus,select:focus{outline:none;border-color:var(--em);bo
 .calpick>div:first-child{display:grid;gap:2px}.calpick small{color:var(--muted);font-size:13px}
 .calhol{display:flex;flex-wrap:wrap;gap:6px}.calhol span{font-size:12.5px;background:#fff;border:1px solid #E7D7AE;border-radius:999px;padding:3px 10px;display:inline-flex;gap:6px}.calhol i{font-style:normal;color:var(--muted)}
 tr.off.hol td.span,table tr.off.hol td{color:#8A6418!important;background:#FBF6E9!important;font-weight:600}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.sbar.on{background:#FFF4DA;border-color:#E9C46A;color:#7A5A12;font-weight:600;position:sticky;top:64px;z-index:5;box-shadow:0 6px 18px -10px rgba(0,0,0,.3)}
+.sbar .sbtns{display:flex;gap:8px}.sbar .btn{padding:8px 18px}.sbar .btn[disabled]{opacity:.45;cursor:default}
 .plseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);width:max-content;max-width:100%;margin:4px 0 14px}
 .plseg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:10px;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .plseg button[aria-selected="true"]{background:var(--card);color:var(--ink,#1F2238);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -939,8 +942,20 @@ function progNames(sc, cat){
   return [...new Set(out)];
 }
 
+/* إعدادات الجدول (البداية، الأسابيع، الأيام، الوقت…) تتعدّل في مسودة، وما تنطبق إلا بزر «حفظ الإعدادات» */
+let SD = null;
+const sdOf = sc => { if (!SD || SD.src !== sc) SD = { src: sc, term: JSON.parse(JSON.stringify(sc.term)), trip: JSON.parse(JSON.stringify(sc.trip)) }; return SD; };
+const sdDirty = sc => !!SD && SD.src === sc && (JSON.stringify(SD.term) !== JSON.stringify(sc.term) || JSON.stringify(SD.trip) !== JSON.stringify(sc.trip));
+function sdApply(sc){
+  const d = sdOf(sc), shift = (m, a, b) => { const k = hm(b) - hm(a); if (k) sc.cols[m].forEach(c => { c.from = hhmm(hm(c.from) + k); }); return k; };
+  const kT = shift("term", sc.term.from, d.term.from), kR = shift("trip", sc.trip.from, d.trip.from);
+  const calNew = d.term.cal && d.term.cal !== sc.term.cal;
+  sc.term = JSON.parse(JSON.stringify(d.term)); sc.trip = JSON.parse(JSON.stringify(d.trip));
+  if (calNew && SCAL[sc.term.cal] && !(sc.title || "").trim()) sc.title = SCAL[sc.term.cal].n;
+  SD = null; return { moved: sc.mode === "trip" ? kR : kT };
+}
 function vSched(){
-  const sc = schInit(), goals = schGoals(sc), rows = schRows(sc), C = cols(sc);
+  const sc = schInit(), D = sdOf(sc), dirty = sdDirty(sc), goals = schGoals(sc), rows = schRows(sc), C = cols(sc);
   const total = C.reduce((a, c) => a + c.min, 0);
   const live = rows.filter(r => !r.off && !r.isNote);
   let num = 0;
@@ -981,16 +996,18 @@ function vSched(){
     <div class="mode" id="mode"><button type="button" data-m="term" aria-pressed="${sc.mode === "term"}"><b>جدول فصلي</b><small>لقاءات أسبوعية أو بتواريخ تختارها</small></button>
       <button type="button" data-m="trip" aria-pressed="${sc.mode === "trip"}"><b>جدول رحلة</b><small>أيام متتالية بفترات</small></button></div>
     ${sc.mode === "term" ? `<div class="calpick"><div><b>التقويم الدراسي</b><small>اختر الفصل، وتنضبط البداية والأسابيع، وتتعلّم الإجازات الرسمية بنفسها على أيام لقاءاتكم.</small></div>
-      <div class="days" id="tCal">${[["", "بدون تقويم"], ...Object.entries(SCAL).map(([k, c]) => [k, c.short])].map(([k, t]) => `<button type="button" data-cal="${k}" aria-pressed="${(sc.term.cal || "") === k}">${t}</button>`).join("")}</div>
-      ${SCAL[sc.term.cal] ? `<div class="calhol">${SCAL[sc.term.cal].hol.map(h => `<span>${esc(h[2])}<i>${esc(hijriD(h[0]))}${h[1] !== h[0] ? " – " + esc(hijriD(h[1])) : ""}</i></span>`).join("")}</div>` : ""}</div>
+      <div class="days" id="tCal">${[["", "بدون تقويم"], ...Object.entries(SCAL).map(([k, c]) => [k, c.short])].map(([k, t]) => `<button type="button" data-cal="${k}" aria-pressed="${(D.term.cal || "") === k}">${t}</button>`).join("")}</div>
+      ${SCAL[D.term.cal] ? `<div class="calhol">${SCAL[D.term.cal].hol.map(h => `<span>${esc(h[2])}<i>${esc(hijriD(h[0]))}${h[1] !== h[0] ? " – " + esc(hijriD(h[1])) : ""}</i></span>`).join("")}</div>` : ""}</div>
     <div class="setup">
-      <label>طريقة اللقاءات<div class="days" id="tMan"><button type="button" data-v="0" aria-pressed="${!sc.term.manual}">أسبوعية منتظمة</button><button type="button" data-v="1" aria-pressed="${sc.term.manual}">تواريخ أحددها بنفسي</button></div></label>
-      <label>بداية الفصل<input type="date" id="tStart" value="${sc.term.start}"></label>
-      ${sc.term.manual ? "" : `<label>عدد الأسابيع<input type="number" id="tWeeks" min="1" max="30" value="${sc.term.weeks}" style="width:80px"></label>
-      <label>أيام اللقاء<div class="days" id="tDays">${WD.map((n, i) => `<button type="button" data-d="${i}" aria-pressed="${sc.term.days.includes(i)}">${n}</button>`).join("")}</div></label>`}
-      <label>الوقت المعتاد: من<input type="time" id="tFrom" value="${sc.term.from}"></label><label>إلى<input type="time" id="tTo" value="${sc.term.to}"></label></div>`
-    : `<div class="setup"><label>عدد أيام الرحلة<input type="number" id="rDays" min="1" max="14" value="${sc.trip.days}" style="width:80px"></label>
-      <label>تاريخ أول يوم (اختياري)<input type="date" id="rStart" value="${sc.trip.start || ""}"></label><label>بداية اليوم<input type="time" id="rFrom" value="${sc.trip.from}"></label></div>`}
+      <label>طريقة اللقاءات<div class="days" id="tMan"><button type="button" data-v="0" aria-pressed="${!D.term.manual}">أسبوعية منتظمة</button><button type="button" data-v="1" aria-pressed="${D.term.manual}">تواريخ أحددها بنفسي</button></div></label>
+      <label>بداية الفصل<input type="date" id="tStart" value="${D.term.start}"></label>
+      ${D.term.manual ? "" : `<label>عدد الأسابيع<input type="number" id="tWeeks" min="1" max="30" value="${D.term.weeks}" style="width:80px"></label>
+      <label>أيام اللقاء<div class="days" id="tDays">${WD.map((n, i) => `<button type="button" data-d="${i}" aria-pressed="${D.term.days.includes(i)}">${n}</button>`).join("")}</div></label>`}
+      <label>الوقت المعتاد: من<input type="time" id="tFrom" value="${D.term.from}"></label><label>إلى<input type="time" id="tTo" value="${D.term.to}"></label></div>`
+    : `<div class="setup"><label>عدد أيام الرحلة<input type="number" id="rDays" min="1" max="14" value="${D.trip.days}" style="width:80px"></label>
+      <label>تاريخ أول يوم (اختياري)<input type="date" id="rStart" value="${D.trip.start || ""}"></label><label>بداية اليوم<input type="time" id="rFrom" value="${D.trip.from}"></label></div>`}
+    <div class="sbar${dirty ? " on" : ""}" id="sBar"><span id="sMsg">${dirty ? "عندك تعديلات على الإعدادات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الإعدادات محفوظة."}</span>
+      <span class="sbtns"><button type="button" class="btn sec" id="sUndo" ${dirty ? "" : "hidden"}>تراجع</button><button type="button" class="btn" id="sSave" ${dirty ? "" : "disabled"}>حفظ الإعدادات</button></span></div>
     <label class="dwtog"><input type="checkbox" id="dwOn" ${sc.dw.on ? "checked" : ""}> جدول بنظام الدوحات <span class="note">— كل دوحة لها عنوان رئيسي وعناوين فرعية وعدد ${sc.mode === "trip" ? "أيام" : "أسابيع"} خاص فيها</span></label>
     ${sc.dw.on ? dwPanel(sc, rows) : ""}
     <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه، واضغط وقت العمود لتغيير بدايته ونهايته (أقل فترة ربع ساعة).</span>
@@ -1009,7 +1026,19 @@ function vSched(){
       <div class="brandrow"><input type="text" id="schTitle" placeholder="عنوان الجدول، مثل: الخطة الفصلية لنادي ..." value="${esc(sc.title)}"><button class="btn gold" type="button" id="schPdf">تصدير PDF بهوية الجهة</button></div>
       <p class="note">يطلع الجدول بالعرض مثل القالب، وبعده تفاصيل الفقرات وتغطية الأهداف.</p></div>
     </div>`;
-  const keep = () => { saveSC(); const y = window.scrollY, gx = ($(".gwrap") || {}).scrollLeft; vSched(); window.scrollTo(0, y); if ($(".gwrap") && gx != null) $(".gwrap").scrollLeft = gx; };
+  const keep = () => { saveSC(); redo(); };
+  /* redraw without saving (the settings draft lives in SD) */
+  function redo(){ const y = window.scrollY, gx = ($(".gwrap") || {}).scrollLeft; vSched(); window.scrollTo(0, y); if ($(".gwrap") && gx != null) $(".gwrap").scrollLeft = gx; }
+  /* typing in a field: only the bar changes, so the field keeps its focus */
+  function mark(){ const on = sdDirty(sc), b = $("#sBar"); if (!b) return; b.classList.toggle("on", on);
+    $("#sMsg").textContent = on ? "عندك تعديلات على الإعدادات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الإعدادات محفوظة.";
+    $("#sSave").disabled = !on; $("#sUndo").hidden = !on; }
+  $("#sSave").onclick = () => { const was = sc.term.cal, r = sdApply(sc); saveSC(); redo();
+    const C2 = cols(sc), end = C2.length ? Math.max(...C2.map(c => hm(c.from) + c.min)) : 0, over = sc.mode === "term" && sc.term.to && C2.length ? end - hm(sc.term.to) : 0;
+    toast(sc.term.cal && sc.term.cal !== was && sc.mode === "term" ? `انحفظت الإعدادات على ${SCAL[sc.term.cal].n}، والإجازات متعلّمة`
+      : over > 0 ? `انحفظت الإعدادات. الفترات تتعدى وقت النهاية بـ ${durTxt(over)}؛ قصّر فترة أو احذفها`
+      : r.moved ? "انحفظت الإعدادات، وتحرّكت الفترات على الوقت الجديد" : "انحفظت الإعدادات"); };
+  $("#sUndo").onclick = () => { SD = null; redo(); toast("رجعت الإعدادات المحفوظة"); };
   const toG = e => { e.preventDefault(); location.hash = ""; };
   $("#toGoals").onclick = toG; const tg2 = $("#toGoals2"); if (tg2) tg2.onclick = toG;
   $("#lnk").onchange = e => { sc.link = e.target.checked; keep(); };
@@ -1019,25 +1048,24 @@ function vSched(){
   $app.querySelectorAll("[data-cgdel]").forEach(b => b.onclick = () => { sc.cg = sc.cg.filter(x => x.k !== b.dataset.cgdel); keep(); });
   $("#schTitle").oninput = e => { sc.title = e.target.value; saveSC(); };
   $("#schPdf").onclick = () => { $("#printArea").innerHTML = schedOnlyDoc(); const tt = document.title; document.title = (sc.title || "الجدول").slice(0, 80); setTimeout(() => { window.print(); document.title = tt; }, 60); };
-  $("#mode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; sc.mode = b.dataset.m; keep(); };
+  $("#mode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b || b.dataset.m === sc.mode) return; sc.mode = b.dataset.m; keep(); };
   if (sc.mode === "term"){
-    $("#tMan").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; sc.term.manual = b.dataset.v === "1"; keep(); };
-    $("#tStart").onchange = e => { sc.term.start = e.target.value; keep(); };
+    $("#tMan").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; D.term.manual = b.dataset.v === "1"; redo(); };
+    $("#tStart").oninput = e => { if (e.target.value){ D.term.start = e.target.value; mark(); } };
     $("#tCal").onclick = e => { const b = e.target.closest("[data-cal]"); if (!b) return; const k = b.dataset.cal, c = SCAL[k];
-      sc.term.cal = k || "";
-      if (c){ sc.term.start = c.start; sc.term.weeks = c.weeks; sc.term.manual = false; if (!(sc.title || "").trim()) sc.title = c.n;
-        toast(`انضبط الجدول على ${c.n}، والإجازات متعلّمة`); }
-      keep(); };
-    const tw = $("#tWeeks"); if (tw) tw.onchange = e => { sc.term.weeks = Math.max(1, Math.min(30, +e.target.value || 1)); keep(); };
-    $("#tFrom").onchange = e => { sc.term.from = e.target.value; keep(); };
-    $("#tTo").onchange = e => { sc.term.to = e.target.value; keep(); };
-    const td = $("#tDays"); if (td) td.onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; const d = +b.dataset.d, i = sc.term.days.indexOf(d);
-      if (i < 0) sc.term.days.push(d); else sc.term.days.splice(i, 1); sc.term.days.sort(); keep(); };
+      D.term.cal = k || "";
+      if (c){ D.term.start = c.start; D.term.weeks = c.weeks; D.term.manual = false; }
+      redo(); };
+    const tw = $("#tWeeks"); if (tw) tw.oninput = e => { const v = +e.target.value; if (v >= 1){ D.term.weeks = Math.min(30, v); mark(); } };
+    $("#tFrom").oninput = e => { if (e.target.value){ D.term.from = e.target.value; mark(); } };
+    $("#tTo").oninput = e => { if (e.target.value){ D.term.to = e.target.value; mark(); } };
+    const td = $("#tDays"); if (td) td.onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; const d = +b.dataset.d, i = D.term.days.indexOf(d);
+      if (i < 0) D.term.days.push(d); else D.term.days.splice(i, 1); D.term.days.sort(); redo(); };
     $("#rowAdd").onclick = () => rowDlg(sc, null, keep);
   } else {
-    $("#rDays").onchange = e => { sc.trip.days = Math.max(1, Math.min(14, +e.target.value || 1)); keep(); };
-    $("#rStart").onchange = e => { sc.trip.start = e.target.value; keep(); };
-    $("#rFrom").onchange = e => { sc.trip.from = e.target.value; keep(); };
+    $("#rDays").oninput = e => { const v = +e.target.value; if (v >= 1){ D.trip.days = Math.min(14, v); mark(); } };
+    $("#rStart").oninput = e => { D.trip.start = e.target.value; mark(); };
+    $("#rFrom").oninput = e => { if (e.target.value){ D.trip.from = e.target.value; mark(); } };
   }
   $("#dwOn").onchange = e => { sc.dw.on = e.target.checked; if (sc.dw.on && !sc.dw.list.length) sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
   if (sc.dw.on){
