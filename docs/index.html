@@ -2325,6 +2325,15 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .om-tools button:hover{transform:translateY(-2px)}.om-tools button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .om-ic{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}.om-ic svg{width:22px!important;height:22px!important}
 .om-tools b{font-size:15px}.om-tools small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.om-saved{margin-bottom:14px}.om-sv-acts{display:flex;gap:8px;flex-wrap:wrap}.om-sv-acts .btn{padding:9px 16px;font-size:14px}
+.om-saved .me-seg{align-self:flex-start}
+.om-sv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.om-sv li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair)}
+.om-sv-k{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}.om-sv-k.s{background:color-mix(in srgb,#B7862A 16%,transparent);color:#8A6418}
+.om-sv-t{display:grid;min-width:0}.om-sv-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.om-sv-t small{color:var(--muted);font-size:12.5px}
+.om-sv-a{display:flex;gap:6px;align-items:center}.om-sv-a .btn{padding:8px 14px;font-size:13.5px}
+.om-sv-more{margin:0;font-size:13.5px}.om-sv-more a{color:var(--blue-link,var(--blue))}
+@media (max-width:620px){.om-sv li{grid-template-columns:auto 1fr}.om-sv-a{grid-column:1/-1}}
 .om-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
 .om-col{display:grid;gap:14px}
 .om-pin{grid-column:1/-1}
@@ -2673,6 +2682,8 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
     /* org's own account page (TN-ORGME): token from TN.login, never the presenter PIN */
     async orgMe(tok){ const { data, error } = await sb.rpc("tn_org_me", { p_tok: tok }); if (error) throw error; return data || null; },
     async orgSave(tok, p){ const { data, error } = await sb.rpc("tn_org_save", { p_tok: tok, p }); if (error) throw error; return data; },
+    async plansList(tok){ const { data, error } = await sb.rpc("tn_plans_list", { p_tok: tok }); if (error) throw error; return data || []; },
+    async planDel(tok, id){ const { data, error } = await sb.rpc("tn_plan_del", { p_tok: tok, p_id: id }); if (error) throw error; return data; },
     async orgPw(tok, oldPw, newPw){ const { data, error } = await sb.rpc("tn_org_pw", { p_tok: tok, p_old: oldPw, p_new: newPw }); if (error) throw error; return data; },
     /* organisation's own questions (TN-ORGQ): token from TN.login / TN.pinLogin */
     async orgqGet(tok){ const { data, error } = await sb.rpc("tn_orgq_get", { p_tok: tok }); if (error) throw error; return data; },
@@ -6729,6 +6740,10 @@ function orgMeDraw(){
       ${orgCanEdit() ? `<button type="button" data-omn="admin"><span class="om-ic">${I(P.user1)}</span><b>إدارة الأسئلة</b><small>أسئلة جهتك الخاصة</small></button>` : ""}
       <button type="button" data-omn="contests"><span class="om-ic">${I(P.tnscreen)}</span><b>المسابقات</b><small>المسابقات المتاحة لجهتك</small></button>
     </div>
+    <article class="me-card om-saved"><div class="me-card-h"><div class="om-h"><h2>خططي وجداولي</h2><small>كل خطة أو جدول تحفظه يبقى هنا. افتحه وكمّل عليه متى ما بغيت، وكل تعديل ينحفظ تلقائيًا.</small></div>
+        <div class="om-sv-acts"><a class="btn" href="goals/#newplan">＋ خطة جديدة</a><a class="btn" href="goals/#newsched">＋ جدول جديد</a></div></div>
+      <div class="me-seg" role="tablist" id="omSeg">${[["all", "الكل"], ["plan", "الخطط"], ["sched", "الجداول"]].map(([k, t]) => `<button type="button" role="tab" data-sf="${k}" aria-selected="${(OM.sf || "all") === k}">${t}</button>`).join("")}</div>
+      <div id="omSaved"><p class="me-empty">…</p></div></article>
     <div class="om-grid">
       <form class="me-card ac-form" id="omBrand" novalidate>
         <div class="om-h"><h2>هوية الجهة</h2><small>تظهر في أعلى الموقع، وفي المسابقات، وفي ملفات PDF اللي تصدّرها من بناء الخطط والجدول.</small></div>
@@ -6777,6 +6792,8 @@ function orgMeDraw(){
   </div></section>`;
   pwEyes($app);
   $("omOut").onclick = acLogout;
+  orgSaved();
+  $app.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { OM.sf = b.dataset.sf; $app.querySelectorAll("[data-sf]").forEach(x => x.setAttribute("aria-selected", x === b)); orgSaved(true); });
   $app.querySelectorAll("[data-omt]").forEach(b => b.onclick = () => orgTool(b.dataset.omt));
   $app.querySelectorAll("[data-omn]").forEach(b => b.onclick = () => nav(b.dataset.omn));
   const keep = () => { M.org = $("omOrg").value; M.c1 = $("omC1").value; M.c2 = $("omC2").value; };
@@ -6830,6 +6847,30 @@ function orgMeDraw(){
       $("omPinV").textContent = pin; $("omPinN").value = ""; $("omPinP").value = ""; err.className = "ac-err ok"; err.textContent = "تم تغيير رمز المقدّم.";
     } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
     finally { go.disabled = false; } };
+}
+/* «خططي وجداولي» inside the org account: list from the goals page's store (tn_plans_list), opened there */
+async function orgSaved(cached){
+  const box = document.getElementById("omSaved"); if (!box) return;
+  if (!cached || !OM.saved){ try { OM.saved = await TN.plansList(SESSION.tok); } catch(e){ OM.saved = null; } }
+  if (!document.getElementById("omSaved")) return;
+  const all = OM.saved, kind = p => (p.meta && p.meta.kind) || "plan", f = OM.sf || "all";
+  if (!all){ box.innerHTML = `<p class="me-empty">تعذّر تحميل خططك وجداولك الآن. حدّث الصفحة وحاول مرة ثانية.</p>`; return; }
+  const nP = all.filter(p => kind(p) === "plan").length, nS = all.length - nP;
+  document.querySelectorAll("#omSeg [data-sf]").forEach(b => { const c = b.dataset.sf === "all" ? all.length : b.dataset.sf === "plan" ? nP : nS; b.textContent = ({all:"الكل", plan:"الخطط", sched:"الجداول"})[b.dataset.sf] + (c ? ` (${n(c)})` : ""); });
+  const L = f === "all" ? all : all.filter(p => kind(p) === f);
+  if (!L.length){ box.innerHTML = `<p class="me-empty">${f === "sched" ? "ما عندك جداول محفوظة للحين. اضغط «＋ جدول جديد»، وبعد ما تبنيه اضغط «حفظ في جداولي» من أعلى صفحة الجدول."
+    : f === "plan" ? "ما عندك خطط محفوظة للحين. اضغط «＋ خطة جديدة»، وبعد ما تكتب أهدافك اضغط «حفظ في خططي»."
+    : "ما عندك خطط ولا جداول محفوظة للحين. ابدأ بخطة جديدة أو جدول جديد، واضغط «حفظ» من أعلى الصفحة."}</p>`; return; }
+  const when = t => { try { return new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", {day:"numeric", month:"long", hour:"numeric", minute:"2-digit"}).format(new Date(t)); } catch(e){ return ""; } };
+  box.innerHTML = `<ul class="om-sv">${L.map(p => { const m = p.meta || {}, sk = kind(p) === "sched";
+    return `<li data-id="${esc(p.id)}"><span class="om-sv-k${sk ? " s" : ""}">${sk ? "جدول" : "خطة"}</span>
+      <span class="om-sv-t"><b>${esc(p.title)}</b><small>${sk ? (m.mode === "trip" ? "جدول رحلة" : "جدول فصلي") + (m.cells ? ` · ${n(m.cells)} فقرة` : "") : `${m.goals ? `${n(m.goals)} ${m.goals === 1 ? "هدف" : m.goals === 2 ? "هدفان" : m.goals <= 10 ? "أهداف" : "هدفًا"}` : "بدون أهداف"}${m.cells ? ` · جدول ${n(m.cells)} فقرة` : ""}`} · آخر تعديل ${when(p.updated)}</small></span>
+      <span class="om-sv-a"><a class="btn" href="goals/#${sk ? "opensch" : "open"}=${esc(p.id)}">فتح وتعديل</a><button type="button" class="mini" data-del>حذف</button></span></li>`; }).join("")}</ul>
+    <p class="om-sv-more"><a href="goals/#plans">إعادة التسمية وعمل نسخة: صفحة «خططي وجداولي» كاملة</a></p>`;
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { const li = b.closest("li"), p = all.find(x => x.id === li.dataset.id);
+    if (!p || !confirm(`تحذف «${p.title}» نهائيًا؟`)) return; b.disabled = true;
+    try { await TN.planDel(SESSION.tok, p.id); OM.saved = all.filter(x => x.id !== p.id); flash(kind(p) === "sched" ? "انحذف الجدول." : "انحذفت الخطة."); orgSaved(true); }
+    catch(x){ b.disabled = false; flash("تعذّر الحذف الآن."); } });
 }
 function pNewPw(){
   window.scrollTo({top:0});

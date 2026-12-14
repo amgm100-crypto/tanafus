@@ -110,6 +110,12 @@ textarea.q:focus,input:focus,select:focus{outline:none;border-color:var(--em);bo
 .g .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:12px;border-radius:999px;padding:1px 9px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
 .tag.k{background:#EEF4FA;border-color:#D6E5F1;color:#2B6C8E}
+.tag.k{background:var(--ink,#1F2238);border-color:transparent;color:#fff;font-weight:700}.pl.sk .tag.k{background:#B7862A}
+.pnq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pnq button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink,#1F2238);cursor:pointer}.pnq button:hover{border-color:#B7862A}
+.plseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);width:max-content;max-width:100%;margin:4px 0 14px}
+.plseg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:10px;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.plseg button[aria-selected="true"]{background:var(--card);color:var(--ink,#1F2238);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.plseg i{font-style:normal;font-size:12px;color:var(--muted)}
 .tag.d{background:var(--em-soft);border-color:#CBE6DE;color:#0C5E4A}
 .src{font-size:12.5px;color:var(--muted);margin-top:6px}
 .src b{color:var(--ink);font-weight:600}
@@ -313,7 +319,7 @@ table.grid tr.nt td.span{color:#0C5E4A;background:var(--em-soft);font-weight:600
   <a class="brand" href="../"><img src="../tanafus-icon.svg" alt="">تنافس</a>
   <span class="sp"></span>
   <button class="pchip" id="pChip" type="button" hidden></button>
-  <a class="pbtn" id="plansBtn" href="#plans" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg>خططي<i id="pCount" hidden></i></a>
+  <a class="pbtn" id="plansBtn" href="#plans" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg>خططي وجداولي<i id="pCount" hidden></i></a>
   <span class="org" id="orgChip" hidden></span>
   <a class="back" href="../">العودة للمنصة</a>
 </div></header>
@@ -1226,7 +1232,7 @@ function vExport(){
 
 /* ───────────── خططي: several plans per org account, kept on the server ─────────────
    A plan = the goals draft (S) + its schedule (SC). The open plan is S.pid; edits sync by themselves. */
-const PL = { list: null, st: "", t: 0, admin: false };
+const PL = { list: null, st: "", t: 0, admin: false, f: "all" };
 const canPlans = () => !!(sb && ((SESSION && SESSION.tok) || PL.admin));
 async function prpc(fn, args){ const { data, error } = await sb.rpc(fn, { p_tok: (SESSION && SESSION.tok) || "", ...args }); if (error) throw error; return data; }
 /* the system admin signed in on the main site (no org token) keeps a plan space of its own */
@@ -1235,17 +1241,21 @@ async function pAdmin(){ if (!sb || (SESSION && SESSION.tok)) return;
     PL.admin = !!(u && u.app_metadata && u.app_metadata.role === "admin"); } catch(e){} }
 const planOwner = () => (SESSION && SESSION.tok && brand().org) || (PL.admin ? "مدير النظام" : brand().org || "الجهة");
 const pid = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Date.now().toString(36) + uid() + uid()).slice(0, 24);
-const autoTitle = () => (S.title || "").trim() || (S.q || "").trim().replace(/\s+/g, " ").slice(0, 60) || "خطة بدون عنوان";
+/* a saved item is a «جدول» when the work is a schedule only (no goal written or chosen), otherwise a «خطة» */
+const schOnly = () => !(S.q || "").trim() && !S.sel.length && !!curSC();
+const kindOf = m => (m && m.kind) || "plan";
+const autoTitle = () => schOnly() ? ((curSC().title || "").trim() || "جدول بدون عنوان")
+  : (S.title || "").trim() || (S.q || "").trim().replace(/\s+/g, " ").slice(0, 60) || "خطة بدون عنوان";
 const curSC = () => SC || store.get("tn-schedule", null);
 const hasWork = () => !!((S.q || "").trim() || S.sel.length || (curSC() && Object.values(curSC().cells || {}).some(r => Object.keys(r).length)));
 function pMeta(){ const sc = curSC(), cells = sc ? Object.values(sc.cells || {}).reduce((a, r) => a + Object.keys(r).length, 0) : 0;
-  return { stage: S.stage, plan: S.plan, goals: S.sel.length, step: S.step, cells, mode: sc ? sc.mode : "" }; }
+  return { kind: schOnly() ? "sched" : "plan", stage: S.stage, plan: S.plan, goals: S.sel.length, step: S.step, cells, mode: sc ? sc.mode : "" }; }
 function psync(){ if (!S.pid || !canPlans()) return pHeader(); clearTimeout(PL.t); pstat("saving"); PL.t = setTimeout(pput, 1200); }
 async function pput(){
   const id = S.pid, title = S.ptitle || autoTitle(), meta = pMeta();
   try {
     const r = await prpc("tn_plan_put", { p_id: id, p_title: title, p_meta: meta, p_data: { v: 1, S: JSON.parse(JSON.stringify(S)), SC: curSC() } });
-    if (r !== "ok"){ pstat("err"); toast(r === "limit" ? "وصلت الحد الأعلى (١٠٠ خطة). احذف خطة قديمة." : r === "size" ? "الخطة كبيرة جدًا للحفظ." : "تعذر الحفظ في خططي."); return false; }
+    if (r !== "ok"){ pstat("err"); toast(r === "limit" ? "وصلت الحد الأعلى (١٠٠ خطة وجدول). احذف واحدًا قديمًا." : r === "size" ? "كبيرة جدًا للحفظ." : "تعذر الحفظ في خططي وجداولي."); return false; }
     if (PL.list){ const e = PL.list.find(x => x.id === id), row = { id, title, meta, updated: new Date().toISOString() };
       if (e) Object.assign(e, row); else PL.list.unshift(row); }
     pstat("ok"); return true;
@@ -1259,39 +1269,44 @@ function pHeader(){
   btn.hidden = false;
   if (PL.list){ n.hidden = !PL.list.length; n.textContent = AR_DIG(PL.list.length); }
   const onPlans = location.hash === "#plans";
-  chip.hidden = onPlans || (!S.pid && !hasWork());
+  chip.hidden = onPlans || (!S.pid && !hasWork() && location.hash !== "#schedule");
   if (S.pid){
-    const t = { ok: "محفوظة", saving: "جارٍ الحفظ…", err: "لم تُحفظ" }[PL.st] || "محفوظة";
-    chip.className = "pchip"; chip.title = "إعادة تسمية الخطة";
+    const sk = schOnly(), t = { ok: sk ? "محفوظ" : "محفوظة", saving: "جارٍ الحفظ…", err: sk ? "لم يُحفظ" : "لم تُحفظ" }[PL.st] || (sk ? "محفوظ" : "محفوظة");
+    chip.className = "pchip"; chip.title = schOnly() ? "إعادة تسمية الجدول" : "إعادة تسمية الخطة";
     chip.innerHTML = `<span class="dot ${PL.st || "ok"}"></span><b>${esc(S.ptitle || autoTitle())}</b><span class="st">${t}</span>`;
     chip.onclick = () => renameDlg(S.pid, S.ptitle || autoTitle());
   } else {
     chip.className = "pchip new"; chip.title = "";
-    chip.innerHTML = `<span>＋ حفظ<span class="st"> في خططي</span></span>`; chip.onclick = () => saveAsDlg();
+    chip.innerHTML = `<span>＋ حفظ<span class="st"> ${schOnly() ? "في جداولي" : "في خططي"}</span></span>`; chip.onclick = () => saveAsDlg();
   }
 }
-function nameDlg(head, val, okTxt, cb){
-  openDlg(`<h3>${head}</h3><label class="lbl" for="pName">اسم الخطة</label>
-    <input id="pName" class="dsel" maxlength="120" value="${esc(val)}" placeholder="مثال: رحلة الصلاة — المتوسط">
+function nameDlg(head, val, okTxt, cb, sch){
+  openDlg(`<h3>${head}</h3><label class="lbl" for="pName">${sch ? "اسم الجدول" : "اسم الخطة"}</label>
+    <input id="pName" class="dsel" maxlength="120" value="${esc(val)}" placeholder="${sch ? "مثال: الفصل الدراسي الأول" : "مثال: رحلة الصلاة — المتوسط"}">
+    ${sch ? `<div class="pnq">${["الفصل الدراسي الأول", "الفصل الدراسي الثاني", "الفصل الدراسي الثالث", "الإجازة الصيفية"].map(t => `<button type="button" data-q="${t}">${t}</button>`).join("")}</div>` : ""}
     <div class="bar" style="margin-top:16px"><button class="btn sec" type="button" id="pNo">إلغاء</button><button class="btn" type="button" id="pOk">${okTxt}</button></div>`);
   const ok = async () => { const v = $("#pName").value.trim(); if (!v) return $("#pName").focus(); $("#pOk").disabled = true; await cb(v); closeDlg(); };
+  document.querySelectorAll(".pnq [data-q]").forEach(b => b.onclick = () => { const i = $("#pName"); i.value = b.dataset.q; i.focus(); });
   $("#pOk").onclick = ok; $("#pNo").onclick = closeDlg; $("#pName").onkeydown = e => { if (e.key === "Enter") ok(); };
   $("#pName").select();
 }
 function saveAsDlg(){
-  if (!canPlans()) return toast("خططي متاحة لحسابات الجهات المسجلة ومدير النظام.");
-  nameDlg("حفظ الخطة في خططي", autoTitle(), "حفظ", async v => {
+  if (!canPlans()) return toast("الحفظ متاح لحسابات الجهات المسجلة ومدير النظام.");
+  const sch = schOnly();
+  nameDlg(sch ? "حفظ الجدول في جداولي" : "حفظ الخطة في خططي", autoTitle(), "حفظ", async v => {
     S.pid = pid(); S.ptitle = v; store.set("tn-goals-draft", S);
-    if (await pput()){ toast("انحفظت في خططي"); if (!PL.list) pList().catch(() => {}); if (location.hash === "#plans") vPlans(); else rerender(); }
-    else { S.pid = null; store.set("tn-goals-draft", S); pHeader(); } });
+    if (sch && SC && !(SC.title || "").trim()){ SC.title = v; store.set("tn-schedule", SC); }
+    if (await pput()){ toast(sch ? "انحفظ في جداولي" : "انحفظت في خططي"); if (!PL.list) pList().catch(() => {}); if (location.hash === "#plans") vPlans(); else rerender(); }
+    else { S.pid = null; store.set("tn-goals-draft", S); pHeader(); } }, sch);
 }
-function renameDlg(id, cur){
-  nameDlg("إعادة تسمية الخطة", cur, "حفظ الاسم", async v => {
+function renameDlg(id, cur, sch){
+  if (sch == null) sch = id === S.pid ? schOnly() : kindOf(((PL.list || []).find(x => x.id === id) || {}).meta) === "sched";
+  nameDlg(sch ? "إعادة تسمية الجدول" : "إعادة تسمية الخطة", cur, "حفظ الاسم", async v => {
     if (id === S.pid){ S.ptitle = v; store.set("tn-goals-draft", S); await pput(); }
     else { const p = await prpc("tn_plan_get", { p_id: id }); if (!p) return;
       const sv = (p.data && p.data.S) || {}; sv.ptitle = v;
       await prpc("tn_plan_put", { p_id: id, p_title: v, p_meta: (PL.list.find(x => x.id === id) || {}).meta || {}, p_data: { ...p.data, S: sv } }); await pList(); }
-    if (location.hash === "#plans") vPlans(); else pHeader(); });
+    if (location.hash === "#plans") vPlans(); else pHeader(); }, sch);
 }
 const rerender = () => location.hash === "#schedule" ? vSched() : location.hash === "#plans" ? vPlans() : render();
 /* swap the working copy for another plan (or a blank one) */
@@ -1306,11 +1321,16 @@ function loadWork(sv, sc, id, title){
   SC = sc && sc.cols ? sc : null; store.set("tn-schedule", SC); PL.st = "ok"; pHeader();
 }
 async function pflush(){ if (S.pid && PL.st === "saving"){ clearTimeout(PL.t); await pput(); } }
-const leaveOk = () => S.pid || !hasWork() || confirm("الخطة الحالية ما انحفظت في خططي. تكمل وتتركها؟");
+const leaveOk = () => S.pid || !hasWork() || confirm(schOnly() ? "الجدول الحالي ما انحفظ في جداولي. تكمل وتتركه؟" : "الخطة الحالية ما انحفظت في خططي. تكمل وتتركها؟");
 async function newPlan(){
   if (!leaveOk()) return;
   await pflush(); loadWork({ stage: S.stage, plan: S.plan }, null); toast("خطة جديدة");
   if (location.hash) location.hash = ""; else render();
+}
+async function newSched(){
+  if (!leaveOk()) return;
+  await pflush(); loadWork({ stage: S.stage, plan: "term" }, null); toast("جدول جديد");
+  if (location.hash === "#schedule") rerender(); else location.hash = "schedule";
 }
 async function openPlan(id, where){
   if (id !== S.pid && !leaveOk()) return;
@@ -1322,42 +1342,52 @@ async function openPlan(id, where){
 }
 const fmtWhen = s => { try { return new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(s)); } catch(e){ return ""; } };
 async function vPlans(){
-  $app.innerHTML = `<section class="hero"><div class="wrap"><h1><b>خططي</b></h1>
-      <p>كل ${SESSION && SESSION.tok ? "خطط جهتك" : "خططك"} محفوظة هنا: الأهداف والصياغة والمؤشرات والبرامج والجدول المرتبط بها. افتح أي خطة وكمّل عليها من أي جهاز، وكل تعديل ينحفظ تلقائيًا.</p>
+  $app.innerHTML = `<section class="hero"><div class="wrap"><h1>خططي <b>وجداولي</b></h1>
+      <p>كل ${SESSION && SESSION.tok ? "خطط جهتك وجداولها" : "خططك وجداولك"} محفوظة هنا: الخطة فيها الأهداف والصياغة والمؤشرات والبرامج والجدول المرتبط بها، والجدول المستقل له مكانه بعد. افتح أي واحد وكمّل عليه من أي جهاز، وكل تعديل ينحفظ تلقائيًا.</p>
       <div class="chips-src"><span><a href="#" id="toGoals" style="color:inherit">← صانع الأهداف</a></span><span><a href="#schedule" style="color:inherit">بناء الجدول</a></span></div></div></section>
     <div class="wrap" style="margin-top:-50px;position:relative;z-index:2">
-      <div class="card"><div class="pltop"><div><h2 style="margin:0">خطط ${esc(planOwner())}</h2><p class="note" id="plN" style="margin:4px 0 0"></p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${!S.pid && hasWork() ? `<button class="btn sec" type="button" id="plSave">حفظ الخطة الحالية</button>` : ""}<button class="btn" type="button" id="plNew">＋ خطة جديدة</button></div></div>
+      <div class="card"><div class="pltop"><div><h2 style="margin:0">${esc(planOwner())}</h2><p class="note" id="plN" style="margin:4px 0 0"></p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${!S.pid && hasWork() ? `<button class="btn sec" type="button" id="plSave">${schOnly() ? "حفظ الجدول الحالي" : "حفظ الخطة الحالية"}</button>` : ""}<button class="btn" type="button" id="plNew">＋ خطة جديدة</button><button class="btn" type="button" id="plNewS">＋ جدول جديد</button></div></div>
+      <div class="plseg" role="tablist" id="plSeg">${[["all", "الكل"], ["plan", "الخطط"], ["sched", "الجداول"]].map(([k, t]) => `<button type="button" role="tab" data-f="${k}" aria-selected="${PL.f === k}">${t}<i data-n="${k}"></i></button>`).join("")}</div>
       <div id="plBody"><div class="spin" aria-label="جارٍ التحميل"></div></div></div></div>`;
   $("#toGoals").onclick = e => { e.preventDefault(); location.hash = ""; };
-  $("#plNew").onclick = newPlan; if ($("#plSave")) $("#plSave").onclick = saveAsDlg;
+  $("#plNew").onclick = newPlan; $("#plNewS").onclick = newSched; if ($("#plSave")) $("#plSave").onclick = saveAsDlg;
+  $("#plSeg").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { PL.f = b.dataset.f; vPlans(); });
   pHeader();
   let list; try { list = await pList(); } catch(e){ console.warn(e); $("#plBody").innerHTML = `<div class="empty">تعذر تحميل خططك. تأكد من الاتصال وحاول مرة ثانية.</div>`; return; }
   if (location.hash !== "#plans") return;
-  $("#plN").textContent = list.length ? `${AR_DIG(list.length)} ${list.length === 1 ? "خطة" : list.length === 2 ? "خطتان" : list.length <= 10 ? "خطط" : "خطة"}` : "";
-  if (!list.length){ $("#plBody").innerHTML = `<div class="empty">ما عندك خطط محفوظة للحين. اكتب هدفك في صانع الأهداف، واضغط «حفظ في خططي» من أعلى الصفحة.</div>`; return; }
+  const all = list, nP = all.filter(p => kindOf(p.meta) === "plan").length, nS = all.length - nP;
+  const cnt = (c, one, two, few, many) => c === 1 ? one + " واحد" + (one.endsWith("ة") ? "ة" : "") : c === 2 ? two : `${AR_DIG(c)} ${c >= 3 && c <= 10 ? few : many}`;
+  $("#plN").textContent = all.length ? `${cnt(nP, "خطة", "خطتان", "خطط", "خطة")} · ${cnt(nS, "جدول", "جدولان", "جداول", "جدول")}` : "";
+  $("#plSeg").querySelectorAll("[data-n]").forEach(i => { const k = i.dataset.n, c = k === "all" ? all.length : k === "plan" ? nP : nS; i.textContent = c ? AR_DIG(c) : ""; });
+  list = PL.f === "all" ? all : all.filter(p => kindOf(p.meta) === PL.f);
+  if (!list.length){ $("#plBody").innerHTML = `<div class="empty">${PL.f === "sched" ? "ما عندك جداول محفوظة للحين. اضغط «＋ جدول جديد»، وبعد ما تبنيه اضغط «حفظ في جداولي» من أعلى الصفحة."
+    : PL.f === "plan" ? "ما عندك خطط محفوظة للحين. اكتب هدفك في صانع الأهداف، واضغط «حفظ في خططي» من أعلى الصفحة."
+    : "ما عندك خطط ولا جداول محفوظة للحين. ابدأ بخطة جديدة أو جدول جديد، واضغط «حفظ» من أعلى الصفحة."}</div>`; return; }
   const stN = k => (STAGES.find(x => x[0] === k) || [, k])[1], plN = k => (PLANS.find(x => x.k === k) || {}).n || "";
-  $("#plBody").innerHTML = `<div class="plgrid">${list.map(p => { const m = p.meta || {}, cur = p.id === S.pid;
-    return `<div class="pl${cur ? " cur" : ""}" data-id="${esc(p.id)}">
+  $("#plBody").innerHTML = `<div class="plgrid">${list.map(p => { const m = p.meta || {}, cur = p.id === S.pid, sk = kindOf(m) === "sched";
+    return `<div class="pl${cur ? " cur" : ""}${sk ? " sk" : ""}" data-id="${esc(p.id)}">
       <h3>${esc(p.title)}</h3>
-      <div class="tags">${cur ? `<span class="tag d">مفتوحة الآن</span>` : ""}${m.stage ? `<span class="tag">${esc(stN(m.stage))}</span>` : ""}${m.plan ? `<span class="tag">${esc(plN(m.plan))}</span>` : ""}
+      <div class="tags"><span class="tag k">${sk ? "جدول" : "خطة"}</span>${cur ? `<span class="tag d">${sk ? "مفتوح الآن" : "مفتوحة الآن"}</span>` : ""}
+        ${sk ? `<span class="tag">${m.mode === "trip" ? "جدول رحلة" : "جدول فصلي"}</span><span class="tag">${m.cells ? `${AR_DIG(m.cells)} فقرة` : "بدون فقرات"}</span>`
+        : `${m.stage ? `<span class="tag">${esc(stN(m.stage))}</span>` : ""}${m.plan ? `<span class="tag">${esc(plN(m.plan))}</span>` : ""}
         <span class="tag">${m.goals ? `${AR_DIG(m.goals)} ${m.goals === 1 ? "هدف" : m.goals === 2 ? "هدفان" : m.goals <= 10 ? "أهداف" : "هدفًا"}` : "بدون أهداف"}</span>
-        ${m.cells ? `<span class="tag d">في الجدول ${AR_DIG(m.cells)} فقرة</span>` : ""}</div>
+        ${m.cells ? `<span class="tag d">في الجدول ${AR_DIG(m.cells)} فقرة</span>` : ""}`}</div>
       <p class="note" style="margin:0">آخر تعديل: ${esc(fmtWhen(p.updated))}</p>
-      <div class="acts"><button class="btn" type="button" data-a="open">فتح</button>${m.cells ? `<button class="btn sec" type="button" data-a="sch">الجدول</button>` : ""}
+      <div class="acts">${sk ? `<button class="btn" type="button" data-a="sch">فتح الجدول</button>` : `<button class="btn" type="button" data-a="open">فتح</button>${m.cells ? `<button class="btn sec" type="button" data-a="sch">الجدول</button>` : ""}`}
         <span style="flex:1"></span><button class="lk" type="button" data-a="ren">إعادة تسمية</button><button class="lk" type="button" data-a="dup">نسخة</button><button class="lk del" type="button" data-a="del">حذف</button></div></div>`; }).join("")}</div>`;
   $("#plBody").querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
     const id = b.closest(".pl").dataset.id, p = list.find(x => x.id === id), a = b.dataset.a;
     if (a === "open" || a === "sch") return openPlan(id, a);
-    if (a === "ren") return renameDlg(id, p.title);
+    if (a === "ren") return renameDlg(id, p.title, kindOf(p.meta) === "sched");
     if (a === "dup"){ const g = id === S.pid ? { data: { S: JSON.parse(JSON.stringify(S)), SC: curSC() } } : await prpc("tn_plan_get", { p_id: id }); if (!g) return;
       const t = (p.title + " (نسخة)").slice(0, 120), sv = { ...(g.data.S || {}), pid: null, ptitle: t };
       const r = await prpc("tn_plan_put", { p_id: pid(), p_title: t, p_meta: p.meta || {}, p_data: { v: 1, S: sv, SC: g.data.SC || null } });
-      toast(r === "ok" ? "انعملت نسخة" : r === "limit" ? "وصلت الحد الأعلى (١٠٠ خطة)." : "تعذر النسخ"); return vPlans(); }
+      toast(r === "ok" ? "انعملت نسخة" : r === "limit" ? "وصلت الحد الأعلى (١٠٠ خطة وجدول)." : "تعذر النسخ"); return vPlans(); }
     if (a === "del"){ if (!confirm(`تحذف «${p.title}» نهائيًا؟`)) return;
       await prpc("tn_plan_del", { p_id: id });
       if (id === S.pid){ S.pid = null; S.ptitle = ""; store.set("tn-goals-draft", S); }
-      toast("انحذفت الخطة"); return vPlans(); }
+      toast(kindOf(p.meta) === "sched" ? "انحذف الجدول" : "انحذفت الخطة"); return vPlans(); }
   });
 }
 
@@ -1376,7 +1406,12 @@ function gate(kind){
   buildIndex();
   S.sel = S.sel.filter(k => IDX.some(x => x.k === k));
   if (S.step > 2 && !S.sel.length) S.step = S.q ? 2 : 1;
-  const route = () => { window.scrollTo(0, 0); closeDlg(); const h = location.hash; h === "#schedule" ? vSched() : h === "#plans" ? vPlans() : render(); pHeader(); };
+  const route = () => { window.scrollTo(0, 0); closeDlg(); const h = location.hash;
+    /* links from «حساب الجهة» on the main site */
+    const m = /^#(open|opensch)=([A-Za-z0-9_-]{6,40})$/.exec(h);
+    if (m && canPlans()){ history.replaceState(null, "", location.pathname + location.search); return openPlan(m[2], m[1] === "opensch" ? "sch" : ""); }
+    if (h === "#newsched" || h === "#newplan"){ history.replaceState(null, "", location.pathname + location.search); return h === "#newsched" ? newSched() : newPlan(); }
+    h === "#schedule" ? vSched() : h === "#plans" ? vPlans() : render(); pHeader(); };
   await pAdmin(); pHeader(); if (canPlans()) pList().catch(e => console.warn(e));
   window.addEventListener("hashchange", route);
   route();
