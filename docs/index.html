@@ -2319,6 +2319,20 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .me-card{background:var(--tile);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
 .me-card h2{margin:0;font-size:19px}.me-card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .me-card>.btn{align-self:flex-start;margin-top:auto}
+.om-av{overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}.om-av img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.om-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.om-tools button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--tile);box-shadow:var(--shadow);transition:transform .15s}
+.om-tools button:hover{transform:translateY(-2px)}.om-tools button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.om-ic{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}.om-ic svg{width:22px!important;height:22px!important}
+.om-tools b{font-size:15px}.om-tools small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.om-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.om-col{display:grid;gap:14px}
+.om-pin{grid-column:1/-1}
+.om-h{display:grid;gap:2px}.om-h small{color:var(--muted);font-size:13px;line-height:1.6}
+.om .ac-form .g2{grid-template-columns:1fr 1fr;gap:12px}
+.om .me-card>.btn{margin-top:4px}
+.om-pinv{display:flex;align-items:center;gap:12px}.om-pinv b{font-size:30px;letter-spacing:.18em;font-variant-numeric:tabular-nums;padding:6px 16px;border-radius:14px;background:var(--bg-alt,var(--bg))}
+@media (max-width:760px){.om-grid{grid-template-columns:1fr}.om .ac-form .g2{grid-template-columns:1fr}.tn-me.om .me-head{grid-template-columns:auto 1fr}.tn-me.om .me-acts{grid-column:1/-1}}
 .me-seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--bg-alt,var(--bg))}
 .me-seg button{border:0;background:none;font:inherit;font-size:13px;padding:6px 12px;border-radius:9px;color:var(--muted);cursor:pointer}
 .me-seg button[aria-selected="true"]{background:var(--tile);color:var(--ink);box-shadow:var(--shadow)}
@@ -2656,6 +2670,10 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
     async orgSignUp(d){ const { data, error } = await sb.rpc("tn_org_signup", { p: d }); if (error) throw error; return data; },
     async pinLogin(pin){ const { data, error } = await sb.rpc("tn_pin_login", { p_pin: pin }); if (error) throw error; return data || null; },
     async setPin(u, pw, pin){ const { data, error } = await sb.rpc("tn_set_pin", { p_user: u, p_pw: pw, p_pin: pin }); if (error) throw error; return data; },
+    /* org's own account page (TN-ORGME): token from TN.login, never the presenter PIN */
+    async orgMe(tok){ const { data, error } = await sb.rpc("tn_org_me", { p_tok: tok }); if (error) throw error; return data || null; },
+    async orgSave(tok, p){ const { data, error } = await sb.rpc("tn_org_save", { p_tok: tok, p }); if (error) throw error; return data; },
+    async orgPw(tok, oldPw, newPw){ const { data, error } = await sb.rpc("tn_org_pw", { p_tok: tok, p_old: oldPw, p_new: newPw }); if (error) throw error; return data; },
     /* organisation's own questions (TN-ORGQ): token from TN.login / TN.pinLogin */
     async orgqGet(tok){ const { data, error } = await sb.rpc("tn_orgq_get", { p_tok: tok }); if (error) throw error; return data; },
     async orgqSave(tok, items){ const { data, error } = await sb.rpc("tn_orgq_save", { p_tok: tok, p_items: items }); if (error) throw error; return data; },
@@ -6231,9 +6249,9 @@ function route(){
   if (h.startsWith("order-")){ game = null; renderLinks("plans"); return tnOrder(h.slice(6)); }
   if (h === "goals"){ location.href = "goals/"; return; }   // صانع الأهداف التربوية (TN-GOALS), separate page
   if (h === "schedule"){ location.href = "goals/#schedule"; return; }   // بناء الجدول (TN-GOALS-SCHED)
-  if (h === "ws" && CAN_EDIT){ location.href = "ws/"; return; }   // ورشة البرامج النوعية: لمدير النظام فقط
   if (h === "contact"){ game = null; renderLinks("contact"); return tnContact(); }
   if (h === "me"){ game = null; renderLinks("me"); return pMe(); }
+  if (h === "org"){ game = null; renderLinks("org"); return orgMe(); }
   if (h === "newpw"){ game = null; renderLinks(""); return pNewPw(); }
   if (/^(access_token|error|type)=/.test(h) || h.includes("access_token=")){ game = null; renderLinks("start"); return landing(); }  // Supabase e-mail links; the client reads them
   if (!/^(cats|level|type|teams|play)$/.test(h)){ if (bankWait()) return; game = null; renderLinks(""); return tn404(); }
@@ -6249,10 +6267,11 @@ function route(){
 }
 function renderLinks(cur){
   document.getElementById("links").innerHTML = `<button type="button" data-nav="contests" aria-current="${cur==="contests"}">مسابقات تنافس</button>${plansOn() ? `<button type="button" data-nav="plans" aria-current="${cur==="plans"}">الباقات</button>` : ""}<button type="button" data-nav="contact" aria-current="${cur==="contact"}">تواصل معنا</button>`
-    + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>${window.TN ? `<button type="button" data-nav="ws">ورشة البرامج النوعية</button>` : ""}`
+    + (CAN_EDIT ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button><button type="button" data-nav="accounts" aria-current="${cur==="accounts"}">حسابات الجهات</button>`
        : orgCanEdit() ? `<button type="button" data-nav="admin" aria-current="${cur==="admin"}">إدارة الأسئلة</button>` : "")
     + (window.TN ? `<button type="button" class="nav-tool" data-tool="goals">${I(P.tngoal)}بناء الخطط</button><button type="button" class="nav-tool" data-tool="schedule">${I(P.tncal)}بناء الجدول</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? `<button type="button" class="nav-login nav-me" data-nav="me" aria-current="${cur==="me"}">${I(P.user1)}${esc(PERSON.name || "حسابي")}</button>` : "")
+    + (orgAcct() ? `<button type="button" class="nav-login nav-me" data-nav="org" aria-current="${cur==="org"}">${I(P.user1)}حساب الجهة</button>` : "")
     + (PERSON && !SESSION && !CAN_EDIT ? "" : SESSION ? `<button type="button" class="nav-out" id="acNavOut">تسجيل الخروج</button>` : (CAN_EDIT && window.TN) ? `<button type="button" class="nav-out" id="acNavOwnerOut">تسجيل الخروج</button>` : CAN_EDIT ? "" : `<button type="button" class="nav-login" data-nav="login" aria-current="${cur==="login"}">تسجيل الدخول</button>`);
   const o = document.getElementById("acNavOut"); if (o) o.onclick = acLogout;
   const oo = document.getElementById("acNavOwnerOut"); if (oo) oo.onclick = () => TN.ownerLogout().then(() => { location.hash = ""; location.reload(); });
@@ -6453,6 +6472,8 @@ function acBrand(){
     const logo = document.getElementById("logo"), el = document.createElement("span");
     el.id = "acNavOrg"; el.className = "ac-navorg";
     el.innerHTML = `${s.logo ? `<img src="${s.logo}" alt="">` : ""}<span>${esc(s.org || s.user)}</span>`;
+    if (SESSION && orgAcct()){ el.setAttribute("role", "link"); el.tabIndex = 0; el.title = "حساب الجهة"; el.style.cursor = "pointer";
+      el.onclick = () => nav("org"); el.onkeydown = e => { if (e.key === "Enter") nav("org"); }; }
     logo.after(el);
   }
 }
@@ -6484,7 +6505,7 @@ function acLoginHTML(gate){
   const per = LG_TAB === "person";
   const tabs = `<div class="lg-tabs" role="tablist" aria-label="نوع الدخول">
       <button type="button" role="tab" data-lt="org" aria-selected="${!per}">${I(P.people)}<b>دخول الجهات</b><small>أندية ومدارس وجهات مشتركة</small></button>
-      <button type="button" role="tab" data-lt="person" aria-selected="${per}">${I(P.user1)}<b>دخول فردي</b><small>حسابك الشخصي، مجانًا</small></button></div>`;
+      <button type="button" role="tab" data-lt="person" aria-selected="${per}"><span class="om-ic">${I(P.user1)}</span><b>دخول فردي</b><small>حسابك الشخصي، مجانًا</small></button></div>`;
   const tx = per
     ? `<p class="eyebrow">للأفراد</p><h2>${LG_MODE === "up" ? "حساب فردي جديد" : LG_MODE === "forgot" ? "نسيت كلمة المرور؟" : "الدخول الفردي"}</h2>
        <ul class="lg-gets">${["تنحفظ نتائجك وتشوف تقدّمك", "تدخل لوحة الصدارة وتنافس غيرك", "تلعب الألعاب الفردية", "تشتري مسابقات لنفسك وتلعبها مع أهلك وربعك"].map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul>`
@@ -6674,6 +6695,141 @@ async function pMe(){
       : `<li class="muted">ما فيه نتائج${d ? " هذا الأسبوع" : ""} للحين. كن أول واحد!</li>`; };
   $app.querySelectorAll("[data-bd]").forEach(b => b.onclick = () => board(+b.dataset.bd));
   board(7);
+}
+/* ---------- TN-ORGME: حساب الجهة (هوية الجهة، بيانات التواصل، كلمة المرور، رمز المقدّم) ---------- */
+const orgAcct = () => !!(window.TN && TN.orgMe && SESSION && !SESSION.host && SESSION.tok);
+let OM = null;
+async function orgMe(){
+  window.scrollTo({top:0});
+  if (!orgAcct()) return nav(SESSION ? "start" : "login");
+  $app.innerHTML = `<section class="section gut view tn-me"><div class="wrap"><p class="empty">…</p></div></section>`;
+  let d = null; try { d = await TN.orgMe(SESSION.tok); } catch(e){}
+  if ((location.hash || "").slice(1) !== "org") return;
+  if (!d){
+    $app.innerHTML = `<section class="section gut view"><div class="wrap" style="max-width:560px;text-align:center"><p class="eyebrow">حساب الجهة</p><h1>سجّل الدخول مرة ثانية</h1>
+      <p class="lead">انتهت جلسة الدخول على هذا الجهاز. ادخل باسم المستخدم وكلمة المرور عشان تفتح حساب جهتك.</p>
+      <p class="ac-btns" style="justify-content:center"><button type="button" class="btn" id="omRe">تسجيل الدخول</button></p></div></section>`;
+    document.getElementById("omRe").onclick = () => { SESSION = null; store.set("tn-session", null); acBrand(); renderLinks("login"); nav("login"); };
+    return;
+  }
+  OM = {org:d.org || "", person:d.person || "", phone:/^9665\d{8}$/.test(d.phone || "") ? "0" + d.phone.slice(3) : (d.phone || ""), email:d.email || "", logo:d.logo || "", c1:d.c1 || AC_BASE.c1, c2:d.c2 || AC_BASE.c2,
+        user:d.user, pin:d.pin || "", created:d.created || "", games:d.games};
+  orgMeDraw();
+}
+function orgMeDraw(){
+  const M = OM, $ = id => document.getElementById(id), on1 = ssOn(M.c1);
+  const since = M.created ? pDay(M.created) : "";
+  $app.innerHTML = `<section class="section gut view tn-me om"><div class="wrap">
+    <div class="me-head"><span class="me-av om-av" style="${M.logo ? "" : `background:${M.c1};color:${on1}`}">${M.logo ? `<img src="${M.logo}" alt="">` : esc((M.org || "؟").trim().charAt(0))}</span>
+      <div><p class="eyebrow">حساب الجهة</p><h1>${esc(M.org)}</h1><p class="me-sub">اسم المستخدم: <span dir="ltr">${esc(M.user)}</span>${since ? ` · معنا من ${since}` : ""}</p></div>
+      <div class="me-acts"><button type="button" class="mini" id="omOut">تسجيل الخروج</button></div></div>
+    <div class="om-tools">
+      <button type="button" data-omt="goals"><span class="om-ic">${I(P.tngoal)}</span><b>بناء الخطط</b><small>صياغة الأهداف ومؤشراتها والبرامج</small></button>
+      <button type="button" data-omt="schedule"><span class="om-ic">${I(P.tncal)}</span><b>بناء الجدول</b><small>جدول الفصل أو الرحلة</small></button>
+      ${orgCanEdit() ? `<button type="button" data-omn="admin"><span class="om-ic">${I(P.user1)}</span><b>إدارة الأسئلة</b><small>أسئلة جهتك الخاصة</small></button>` : ""}
+      <button type="button" data-omn="contests"><span class="om-ic">${I(P.tnscreen)}</span><b>المسابقات</b><small>المسابقات المتاحة لجهتك</small></button>
+    </div>
+    <div class="om-grid">
+      <form class="me-card ac-form" id="omBrand" novalidate>
+        <div class="om-h"><h2>هوية الجهة</h2><small>تظهر في أعلى الموقع، وفي المسابقات، وفي ملفات PDF اللي تصدّرها من بناء الخطط والجدول.</small></div>
+        <label><span>اسم الجهة</span><input id="omOrg" maxlength="80" value="${esc(M.org)}" required></label>
+        <div class="ord-logo"><span>الشعار والألوان</span>
+          <label class="ss-logo ac-logo">${M.logo ? `<img src="${M.logo}" alt="شعار الجهة">` : `${I(P.ssimg)}<span>ارفع الشعار</span>`}<input type="file" accept="image/png,image/jpeg,image/webp" id="omLogo" hidden></label>
+          <div class="ac-cols">
+            <label><span>اللون الأساسي</span><input type="color" id="omC1" value="${M.c1}"></label>
+            <label><span>اللون الثاني</span><input type="color" id="omC2" value="${M.c2}"></label>
+            ${M.logo ? `<button type="button" class="mini" id="omNoLogo">إزالة الشعار</button>` : `<small class="sj-sub">إذا رفعت الشعار نقترح الألوان منه تلقائيًا.</small>`}
+          </div></div>
+        <div class="ac-prev" id="omPrev" style="--p1:${M.c1};--p2:${M.c2};--p1on:${on1}">
+          <div class="ac-prev-nav">${M.logo ? `<img src="${M.logo}" alt="">` : ""}<b>${esc(M.org || "اسم الجهة")}</b><i></i><i></i></div>
+          <div class="ac-prev-body"><small>معاينة الواجهة</small><span class="ac-prev-btn">العب الآن</span><span class="ac-prev-tag">بناء الخطط</span></div>
+        </div>
+        <p class="ac-err" id="omBErr" role="alert"></p>
+        <button class="btn" type="submit" id="omBGo">حفظ الهوية</button>
+      </form>
+      <div class="om-col">
+        <form class="me-card ac-form" id="omInfo" novalidate>
+          <div class="om-h"><h2>بيانات التواصل</h2><small>نتواصل معك عليها بخصوص حسابك واشتراكك.</small></div>
+          <label><span>اسم المسؤول</span><input id="omPerson" maxlength="80" autocomplete="name" value="${esc(M.person)}" required></label>
+          <label><span>رقم الجوال (واتساب)</span><input id="omPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(M.phone)}" placeholder="05xxxxxxxx" required></label>
+          <label><span>البريد الإلكتروني (اختياري)</span><input id="omEmail" dir="ltr" type="email" autocomplete="email" maxlength="120" value="${esc(M.email)}" placeholder="name@example.com"></label>
+          <p class="ac-err" id="omIErr" role="alert"></p>
+          <button class="btn" type="submit" id="omIGo">حفظ البيانات</button>
+        </form>
+        <form class="me-card ac-form" id="omPw" novalidate>
+          <div class="om-h"><h2>كلمة المرور</h2><small>بعد التغيير تنقفل جلسات الدخول على الأجهزة الثانية.</small></div>
+          <label><span>كلمة المرور الحالية</span><input id="omP0" type="password" dir="ltr" autocomplete="current-password" required></label>
+          <div class="g2"><label><span>الجديدة (8 أحرف أو أكثر)</span><input id="omP1" type="password" dir="ltr" autocomplete="new-password" required></label>
+            <label><span>تأكيد الجديدة</span><input id="omP2" type="password" dir="ltr" autocomplete="new-password" required></label></div>
+          <p class="ac-err" id="omPErr" role="alert"></p>
+          <button class="btn" type="submit" id="omPGo">تغيير كلمة المرور</button>
+        </form>
+      </div>
+      <form class="me-card ac-form om-pin" id="omPin" novalidate>
+        <div class="om-h"><h2>رمز المقدّم</h2><small>رقم من 6 خانات يدخل فيه مقدّم المسابقة على شاشة العرض بدون ما يعرف كلمة المرور. ما يفتح هذه الصفحة.</small></div>
+        <div class="om-pinv"><b dir="ltr" id="omPinV">${M.pin ? esc(M.pin) : "——"}</b><button type="button" class="mini" id="omPinCp">نسخ</button></div>
+        <div class="g2"><label><span>رمز جديد (6 أرقام)</span><input id="omPinN" dir="ltr" inputmode="numeric" maxlength="6" placeholder="${acGenPin()}"></label>
+          <label><span>كلمة المرور للتأكيد</span><input id="omPinP" type="password" dir="ltr" autocomplete="current-password"></label></div>
+        <p class="ac-err" id="omPinErr" role="alert"></p>
+        <button class="btn sec" type="submit" id="omPinGo">تغيير الرمز</button>
+      </form>
+    </div>
+  </div></section>`;
+  pwEyes($app);
+  $("omOut").onclick = acLogout;
+  $app.querySelectorAll("[data-omt]").forEach(b => b.onclick = () => orgTool(b.dataset.omt));
+  $app.querySelectorAll("[data-omn]").forEach(b => b.onclick = () => nav(b.dataset.omn));
+  const keep = () => { M.org = $("omOrg").value; M.c1 = $("omC1").value; M.c2 = $("omC2").value; };
+  const redraw = () => { const y = scrollY; orgMeDraw(); scrollTo({top:y}); };
+  const prev = () => { keep(); const p = $("omPrev"); p.style.setProperty("--p1", M.c1); p.style.setProperty("--p2", M.c2); p.style.setProperty("--p1on", ssOn(M.c1)); p.querySelector("b").textContent = M.org.trim() || "اسم الجهة"; };
+  ["omOrg", "omC1", "omC2"].forEach(id => $(id).oninput = prev);
+  $("omLogo").onchange = async e => { const file = e.target.files[0]; if (!file) return; keep();
+    try { const {url, canvas} = await ssShrink(file, 320, "image/png"); const c = ssColors(canvas); M.logo = url; if (c.c1) M.c1 = c.c1; if (c.c2) M.c2 = c.c2; } catch(x){}
+    redraw(); const er = $("omBErr"); er.className = "ac-err ok"; er.textContent = "الشعار جاهز. اضغط «حفظ الهوية» عشان يثبت."; };
+  const nl = $("omNoLogo"); if (nl) nl.onclick = () => { keep(); M.logo = ""; redraw(); };
+  const save = async (errId, goId, okMsg) => {
+    const err = $(errId), go = $(goId); err.className = "ac-err"; err.textContent = ""; keep();
+    M.person = $("omPerson").value; M.phone = $("omPhone").value; M.email = $("omEmail").value;
+    const p = {org:M.org.trim(), person:M.person.trim(), phone:normPhone(M.phone), email:M.email.trim(), logo:M.logo, c1:M.c1, c2:M.c2};
+    if (p.org.length < 2) return err.textContent = "اكتب اسم الجهة.";
+    if (p.person.length < 2) return err.textContent = "اكتب اسم المسؤول.";
+    if (!/^\d{8,15}$/.test(p.phone)) return err.textContent = "رقم الجوال غير صحيح. مثال: 0512345678";
+    if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return err.textContent = "البريد الإلكتروني غير صحيح.";
+    go.disabled = true;
+    try { const r = await TN.orgSave(SESSION.tok, p);
+      if (r !== "ok") return err.textContent = r === "auth" ? "انتهت جلسة الدخول. سجّل الدخول مرة ثانية." : r === "logo" ? "الشعار كبير أو صيغته غير مدعومة. جرّب PNG أو JPG." : r === "email" ? "البريد الإلكتروني غير صحيح." : r === "phone" ? "رقم الجوال غير صحيح." : "تعذّر الحفظ. راجع البيانات وحاول مرة ثانية.";
+      Object.assign(SESSION, {org:p.org, logo:p.logo, c1:p.c1, c2:p.c2}); store.set("tn-session", SESSION); acBrand();
+      Object.assign(M, {org:p.org, person:p.person, phone:/^9665\d{8}$/.test(p.phone) ? "0" + p.phone.slice(3) : p.phone, email:p.email});
+      const y = scrollY; orgMeDraw(); scrollTo({top:y}); const e2 = $(errId); e2.className = "ac-err ok"; e2.textContent = okMsg;
+    } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
+    finally { const g = $(goId); if (g) g.disabled = false; } };
+  $("omBrand").onsubmit = e => { e.preventDefault(); save("omBErr", "omBGo", "تم حفظ هوية الجهة، وتظهر الحين في الموقع والملفات."); };
+  $("omInfo").onsubmit = e => { e.preventDefault(); save("omIErr", "omIGo", "تم حفظ بيانات التواصل."); };
+  $("omPw").onsubmit = async e => { e.preventDefault();
+    const err = $("omPErr"), go = $("omPGo"), p0 = $("omP0").value, p1 = $("omP1").value, p2 = $("omP2").value; err.className = "ac-err"; err.textContent = "";
+    if (!p0) return err.textContent = "اكتب كلمة المرور الحالية.";
+    if (p1.length < 8) return err.textContent = "كلمة المرور الجديدة 8 أحرف أو أكثر.";
+    if (p1 !== p2) return err.textContent = "تأكيد كلمة المرور ما يطابق الجديدة.";
+    if (p1 === p0) return err.textContent = "الجديدة نفس الحالية. اختر كلمة مختلفة.";
+    go.disabled = true;
+    try { const r = await TN.orgPw(SESSION.tok, p0, p1);
+      if (r !== "ok") return err.textContent = r === "badpw" ? "كلمة المرور الحالية غير صحيحة." : r === "auth" ? "انتهت جلسة الدخول. سجّل الدخول مرة ثانية." : "تعذّر التغيير. حاول مرة ثانية.";
+      ["omP0", "omP1", "omP2"].forEach(id => $(id).value = ""); err.className = "ac-err ok"; err.textContent = "تم تغيير كلمة المرور.";
+    } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
+    finally { go.disabled = false; } };
+  $("omPinCp").onclick = () => { if (!M.pin) return; try { navigator.clipboard.writeText(M.pin); flash("تم نسخ رمز المقدّم."); $("omPinCp").textContent = "تم النسخ"; } catch(x){} };
+  $("omPin").onsubmit = async e => { e.preventDefault();
+    const err = $("omPinErr"), go = $("omPinGo"), pw = $("omPinP").value;
+    const pin = $("omPinN").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, ""); err.className = "ac-err"; err.textContent = "";
+    if (!acValidPin(pin)) return err.textContent = "الرمز 6 أرقام.";
+    if (!pw) return err.textContent = "اكتب كلمة المرور للتأكيد.";
+    go.disabled = true;
+    try { const r = await acSetPin(M.user, pw, pin);
+      if (r !== "ok") return err.textContent = r === "badpw" ? "كلمة المرور غير صحيحة." : r === "taken" ? "هذا الرمز مستخدم. اختر رمزًا ثانيًا." : "تعذّر التغيير. حاول مرة ثانية.";
+      M.pin = pin; SESSION.pin = pin; store.set("tn-session", SESSION);
+      $("omPinV").textContent = pin; $("omPinN").value = ""; $("omPinP").value = ""; err.className = "ac-err ok"; err.textContent = "تم تغيير رمز المقدّم.";
+    } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
+    finally { go.disabled = false; } };
 }
 function pNewPw(){
   window.scrollTo({top:0});
