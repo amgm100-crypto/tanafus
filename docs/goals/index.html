@@ -112,6 +112,10 @@ textarea.q:focus,input:focus,select:focus{outline:none;border-color:var(--em);bo
 .tag.k{background:#EEF4FA;border-color:#D6E5F1;color:#2B6C8E}
 .tag.k{background:var(--ink,#1F2238);border-color:transparent;color:#fff;font-weight:700}.pl.sk .tag.k{background:#B7862A}
 .pnq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pnq button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink,#1F2238);cursor:pointer}.pnq button:hover{border-color:#B7862A}
+.calpick{display:grid;gap:10px;padding:14px 16px;border-radius:14px;border:1.5px solid #E7D7AE;background:#FBF6E9;margin-bottom:12px}
+.calpick>div:first-child{display:grid;gap:2px}.calpick small{color:var(--muted);font-size:13px}
+.calhol{display:flex;flex-wrap:wrap;gap:6px}.calhol span{font-size:12.5px;background:#fff;border:1px solid #E7D7AE;border-radius:999px;padding:3px 10px;display:inline-flex;gap:6px}.calhol i{font-style:normal;color:var(--muted)}
+tr.off.hol td.span,table tr.off.hol td{color:#8A6418!important;background:#FBF6E9!important;font-weight:600}
 .plseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);width:max-content;max-width:100%;margin:4px 0 14px}
 .plseg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:10px;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .plseg button[aria-selected="true"]{background:var(--card);color:var(--ink,#1F2238);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -830,6 +834,19 @@ function vProgKeep(){ const y = window.scrollY; vProg(); window.scrollTo(0, y); 
 /* ───────────── schedule builder — grid page goals/#schedule (TN-GOALS-SCHED) ─────────────
    rows = meetings (or trip days), columns = periods (العصر ١، المغرب ١ …), each cell = one programme */
 const WD = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+/* التقويم الدراسي الرسمي (وزارة التعليم) — تواريخ هجرية محوّلة لأم القرى؛ كل إجازة [من، إلى، الاسم] شاملة */
+const SCAL = {
+  "1448-1": { n: "الفصل الدراسي الأول ١٤٤٨هـ", short: "الفصل الأول ١٤٤٨هـ", start: "2026-08-23", weeks: 20, hol: [
+    ["2026-09-23", "2026-09-24", "إجازة اليوم الوطني"], ["2026-10-25", "2026-10-25", "إجازة إضافية"],
+    ["2026-11-20", "2026-11-28", "إجازة الخريف"], ["2026-11-29", "2026-11-29", "إجازة إضافية"],
+    ["2027-01-07", "2027-01-07", "إجازة إضافية"], ["2027-01-08", "2027-01-16", "إجازة منتصف العام"]] },
+  "1448-2": { n: "الفصل الدراسي الثاني ١٤٤٨هـ", short: "الفصل الثاني ١٤٤٨هـ", start: "2027-01-17", weeks: 23, hol: [
+    ["2027-02-21", "2027-02-22", "إجازة يوم التأسيس"], ["2027-02-26", "2027-03-13", "إجازة عيد الفطر"],
+    ["2027-04-11", "2027-04-11", "إجازة إضافية"], ["2027-05-07", "2027-05-22", "إجازة عيد الأضحى"],
+    ["2027-06-25", "2027-08-27", "إجازة نهاية العام"]] }
+};
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const schHol = (sc, d) => { const c = sc.mode === "term" && SCAL[sc.term.cal]; if (!c || !d) return ""; const x = isoOf(d), h = c.hol.find(h => x >= h[0] && x <= h[1]); return h ? h[2] : ""; };
 const uid = () => Math.random().toString(36).slice(2, 9);
 const MIN_SLOT = 15;
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -867,6 +884,7 @@ const fmtS = min => { min = ((min % 1440) + 1440) % 1440; const h = Math.floor(m
 function fmt12(min){ min = ((min % 1440) + 1440) % 1440; let h = Math.floor(min / 60), m = min % 60; const ap = h < 12 ? "ص" : "م"; h = h % 12 || 12;
   return AR_DIG(`${h}:${String(m).padStart(2, "0")}`) + " " + ap; }
 const durTxt = m => m < 60 ? `${AR_DIG(m)} د` : `${AR_DIG(Math.floor(m / 60))} س${m % 60 ? ` و${AR_DIG(m % 60)} د` : ""}`;
+const hijriD = iso => new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "numeric" }).format(new Date(iso + "T12:00:00"));
 const hijri = d => new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { weekday: "long", day: "numeric", month: "numeric" }).format(d);
 function schGoals(sc){ return (sc.link ? selected() : []).concat(sc.cg.map(c => ({ k: c.k, text: c.text, custom: 1, inds: c.inds || [] }))); }
 const gInd = g => g.custom ? g.inds.map(i => ({ i })) : indRows(g);
@@ -891,7 +909,8 @@ function schRows(sc){
   let n = 0;
   out.forEach(r => { const o = sc.tm[r.key] || {};
     r.from = o.from || (sc.mode === "trip" ? sc.trip.from : sc.term.from); r.to = o.to || (sc.mode === "trip" ? "" : sc.term.to); r.timed = !!sc.tm[r.key];
-    r.off = !!sc.off[r.key]; r.ev = sc.ev[r.key] || ""; r.isNote = !!r.note;
+    r.hol = r.extra ? "" : schHol(sc, r.date);
+    r.off = sc.off[r.key] != null ? !!sc.off[r.key] : !!r.hol; r.ev = sc.ev[r.key] || (r.hol && !r.off ? r.hol : ""); r.isNote = !!r.note;
     if (!r.off && !r.isNote) n++;
     r.ord = n; r.label = sc.lbl[r.key] || r.def || (r.isNote ? r.note.split(/\s[—\-–:]\s/)[0].trim() : r.off ? "—" : `اللقاء ${ORD[n - 1] || AR_DIG(n)}`);
   });
@@ -938,7 +957,7 @@ function vSched(){
   const rowH0 = r => {
     const head = `<th class="rh" data-row="${r.key}"><b>${esc(r.label)}</b>${r.sub ? `<span class="sub">${esc(r.sub)}</span>` : ""}${r.ev ? `<span class="ev">${esc(r.ev)}</span>` : ""}</th>
       <td class="rd" data-row="${r.key}">${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
-    if (r.off) return `<tr class="off">${head}<td colspan="${C.length}" class="span">لا يوجد لقاء</td></tr>`;
+    if (r.off) return `<tr class="off${r.hol ? " hol" : ""}">${head}<td colspan="${C.length}" class="span">${r.hol ? esc(r.hol) + " — لا يوجد لقاء" : "لا يوجد لقاء"}</td></tr>`;
     if (r.isNote) return `<tr class="nt">${head}<td colspan="${C.length}" class="span">${esc(r.note)}</td></tr>`;
     return `<tr>${head}${C.map(c => cellH(r, c)).join("")}</tr>`;
   };
@@ -961,7 +980,10 @@ function vSched(){
     <div class="card">
     <div class="mode" id="mode"><button type="button" data-m="term" aria-pressed="${sc.mode === "term"}"><b>جدول فصلي</b><small>لقاءات أسبوعية أو بتواريخ تختارها</small></button>
       <button type="button" data-m="trip" aria-pressed="${sc.mode === "trip"}"><b>جدول رحلة</b><small>أيام متتالية بفترات</small></button></div>
-    ${sc.mode === "term" ? `<div class="setup">
+    ${sc.mode === "term" ? `<div class="calpick"><div><b>التقويم الدراسي</b><small>اختر الفصل، وتنضبط البداية والأسابيع، وتتعلّم الإجازات الرسمية بنفسها على أيام لقاءاتكم.</small></div>
+      <div class="days" id="tCal">${[["", "بدون تقويم"], ...Object.entries(SCAL).map(([k, c]) => [k, c.short])].map(([k, t]) => `<button type="button" data-cal="${k}" aria-pressed="${(sc.term.cal || "") === k}">${t}</button>`).join("")}</div>
+      ${SCAL[sc.term.cal] ? `<div class="calhol">${SCAL[sc.term.cal].hol.map(h => `<span>${esc(h[2])}<i>${esc(hijriD(h[0]))}${h[1] !== h[0] ? " – " + esc(hijriD(h[1])) : ""}</i></span>`).join("")}</div>` : ""}</div>
+    <div class="setup">
       <label>طريقة اللقاءات<div class="days" id="tMan"><button type="button" data-v="0" aria-pressed="${!sc.term.manual}">أسبوعية منتظمة</button><button type="button" data-v="1" aria-pressed="${sc.term.manual}">تواريخ أحددها بنفسي</button></div></label>
       <label>بداية الفصل<input type="date" id="tStart" value="${sc.term.start}"></label>
       ${sc.term.manual ? "" : `<label>عدد الأسابيع<input type="number" id="tWeeks" min="1" max="30" value="${sc.term.weeks}" style="width:80px"></label>
@@ -1001,6 +1023,11 @@ function vSched(){
   if (sc.mode === "term"){
     $("#tMan").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; sc.term.manual = b.dataset.v === "1"; keep(); };
     $("#tStart").onchange = e => { sc.term.start = e.target.value; keep(); };
+    $("#tCal").onclick = e => { const b = e.target.closest("[data-cal]"); if (!b) return; const k = b.dataset.cal, c = SCAL[k];
+      sc.term.cal = k || "";
+      if (c){ sc.term.start = c.start; sc.term.weeks = c.weeks; sc.term.manual = false; if (!(sc.title || "").trim()) sc.title = c.n;
+        toast(`انضبط الجدول على ${c.n}، والإجازات متعلّمة`); }
+      keep(); };
     const tw = $("#tWeeks"); if (tw) tw.onchange = e => { sc.term.weeks = Math.max(1, Math.min(30, +e.target.value || 1)); keep(); };
     $("#tFrom").onchange = e => { sc.term.from = e.target.value; keep(); };
     $("#tTo").onchange = e => { sc.term.to = e.target.value; keep(); };
@@ -1129,7 +1156,7 @@ function rowDlg(sc, rk, keep){
       ${r.dw != null && r.dw >= 0 && (sc.dw.list[r.dw].subs || []).length ? `<label class="lbl" for="rSub">العنوان الفرعي (${esc(sc.dw.list[r.dw].title || "الدوحة")})</label><select id="rSub" class="dsel"><option value="">تلقائي حسب الترتيب</option>${sc.dw.list[r.dw].subs.map((x, i) => `<option value="${i}" ${sc.sub[rk] === i ? "selected" : ""}>${esc(x)}</option>`).join("")}<option value="-1" ${sc.sub[rk] === -1 ? "selected" : ""}>بدون عنوان فرعي</option></select>` : ""}
       <label class="lbl" for="rEv">مناسبة في هذا الأسبوع (اختياري)</label><input id="rEv" class="dsel" value="${esc(sc.ev[rk] || "")}" placeholder="مثل: اليوم الوطني">
       ${!r.isNote ? `<label class="lbl">وقت ${sc.mode === "trip" ? "هذا اليوم" : "هذا اللقاء"} (لو يختلف عن المعتاد)</label><div style="display:flex;gap:8px;align-items:center">من <input type="time" id="rFromX" class="dsel" style="width:auto" value="${r.from}">${sc.mode === "term" ? ` إلى <input type="time" id="rToX" class="dsel" style="width:auto" value="${r.to}">` : ""}</div>` : ""}
-      ${!r.extra && sc.mode === "term" ? `<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="rOff" ${r.off ? "checked" : ""}> لا يوجد لقاء هذا الأسبوع</label>` : ""}` : ""}
+      ${!r.extra && sc.mode === "term" ? `<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="rOff" ${r.off ? "checked" : ""}> لا يوجد لقاء هذا الأسبوع</label>${r.hol ? `<p class="note" style="margin:4px 0 0">هذا اليوم في «${esc(r.hol)}» حسب التقويم الدراسي. شيل العلامة إذا عندكم لقاء فيه.</p>` : ""}` : ""}` : ""}
     <div class="dbtns"><button type="button" class="btn" id="rSave">${isNew ? "إضافة" : "حفظ"}</button>
       ${ex ? `<button type="button" class="btn sec" id="rDel" style="color:#B44">حذف الصف</button>` : ""}<button type="button" class="btn sec" id="rX">إلغاء</button></div>`);
   let type = ex && ex.note ? "n" : "m";
@@ -1145,7 +1172,7 @@ function rowDlg(sc, rk, keep){
     const f = $("#rFromX"), t = $("#rToX");
     if (f){ const df = sc.mode === "trip" ? sc.trip.from : sc.term.from, dt = sc.mode === "trip" ? "" : sc.term.to;
       if (f.value !== df || (t && t.value !== dt)) sc.tm[rk] = { from: f.value, to: t ? t.value : "" }; else delete sc.tm[rk]; }
-    const off = $("#rOff"); if (off){ off.checked ? sc.off[rk] = true : delete sc.off[rk]; }
+    const off = $("#rOff"); if (off){ if (r && r.hol){ off.checked ? delete sc.off[rk] : sc.off[rk] = false; } else { off.checked ? sc.off[rk] = true : delete sc.off[rk]; } }
     const sb = $("#rSub"); if (sb){ sb.value === "" ? delete sc.sub[rk] : sc.sub[rk] = +sb.value; }
     closeDlg(); keep(); };
 }
@@ -1171,7 +1198,7 @@ function schedDoc(force){
     const d = sc.dw.list[r.dw]; return `<tr><td colspan="${C.length + 2}" style="background:#F6F1E3;border-top:2px solid var(--c2)"><b>الدوحة ${ORDF[r.dw] || AR_DIG(r.dw + 1)}: ${esc(d.title || "")}</b>${(d.subs || []).length ? ` — ${esc(d.subs.join(" · "))}` : ""}</td></tr>`; };
   const grid = `<table class="pgrid"><thead><tr><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>اليوم والتاريخ</th>${C.map(c => `<th>${colTimeS(c)}<br><small>${c.name ? esc(c.name) + " · " : ""}${durTxt(c.min)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(r => band(r) + (() => {
     const head = `<td class="pl"><b>${esc(r.label)}</b>${r.sub ? `<br><small style="color:#8A6D1E">${esc(r.sub)}</small>` : ""}${r.ev ? `<br><span style="color:#8A6D1E">${esc(r.ev)}</span>` : ""}</td><td>${r.date ? esc(hijri(r.date)) : "—"}${r.timed ? `<br><small>${fmt12(hm(r.from))}${r.to ? "–" + fmt12(hm(r.to)) : ""}</small>` : ""}</td>`;
-    if (r.off) return `<tr style="color:#888">${head}<td colspan="${C.length}" style="text-align:center;background:#F7F7F4">لا يوجد لقاء</td></tr>`;
+    if (r.off) return `<tr style="color:#888">${head}<td colspan="${C.length}" style="text-align:center;background:#F7F7F4">${r.hol ? esc(r.hol) + " — لا يوجد لقاء" : "لا يوجد لقاء"}</td></tr>`;
     if (r.isNote) return `<tr>${head}<td colspan="${C.length}" style="text-align:center;font-weight:600">${esc(r.note)}</td></tr>`;
     return `<tr>${head}${C.map(c => { const v = cellOf(sc, r.key, c.k); num++; const gi = v && v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
       return `<td><span class="pnum">${AR_DIG(num)}</span>${v ? `<span class="pdot" style="background:${CM(v.cat).c}"></span>${esc(v.name)}${gi >= 0 ? `<small> (هـ${AR_DIG(gi + 1)})</small>` : ""}` : ""}</td>`; }).join("")}</tr>`; })()).join("")}</tbody></table>
