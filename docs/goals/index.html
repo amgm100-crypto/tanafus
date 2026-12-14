@@ -8,7 +8,7 @@
 <link rel="icon" href="../app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Tajawal:wght@400;700&family=Cairo:wght@400;700&family=Amiri:wght@400;700&display=swap">
 <style>
 :root{
   --f:"Readex Pro","IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;
@@ -233,6 +233,28 @@ table.sch .tm{white-space:nowrap;font-weight:600;font-size:12.5px;color:#0C5E4A}
 .dwi label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:6px}
 .dwi input,.dwi textarea{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;font-weight:400;font-size:14px}
 .dwf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fmt{display:grid;gap:10px}
+.fmt-sc{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--paper);border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap}
+.fmt-sc button{border:0;background:none;font:inherit;font-size:13.5px;padding:6px 14px;border-radius:9px;color:var(--muted);cursor:pointer}
+.fmt-sc button[aria-selected="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.fmt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:#FDFCF9}
+.fmt-row select{border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:#fff;font-size:14px;min-width:0}
+#fFont{min-width:130px}
+.fmt-sz,.fmt-g{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.fmt-sz select{border:0;padding:5px 4px;text-align:center}
+.fmt-row button{border:0;background:none;width:34px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:15px}
+.fmt-row button:hover{background:var(--paper)}.fmt-row button[aria-pressed="true"]{background:#E3F1EC;color:#0C5E4A}
+.fmt-c{position:relative;width:38px;height:36px;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.fmt-c span{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.fmt-c input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fmt-row .fmt-reset{width:auto;padding:0 12px;font-size:13px;color:var(--muted);margin-inline-start:auto;border:1.5px solid var(--line)}
+.fmt-row .fmt-reset[disabled]{opacity:.4;cursor:default}
+.dwm{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:6px}
+.dwws{margin-top:8px;display:grid;gap:6px}
+.dwwg{display:flex;flex-wrap:wrap;gap:6px}
+.dwwg button{display:grid;gap:1px;text-align:center;min-width:78px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
+.dwwg button small{color:var(--muted);font-size:11.5px}.dwwg button i{font-style:normal;font-size:11px;color:var(--muted)}
+.dwwg button[aria-pressed="true"]{border-color:var(--sand,#C9A24A);background:#FBF1D9;color:#6E5012}
+.dwwg button[disabled]{opacity:.45;cursor:not-allowed;background:var(--paper)}
 table.grid tr.dwb td{background:var(--sand-soft);padding:8px 12px;border-top:2px solid var(--sand)}
 table.grid tr.dwb b{font-size:14px;margin-inline-end:8px}
 table.grid tr.dwb.out td{background:#FBEDEA;color:#A4462F;font-weight:600}
@@ -894,6 +916,21 @@ const gInd = g => g.custom ? g.inds.map(i => ({ i })) : indRows(g);
 const gFind = (sc, k) => schGoals(sc).find(g => g.k === k);
 const cols = sc => sc.cols[sc.mode];
 /* the rows of the grid, in date order */
+/* الدوحات: a دوحة either takes the weeks the user ticked (pick) or a count of the remaining weeks, in order */
+function dwAssign(list, weeks){
+  const map = {}, taken = new Set();
+  list.forEach((d, di) => { if (!d.pick) return;
+    (d.ws || []).filter(w => weeks.includes(w) && !taken.has(w)).sort((a, b) => a - b).forEach((w, wi) => { map[w] = { di, wi }; taken.add(w); }); });
+  let di = 0, used = 0;
+  weeks.forEach(w => { if (taken.has(w)) return;
+    while (di < list.length && (list[di].pick || used >= Math.max(1, list[di].weeks))){ di++; used = 0; }
+    map[w] = di < list.length ? { di, wi: used } : { di: -1, wi: 0 }; used++; });
+  return map;
+}
+/* the دوحات panel edits a draft; nothing changes in the table until «حفظ الدوحات» */
+let DWD = null;
+const dwdOf = sc => { if (!DWD || DWD.src !== sc) DWD = { src: sc, list: JSON.parse(JSON.stringify(sc.dw.list)) }; return DWD; };
+const dwDirty = sc => !!DWD && DWD.src === sc && JSON.stringify(DWD.list) !== JSON.stringify(sc.dw.list);
 function schRows(sc){
   const out = [];
   if (sc.mode === "trip"){
@@ -921,10 +958,7 @@ function schRows(sc){
   });
   /* الدوحات: consecutive meeting-weeks (or trip days) are handed to each دوحة by its own count */
   if (sc.dw && sc.dw.on && sc.dw.list.length){
-    const weeks = [...new Set(out.filter(r => !r.off && !r.isNote).map(r => r.w))].sort((a, b) => a - b), map = {};
-    let di = 0, used = 0;
-    weeks.forEach(w => { while (di < sc.dw.list.length && used >= Math.max(1, sc.dw.list[di].weeks)){ di++; used = 0; }
-      map[w] = di < sc.dw.list.length ? { di, wi: used } : { di: -1, wi: 0 }; used++; });
+    const weeks = [...new Set(out.filter(r => !r.off && !r.isNote).map(r => r.w))].sort((a, b) => a - b), map = dwAssign(sc.dw.list, weeks);
     out.forEach(r => { const m = map[r.w]; if (!m || r.off || r.isNote) { r.dw = null; return; }
       r.dw = m.di; r.dwi = m.wi;
       if (m.di >= 0){ const subs = sc.dw.list[m.di].subs || []; const o = sc.sub[r.key]; r.sub = o != null ? (o === -1 ? "" : subs[o] || "") : subs[m.wi] || ""; r.subIdx = o != null ? o : (subs[m.wi] ? m.wi : -1); }
@@ -969,7 +1003,7 @@ function vSched(){
   const band = r => { if (!dwOn || r.dw == null || r.dw === lastDw) return ""; lastDw = r.dw;
     if (r.dw < 0) return `<tr class="dwb out"><td colspan="${C.length + 2}">أسابيع خارج الدوحات — زِد عدد أسابيع دوحة أو أضف دوحة جديدة</td></tr>`;
     const d = sc.dw.list[r.dw];
-    return `<tr class="dwb"><td colspan="${C.length + 2}"><b>الدوحة ${ORDF[r.dw] || AR_DIG(r.dw + 1)}: ${esc(d.title || "بدون عنوان")}</b><span class="note">${AR_DIG(d.weeks)} ${sc.mode === "trip" ? "أيام" : "أسابيع"}</span>${(d.subs || []).length ? `<span class="dws">${d.subs.map(x => `<i>${esc(x)}</i>`).join("")}</span>` : ""}</td></tr>`; };
+    return `<tr class="dwb"><td colspan="${C.length + 2}"><b>الدوحة ${ORDF[r.dw] || AR_DIG(r.dw + 1)}: ${esc(d.title || "بدون عنوان")}</b><span class="note">${AR_DIG(d.pick ? (d.ws || []).length : d.weeks)} ${sc.mode === "trip" ? "أيام" : "أسابيع"}</span>${(d.subs || []).length ? `<span class="dws">${d.subs.map(x => `<i>${esc(x)}</i>`).join("")}</span>` : ""}</td></tr>`; };
   const rowH = r => band(r) + rowH0(r);
   const rowH0 = r => {
     const head = `<th class="rh" data-row="${r.key}"><b>${esc(r.label)}</b>${r.sub ? `<span class="sub">${esc(r.sub)}</span>` : ""}${r.ev ? `<span class="ev">${esc(r.ev)}</span>` : ""}</th>
@@ -1025,6 +1059,7 @@ function vSched(){
     <p class="note" style="margin:0">لكل هدف: كم فقرة تخدمه، ومجموع وقتها، وكم من مؤشراته مربوط بفقرات (اللقاءات الملغاة ما تنحسب).</p>
     ${goals.length ? coverageHTML(sc) : `<div class="empty" style="margin-top:8px">ما فيه أهداف مرتبطة. اربط الجدول بخطة الأهداف أو أضف أهدافك من فوق.</div>`}
     </div>
+    <div class="card"><h2>تنسيق النص</h2>${fmtBar(sc)}</div>
     <div class="card"><h2>تصدير الجدول PDF</h2>
       <div class="brandrow"><input type="text" id="schTitle" placeholder="عنوان الجدول، مثل: الخطة الفصلية لنادي ..." value="${esc(sc.title)}"><button class="btn gold" type="button" id="schPdf">تصدير PDF بهوية الجهة</button></div>
       <p class="note">يطلع الجدول بالعرض مثل القالب، وبعده تفاصيل الفقرات وتغطية الأهداف.</p></div>
@@ -1050,6 +1085,23 @@ function vSched(){
   $app.querySelectorAll("[data-cgi]").forEach(ta => ta.onchange = () => { const c = sc.cg.find(x => x.k === ta.dataset.cgi); c.inds = ta.value.split("\n").map(x => x.trim()).filter(Boolean); keep(); });
   $app.querySelectorAll("[data-cgdel]").forEach(b => b.onclick = () => { sc.cg = sc.cg.filter(x => x.k !== b.dataset.cgdel); keep(); });
   $("#schTitle").oninput = e => { sc.title = e.target.value; saveSC(); };
+  fmtApply(sc);
+  { const F = () => ((sc.fmt ||= {})[FSC] ||= {}), up = () => { saveSC(); fmtApply(sc); const y = scrollY, box = $("#fmt"); box.outerHTML = fmtBar(sc); bindFmt(); scrollTo(0, y); };
+    const bindFmt = () => {
+      $app.querySelectorAll("[data-fs]").forEach(b => b.onclick = () => { FSC = b.dataset.fs; up(); });
+      $("#fFont").onchange = e => { F().font = e.target.value || undefined; if (!F().font) delete F().font; up(); };
+      $("#fSize").onchange = e => { F().size = +e.target.value; up(); };
+      const step = d => { const cur = F().size || FDEF[FSC], i = FSIZES.indexOf(cur), j = Math.max(0, Math.min(FSIZES.length - 1, (i < 0 ? FSIZES.findIndex(z => z >= cur) : i) + d)); F().size = FSIZES[j]; up(); };
+      $("#fDn").onclick = () => step(-1); $("#fUp").onclick = () => step(1);
+      $("#fB").onclick = () => { const f = F(); f.b = !f.b; up(); };
+      $("#fI").onclick = () => { const f = F(); f.i = !f.i; if (!f.i) delete f.i; up(); };
+      $("#fU").onclick = () => { const f = F(); f.u = !f.u; if (!f.u) delete f.u; up(); };
+      $("#fColor").oninput = e => { F().color = e.target.value; saveSC(); fmtApply(sc); e.target.previousElementSibling.style.background = e.target.value; };
+      $("#fColor").onchange = () => up();
+      $app.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { const f = F(); f.al = f.al === b.dataset.al ? undefined : b.dataset.al; if (!f.al) delete f.al; up(); });
+      $("#fReset").onclick = () => { if (sc.fmt) delete sc.fmt[FSC]; up(); };
+    };
+    bindFmt(); }
   $("#schPdf").onclick = () => { $("#printArea").innerHTML = schedOnlyDoc(); const tt = document.title; document.title = (sc.title || "الجدول").slice(0, 80); setTimeout(() => { window.print(); document.title = tt; }, 60); };
   $("#mode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b || b.dataset.m === sc.mode) return; sc.mode = b.dataset.m; keep(); };
   if (sc.mode === "term"){
@@ -1073,15 +1125,27 @@ function vSched(){
   const rb = $("#rowBack"); if (rb) rb.onclick = () => { sc.del = {}; keep(); toast("رجعت الصفوف المحذوفة"); };
   $("#dwOn").onchange = e => { sc.dw.on = e.target.checked; if (sc.dw.on && !sc.dw.list.length) sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
   if (sc.dw.on){
-    $app.querySelectorAll("[data-dw]").forEach(box => { const d = sc.dw.list.find(x => x.k === box.dataset.dw), i = sc.dw.list.indexOf(d);
-      box.querySelector("[data-f=t]").onchange = e => { d.title = e.target.value.trim(); keep(); };
-      box.querySelector("[data-f=w]").onchange = e => { d.weeks = Math.max(1, Math.min(40, +e.target.value || 1)); keep(); };
-      box.querySelector("[data-f=s]").onchange = e => { d.subs = e.target.value.split("\n").map(x => x.trim()).filter(Boolean); keep(); };
-      box.querySelector("[data-a=del]").onclick = () => { if (!confirm(`تحذف «${d.title || "الدوحة"}»؟`)) return; sc.dw.list.splice(i, 1); keep(); };
-      const up = box.querySelector("[data-a=up]"); if (up) up.onclick = () => { [sc.dw.list[i - 1], sc.dw.list[i]] = [sc.dw.list[i], sc.dw.list[i - 1]]; keep(); };
-      const dn = box.querySelector("[data-a=dn]"); if (dn) dn.onclick = () => { [sc.dw.list[i + 1], sc.dw.list[i]] = [sc.dw.list[i], sc.dw.list[i + 1]]; keep(); };
+    const L = dwdOf(sc).list;
+    const dwMark = () => { const on = dwDirty(sc), b = $("#dwBar"); if (!b) return; b.classList.toggle("on", on);
+      $("#dwMsg").textContent = on ? "عندك تعديلات على الدوحات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الدوحات محفوظة.";
+      $("#dwSave").disabled = !on; $("#dwUndo").hidden = !on; };
+    $app.querySelectorAll("[data-dw]").forEach(box => { const d = L.find(x => x.k === box.dataset.dw), i = L.indexOf(d);
+      box.querySelector("[data-f=t]").oninput = e => { d.title = e.target.value.trim(); dwMark(); };
+      const wi = box.querySelector("[data-f=w]"); if (wi) wi.oninput = e => { const v = +e.target.value; if (v >= 1){ d.weeks = Math.min(40, v); dwMark(); } };
+      box.querySelector("[data-f=s]").oninput = e => { d.subs = e.target.value.split("\n").map(x => x.trim()).filter(Boolean); dwMark(); };
+      box.querySelector("[data-f=m]").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; d.pick = b.dataset.v === "1";
+        if (d.pick && !(d.ws || []).length){ /* start from the weeks it has now */ const live = schRows(sc).filter(r => !r.off && !r.isNote), wl = [...new Set(live.map(r => r.w))].sort((a, b) => a - b), m = dwAssign(L.map((x, j) => j === i ? { ...x, pick: false } : x), wl);
+          d.ws = wl.filter(w => m[w] && m[w].di === i); }
+        redo(); };
+      box.querySelectorAll("[data-ww]").forEach(b => b.onclick = () => { const w = +b.dataset.ww; d.ws = d.ws || []; const k = d.ws.indexOf(w);
+        if (k < 0) d.ws.push(w); else d.ws.splice(k, 1); d.ws.sort((a, b) => a - b); redo(); });
+      box.querySelector("[data-a=del]").onclick = () => { if (!confirm(`تحذف «${d.title || "الدوحة"}»؟`)) return; L.splice(i, 1); redo(); };
+      const up = box.querySelector("[data-a=up]"); if (up) up.onclick = () => { [L[i - 1], L[i]] = [L[i], L[i - 1]]; redo(); };
+      const dn = box.querySelector("[data-a=dn]"); if (dn) dn.onclick = () => { [L[i + 1], L[i]] = [L[i], L[i + 1]]; redo(); };
     });
-    $("#dwAdd").onclick = () => { sc.dw.list.push({ k: uid(), title: "", weeks: 4, subs: [] }); keep(); };
+    $("#dwAdd").onclick = () => { L.push({ k: uid(), title: "", weeks: 4, subs: [] }); redo(); };
+    $("#dwSave").onclick = () => { sc.dw.list = JSON.parse(JSON.stringify(L)); DWD = null; keep(); toast("انحفظت الدوحات"); };
+    $("#dwUndo").onclick = () => { DWD = null; redo(); toast("رجعت الدوحات المحفوظة"); };
   }
   $("#colAdd").onclick = () => { const end = C.length ? Math.max(...C.map(c => hm(c.from) + c.min)) : hm(sc.mode === "trip" ? sc.trip.from : sc.term.from);
     const c = { k: uid(), name: "", from: hhmm(end), min: 30 }; C.push(c); keep(); colDlg(sc, c.k, keep); };
@@ -1089,19 +1153,71 @@ function vSched(){
   $app.querySelectorAll("[data-row]").forEach(th => th.onclick = () => rowDlg(sc, th.dataset.row, keep));
   $app.querySelectorAll(".gc").forEach(td => td.onclick = () => cellDlg(sc, td.dataset.r, td.dataset.c, keep));
 }
+/* ── تنسيق النص (مثل الوورد): لكل جزء خط وحجم وغامق ومائل ولون ومحاذاة؛ ينطبق على الجدول في الصفحة وفي PDF ── */
+const FONTS = [["", "خط المنصة"], ["IBM Plex Sans Arabic", "بلكس"], ["Readex Pro", "ريدكس"], ["Noto Naskh Arabic", "نسخ"], ["Noto Kufi Arabic", "كوفي"], ["Tajawal", "تجوال"], ["Cairo", "القاهرة"], ["Amiri", "أميري"]];
+const FSIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28];
+const FSCOPES = [["cell", "خانات الفقرات"], ["head", "رؤوس الصفوف والأعمدة"], ["title", "عنوان الجدول"]];
+const FDEF = { cell: 10, head: 10, title: 16 };
+let FSC = "cell";
+function fmtCss(sc, doc){
+  const F = sc.fmt || {}, out = [];
+  const sel = doc ? { cell: ".doc .pgrid tbody td:nth-child(n+3)", head: ".doc .pgrid th,.doc .pgrid td.pl,.doc .pgrid td.pl b,.doc .pgrid tbody td:nth-child(2)", title: ".doc .dh h1,.doc .land h2" }
+                  : { cell: ".grid td.gc .gcell b,.grid td.gc .gcell small", head: ".grid thead th,.grid thead th .ct,.grid th.rh b,.grid td.rd", title: "#schTitle" };
+  const box = doc ? { cell: ".doc .pgrid tbody td:nth-child(n+3)", head: ".doc .pgrid th,.doc .pgrid td.pl,.doc .pgrid tbody td:nth-child(2)", title: ".doc .dh h1,.doc .land h2" }
+                  : { cell: ".grid td.gc .gcell", head: ".grid thead th,.grid th.rh,.grid td.rd", title: "#schTitle" };
+  for (const [k] of FSCOPES){ const f = F[k]; if (!f) continue; const r = [];
+    if (f.font) r.push(`font-family:"${f.font}",var(--f)`);
+    if (f.size) r.push(`font-size:${doc ? f.size + "pt" : Math.round(f.size * 1.3) + "px"}`);
+    if (f.b != null) r.push(`font-weight:${f.b ? 700 : 400}`);
+    if (f.i) r.push("font-style:italic");
+    if (f.u) r.push("text-decoration:underline");
+    if (f.color) r.push(`color:${f.color}`);
+    if (r.length) out.push(`${sel[k]}{${r.join(";")}!important}`.replace(/;/g, "!important;"));
+    if (f.al) out.push(`${box[k]}{text-align:${f.al}!important}${k === "title" && doc ? `.doc .dh{justify-content:${f.al === "center" ? "center" : f.al === "left" ? "flex-end" : "flex-start"}}` : ""}`);
+  }
+  return out.join("\n");
+}
+function fmtBar(sc){
+  const f = (sc.fmt || {})[FSC] || {}, size = f.size || FDEF[FSC];
+  const ic = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
+  return `<div class="fmt" id="fmt">
+    <div class="fmt-sc" role="tablist">${FSCOPES.map(([k, t]) => `<button type="button" role="tab" data-fs="${k}" aria-selected="${FSC === k}">${t}</button>`).join("")}</div>
+    <div class="fmt-row">
+      <select id="fFont" title="الخط" style="font-family:${f.font ? `'${f.font}'` : "inherit"}">${FONTS.map(([v, t]) => `<option value="${v}" ${(f.font || "") === v ? "selected" : ""} style="font-family:${v ? `'${v}'` : "inherit"}">${t}</option>`).join("")}</select>
+      <span class="fmt-sz"><button type="button" id="fDn" title="تصغير">${ic('<path d="M5 12h14"/>')}</button>
+        <select id="fSize" title="حجم الخط">${FSIZES.map(z => `<option value="${z}" ${z === size ? "selected" : ""}>${AR_DIG(z)}</option>`).join("")}</select>
+        <button type="button" id="fUp" title="تكبير">${ic('<path d="M12 5v14M5 12h14"/>')}</button></span>
+      <span class="fmt-g"><button type="button" id="fB" aria-pressed="${!!f.b}" title="غامق"><b>غ</b></button><button type="button" id="fI" aria-pressed="${!!f.i}" title="مائل"><i>م</i></button><button type="button" id="fU" aria-pressed="${!!f.u}" title="تسطير"><u>ت</u></button></span>
+      <label class="fmt-c" title="لون النص"><span style="background:${f.color || "#1d252d"}"></span><input type="color" id="fColor" value="${f.color || "#1d252d"}"></label>
+      <span class="fmt-g">${[["right", "يمين", '<path d="M4 6h16M10 12h10M6 18h14"/>'], ["center", "توسيط", '<path d="M4 6h16M7 12h10M5 18h14"/>'], ["left", "يسار", '<path d="M4 6h16M4 12h10M4 18h14"/>']].map(([v, t, d]) => `<button type="button" data-al="${v}" aria-pressed="${f.al === v}" title="${t}">${ic(d)}</button>`).join("")}</span>
+      <button type="button" class="fmt-reset" id="fReset" ${Object.keys(f).length ? "" : "disabled"}>الافتراضي</button>
+    </div>
+    <p class="note" style="margin:6px 0 0">التنسيق ينطبق على الجدول هنا وفي ملف PDF، وينحفظ مع الجدول.</p></div>`;
+}
+function fmtApply(sc){ let st = document.getElementById("fmtCss"); if (!st){ st = document.createElement("style"); st.id = "fmtCss"; document.head.appendChild(st); } st.textContent = fmtCss(sc, false); }
 function dwPanel(sc, rows){
-  const unit = sc.mode === "trip" ? "أيام" : "أسابيع";
-  const weeks = [...new Set(rows.filter(r => !r.off && !r.isNote).map(r => r.w))].length, tot = sc.dw.list.reduce((a, d) => a + Math.max(1, d.weeks), 0);
-  const span = di => { const rr = rows.filter(r => r.dw === di); return rr.length ? `${esc(hijri(rr[0].date || new Date()))} ← ${esc(hijri(rr[rr.length - 1].date || new Date()))}` : "ما وصلها لقاء"; };
-  return `<div class="dwp">${sc.dw.list.map((d, i) => `<div class="dwi" data-dw="${d.k}">
-      <div class="dwh"><b>الدوحة ${ORDF[i] || AR_DIG(i + 1)}</b><span class="note">${(rows.some(r => r.date) ? span(i) : "")}</span>
-        <span class="dwo"><button type="button" data-a="up" ${i ? "" : "disabled"} title="لأعلى">▲</button><button type="button" data-a="dn" ${i < sc.dw.list.length - 1 ? "" : "disabled"} title="لأسفل">▼</button><button type="button" data-a="del" title="حذف" style="color:#B44">×</button></span></div>
+  const L = dwdOf(sc).list, dirty = dwDirty(sc), trip = sc.mode === "trip", unit = trip ? "أيام" : "أسابيع", one = trip ? "يوم" : "أسبوع";
+  const live = rows.filter(r => !r.off && !r.isNote), wl = [...new Set(live.map(r => r.w))].sort((a, b) => a - b), weeks = wl.length;
+  const map = dwAssign(L, wl), own = di => wl.filter(w => map[w] && map[w].di === di);
+  const wLbl = w => { const r = live.find(x => x.w === w); return `<b>${trip ? "اليوم" : "الأسبوع"} ${AR_DIG(w)}</b>${r && r.date ? `<small>${esc(hijri(r.date).replace(/^[^،]+،\s*/, ""))}</small>` : ""}`; };
+  const span = di => { const o = own(di); if (!o.length) return "ما وصلها لقاء"; const a = live.find(r => r.w === o[0]), b = [...live].reverse().find(r => r.w === o[o.length - 1]);
+    return a && a.date ? `${esc(hijri(a.date))} ← ${esc(hijri(b.date))} · ${AR_DIG(o.length)} ${o.length > 2 && o.length < 11 ? unit : one}` : `${AR_DIG(o.length)} ${unit}`; };
+  const tot = wl.filter(w => map[w] && map[w].di >= 0).length;
+  return `<div class="dwp">${L.map((d, i) => `<div class="dwi" data-dw="${d.k}">
+      <div class="dwh"><b>الدوحة ${ORDF[i] || AR_DIG(i + 1)}</b><span class="note">${span(i)}</span>
+        <span class="dwo"><button type="button" data-a="up" ${i ? "" : "disabled"} title="لأعلى">▲</button><button type="button" data-a="dn" ${i < L.length - 1 ? "" : "disabled"} title="لأسفل">▼</button><button type="button" data-a="del" title="حذف" style="color:#B44">×</button></span></div>
       <div class="dwr"><label>العنوان الرئيسي<input data-f="t" value="${esc(d.title)}" placeholder="مثل: دوحة الصلاة"></label>
-        <label>عدد ${unit}<input type="number" data-f="w" min="1" max="40" value="${d.weeks}" style="width:90px"></label></div>
+        <div class="dwm"><span>${unit} الدوحة</span><div class="days" data-f="m"><button type="button" data-v="0" aria-pressed="${!d.pick}">بالعدد</button><button type="button" data-v="1" aria-pressed="${!!d.pick}">أحدد ${unit}ها</button></div></div>
+        ${d.pick ? "" : `<label>عدد ${unit}<input type="number" data-f="w" min="1" max="40" value="${d.weeks}" style="width:90px"></label>`}</div>
+      ${d.pick ? `<div class="dwws"><span class="note">اضغط ${unit} هذي الدوحة (${AR_DIG((d.ws || []).filter(w => wl.includes(w)).length)} مختارة):</span>
+        <div class="dwwg">${wl.length ? wl.map(w => { const m = map[w], mine = (d.ws || []).includes(w), other = !mine && m && m.di >= 0 && L[m.di].pick;
+          return `<button type="button" data-ww="${w}" aria-pressed="${mine}" ${other ? `disabled title="مأخوذ للدوحة ${ORDF[m.di] || AR_DIG(m.di + 1)}"` : ""}>${wLbl(w)}${other ? `<i>الدوحة ${ORDF[m.di] || AR_DIG(m.di + 1)}</i>` : ""}</button>`; }).join("") : `<span class="note">ما فيه لقاءات للحين. اضبط الإعدادات فوق أولًا.</span>`}</div></div>` : ""}
       <label>العناوين الفرعية <span class="note">(سطر لكل عنوان، وتتوزع على ${unit} الدوحة بالترتيب)</span><textarea data-f="s" rows="3" placeholder="فضل الصلاة&#10;صفة الصلاة&#10;الخشوع">${esc((d.subs || []).join("\n"))}</textarea></label>
     </div>`).join("")}
     <div class="dwf"><button type="button" class="btn sec" id="dwAdd">+ دوحة جديدة</button>
-      <span class="note">مجموع ${unit} الدوحات ${AR_DIG(tot)} · ${unit} الجدول ${AR_DIG(weeks)}${tot < weeks ? ` <span class="warn">— ${AR_DIG(weeks - tot)} ${unit} خارج الدوحات</span>` : tot > weeks ? ` <span class="warn">— الدوحات أطول من الجدول بـ${AR_DIG(tot - weeks)} ${unit}</span>` : " ✓"}</span></div></div>`;
+      <span class="note">${unit} داخل الدوحات ${AR_DIG(tot)} من ${AR_DIG(weeks)}${tot < weeks ? ` <span class="warn">— ${AR_DIG(weeks - tot)} ${unit} خارج الدوحات</span>` : " ✓"}</span></div>
+    <div class="sbar${dirty ? " on" : ""}" id="dwBar"><span id="dwMsg">${dirty ? "عندك تعديلات على الدوحات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الدوحات محفوظة."}</span>
+      <span class="sbtns"><button type="button" class="btn sec" id="dwUndo" ${dirty ? "" : "hidden"}>تراجع</button><button type="button" class="btn" id="dwSave" ${dirty ? "" : "disabled"}>حفظ الدوحات</button></span></div></div>`;
 }
 /* ── dialogs ── */
 function openDlg(html){ const d = $("#dlg"); d.innerHTML = `<div class="dlgbox" role="dialog" aria-modal="true">${html}</div>`; d.hidden = false;
@@ -1242,14 +1358,14 @@ function schedDoc(force){
     <div class="dsrc">${COMM.map(c => `<span class="pdot" style="background:${c.c}"></span>${esc(c.l)}`).join(" &nbsp; ")}${goals.length ? " &nbsp;·&nbsp; (هـ١) = رقم الهدف" : ""}</div>`;
   const cov = coverage(sc);
   const dwSum = dwOn ? `<h2><i>الدوحات</i>توزيع الجدول على الدوحات</h2><table><thead><tr><th style="width:6%">#</th><th style="width:26%">الدوحة</th><th style="width:10%">${sc.mode === "trip" ? "الأيام" : "الأسابيع"}</th><th style="width:22%">من — إلى</th><th>العناوين الفرعية</th></tr></thead><tbody>${sc.dw.list.map((d, i) => { const rr = rows.filter(r => r.dw === i);
-    return `<tr><td>${AR_DIG(i + 1)}</td><td>${esc(d.title || "—")}</td><td>${AR_DIG(d.weeks)}</td><td>${rr.length && rr[0].date ? `${esc(hijri(rr[0].date))} — ${esc(hijri(rr[rr.length - 1].date))}` : "—"}</td><td>${esc((d.subs || []).join("، ")) || "—"}</td></tr>`; }).join("")}</tbody></table>` : "";
+    return `<tr><td>${AR_DIG(i + 1)}</td><td>${esc(d.title || "—")}</td><td>${AR_DIG(d.pick ? (d.ws || []).length : d.weeks)}</td><td>${rr.length && rr[0].date ? `${esc(hijri(rr[0].date))} — ${esc(hijri(rr[rr.length - 1].date))}` : "—"}</td><td>${esc((d.subs || []).join("، ")) || "—"}</td></tr>`; }).join("")}</tbody></table>` : "";
   return `<div class="land"><h2 style="font-size:16px"><i>${sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي"}</i>${esc(sc.title || "")}</h2>${grid}</div>${dwSum}
     ${cov.length ? `<h2><i>التغطية</i>ربط الجدول بالأهداف والمؤشرات</h2><table><thead><tr><th>الهدف</th><th style="width:12%">الفقرات</th><th style="width:14%">الوقت</th><th style="width:16%">المؤشرات المرتبطة</th><th style="width:30%">البرامج</th></tr></thead><tbody>${cov.map((c, i) => `<tr><td>${AR_DIG(i + 1)}. ${esc(c.g.text)}</td><td>${AR_DIG(c.n)}</td><td>${c.min ? durTxt(c.min) : "—"}</td><td>${c.tot ? `${AR_DIG(c.ind)} من ${AR_DIG(c.tot)}` : "—"}</td><td>${esc(c.names.join("، ")) || "—"}</td></tr>`).join("")}</tbody></table>` : ""}`;
 }
 function schedOnlyDoc(){
   const b = brand(), sc = schInit();
   const date = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  return `<div class="doc" style="--c1:${esc(b.c1)};--c2:${esc(b.c2)}">
+  return `<style>${fmtCss(sc, true)}</style><div class="doc" style="--c1:${esc(b.c1)};--c2:${esc(b.c2)}">
     <div class="land"><div class="dh">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ""}<div><div class="on">${esc(b.org || "")}</div><h1>${esc(sc.title || (sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي"))}</h1></div></div>
     <div class="dmeta"><span>التاريخ: <b>${esc(date)}</b></span>${sc.link && S.sel.length ? `<span>مرتبط بخطة: <b>${esc((S.title || S.q).slice(0, 70))}</b></span>` : ""}</div></div>
     ${schedDoc(true) || `<p>الجدول فارغ.</p>`}
