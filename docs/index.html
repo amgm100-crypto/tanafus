@@ -2793,22 +2793,45 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .inb-done{font-size:13px;display:flex;gap:6px;align-items:center}
 .tn-inbox h2 small{font-size:14px;color:var(--muted);font-weight:500}
 /*NAVM-START*/
-/* top menu on phones: logo + menu button, links in a drop-down panel */
-.nav-burger{display:none}
+/* phones: a slim top bar, and an app-like tab bar at the bottom with a «المزيد» sheet */
+.tabbar,.tn-sheet,.tn-gpill{display:none}
 @media (max-width:760px){
-  .gnav .wrap{height:54px!important;flex-wrap:nowrap!important;padding-block:0!important;position:static}
-  .gnav{position:sticky}
-  .nav-burger{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;height:38px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:#F8F8FA;font:600 14px/1 inherit;cursor:pointer}
-  .nav-burger i{display:grid;gap:4px;width:18px}.nav-burger i b{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .25s}
-  .gnav.open .nav-burger i b:nth-child(1){transform:translateY(6px) rotate(45deg)}.gnav.open .nav-burger i b:nth-child(2){opacity:0}.gnav.open .nav-burger i b:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .gnav .wrap{height:52px!important;flex-wrap:nowrap!important;padding-block:0!important}
   .gnav .links{display:none!important}
-  .gnav.open .links{display:flex!important;flex-direction:column;align-items:stretch;gap:2px;position:absolute;top:100%;left:0;right:0;margin:0!important;padding:10px 14px 16px!important;background:#26323E;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 18px 30px rgba(0,0,0,.35);max-height:calc(100vh - 60px);overflow:auto}
-  .gnav.open .links button{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;text-align:start;font-size:16px!important;padding:13px 12px!important;border-radius:12px;margin:0!important}
-  .gnav.open .links button[aria-current="true"]{background:rgba(209,184,113,.14)}
-  .gnav.open .links .nav-tool{border-top:1px solid rgba(255,255,255,.08)}
-  .gnav.open .links .nav-login,.gnav.open .links .nav-out{justify-content:center;margin-top:8px!important;border-radius:999px}
-  .gnav .theme-t{margin-inline-start:6px}
+  .gnav .theme-t{margin-inline-start:auto}
+  body:not(.tn-game) main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body:not(.tn-game) footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:flex;position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:66px;padding:0 6px;border-radius:22px;background:rgba(32,42,54,.94);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.07);align-items:center;justify-content:space-around}
+  .tabbar button{flex:1;min-width:0;height:54px;border:0;background:transparent;color:rgba(248,248,250,.62);font-family:inherit;font-weight:600;font-size:11.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+  .tabbar button .i{width:24px;height:24px;stroke-width:1.8;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+  .tabbar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabbar button[aria-current="true"]{color:#D1B871}
+  .tabbar button[aria-current="true"] .i{transform:translateY(-1px) scale(1.08)}
+  .tabbar button[aria-current="true"]::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:#D1B871}
+  .tabbar button{position:relative}
+  .tabbar button:active .i{transform:scale(.88)}
+  .tn-sheet:not([hidden]){display:block;position:fixed;inset:0;z-index:60}
+  .tn-sheet .sc{position:absolute;inset:0;background:rgba(10,14,20,.5);animation:tnFade .2s ease-out}
+  .tn-sheet .sp{position:absolute;left:0;right:0;bottom:0;background:#26323E;color:#F8F8FA;border-radius:26px 26px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.4);animation:tnUp .28s cubic-bezier(.2,.9,.3,1)}
+  .tn-sheet .grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
+  .tn-sheet h2{margin:0 4px 12px;font-size:17px;color:rgba(248,248,250,.7);font-weight:600}
+  .tn-sheet .sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .tn-sheet .sg button{min-height:88px;border:0;border-radius:18px;background:rgba(255,255,255,.06);color:#F8F8FA;font-family:inherit;font-weight:600;font-size:14px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 6px;cursor:pointer}
+  .tn-sheet .sg button .i{width:26px;height:26px;color:#D1B871;stroke-width:1.7}
+  .tn-sheet .sg button[aria-current="true"]{background:rgba(209,184,113,.16);box-shadow:inset 0 0 0 1.5px rgba(209,184,113,.5)}
+  .tn-sheet .out{margin-top:14px;width:100%;min-height:50px;border-radius:999px;border:1.5px solid rgba(232,64,58,.55);background:transparent;color:#ff8a80;font-family:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer}
+  @keyframes tnUp{from{transform:translateY(100%)}}
+  @keyframes tnFade{from{opacity:0}}
 }
+/* during a contest (big screen or players' phones): no site menu, only a small exit button */
+body.tn-game .gnav,body.tn-game .tabbar,body.tn-game footer{display:none!important}
+body.tn-game .tn-gpill{display:flex;position:fixed;z-index:45;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(32,42,54,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:.55;transition:opacity .25s}
+body.tn-game .tn-gpill:hover,body.tn-game .tn-gpill.sure{opacity:1}
+.tn-gpill b{font-family:inherit;font-weight:700;font-size:13px;line-height:1;color:#F8F8FA;padding:0 10px}
+.tn-gpill button{height:32px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#F8F8FA;font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:0 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tn-gpill button .i{width:16px;height:16px;stroke-width:2}
+.tn-gpill.sure button{background:#E8403A}
+@media print{.tabbar,.tn-sheet,.tn-gpill{display:none!important}}
 /*NAVM-END*/
 </style>
 
@@ -2816,9 +2839,11 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 <nav class="gnav gut" aria-label="التنقل الرئيسي"><div class="wrap">
   <button class="logo" id="logo" type="button" aria-label="تنافس، الرئيسية"><svg class="wm" viewBox="16 6 358 160" role="img" aria-label="تنافس"><g fill="currentColor"><rect x="248" y="110" width="112" height="16"/><rect x="344" y="78" width="16" height="48"/><rect x="296" y="62" width="16" height="64"/><rect x="248" y="14" width="16" height="112"/><path d="M168 62h48v64h-48z M184 78h16v32h-16z" fill-rule="evenodd"/><rect x="72" y="110" width="100" height="16"/><rect x="136" y="86" width="16" height="40"/><rect x="104" y="86" width="16" height="40"/><rect x="72" y="86" width="16" height="72"/><rect x="24" y="142" width="64" height="16"/><rect x="24" y="102" width="16" height="56"/><rect x="296" y="30" width="16" height="16"/><rect x="184" y="30" width="16" height="16"/></g><rect x="326" y="46" width="16" height="16" fill="var(--blue)"/><rect x="350" y="46" width="16" height="16" fill="var(--red2)"/></svg></button>
   <div class="links" id="links"></div>
-  <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="links"><i><b></b><b></b><b></b></i>القائمة</button>
   <button type="button" class="theme-t" id="themeT" aria-label="الوضع الليلي أو النهاري"></button>
 </div></nav>
+<nav class="tabbar" id="tabbar" aria-label="التنقل السريع"></nav>
+<div class="tn-sheet" id="tnSheet" hidden><div class="sc" data-sheet-close></div><div class="sp" role="dialog" aria-modal="true" aria-label="المزيد"><div class="grab"></div><h2>المزيد</h2><div class="sg" id="tnSheetG"></div><div id="tnSheetOut"></div></div></div>
+<div class="tn-gpill" id="tnGPill"><b>تنافس</b><button type="button" id="tnGExit"></button></div>
 <a class="skip" href="#app" onclick="event.preventDefault();var m=document.getElementById('app');m.setAttribute('tabindex','-1');m.focus()">تخطَّ إلى المحتوى</a>
 <main id="app"><div class="empty">جارٍ تحميل الأسئلة…</div></main>
 <footer class="gut"><div class="wrap"><span>تنافس · مسابقات ثقافية للأندية الشبابية والتعليمية</span><span><span id="foot"></span><span class="flink"> · </span><a href="#admin" class="flink">إدارة الأسئلة</a></span></div></footer>
@@ -6476,6 +6501,7 @@ gmAdd({go:"scoreboard", kind:"tools", name:"لوحة النقاط", ic:GM_IC.has
 function route(){
   const h = (location.hash || "#start").slice(1);
   tnTrack(h);
+  tnGameMode(h);
   BANK_WAIT = false;
   dispRoute(h);
   if (!h.startsWith("g-")) gmStop();
@@ -6570,15 +6596,52 @@ function renderLinks(cur){
   const o = document.getElementById("acNavOut"); if (o) o.onclick = acLogout;
   const oo = document.getElementById("acNavOwnerOut"); if (oo) oo.onclick = () => TN.ownerLogout().then(() => { location.hash = ""; location.reload(); });
   document.querySelectorAll(".flink").forEach(x => x.hidden = !(CAN_EDIT || orgCanEdit()));
-  document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { navMenu(false); nav(b.dataset.nav); });
-  document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => { navMenu(false); orgTool(b.dataset.tool); });
-  navMenu(false);
+  tabbar(cur);
+  document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { tnSheet(false); nav(b.dataset.nav); });
+  document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => { tnSheet(false); orgTool(b.dataset.tool); });
 }
-/* phones: the menu button opens and closes the links panel */
-function navMenu(open){ const g = document.querySelector(".gnav"), b = document.getElementById("navBurger"); if (!g || !b) return;
-  g.classList.toggle("open", !!open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
-document.getElementById("navBurger").onclick = e => { e.stopPropagation(); navMenu(!document.querySelector(".gnav").classList.contains("open")); };
-document.addEventListener("click", e => { if (!e.target.closest(".gnav")) navMenu(false); });
+/* phones: bottom tab bar (four main places) and a «المزيد» sheet with the rest */
+const TB_IC = {
+  home:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',
+  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  org:'<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+  login:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4"/>'};
+function tabbar(cur){
+  const bar = document.getElementById("tabbar"); if (!bar) return;
+  const it = [];
+  it.push({k:"contests", t:"المسابقات", ic:TB_IC.home, nav:"contests"});
+  if (window.TN){ it.push({k:"goals", t:"الخطط", ic:P.tngoal, tool:"goals"}); it.push({k:"schedule", t:"الجدول", ic:P.tncal, tool:"schedule"}); }
+  if (PERSON && !SESSION && !CAN_EDIT) it.push({k:"me", t:"حسابي", ic:P.user1, nav:"me"});
+  else if (orgAcct()) it.push({k:"org", t:"حساب الجهة", ic:P.user1, nav:"org"});
+  else if (!SESSION && !CAN_EDIT) it.push({k:"login", t:"الدخول", ic:TB_IC.login, nav:"login"});
+  it.push({k:"contact", t:"تواصل معنا", ic:TB_IC.mail, nav:"contact"});
+  if (plansOn()) it.push({k:"plans", t:"الباقات", ic:TB_IC.tag, nav:"plans"});
+  if (CAN_EDIT || orgCanEdit()) it.push({k:"admin", t:"إدارة الأسئلة", ic:TB_IC.db, nav:"admin"});
+  if (CAN_EDIT) it.push({k:"accounts", t:"حسابات الجهات", ic:TB_IC.org, nav:"accounts"});
+  const out = SESSION || (CAN_EDIT && window.TN);
+  const main = it.slice(0, 4), rest = it.slice(4), btn = (x, cls) => `<button type="button" ${x.nav ? `data-nav="${x.nav}"` : `data-tool="${x.tool}"`} aria-current="${cur === x.k}"${cls || ""}>${I(x.ic)}<span>${x.t}</span></button>`;
+  const moreOn = rest.some(x => x.k === cur);
+  bar.innerHTML = main.map(x => btn(x)).join("") + (rest.length || out ? `<button type="button" id="tbMore" aria-current="${moreOn}" aria-haspopup="dialog">${I(TB_IC.more)}<span>المزيد</span></button>` : "");
+  document.getElementById("tnSheetG").innerHTML = rest.map(x => btn(x)).join("");
+  document.getElementById("tnSheetOut").innerHTML = out ? `<button type="button" class="out" id="tbOut">تسجيل الخروج</button>` : "";
+  const m = document.getElementById("tbMore"); if (m) m.onclick = () => tnSheet(true);
+  const o = document.getElementById("tbOut"); if (o) o.onclick = () => { tnSheet(false); (document.getElementById("acNavOut") || document.getElementById("acNavOwnerOut") || {click(){}}).click(); };
+}
+function tnSheet(open){ const sh = document.getElementById("tnSheet"); if (sh) sh.hidden = !open; }
+document.querySelector("#tnSheet [data-sheet-close]").onclick = () => tnSheet(false);
+/* during a contest: hide the site menu (screen and phones); a small exit button asks once before leaving */
+const TN_GAME_RE = /^(sjgame|b4game|b4host.*|ssgame|tkplay|tkjoin.*|erhost|erplay|erjoin.*|emplay|emjoin.*|mfplay|kzhost|kzjoin.*|uohost|uojoin.*|play|join.*|g-.*)$/;
+function tnGameMode(h){
+  const on = TN_GAME_RE.test(h), pill = document.getElementById("tnGPill"), ex = document.getElementById("tnGExit");
+  document.body.classList.toggle("tn-game", on); tnSheet(false);
+  if (!pill) return; pill.classList.remove("sure"); clearTimeout(tnGameMode.t);
+  ex.innerHTML = I('<path d="M6 6l12 12M18 6L6 18"/>') + "خروج";
+  ex.onclick = () => { if (!pill.classList.contains("sure")){ pill.classList.add("sure"); ex.innerHTML = "متأكد؟ اضغط للخروج"; tnGameMode.t = setTimeout(() => tnGameMode(location.hash.slice(1)), 3500); return; }
+    nav(/join/.test(location.hash) ? "start" : "contests"); };
+}
 /* TN-TOOLS: بناء الخطط (صانع الأهداف) وبناء الجدول. بدون حساب جهة: يفتح تسجيل الجهة، وبعد التسجيل أو الدخول يروح للأداة مباشرة */
 function orgTool(t){
   if (CAN_EDIT || orgCanEdit()) return nav(t);
@@ -11905,12 +11968,12 @@ function uoTake(H){
 const uoClock = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
 function uoTimerHTML(left, total, big){ const p = total ? Math.max(0, Math.min(1, left / (total * 1000))) : 1;
   return `<span class="uo-tm${big ? " big" : ""}${left < 6000 ? " hurry" : ""}" style="--p:${p.toFixed(3)}"><b>${n(Math.ceil(left / 1000))}</b></span>`; }
-function uoSeatPos(n, i){ const a = (90 + i * 360 / n) * Math.PI / 180; return {x:50 + 43 * Math.cos(a), y:50 + 39.5 * Math.sin(a)}; }
+function uoSeatPos(n, i, sw){ const a = (90 + i * 360 / n) * Math.PI / 180, rx = Math.min(43, 48 - (sw || 0) * .62); return {x:50 + rx * Math.cos(a), y:50 + 39.5 * Math.sin(a)}; }
 function uoRoom(H, devs){
   const F = H.names.length, prev = H.pile.slice(-4, -1), cc = UO_CL[H.color][1], now = Date.now();
   const sw = F <= 4 ? 17 : F <= 6 ? 15.5 : F <= 8 ? 14 : F <= 12 ? 11.5 : 9.6;
   const pend = new Set(H.unoQ.map(x => x.t)), fx = H.fx && now - H.fx.at < 3500 ? H.fx : null;
-  const seats = H.names.map((nm, i) => { const p = uoSeatPos(F, i), c = H.hands[i].length, out = H.out.indexOf(i);
+  const seats = H.names.map((nm, i) => { const p = uoSeatPos(F, i, sw), c = H.hands[i].length, out = H.out.indexOf(i);
     const on = H.phase === "play" && (H.stage === "pick" && H.pk ? H.pk.t === i : i === H.turn);
     const hit = fx && (fx.a === i || fx.b === i);
     return `<div class="uo-seat${on ? " on" : ""}${out >= 0 ? " out" : ""}${hit ? " fx" : ""}" style="--x:${p.x.toFixed(2)}%;--y:${p.y.toFixed(2)}%;--tc:${uoTc(i)}">
