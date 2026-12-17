@@ -2867,6 +2867,23 @@ body.tn-game .tn-gpill:hover,body.tn-game .tn-gpill.sure{opacity:1}
 .tn-gpill.sure button{background:#E8403A}
 @media print{.tabbar,.tn-sheet,.tn-gpill{display:none!important}}
 /*NAVM-END*/
+
+/* ── تحسينات تدقيق الواجهة (Hallmark) ── */
+/* 1) إطار التركيز: ذهبي فوق الأشرطة الداكنة بدل الأخضر الباهت */
+.gnav :focus-visible,.tn-hero :focus-visible,.qz-panel :focus-visible{outline-color:var(--gold)}
+/* 2) حواف الحقول أوضح (تباين 3:1 أو أكثر) */
+.ac-form input,.ac-edit input:not([type=checkbox]):not([type=color]):not([type=file]){border-color:color-mix(in srgb,var(--muted) 72%,var(--hair))}
+.ac-form input:focus,.ac-edit input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+/* 3) مسافات موحّدة بين أقسام الصفحة الرئيسية */
+.view:has(.tn-how) .qz-band{padding-block:clamp(40px,6vw,72px) 0}
+.view:has(.tn-how) .tn-tools-band{padding-block:clamp(56px,7vw,96px) 0}
+.view:has(.tn-how) .tn-st-band{padding-block:clamp(56px,7vw,96px) 0}
+.view:has(.tn-how) .tn-ab{margin:0}
+.view:has(.tn-how) .tiles-band{margin-top:clamp(56px,7vw,96px);padding-block:clamp(40px,6vw,72px)}
+.view:has(.tn-how) .tn-how{margin:clamp(56px,7vw,96px) 0 clamp(32px,4vw,48px)}
+/* 4) الأزرار المعطّلة: لون ومؤشر واضح، مو بس شفافية */
+button:disabled,button[disabled]{cursor:not-allowed}
+.sj-helpbar .mini[disabled],.mf-tbar .mini[disabled],.ord-pick:disabled{background:var(--hair)!important;color:var(--muted)!important;border-color:transparent!important;box-shadow:none!important}
 </style>
 
 <div dir="rtl" lang="ar">
