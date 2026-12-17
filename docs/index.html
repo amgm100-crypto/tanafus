@@ -1732,6 +1732,17 @@ html[data-orole=host][data-orient=port][data-omis] #app{max-width:max(420px,calc
 .tk-fsb .now{box-shadow:inset 0 0 0 3px var(--tc),var(--shadow);background:color-mix(in srgb,var(--tc) 10%,var(--tile))}
 .tk-fsb .me b::after{content:" · فريقك";color:var(--muted);font-weight:500;font-size:12px}
 .tk-flog{text-align:center;color:var(--muted);font-weight:600;margin:4px 0 0}
+/* تكبيس: up to 20 teams, the round winner's choice */
+.tk-teams{grid-template-columns:repeat(min(var(--n),6),minmax(0,1fr))}
+.tk-rpw{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;color:var(--muted);padding:10px;border-radius:12px;background:var(--bg-alt)}
+.tk-rpw .i{width:18px;height:18px}
+.tk-rpk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tk-rpk .mini{border-inline-start:4px solid var(--tc)}
+.tk-rpk.me{display:grid;gap:8px;margin-block:14px}
+.tk-rpk.me p{margin:6px 0 0;text-align:center;font-weight:700;color:var(--muted)}
+.tk-rpt{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 16px;border-radius:14px;border:0;border-inline-start:6px solid var(--tc);background:var(--tile);box-shadow:var(--shadow);font:inherit;color:var(--ink);cursor:pointer}
+.tk-rpt b{font-size:17px}.tk-rpt span{font-weight:800;color:var(--tc);font-size:18px}
+.tk-rpsent{margin-block:14px;text-align:center;font-weight:800;color:var(--good);background:var(--good-soft);border-radius:14px;padding:14px}
 /*UO-CSS-START*/
 /* أونو */
 body[data-ct="uo"]{--ct:#E8403A}
@@ -2856,16 +2867,32 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
   @keyframes tnUp{from{transform:translateY(100%)}}
   @keyframes tnFade{from{opacity:0}}
 }
-/* during a contest (big screen or players' phones): no site menu, only a small exit button */
+/* during a contest (big screen or players' phones): the site menu gives way to one calm contest bar */
 body.tn-game .gnav,body.tn-game .tabbar,body.tn-game footer{display:none!important}
-body.tn-game #app{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-body.tn-game .tn-gpill{display:flex;position:fixed;z-index:45;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(32,42,54,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:.55;transition:opacity .25s}
-body.tn-game .tn-gpill:hover,body.tn-game .tn-gpill.sure{opacity:1}
-.tn-gpill b{font-family:inherit;font-weight:700;font-size:13px;line-height:1;color:#F8F8FA;padding:0 10px}
-.tn-gpill button{height:32px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#F8F8FA;font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:0 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
-.tn-gpill button .i{width:16px;height:16px;stroke-width:2}
-.tn-gpill.sure button{background:#E8403A}
-@media print{.tabbar,.tn-sheet,.tn-gpill{display:none!important}}
+.tn-ghead{display:none}
+body.tn-game .tn-ghead{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:14px;height:54px;padding:0 max(18px,env(safe-area-inset-left,0px));background:var(--tile);border-bottom:1px solid var(--hair);box-shadow:inset 0 3px 0 var(--ct,var(--slate))}
+.tn-ghead .gh-logo{display:flex;align-items:center;color:var(--ink)}
+.tn-ghead .gh-logo svg{height:24px;width:auto}
+.tn-ghead .gh-sep{width:1px;height:22px;background:var(--hair)}
+.tn-ghead.noname .gh-sep{display:none}
+.tn-ghead .gh-name{font-weight:700;font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-ghead .gh-sp{flex:1}
+.tn-ghead button{height:36px;border-radius:10px;border:1px solid var(--hair);background:var(--tile);color:var(--muted);font-family:inherit;font-weight:600;font-size:14px;padding:0 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tn-ghead button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,var(--hair))}
+.tn-ghead button .i{width:15px;height:15px;stroke-width:2}
+.tn-ghead.sure button{background:var(--bad);border-color:var(--bad);color:#fff}
+/* the play screens: a plain warm paper ground, crisp hairline cards, no washes or dot patterns */
+:root:not([data-theme="dark"]) body.tn-game{--bg:#F5F3EE;--bg-alt:#EEEAE1;--tile:#FFFFFF;--hair:#E3DED2;--shadow:0 0 0 1px #E6E1D5,0 1px 2px rgba(38,50,62,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.tn-game{--shadow:0 0 0 1px var(--hair)}}
+:root[data-theme="dark"] body.tn-game{--shadow:0 0 0 1px var(--hair)}
+body.tn-game,body.tn-game[data-ct]{background:var(--bg)!important;background-attachment:scroll!important}
+body.tn-game .mini{background:var(--tile);border:1px solid var(--hair);box-shadow:none}
+body.tn-game #app{padding-bottom:24px}
+body.tn-game .em-play{top:54px}
+html:has(body.tn-game){background:#F5F3EE}
+:root[data-theme="dark"]:has(body.tn-game){background:#1C252F}
+@media (max-width:600px){body.tn-game .em-play{top:48px}body.tn-game .tn-ghead{height:48px;gap:10px}.tn-ghead .gh-logo svg{height:20px}.tn-ghead .gh-name{font-size:15px}.tn-ghead button{height:32px;font-size:13px;padding:0 10px}}
+@media print{.tabbar,.tn-sheet,.tn-ghead{display:none!important}}
 /*NAVM-END*/
 
 /* ── تحسينات تدقيق الواجهة (Hallmark) ── */
@@ -2894,7 +2921,7 @@ button:disabled,button[disabled]{cursor:not-allowed}
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="التنقل السريع"></nav>
 <div class="tn-sheet" id="tnSheet" hidden><div class="sc" data-sheet-close></div><div class="sp" role="dialog" aria-modal="true" aria-label="المزيد"><div class="grab"></div><h2>المزيد</h2><div class="sg" id="tnSheetG"></div><div id="tnSheetOut"></div></div></div>
-<div class="tn-gpill" id="tnGPill"><b>تنافس</b><button type="button" id="tnGExit"></button></div>
+<header class="tn-ghead" id="tnGPill"><span class="gh-logo" id="tnGLogo" aria-hidden="true"></span><span class="gh-sep"></span><span class="gh-name" id="tnGName"></span><span class="gh-sp"></span><button type="button" id="tnGExit"></button></header>
 <a class="skip" href="#app" onclick="event.preventDefault();var m=document.getElementById('app');m.setAttribute('tabindex','-1');m.focus()">تخطَّ إلى المحتوى</a>
 <main id="app"><div class="empty">جارٍ تحميل الأسئلة…</div></main>
 <footer class="gut"><div class="wrap"><span>تنافس · مسابقات ثقافية للأندية الشبابية والتعليمية</span><span><span id="foot"></span><span class="flink"> · </span><a href="#admin" class="flink">إدارة الأسئلة</a></span></div></footer>
@@ -5691,7 +5718,7 @@ const ctxLabel = () => [catsLabel(), wiz.level === "*" ? "مختلط" : wiz.leve
 /* Router */
 function nav(h){ if (location.hash === "#"+h) route(); else location.hash = h; }
 window.addEventListener("hashchange", () => { if (game && !location.hash.startsWith("#play")) game = null; route(); });
-/* ---------- display orientation: «شاشة العرض» and «شاشة المتسابقين» for every contest ----------
+/* ---------- display orientation: «شاشة العرض» and «شاشة اللاعبين» for every contest ----------
    Saved per contest in localStorage disp-<key> = {host, player} ("land" | "port").
    The host screen sets html[data-orient][data-orole=host]. Contests with phones (tk, er, em) send
    the players' choice in their room broadcast as `orient`, and each phone applies it. */
@@ -5701,14 +5728,14 @@ const dispRecv = {};
 const dispGet = k => { const d = store.get("disp-" + k, {}) || {}; return {host: d.host === "port" ? "port" : "land", player: d.player === "land" ? "land" : "port"}; };
 function dispSet(k, side, v){ const d = dispGet(k); d[side] = v === "port" ? "port" : "land"; store.set("disp-" + k, d); }
 function dispSeg(k, side, cur){
-  return `<div class="seg" role="radiogroup" aria-label="${side === "host" ? "شاشة العرض" : "شاشة المتسابقين"}">${[["land","عرضي"],["port","طولي"]].map(([v, l]) =>
+  return `<div class="seg" role="radiogroup" aria-label="${side === "host" ? "شاشة العرض" : "شاشة اللاعبين"}">${[["land","عرضي"],["port","طولي"]].map(([v, l]) =>
     `<button type="button" role="radio" data-disp="${k}|${side}" data-dv="${v}" aria-checked="${v === cur}"><i class="ori ${v}" aria-hidden="true"></i>${l}</button>`).join("")}</div>`;
 }
 function dispBox(k){
   const d = dispGet(k);
   return `<div class="sj-box disp-box"><h2 class="sjh">خيارات العرض</h2><div class="sj-two">
     <div><h2 class="h4">شاشة العرض</h2>${dispSeg(k, "host", d.host)}<p class="sj-sub">اختر «طولي» إذا كانت الشاشة أو التلفزيون مثبّتًا بشكل عمودي، فتترتّب لوحة المسابقة في عمود واحد.</p></div>
-    <div><h2 class="h4">شاشة المتسابقين</h2>${dispSeg(k, "player", d.player)}<p class="sj-sub">${DISP_DEV[k] ? "يصل الخيار إلى جوالات المتسابقين من غرفة المسابقة، وتترتّب صفحتهم على حسبه." : "هذه المسابقة تُلعب على شاشة العرض وحدها بدون جوالات، فيُحفظ هذا الخيار ولا يغيّر شيئًا فيها الآن."}</p></div>
+    <div><h2 class="h4">شاشة اللاعبين</h2>${dispSeg(k, "player", d.player)}<p class="sj-sub">${DISP_DEV[k] ? "يصل الخيار إلى جوالات اللاعبين من غرفة المسابقة، وتترتّب صفحتهم على حسبه." : "هذه المسابقة تُلعب على شاشة العرض وحدها بدون جوالات، فيُحفظ هذا الخيار ولا يغيّر شيئًا فيها الآن."}</p></div>
   </div></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-dv]"); if (!b) return;
@@ -5751,7 +5778,7 @@ function dispCheck(){
   el.innerHTML = `<div class="ori-card"><span class="ori-dev ${land ? "to-land" : "to-port"}" aria-hidden="true"></span>
     <b>${host ? (land ? "أدر الشاشة لتكون عرضية" : "أدر الشاشة لتكون طولية") : (land ? "أدر جوالك ليكون عرضيًا" : "أدر جوالك ليكون طوليًا")}</b>
     <p>${host ? (land ? "اخترت شاشة عرض عرضية، والشاشة الآن طولية. أدرها لتظهر المسابقة كما يجب." : "اخترت شاشة عرض طولية، فترتّبت المسابقة في عمود بالمنتصف. أدر الشاشة لتملأها.")
-      : (land ? "اختار المقدّم أن تكون شاشة المتسابقين عرضية، وتترتّب الصفحة على هذا الوضع." : "اختار المقدّم أن تكون شاشة المتسابقين طولية، وتترتّب الصفحة على هذا الوضع.")}</p>
+      : (land ? "اختار المقدّم أن تكون شاشة اللاعبين عرضية، وتترتّب الصفحة على هذا الوضع." : "اختار المقدّم أن تكون شاشة اللاعبين طولية، وتترتّب الصفحة على هذا الوضع.")}</p>
     <div class="ori-btns">${canLock && !host ? `<button type="button" class="btn" id="oriLock">ملء الشاشة وتدويرها</button>` : ""}<button type="button" class="mini" id="oriOk">${host ? "إخفاء" : "متابعة كما هي"}</button></div></div>`;
   document.body.appendChild(el);
   document.getElementById("oriOk").onclick = () => { dispSkip[key] = 1; el.remove(); };
@@ -5856,7 +5883,7 @@ const TN_ABOUT = {
   sj:["لوحة مجالات بأسئلة قيمتها 200 و400 و600", "كل فريق يختار مجالاته ويختار سؤاله في دوره", "وسائل مساعدة يختارها المقدّم من ست وسائل", "أسئلة مفتوحة من موسوعة تنافس أو من أسئلة جهتك"],
   b4:["لوحة حروف من 3×3 إلى 5×5", "مربعات ذهبية بنقاط مضاعفة", "أربع بطاقات حظ تقلب النتيجة", "ورقة المقدّم تفتح على جواله"],
   ss:["كل فريق يرفع صوره بنفسه", "كل إجابة صحيحة تزيل 10% من التغبيش", "التخمين المبكر يكسب نقاطًا أكثر", "شعار جهتك على شريحة العرض"],
-  uo:["من أسرتين إلى عشرين أسرة، وكل أسرة على جوالها", "سؤال في بداية كل دور: الصح يلعب والخطأ يسحب", "كل أوراق أونو: منع وعكس و+2 و+4 وتغيير اللون", "جلسة حول طاولة على شاشة العرض: أسرتان متقابلتان، أو رباعية، أو خماسية، لين عشرين أسرة", "لمسة تنافس: تبديل الأوراق والكل يسحب والهدية والدرع", "الأسرة تختار ورقتها بنفسها من 10 أوراق مقلوبة", "«أونو!» بالجوال وبالصوت، والمقدّم يأكد"],
+  uo:["من فريقين إلى عشرين فريقًا، وكل فريق على جواله", "سؤال في بداية كل دور: الصح يلعب والخطأ يسحب", "كل أوراق أونو: منع وعكس و+2 و+4 وتغيير اللون", "جلسة حول طاولة على شاشة العرض: أسرتان متقابلتان، أو رباعية، أو خماسية، لين عشرين أسرة", "لمسة تنافس: تبديل الأوراق والكل يسحب والهدية والدرع", "الأسرة تختار ورقتها بنفسها من 10 أوراق مقلوبة", "«أونو!» بالجوال وبالصوت، والمقدّم يأكد"],
   kz:["جوال واحد لكل فريق وشاشة عرض بخريطة جزر حيّة", "بطاقات باركود تخبّونها في المكان", "عشرة أنواع تحديات: ذهنية ولغة عربية وسرعة وحركية", "كلمة سر تُجمع رموزها وتُرتَّب بالتلميحات"],
   mf:["شاشة واحدة بدون جوالات", "كل فريق يزرع ألغامه بالسر", "كاشف ودرع لكل فريق", "مكافأة «أخطر زارع» في النهاية"],
   tk:["اللاعبون يدخلون بالباركود من جوالاتهم", "خمس ثوانٍ تكبيس قبل كل سؤال", "عدد الكبسات هو قيمة السؤال", "تكبيس جماعي يحسم نهاية الجولة"],
@@ -5882,7 +5909,7 @@ function tnAbout(k){
       <span>${I(AB_IC.clock)}<b>${X.dur || "—"}</b><small>المدة</small></span>
       <span>${I(AB_IC.ticket)}<b>${price}</b><small>${priceSub}</small></span>
     </div>
-    ${isG ? "" : `<div class="ab-card"><h2 class="ab-h">شف اللعبة</h2><div class="ab-shots${duo ? " duo" : ""}">${img(k, "شاشة العرض", "scr")}${duo ? img(k + "-p", "جوال المتسابق", "ph") : ""}</div></div>`}
+    ${isG ? "" : `<div class="ab-card"><h2 class="ab-h">شف اللعبة</h2><div class="ab-shots${duo ? " duo" : ""}">${img(k, "شاشة العرض", "scr")}${duo ? img(k + "-p", "جوال اللاعب", "ph") : ""}</div></div>`}
     <div class="ab-card"><h2 class="ab-h">${isG && c.kind === "tools" ? "كيف تستخدمها؟" : "كيف تلعب؟"}</h2>${steps}</div>
     ${(isG ? c.hl : TN_ABOUT[k]) ? `<div class="ab-card"><h2 class="ab-h">أبرز ما فيها</h2><ul class="ab-list">${(isG ? c.hl : TN_ABOUT[k]).map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul></div>` : ""}
     <div class="ab-card"><h2 class="ab-h">على أي جهاز؟</h2><div class="ab-devs">${dev.map(([ic, t, d]) => `<div class="ab-dev"><span>${I(P[ic])}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div></div>
@@ -6690,6 +6717,10 @@ function tnGameMode(h){
   const on = TN_GAME_RE.test(h), pill = document.getElementById("tnGPill"), ex = document.getElementById("tnGExit");
   document.body.classList.toggle("tn-game", on); tnSheet(false);
   if (!pill) return; pill.classList.remove("sure"); clearTimeout(tnGameMode.t);
+  const lg = document.getElementById("tnGLogo"); if (lg && !lg.firstChild){ const w = document.querySelector("#logo .wm"); if (w) lg.appendChild(w.cloneNode(true)); }
+  const ct = tnCt(h), nm = (TNS_NAMES.find(x => x[0] === ct) || [])[1] || (/^join/.test(h) ? "دخول اللاعبين" : "");
+  const gn = document.getElementById("tnGName"); if (gn) gn.textContent = ct === "enc" ? "مسابقة الموسوعة" : nm;
+  pill.classList.toggle("noname", !gn || !gn.textContent);
   ex.innerHTML = I('<path d="M6 6l12 12M18 6L6 18"/>') + "خروج";
   ex.onclick = () => { if (!pill.classList.contains("sure")){ pill.classList.add("sure"); ex.innerHTML = "متأكد؟ اضغط للخروج"; tnGameMode.t = setTimeout(() => tnGameMode(location.hash.slice(1)), 3500); return; }
     nav(/join/.test(location.hash) ? "start" : "contests"); };
@@ -6772,14 +6803,14 @@ const TN_INFO = {
       ["حلّوا التحديات","كل تحدٍّ يحله طالب مختلف: ألغاز ذهنية وتحديات لغة عربية وسرعة وتحدٍّ حركي يعتمده المشرف، وبعضها يعطي رمزًا أو تلميحًا."],
       ["افتحوا الكنز","بعد آخر جزيرة يرتّب الفريق رموز كلمة السر بمساعدة التلميحات، وأول فريق يفتح الصندوق يفوز."]],
     tip:"خبّوا البطاقات في أماكن متباعدة، وخلّوا كل مشرف عند جزيرة فيها تحدٍّ حركي ومعه رمز المشرف."},
-  uo:{tag:"أسر بالجوالات وشاشة عرض", players:"2–20 أسرة · جوال لكل أسرة", dur:"مفتوحة أو 15–45 دقيقة", dev:"phones",
-    steps:[["جهّزوا الطاولة","اختاروا عدد الأسر وأوراق البداية ومجالات الأسئلة ووقت الإجابة، فيظهر على شاشة العرض باركود ورمز دخول."],
-      ["ادخلوا من الجوالات","كل أسرة تصوّر الباركود بجوال واحد وتختار اسمها، فتنوزع عليها أوراقها وتظهر في جوالها وحدها."],
-      ["جاوبوا قبل اللعب","في دور كل أسرة يظهر سؤال على الشاشة وفي جوالها. الإجابة الصحيحة تفتح لها اللعب، والخاطئة تسحّبها ورقة ويروح الدور."],
-      ["العبوا أونو","تنزل الأسرة ورقة بنفس اللون أو الرقم أو الرمز، أو تسحب. «منع» و«عكس» و+2 و+4 وتغيير اللون كلها تشتغل مثل أونو المعروفة."],
-      ["لمسة تنافس","أوراق خاصة اختيارية: تبديل الأوراق مع أسرة، والكل يسحب، والهدية، والدرع اللي يصد +2 و+4. وفي كل سحب تقدر الأسرة تختار ورقتها من 10 أوراق مقلوبة."],
-      ["قولوا «أونو!»","لما تبقى ورقتان تضغط الأسرة «أونو!» في جوالها وتصرخ بها كلها، والمقدّم يأكد بعد دورها: قالوها، أو تسحب ورقتين. وأول أسرة تخلّص أوراقها تفوز."]],
-    tip:"مع الأسر الكثيرة اختاروا 5 أوراق ووقت إجابة 20 ثانية، عشان يدور الدور بسرعة وما يطول الانتظار."},
+  uo:{tag:"فرق بالجوالات وشاشة عرض", players:"2–20 فريقًا · جوال لكل فريق", dur:"مفتوحة أو 15–45 دقيقة", dev:"phones",
+    steps:[["جهّزوا الطاولة","اختاروا عدد الفرق وأوراق البداية ومجالات الأسئلة ووقت الإجابة، فيظهر على شاشة العرض باركود ورمز دخول."],
+      ["ادخلوا من الجوالات","كل فريق يصوّر الباركود بجوال واحد ويختار اسمه، فتنوزع عليه أوراقه وتظهر في جواله وحده."],
+      ["جاوبوا قبل اللعب","في دور كل فريق يظهر سؤال على الشاشة وفي جواله. الإجابة الصحيحة تفتح له اللعب، والخاطئة تسحّبه ورقة ويروح الدور."],
+      ["العبوا أونو","ينزّل الفريق ورقة بنفس اللون أو الرقم أو الرمز، أو يسحب. «منع» و«عكس» و+2 و+4 وتغيير اللون كلها تشتغل مثل أونو المعروفة."],
+      ["لمسة تنافس","أوراق خاصة اختيارية: تبديل الأوراق مع فريق، والكل يسحب، والهدية، والدرع اللي يصد +2 و+4. وفي كل سحب يقدر الفريق يختار ورقته من 10 أوراق مقلوبة."],
+      ["قولوا «أونو!»","لما تبقى ورقتان يضغط الفريق «أونو!» في جواله ويصرخ بها كله، والمقدّم يأكد بعد دوره: قالوها، أو يسحب ورقتين. وأول فريق يخلّص أوراقه يفوز."]],
+    tip:"مع الفرق الكثيرة اختاروا 5 أوراق ووقت إجابة 20 ثانية، عشان يدور الدور بسرعة وما يطول الانتظار."},
   mf:{tag:"فرق على شاشة واحدة", players:"2–8 فرق", dur:"مفتوحة أو 10–30 دقيقة", dev:"screen", tip:"أول مرة ابدأوا بـ 3 ألغام لكل فريق، وبعدها زيدوها لين تصير المخاطرة أكبر."}
 };
 const AB_IC = {
@@ -6812,7 +6843,7 @@ const CONTESTS = [
   {name:"إعمار", icon:"emcity", go:"em", desc:"كل فريق يبني مدينته بالمكعّبات وينافس على أكبر عدد سكان", how:"اللاعبون يحلّون تحديات قصيرة من جوالاتهم ليجمعوا الموارد، ثم يبنون مدينتهم ويحمونها من الأزمة اللي تعلنها نشرة الأرصاد. المدينة الأكثر سكانًا تفوز.", meta:"⁦2–10⁩ فرق · جوالات"},
   {name:"حقل الألغام", icon:"mine", go:"mf", desc:"كل فريق يزرع ألغامه بالسر، ومن يدوس لغمًا ينفجر عليه", how:"كل فريق يزرع ألغامه بالسر في لوحة المربعات، ثم تتناوب الفرق على كشف المربعات بالأسئلة. المربع الآمن يكشف كم لغمًا حوله، واللغم ينفجر على من يدوسه ويكسب صاحبه.", meta:"⁦2–8⁩ فرق · شاشة واحدة"},
   {name:"لعبة الكنز", icon:"kzisle", go:"kz", desc:"الفرق تبحر من جزيرة لجزيرة وتحل التحديات لين تفتح صندوق الكنز", how:"تخبّون بطاقات باركود للجزر في المكان، وكل فريق يبحث عن جزره بترتيب خاص فيه ويحل في كل جزيرة ثلاث تحديات ذهنية ولغوية وحركية. التحديات تعطي رموز كلمة السر وتلميحات ترتيبها، وأول فريق يفتح الكنز يفوز.", meta:"⁦2–6⁩ فرق · جوال لكل فريق"},
-  {name:"أونو", icon:"uocards", go:"uo", desc:"أونو بين الأسر بالأسئلة: جاوب صح والعب ورقتك، أخطأت؟ اسحب!", how:"كل أسرة على جوالها وأوراقها مخفية عن الباقين. في كل دور سؤال: الإجابة الصحيحة تفتح للأسرة لعب ورقة بقواعد أونو المعتادة، والخاطئة تسحّبها ورقة. أول أسرة تخلّص أوراقها تفوز.", meta:"⁦2–20⁩ أسرة · جوالات"},
+  {name:"أونو", icon:"uocards", go:"uo", desc:"أونو بين الفرق بالأسئلة: جاوب صح والعب ورقتك، أخطأت؟ اسحب!", how:"كل فريق على جواله وأوراقه مخفية عن الباقين. في كل دور سؤال: الإجابة الصحيحة تفتح للفريق لعب ورقة بقواعد أونو المعتادة، والخاطئة تسحّبه ورقة. أول فريق يخلّص أوراقه يفوز.", meta:"⁦2–20⁩ فريقًا · جوالات"},
   {name:"خريطة العالم", icon:"geo", soon:"wm", desc:"الكرة الأرضية كاملة على شاشة العرض، وكل فريق يحاول يستولي على دول العالم ويوسّع مساحته", tags:["شاشة عرض فقط", "فرق تتنافس", "كل دول العالم"]},
   {name:"الاستيلاء على الغابة", icon:"paw", soon:"jg", desc:"كل فريق يخبّي حيواناته في أقفاصه بالسر، ثم تبدأ الهجمات على أقفاص الفرق الثانية. الأسد ملك الغابة وقيمته الأعلى", tags:["شاشة عرض فقط", "4 فرق", "أقفاص 4×4 إلى 6×6"]},
 ];
@@ -7721,8 +7752,8 @@ function landing(){
         ${TN_KIND === "solo" && !TN_GAMES.some(g => g.kind === "solo") ? `<button type="button" class="contest live tn-qzc" id="tnQzGo"><span class="c-body"><span class="c-badge free">مجانية للجميع</span><span class="c-head">${I(P.ency)}<b>اختبر ثقافتك</b></span><small>عشرة أسئلة متنوعة من مجالات مختلفة، 20 ثانية لكل سؤال، وفي النهاية تقييمك من عشرة.</small><span class="go">العب الآن</span></span></button>` : ""}
         ${mine.filter(c => c.go).map(c => {
           const duo = ["tk", "em", "er", "kz", "uo"].includes(c.go), img = (f, a, wd, ht) => `<img src="shots/${f}.webp" alt="${a}" width="${wd}" height="${ht}" loading="lazy" decoding="async">`;
-          const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال المتسابق في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
-          const views = `<span class="c-views"><span>${I(P.tnscreen)}شاشة العرض</span>${duo ? `<span>${I(P.tnphone)}جوال المتسابق</span>` : `<span class="muted">بدون جوالات</span>`}</span>`;
+          const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال اللاعب في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
+          const views = `<span class="c-views"><span>${I(P.tnscreen)}شاشة العرض</span>${duo ? `<span>${I(P.tnphone)}جوال اللاعب</span>` : `<span class="muted">بدون جوالات</span>`}</span>`;
           const free = freeOn(c.go) && !(ok && gameOk(c.go) && !CAN_EDIT && SESSION && !Array.isArray(SESSION.games)), live = gameOk(c.go), locked = ok && !live;
           const body = `${tnLocked(c.go) ? `<span class="c-badge lock">مقفلة حاليًا</span>` : c.go === "er" ? `<span class="c-badge">جديد · غرف ثلاثية الأبعاد</span>` : free ? `<span class="c-badge free">مجانية للجميع حتى ${freeDate(c.go)}</span>` : (locked || tnLocked()) ? `<span class="c-badge lock">${tnLocked() ? "مقفلة حاليًا" : "غير مشمولة في اشتراككم"}</span>` : ""}<span class="c-head">${I(P[c.icon])}<b>${c.name}</b></span>${views}<small>${c.how || c.desc}</small>${c.meta ? `<span class="c-meta">${c.meta}</span>` : ""}`;
           return live ? `<button type="button" class="contest live${c.go === "er" ? " feat" : ""}" data-go="${c.go}">${shot}<span class="c-body">${body}<span class="go">العب الآن</span></span></button>`
@@ -8682,7 +8713,7 @@ async function ssSetup(keepScroll){
           <li>كل إجابة صحيحة تخفّف التغبيش 10%، والإجابة الخاطئة تنقل الدور.</li>
           <li>يُفتح التخمين بعد عدد محدد من الإجابات الصحيحة، ونقاطه بقدر التغبيش المتبقي.</li>
         </ol>
-        <p class="ss-warn">جهّزوا الصور قبل عرض الشاشة على البروجكتر، حتى لا يراها المتسابقون.</p>
+        <p class="ss-warn">جهّزوا الصور قبل عرض الشاشة على البروجكتر، حتى لا يراها اللاعبون.</p>
       </div>
       <div class="sj-box sj-two">
         <div><h2 class="h4">عدد الفرق</h2>${sjSeg("data-sst", T, [[2,"فريقان"],[3,"3 فرق"],[4,"4 فرق"]])}</div>
@@ -8860,10 +8891,11 @@ function ssFinal(){
    teams tap together; most taps answers the round question (tie = tap again).
    Without phones (or for testing) each team also has an on-screen pad and a
    keyboard key on the host screen. */
-const TK_COL = ["var(--c5)","var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c6)"];
+const TK_COL = ["var(--c5)","var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c6)","#8944AB","#0E7C86","#B25000","#3634A3","#C2185B","#2E7D32","#6D4C41","#00838F","#AD1457","#5E35B1","#7A7A12","#EF6C00","#1565C0","#455A64"];
 const TK_KEYS = ["a","l","q","p","z","m"];
-const tkDefName = i => "الفريق " + ["الأول","الثاني","الثالث","الرابع","الخامس","السادس"][i];
-let tkCfg = Object.assign({teams:4, names:["","","","","",""], dev:5, dur:5, rounds:5, level:"*", cats:[], kind:"mcq", allStart:"click", screen:"big"}, store.get("tk-cfg", {}));
+const TK_ORD = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون"];
+const tkDefName = i => "الفريق " + TK_ORD[i];
+let tkCfg = Object.assign({teams:4, names:Array(20).fill(""), dev:5, dur:5, rounds:5, level:"*", cats:[], kind:"mcq", allStart:"click", screen:"big"}, store.get("tk-cfg", {}));
 let TK = store.get("tk-game", null);
 if (TK && !(TK.scores && TK.names)) TK = null;
 let ROOM = null, tkRoomTried = false, tkBeat = null, tkWinTimer = null, tkTick = null, tkCdTimer = null;
@@ -8876,7 +8908,7 @@ const tkName = i => (tkCfg.names[i] || "").trim() || tkDefName(i);
 async function tkRoom(){ if (!tkRoomTried){ tkRoomTried = true; ROOM = await useCap("room");
   if (ROOM){ ROOM.onPeers(() => { if (location.hash === "#tkplay" && TK) tkLive(); }, () => {}); } } return ROOM; }
 function tkTidy(){
-  tkCfg.teams = Math.min(6, Math.max(2, +tkCfg.teams || 4));
+  tkCfg.teams = Math.min(20, Math.max(2, +tkCfg.teams || 4));
   tkCfg.dev = Math.min(20, Math.max(1, +tkCfg.dev || 5));
   tkCfg.dur = [3,5,7,10].includes(+tkCfg.dur) ? +tkCfg.dur : 5;
   tkCfg.rounds = [3,5,10,0].includes(+tkCfg.rounds) ? +tkCfg.rounds : 5;
@@ -8885,7 +8917,7 @@ function tkTidy(){
   if (!["click","count"].includes(tkCfg.allStart)) tkCfg.allStart = "click";
   if (!["big","phones"].includes(tkCfg.screen)) tkCfg.screen = "big";
   const cats = allCats(); tkCfg.cats = (tkCfg.cats || []).filter(c => cats.includes(c));
-  while (tkCfg.names.length < 6) tkCfg.names.push("");
+  while (tkCfg.names.length < 20) tkCfg.names.push("");
 }
 const tkPool = () => BANK.filter(q => q.kind === tkCfg.kind && (q.kind === "open" || (q.options && q.options.length >= 2 && q.ai >= 0)) && (!tkCfg.cats.length || tkCfg.cats.includes(q.category)) && (tkCfg.level === "*" || q.difficulty === tkCfg.level));
 /* ---------- devices: who counts for which team ---------- */
@@ -8913,7 +8945,7 @@ function tkBroadcast(){
     cd: TK.phase === "rcount" ? Math.max(0, (TK.cdEnd || 0) - Date.now()) : 0,
     msg: TK.phase === "q" || TK.phase === "rq" ? `يجيب ${TK.names[TK.ans]}` : "",
     code: TK.code, orient: dispGet("tk").player, phase: TK.phase, turn: TK.turn, ans: TK.ans, val: TK.val, round: TK.round, rounds: TK.rounds, dev: TK.dev, scores: TK.scores,
-    teamTaps: TK.win ? null : TK.taps, scr: TK.screen || "big", log: TK.log || "", tie: TK.tie || [],
+    teamTaps: TK.win ? null : TK.taps, scr: TK.screen || "big", log: TK.log || "", tie: TK.tie || [], pid: TK.phase === "rpick" ? TK.pid : null,
     q: TK.screen === "phones" && (TK.phase === "q" || TK.phase === "rq") && TK.q ? (q => { const pk = q.pick == null ? -1 : q.pick;
       return {question:q.question, options:q.options, kind:q.kind, category:q.category || "", pick:pk, ai:pk >= 0 ? q.ai : -1, answer:(pk >= 0 || TK.shown) ? (q.answer || "") : ""}; })(TK.q) : null }).catch(() => {});
 }
@@ -8935,15 +8967,16 @@ async function tkSetup(keepScroll){
         <ol class="b4-rules">
           <li>عند فتح الغرفة يظهر رمز دخول من ست أرقام وباركود. يصوّر اللاعبون الباركود أو يكتبون الرمز، ثم يختار كل لاعب فريقه، ولا يرى في جواله إلا ما يخص فريقه.</li>
           <li>في دور الفريق تظهر على جوالات أعضائه صفحة تكبيس لمدة ${n(tkCfg.dur)} ثوانٍ، ومجموع كبساتهم هو قيمة سؤالهم.</li>
-          <li>يظهر السؤال ${tkCfg.screen === "phones" ? "على جوالات كل المتسابقين مع خياراته ونتيجته" : "على الشاشة"}: الإجابة الصحيحة تضيف الكبسات نقاطًا، والخاطئة تخصمها.</li>
+          <li>يظهر السؤال ${tkCfg.screen === "phones" ? "على جوالات كل اللاعبين مع خياراته ونتيجته" : "على الشاشة"}: الإجابة الصحيحة تضيف الكبسات نقاطًا، والخاطئة تخصمها.</li>
           <li>بعد أن يأخذ كل فريق دوره يُفتح التكبيس لجميع الفرق معًا ${tkCfg.allStart === "count" ? `تلقائيًا بعد عدّ تنازلي (${n(TK_CD)} ثوانٍ)` : "عند ضغط المقدّم"}، والفريق الأكثر كبسًا يأخذ السؤال بنفس الطريقة. وعند التعادل يُعاد التكبيس للجميع.</li>
         </ol>
       </div>
       <div class="sj-box"><h2 class="sjh">طريقة العرض</h2>
-        ${sjSeg("data-tks", tkCfg.screen, [["big","شاشة عرض + الجوالات"],["phones","جوالات المتسابقين فقط"]])}
-        <p class="sj-sub">${tkCfg.screen === "phones" ? "بدون شاشة عرض ولا بروجكتور: كل متسابق يشوف في جواله السؤال وخياراته، والفريق اللي يجيب، وقيمة السؤال، والنتيجة، ونقاط كل الفرق. وأنت تدير المسابقة من جهازك (جوال أو لابتوب)." : "السؤال والنقاط تظهر على شاشة العرض، والجوالات للتكبيس ومتابعة نقاط الفريق."}</p></div>
-      <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 6</small></h2>
-        ${sjSeg("data-tkt", T, [2,3,4,5,6].map(k => [k, n(k)]))}
+        ${sjSeg("data-tks", tkCfg.screen, [["big","شاشة عرض + الجوالات"],["phones","جوالات اللاعبين فقط"]])}
+        <p class="sj-sub">${tkCfg.screen === "phones" ? "بدون شاشة عرض ولا بروجكتور: كل لاعب يشوف في جواله السؤال وخياراته، والفريق اللي يجيب، وقيمة السؤال، والنتيجة، ونقاط كل الفرق. وأنت تدير المسابقة من جهازك (جوال أو لابتوب)." : "السؤال والنقاط تظهر على شاشة العرض، والجوالات للتكبيس ومتابعة نقاط الفريق."}</p></div>
+      <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 20</small></h2>
+        <div class="uo-stepr"><button type="button" class="mini" data-tktp="-1" ${T <= 2 ? "disabled" : ""} aria-label="أقل">−</button><b>${n(T)}</b><button type="button" class="mini" data-tktp="1" ${T >= 20 ? "disabled" : ""} aria-label="أكثر">+</button>
+          <span class="uo-quick">${[2,3,4,6,8,10,15,20].map(k => `<button type="button" class="mini${k === T ? " on" : ""}" data-tkt="${k}">${n(k)}</button>`).join("")}</span></div>
         <div class="sj-names">${Array.from({length:T}, (_,i) => `<input type="text" maxlength="24" data-tkn="${i}" style="--tc:${TK_COL[i]}" value="${esc(tkCfg.names[i])}" placeholder="${tkDefName(i)}" aria-label="اسم ${tkDefName(i)}">`).join("")}</div>
       </div>
       <div class="sj-box sj-two">
@@ -8968,6 +9001,7 @@ async function tkSetup(keepScroll){
   if (keepScroll) window.scrollTo({top:y}); else window.scrollTo({top:0});
   const re = () => { tkSaveCfg(); tkSetup(true); };
   $app.querySelectorAll("[data-tkt]").forEach(b => b.onclick = () => { tkCfg.teams = +b.dataset.tkt; re(); });
+  $app.querySelectorAll("[data-tktp]").forEach(b => b.onclick = () => { tkCfg.teams += +b.dataset.tktp; re(); });
   $app.querySelectorAll("[data-tkd]").forEach(b => b.onclick = () => { tkCfg.dur = +b.dataset.tkd; re(); });
   $app.querySelectorAll("[data-tkr]").forEach(b => b.onclick = () => { tkCfg.rounds = +b.dataset.tkr; re(); });
   $app.querySelectorAll("[data-tkl]").forEach(b => b.onclick = () => { tkCfg.level = b.dataset.tkl; re(); });
@@ -9013,12 +9047,29 @@ function tkClose(){
     else { TK.ans = top[0]; TK.val = best; TK.q = tkNextQ(); TK.phase = "rq"; TK.shown = false; } }
   TK.win = null; tkSave(); tkBroadcast(); tkRender();
 }
-function tkJudge(ok){
+function tkJudge(ok, none){
   tkSnap(); const t = TK.ans, v = TK.val;
-  TK.scores[t] += ok ? v : -v; TK.log = `${TK.names[t]} ${ok ? "+" : "−"}${v}`;
+  if (none) TK.log = `${TK.names[t]}: بدون احتساب`;
+  else if (ok && TK.phase === "rq"){   // the round's winner chooses on its phones: add to its score, or take it off another team
+    TK.phase = "rpick"; TK.pid = Math.random().toString(36).slice(2, 9); TK.q = null; TK.log = `${TK.names[t]} أجاب صح على سؤال نهاية الجولة`;
+    tkSave(); tkBroadcast(); return tkRender(); }
+  else { TK.scores[t] += ok ? v : -v; TK.log = `${TK.names[t]} ${ok ? "+" : "−"}${v}`; }
   if (TK.phase === "q"){ TK.turn++; TK.phase = TK.turn >= TK.names.length ? "rready" : "ready"; }
   else { TK.round++; TK.turn = 0; TK.phase = TK.rounds && TK.round > TK.rounds ? "end" : "ready"; }
   TK.q = null; tkSave(); tkBroadcast(); tkRender();
+}
+function tkApplyPick(c){
+  if (!TK || TK.phase !== "rpick") return;
+  tkSnap(); const t = TK.ans, v = TK.val;
+  if (!(Number.isInteger(c) && c >= 0 && c < TK.names.length && c !== t)){ TK.scores[t] += v; TK.log = `${TK.names[t]} أضاف ${v} لرصيده`; }
+  else { TK.scores[c] -= v; TK.log = `${TK.names[t]} خصم ${v} من ${TK.names[c]}`; }
+  TK.pid = null; TK.round++; TK.turn = 0; TK.phase = TK.rounds && TK.round > TK.rounds ? "end" : "ready";
+  tkSave(); tkBroadcast(); tkRender();
+}
+function tkPollPick(){
+  if (!ROOM || !TK || TK.phase !== "rpick") return;
+  const p = ROOM.peers().find(p => { const x = p.presence && p.presence.tk; return x && !p.sameTab && x.team === TK.ans && x.rp === TK.pid; });
+  if (p) tkApplyPick(+p.presence.tk.c);
 }
 function tkLive(){
   // live bars during a window, device counts in the lobby
@@ -9033,7 +9084,7 @@ const tkWho = list => (list || []).map(p => `<span>${esc((p.presence.tk.name || 
 function tkTeamsHTML(){
   const by = tkDevices();
   return `<div class="tk-teams" style="--n:${TK.names.length}">${TK.names.map((t,i) => `<div class="tk-team ${(TK.phase === "ready" || TK.phase === "tap" || TK.phase === "q") && i === TK.turn ? "now" : ""}" style="--tc:${TK_COL[i]}">
-    <b>${esc(t)}</b><strong>${TK.scores[i]}</strong><small>${I(P.tkphone)}<span data-tkdev="${i}">${(by[i] || []).length}/${TK.dev}</span><span class="tk-key"> · مفتاح ${TK_KEYS[i].toUpperCase()}</span></small>
+    <b>${esc(t)}</b><strong>${TK.scores[i]}</strong><small>${I(P.tkphone)}<span data-tkdev="${i}">${(by[i] || []).length}/${TK.dev}</span>${TK_KEYS[i] ? `<span class="tk-key"> · مفتاح ${TK_KEYS[i].toUpperCase()}</span>` : ""}</small>
     <div class="tk-who" data-tkwho="${i}">${tkWho(by[i])}</div></div>`).join("")}</div>`;
 }
 async function tkRender(){
@@ -9050,6 +9101,7 @@ async function tkRender(){
     tkTick = setInterval(() => { const e = document.getElementById("tkCd"); if (e) e.textContent = Math.max(1, Math.ceil((((TK && TK.cdEnd) || 0) - Date.now()) / 1000)); }, 150); }
   tkBeat = setInterval(tkBroadcast, 2000); tkBroadcast();
   if (TK.win) tkTick = setInterval(tkLive, 150);
+  if (TK.phase === "rpick") tkTick = setInterval(tkPollPick, 300);
   const T = TK.names.length, ph = TK.phase, cur = TK.turn;
   let main = "";
   if (ph === "lobby"){
@@ -9057,7 +9109,7 @@ async function tkRender(){
     main = `<div class="tk-panel tk-lobby"><div class="tk-lobby-qr">${tkQR(link)}</div>
       <div class="tk-lobby-tx"><small>رمز دخول الغرفة</small>${tkCodeHTML(TK.code)}
       <p>صوّروا الباركود بكاميرا الجوال، أو افتحوا رابط اللاعبين واكتبوا الرمز، ثم اختاروا فريقكم. العدّاد بجانب كل فريق يعرض الأجهزة المنضمّة.</p>
-      ${TK.screen === "phones" ? `<p class="tk-phmode">${I(P.tkphone)} وضع الجوالات فقط: السؤال والنتيجة والنقاط تظهر على جوالات المتسابقين، وأنت تدير من هنا.</p>` : ""}
+      ${TK.screen === "phones" ? `<p class="tk-phmode">${I(P.tkphone)} وضع الجوالات فقط: السؤال والنتيجة والنقاط تظهر على جوالات اللاعبين، وأنت تدير من هنا.</p>` : ""}
       <div class="tk-link"><span dir="ltr">${esc(link)}</span><button type="button" class="mini" id="tkCopy">نسخ رابط اللاعبين</button></div></div></div>
       <div class="tk-panel" style="padding-block:20px">
       ${ROOM ? "" : `<p class="ss-warn">ربط الجوالات غير متاح على هذا الجهاز، فاستخدموا الأزرار على الشاشة أو مفاتيح لوحة المفاتيح للتكبيس.</p>`}
@@ -9084,7 +9136,7 @@ async function tkRender(){
     const teams = TK.win.teams;
     main = `<div class="tk-panel tk-go"><div class="tk-clock" id="tkClock">${TK.dur}</div>
       <h2>${ph === "tap" ? `كبّس يا <span style="color:${TK_COL[teams[0]]}">${esc(TK.names[teams[0]])}</span>!` : "كبّسوا جميعًا!"}</h2>
-      <div class="tk-bars">${teams.map(t => `<button type="button" class="tk-bar" data-tkbar="${t}" data-tkpad="${t}" style="--tc:${TK_COL[t]};--w:0%"><span>${esc(TK.names[t])} · ${TK_KEYS[t].toUpperCase()}</span><b>0</b><i></i></button>`).join("")}</div>
+      <div class="tk-bars">${teams.map(t => `<button type="button" class="tk-bar" data-tkbar="${t}" data-tkpad="${t}" style="--tc:${TK_COL[t]};--w:0%"><span>${esc(TK.names[t])}${TK_KEYS[t] ? " · " + TK_KEYS[t].toUpperCase() : ""}</span><b>0</b><i></i></button>`).join("")}</div>
       <p class="sj-sub">أزرار الشاشة للتجربة أو اللعب بلا جوالات.</p></div>`;
   } else if (ph === "q" || ph === "rq"){
     const q = TK.q || {question:"انتهت الأسئلة المتاحة.", answer:"", category:""}, t = TK.ans;
@@ -9096,13 +9148,23 @@ async function tkRender(){
       ${!q.options && TK.shown ? `<div class="answer"><small>الإجابة</small><b>${esc(q.answer)}</b></div>` : ""}
       ${q.options && q.pick >= 0 ? `<div class="tk-qb"><span class="count ${q.pick === q.ai ? "ok" : "no"}">${q.pick === q.ai ? "إجابة صحيحة!" : "إجابة خاطئة"}</span>
           <button class="btn" type="button" id="${q.pick === q.ai ? "tkOk" : "tkNo"}" style="background:var(${q.pick === q.ai ? "--good" : "--bad"})">${q.pick === q.ai ? "احسب +" : "احسب −"}${TK.val}</button>
-          <button class="mini" type="button" id="tkRepick">تراجع عن الاختيار</button></div>`
-      : q.options ? `<div class="tk-qb"><span class="count">اضغط على الخيار الذي اختاره الفريق.</span><button class="mini" type="button" id="tkSwap">سؤال آخر</button></div>`
+          <button class="mini" type="button" id="tkRepick">تراجع عن الاختيار</button><button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`
+      : q.options ? `<div class="tk-qb"><span class="count">اضغط على الخيار الذي اختاره الفريق.</span><button class="mini" type="button" id="tkSwap">سؤال آخر</button><button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`
       : `<div class="tk-qb"><button class="btn" type="button" id="tkOk" style="background:var(--good)">إجابة صحيحة +${TK.val}</button>
         <button class="btn" type="button" id="tkNo" style="background:var(--bad)">إجابة خاطئة −${TK.val}</button>
         <button class="mini" type="button" id="tkShow" ${TK.shown ? "disabled" : ""}>إظهار الإجابة</button>
-        <button class="mini" type="button" id="tkSwap">سؤال آخر</button></div>`}
+        <button class="mini" type="button" id="tkSwap">سؤال آخر</button>
+        <button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`}
       ${Object.keys(TK.taps).length > 1 ? `<p class="sj-sub">الكبسات: ${Object.keys(TK.taps).map(k => esc(TK.names[k]) + " " + TK.taps[k]).join(" · ")}</p>` : ""}</div>`;
+  } else if (ph === "rpick"){
+    const t = TK.ans;
+    main = `<div class="tk-panel"><small>سؤال نهاية الجولة ${n(TK.round)}</small>
+      <h2><span style="color:${TK_COL[t]}">${esc(TK.names[t])}</span> كسب ${n(TK.val)} نقطة!</h2>
+      <p>يختار الفريق الحين من جواله: يضيفها لرصيده، أو يخصمها من فريق ثاني.</p>
+      <div class="tk-rpw">${I(P.tkphone)} بانتظار اختيار الفريق…</div>
+      <p class="sj-sub">إذا ما عندهم جوال، اختر عنهم:</p>
+      <div class="tk-rpk"><button class="btn" type="button" data-tkrph="-1" style="background:${TK_COL[t]}">أضف لرصيدهم +${n(TK.val)}</button>
+        ${TK.names.map((x, i) => i === t ? "" : `<button class="mini" type="button" data-tkrph="${i}" style="--tc:${TK_COL[i]}">اخصم من ${esc(x)}</button>`).join("")}</div></div>`;
   } else if (ph === "end") return tkFinal();
   $app.innerHTML = `<section class="b4 gut view"><div class="wrap">
     <div class="b4-top"><div class="b4-title"><b>تكبيس</b><span class="tk-room">الغرفة ${tkCodeHTML(TK.code)}</span><span>الجولة ${n(Math.min(TK.round, TK.rounds || TK.round))}${TK.rounds ? " من " + n(TK.rounds) : ""}</span>${TK.log ? `<span class="b4-msg">${esc(TK.log)}</span>` : ""}</div>
@@ -9118,7 +9180,8 @@ async function tkRender(){
   on("tkStart", () => { tkSnap(); TK.phase = "ready"; tkSave(); tkRender(); });
   on("tkTap", () => tkOpen([TK.turn], "tap"));
   on("tkAll", () => TK.allStart === "count" ? tkCountAll() : tkOpen(TK.names.map((_,i) => i), "rtap"));
-  on("tkOk", () => tkJudge(true)); on("tkNo", () => tkJudge(false));
+  on("tkOk", () => tkJudge(true)); on("tkNo", () => tkJudge(false)); on("tkZero", () => tkJudge(false, true));
+  $app.querySelectorAll("[data-tkrph]").forEach(b => b.onclick = () => tkApplyPick(+b.dataset.tkrph));
   on("tkShow", () => { TK.shown = true; tkSave(); tkRender(); });
   $app.querySelectorAll("[data-tko]").forEach(b => b.onclick = () => { if (!TK.q || TK.q.pick >= 0) return; TK.q.pick = +b.dataset.tko; tkSave(); tkRender(); });
   on("tkRepick", () => { if (TK.q){ TK.q.pick = -1; tkSave(); tkRender(); } });
@@ -9244,7 +9307,7 @@ async function tkJoin(){
       return; }
     const ph = s.phase || "lobby", score = (s.scores || [])[me] || 0, mine = (s.teamTaps || {})[me];
     const rank = (s.scores || []).filter(x => x > score).length + 1, T = names.length;
-    let big = "", sub = "";
+    let big = "", sub = "", extra = "";
     if (ph === "lobby"){ big = "أنتم في الغرفة"; sub = "انتظروا حتى يبدأ المقدّم المسابقة."; }
     else if (ph === "ready"){ big = s.turn === me ? "دوركم الآن!" : "انتظروا دوركم"; sub = s.turn === me ? "استعدوا، التكبيس يبدأ بعد لحظات." : "فريق آخر يلعب الآن."; }
     else if (ph === "tap"){ big = s.turn === me ? "انتهى تكبيسكم" : "انتظروا دوركم"; sub = s.turn === me ? "" : (s.scr === "phones" ? `${esc(names[s.turn] || "")} يكبس الآن.` : "فريق آخر يكبس الآن."); }
@@ -9253,10 +9316,16 @@ async function tkJoin(){
     else if (ph === "rtie"){ big = "تعادل!"; sub = s.scr === "phones" && (s.tie || []).length ? `${s.tie.map(t => esc(names[t] || "")).join(" و")} بنفس عدد الكبسات. استعدوا لإعادة التكبيس للجميع.` : "استعدوا لإعادة التكبيس للجميع."; }
     else if (ph === "rtap"){ big = "انتهى التكبيس"; sub = "بانتظار النتيجة…"; }
     else if (ph === "q" || ph === "rq"){ big = s.ans === me ? (s.scr === "phones" ? "سؤالكم! جاوبوا المقدّم" : "سؤالكم على الشاشة") : (s.scr === "phones" ? `يجيب ${esc(names[s.ans] || "")}` : "انتظروا"); sub = s.ans === me ? `قيمته ${s.val} نقطة: الصحيحة تضيفها والخاطئة تخصمها.` : (ph === "rq" ? "فريق آخر كسب تكبيس الجولة." : "فريق آخر يجيب الآن."); }
+    else if (ph === "rpick"){ big = s.ans === me ? `فزتم بـ ${n(s.val || 0)} نقطة!` : `${esc(names[s.ans] || "")} يختار…`;
+      sub = s.ans === me ? "اختاروا: تضيفونها لرصيدكم، أو تخصمونها من فريق ثاني." : `كسب ${n(s.val || 0)} نقطة، ويختار يضيفها لرصيده أو يخصمها من فريق.`;
+      if (s.ans === me) extra = tkMe.rpSent === s.pid ? `<div class="tk-rpsent">تم إرسال اختياركم ✓</div>`
+        : `<div class="tk-rpk me"><button type="button" class="btn lg" data-tkrp="-1" style="background:${col}">أضفها لرصيدنا +${n(s.val || 0)}</button>
+          <p>أو اخصمها من:</p>${names.map((x, i) => i === me ? "" : `<button type="button" class="tk-rpt" data-tkrp="${i}" style="--tc:${TK_COL[i]}"><b>${esc(x)}</b><span>${n((s.scores || [])[i] || 0)}</span></button>`).join("")}</div>`; }
     else if (ph === "end"){ big = rank === 1 ? "مبروك! أنتم الفائزون" : "انتهت المسابقة"; sub = `مركزكم ${n(rank)} من ${n(T)}.`; }
     $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-me" style="--tc:${col}">
       <div class="tk-me-head"><div><small>فريقك</small><b>${esc(names[me])}</b></div><div class="tk-me-score"><small>نقاطكم</small><strong>${score}</strong>${tkMe.delta ? `<em class="${tkMe.delta > 0 ? "up" : "down"}">${tkMe.delta > 0 ? "+" : "−"}${Math.abs(tkMe.delta)}</em>` : ""}</div></div>
-      <div class="tk-me-card${(ph === "ready" && s.turn === me) || ((ph === "q" || ph === "rq") && s.ans === me) || ph === "rready" || ph === "rcount" || ph === "rtie" ? " hot" : ""}"><h2>${big}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
+      <div class="tk-me-card${(ph === "ready" && s.turn === me) || ((ph === "q" || ph === "rq" || ph === "rpick") && s.ans === me) || ph === "rready" || ph === "rcount" || ph === "rtie" ? " hot" : ""}"><h2>${big}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
+      ${extra}
       ${s.scr === "phones" ? tkFullBoard(s, me, ph) : ""}
       ${!counted ? `<p class="ss-warn">اكتمل عدد أجهزة فريقك (${n(s.dev || 0)})، فكبساتك من هذا الجهاز لن تُحسب.</p>` : ""}
       <div class="tk-me-stats">
@@ -9267,6 +9336,7 @@ async function tkJoin(){
       </div>
       <div class="tk-me-foot"><span>الغرفة ${tkCodeHTML(s.code)}</span><span class="tk-me-name">${esc(tkMe.name || "")}</span></div>
     </div></section>`;
+    $app.querySelectorAll("[data-tkrp]").forEach(b => b.onclick = () => { tkMe.rpSent = s.pid; send({tk:{team:me, win:null, taps:0, rp:s.pid, c:+b.dataset.tkrp}}); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} draw(); });
   };
   function leave(){ tkMe.code = ""; tkMe.typed = ""; tkMe.tried = false; tkMe.team = null; store.set("tk-code", ""); store.set("tk-team", null); send({tk:null}); if (location.hash !== "#tkjoin") history.replaceState(null, "", "#tkjoin"); draw(); }
   tkJoin.draw = draw;
@@ -9298,7 +9368,7 @@ async function tkJoin(){
 /* phones-only mode: every player's phone shows the question, its options and result, and all scores */
 function tkFullBoard(s, me, ph){
   const names = s.names || [], q = s.q, a = s.ans, sc = s.scores || [];
-  const now = ph === "q" || ph === "rq" ? a : (ph === "ready" || ph === "tap") ? s.turn : -1;
+  const now = ph === "q" || ph === "rq" || ph === "rpick" ? a : (ph === "ready" || ph === "tap") ? s.turn : -1;
   const qh = (ph === "q" || ph === "rq") && q ? `<div class="tk-fq" style="--tc:${TK_COL[a]}">
       <div class="tk-fqh"><b>${esc(names[a] || "")}${a === me ? " · فريقكم" : ""}</b><span>${n(s.val || 0)} نقطة</span></div>
       ${q.category ? `<small class="tk-fqc">${esc(q.category)}${ph === "rq" ? " · سؤال نهاية الجولة" : ""}</small>` : ""}
@@ -9350,14 +9420,14 @@ const JOIN_INFO = {
       "في جزيرة الكنز رتّبوا الرموز بمساعدة التلميحات، و<b>أول فريق يفتح الصندوق يفوز</b>."],
     note:"لا تقفلون صفحة المسابقة، وخلّوا الجوال متصل بالإنترنت طول الرحلة." },
   uo: { name:"أونو", go:"uojoin", icon:"uocards", tag:"جاوب والعب ورقتك",
-    lead:"أونو بين الأسر، بس كل دور يبدأ بسؤال. أوراقكم تظهر في جوالكم وحدكم.",
-    steps:["جوال واحد يكفي للأسرة. اختاروا اسم أسرتكم.",
+    lead:"أونو بين الفرق، بس كل دور يبدأ بسؤال. أوراقكم تظهر في جوالكم وحدكم.",
+    steps:["جوال واحد يكفي للفريق. اختاروا اسم فريقكم.",
       "إذا جاء دوركم يظهر لكم <b>سؤال</b>. الإجابة الصحيحة تفتح لكم اللعب، والخاطئة <b>تسحّبكم ورقة</b>.",
       "نزّلوا ورقة بنفس <b>اللون</b> أو <b>الرقم</b> أو الرمز، والأوراق اللي تنفع تطلع مرفوعة. ما عندكم؟ اسحبوا ورقة.",
       "«منع» يتخطى اللي بعدكم، و«عكس» يقلب الاتجاه، و+2 و+4 تسحّب اللي بعدكم، وأوراق الألوان تخليكم تختارون اللون.",
       "إذا سحبتم تظهر لكم <b>10 أوراق مقلوبة</b> واختاروا منها بأيديكم. وفيه أوراق خاصة بنفسجية: تبديل، والكل يسحب، وهدية، ودرع.",
-      "إذا بقت لكم ورقتان <b>اضغطوا «أونو!» وقولوها كلكم بصوت عالي</b>، المقدّم يسمعكم! وأول أسرة تخلّص أوراقها تفوز."],
-    note:"لا تقفلون الصفحة، ولا تورّون جوالكم للأسر الثانية!" }
+      "إذا بقت لكم ورقتان <b>اضغطوا «أونو!» وقولوها كلكم بصوت عالي</b>، المقدّم يسمعكم! وأول فريق يخلّص أوراقه يفوز."],
+    note:"لا تقفلون الصفحة، ولا تورّون جوالكم للفرق الثانية!" }
 };
 let joinMe = { typed:"", tried:false, seen:{}, at:0 };
 const joinHashCode = () => { const m = decodeURIComponent(location.hash).match(/^#join\D?(\d{6})/); return m ? m[1] : ""; };
@@ -11706,7 +11776,7 @@ async function erJoin(){
 
 /*UO-JS-START*/
 /* ================= Contest: أونو (TN-UO) =================
-   UNO between families (الأسر), 2 to 20, each family on one phone (more phones of the same family
+   UNO between teams (الفرق), 2 to 20, each team on one phone (more phones of the same team
    mirror its hand), with a big display screen run by the host.
    Every turn starts with a question for the family whose turn it is: a correct answer lets it play a
    card (or draw one); a wrong answer or no answer in time draws penalty cards and the turn passes.
@@ -11724,7 +11794,7 @@ const UO_CL = {r:["الأحمر","#E8403A"], y:["الأصفر","#F2B01E"], g:["�
 const UO_CK = ["r","y","g","b"];
 const UO_ORD = ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة","الثالثة عشرة","الرابعة عشرة","الخامسة عشرة","السادسة عشرة","السابعة عشرة","الثامنة عشرة","التاسعة عشرة","العشرون"];
 const UO_TC = ["#0071E3","#248A3D","#C93400","#8944AB","#D30F45","#0E7C86","#3634A3","#B25000","#00897B","#6D4C41","#C2185B","#5E35B1","#2E7D32","#EF6C00","#1565C0","#AD1457","#00838F","#7A7A12","#4527A0","#455A64"];
-const uoDefName = i => "الأسرة " + UO_ORD[i];
+const uoDefName = i => "الفريق " + TK_ORD[i];
 const uoTc = i => UO_TC[i % UO_TC.length];
 let uoCfg = Object.assign({fams:4, names:Array(20).fill(""), hand:7, kind:"mcq", level:"مختلط", cats:[], qtime:30, ptime:30, pen:1, uno:true, end:"first", dur:0, sound:true, specOn:true, spec:["S","A","G","H"], draw:"pick"}, store.get("uo-cfg", {}));
 let UOH = store.get("uo-host", null);
@@ -11737,10 +11807,10 @@ const uoDecks = (F, hand) => Math.max(1, Math.ceil((F * hand + 30) / 108));
 const uoPoolOf = c => BANK.filter(q => (!c.cats.length || c.cats.includes(q.category)) && q.kind === c.kind && (c.kind === "open" || (q.options && q.options.length >= 2 && q.ai >= 0)) && (c.level === "مختلط" || q.difficulty === c.level));
 /* «لمسة تنافس»: special cards, played on any card like a wild (the family picks the colour) */
 const UO_SP = {
-  S:{n:"تبديل الأوراق", ic:"🔄", d:"تبدّل الأسرة كل أوراقها مع أسرة تختارها.", tg:1},
-  A:{n:"الكل يسحب", ic:"🌪️", d:"كل الأسر الثانية تسحب ورقة وحدة."},
-  G:{n:"الهدية", ic:"🎁", d:"تهدي ورقتين من أوراقها لأسرة تختارها.", tg:1},
-  H:{n:"الدرع", ic:"🛡️", d:"تحتفظ فيه الأسرة، ويصد عنها +2 و+4 تلقائيًا. وتقدر تلعبه مثل تغيير اللون."}};
+  S:{n:"تبديل الأوراق", ic:"🔄", d:"يبدّل الفريق كل أوراقه مع فريق يختاره.", tg:1},
+  A:{n:"الكل يسحب", ic:"🌪️", d:"كل الفرق الثانية تسحب ورقة وحدة."},
+  G:{n:"الهدية", ic:"🎁", d:"يهدي ورقتين من أوراقه لفريق يختاره.", tg:1},
+  H:{n:"الدرع", ic:"🛡️", d:"يحتفظ فيه الفريق، ويصد عنه +2 و+4 تلقائيًا. ويقدر يلعبه مثل تغيير اللون."}};
 const UO_SPK = Object.keys(UO_SP);
 const uoWild = c => c[0] === "w" || c[0] === "x";
 const uoCardsTxt = k => k === 1 ? "ورقة واحدة" : k === 2 ? "ورقتان" : k <= 10 ? n(k) + " أوراق" : n(k) + " ورقة";
@@ -11819,34 +11889,34 @@ function uoSetup(keepScroll){
   $app.innerHTML = `<section class="view">
     <div class="hero gut uo-hero" style="padding-block:36px 26px"><div class="wrap uo-hwrap">
       <div><p class="eyebrow">مسابقة جماعية بالجوالات</p><h1>${UO_NAME}.</h1>
-      <p>أونو اللي تعرفونه، بس كل دور يبدأ بسؤال: الأسرة اللي تجاوب صح تلعب ورقتها، واللي تخطئ تسحب. أول أسرة تخلّص أوراقها تفوز!</p>
-      <div class="cta"><button type="button" class="btn sec" id="uoJoinBtn">دخول الأسر</button></div></div>
+      <p>أونو اللي تعرفونه، بس كل دور يبدأ بسؤال: الفريق اللي يجاوب صح يلعب ورقته، واللي يخطئ يسحب. أول فريق يخلّص أوراقه يفوز!</p>
+      <div class="cta"><button type="button" class="btn sec" id="uoJoinBtn">دخول الفرق</button></div></div>
       <div class="uo-hfan" aria-hidden="true">${["r7","bR","w4","gS","yD"].map((x, i) => uoCard(x, "", `style="--i:${i - 2}"`)).join("")}</div>
     </div></div>
     <div class="gut" style="padding-bottom:28px"><div class="wrap sj-setup">
-      ${UOH && UOH.phase !== "end" ? `<div class="sj-resume"><span>عندك مسابقة جارية (${n(UOH.names.length)} أسر، رمز الدخول ${UOH.code}).</span><button class="btn" type="button" id="uoResume">متابعة</button></div>` : ""}
-      <div class="sj-box"><h2 class="sjh">طريقة اللعب<small>شاشة عرض وجوال لكل أسرة</small></h2>
+      ${UOH && UOH.phase !== "end" ? `<div class="sj-resume"><span>عندك مسابقة جارية (${n(UOH.names.length)} فرق، رمز الدخول ${UOH.code}).</span><button class="btn" type="button" id="uoResume">متابعة</button></div>` : ""}
+      <div class="sj-box"><h2 class="sjh">طريقة اللعب<small>شاشة عرض وجوال لكل فريق</small></h2>
         <ol class="b4-rules">
-          <li><b>جوال لكل أسرة:</b> تدخل الأسرة من الباركود على شاشة العرض وتختار اسمها، فتظهر أوراقها في جوالها وحدها.</li>
-          <li><b>السؤال أولًا:</b> في دور كل أسرة يظهر سؤال على الشاشة وعلى جوالها. إذا أجابت صحيحًا تلعب ورقة مناسبة أو تسحب ورقة.</li>
-          <li><b>الخطأ له ثمن:</b> الإجابة الخاطئة أو انتهاء الوقت تسحب الأسرة ${c.pen === 1 ? "ورقة" : "ورقتين"} ويروح الدور عليها.${c.draw === "pick" ? " وفي كل سحب تختار الأسرة ورقتها بنفسها من 10 أوراق مقلوبة." : ""}</li>
-          <li><b>قواعد أونو المعتادة:</b> نفس اللون أو نفس الرقم أو الرمز. «منع» يتخطى الأسرة التالية، و«عكس» يقلب الاتجاه، و+2 و+4 تسحّب التالية وتخسّرها دورها، وأوراق تغيير اللون تختار اللون.</li>
+          <li><b>جوال لكل فريق:</b> يدخل الفريق من الباركود على شاشة العرض ويختار اسمه، فتظهر أوراقه في جواله وحده.</li>
+          <li><b>السؤال أولًا:</b> في دور كل فريق يظهر سؤال على الشاشة وعلى جواله. إذا أجاب صح يلعب ورقة مناسبة أو يسحب ورقة.</li>
+          <li><b>الخطأ له ثمن:</b> الإجابة الخاطئة أو انتهاء الوقت تسحّب الفريق ${c.pen === 1 ? "ورقة" : "ورقتين"} ويروح الدور عليه.${c.draw === "pick" ? " وفي كل سحب يختار الفريق ورقته بنفسه من 10 أوراق مقلوبة." : ""}</li>
+          <li><b>قواعد أونو المعتادة:</b> نفس اللون أو نفس الرقم أو الرمز. «منع» يتخطى الفريق التالي، و«عكس» يقلب الاتجاه، و+2 و+4 تسحّب التالي وتخسّره دوره، وأوراق تغيير اللون تختار اللون.</li>
           ${c.specOn && c.spec.length ? `<li><b>لمسة تنافس:</b> أوراق خاصة تنخلط مع الرزمة: ${c.spec.map(x => "«" + UO_SP[x].n + "»").join("، ")}.</li>` : ""}
-          <li><b>أونو!</b> ${c.uno ? "إذا بقت للأسرة ورقتان تضغط «أونو!» في جوالها وتصرخ بها الأسرة كلها. بعد ما ينتقل الدور يسألك الموقع: هل قالوها؟ والإجابة «لا» تسحّبهم ورقتين." : "قاعدة «أونو!» موقوفة في هذه المسابقة."} ${c.end === "first" ? "وأول أسرة تخلّص أوراقها تفوز." : "والمسابقة تكمل لين تتحدد المراكز الثلاثة الأولى."}</li>
+          <li><b>أونو!</b> ${c.uno ? "إذا بقت للفريق ورقتان يضغط «أونو!» في جواله ويصرخ بها الفريق كله. بعد ما ينتقل الدور يسألك الموقع: هل قالوها؟ والإجابة «لا» تسحّبهم ورقتين." : "قاعدة «أونو!» موقوفة في هذه المسابقة."} ${c.end === "first" ? "وأول فريق يخلّص أوراقه يفوز." : "والمسابقة تكمل لين تتحدد المراكز الثلاثة الأولى."}</li>
         </ol></div>
-      <div class="sj-box"><h2 class="sjh">الأسر<small>من 2 إلى 20</small></h2>
+      <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 20</small></h2>
         <div class="uo-stepr"><button type="button" class="mini" data-uof="-1" ${F <= 2 ? "disabled" : ""} aria-label="أقل">−</button><b>${n(F)}</b><button type="button" class="mini" data-uof="1" ${F >= 20 ? "disabled" : ""} aria-label="أكثر">+</button>
           <span class="uo-quick">${[2,4,6,8,10,15,20].map(k => `<button type="button" class="mini${k === F ? " on" : ""}" data-uofs="${k}">${n(k)}</button>`).join("")}</span></div>
         <div class="sj-names uo-names">${Array.from({length:F}, (_, i) => `<input type="text" maxlength="24" data-uon="${i}" style="--tc:${uoTc(i)}" value="${esc(c.names[i])}" placeholder="${uoDefName(i)}" aria-label="اسم ${uoDefName(i)}">`).join("")}</div></div>
       <div class="sj-box sj-two">
-        <div><h2 class="h4">أوراق كل أسرة في البداية</h2>${sjSeg("data-uoh", c.hand, [[5,"5 أوراق"],[7,"7 أوراق"]])}
-          <p class="sj-sub">${D === 1 ? "رزمة أونو واحدة (108 ورقة) تكفي." : `تُستخدم ${n(D)} رزم (${n(D * 108)} ورقة) لأن عدد الأسر كبير.`}</p></div>
+        <div><h2 class="h4">أوراق كل فريق في البداية</h2>${sjSeg("data-uoh", c.hand, [[5,"5 أوراق"],[7,"7 أوراق"]])}
+          <p class="sj-sub">${D === 1 ? "رزمة أونو واحدة (108 ورقة) تكفي." : `تُستخدم ${n(D)} رزم (${n(D * 108)} ورقة) لأن عدد الفرق كبير.`}</p></div>
         <div><h2 class="h4">عقوبة الإجابة الخاطئة</h2>${sjSeg("data-uop", c.pen, [[1,"سحب ورقة"],[2,"سحب ورقتين"]])}
           <p class="sj-sub">وانتهاء وقت الإجابة يُحسب خطأ.</p></div>
       </div>
       <div class="sj-box sj-two">
         <div><h2 class="h4">نوع الأسئلة</h2>${sjSeg("data-uok", c.kind, MF_KINDS)}
-          <p class="sj-sub">${c.kind === "open" ? "تجيب الأسرة شفهيًا والمقدّم يحكم من شاشة العرض." : "تجيب الأسرة من جوالها، والتصحيح تلقائي."}</p></div>
+          <p class="sj-sub">${c.kind === "open" ? "يجيب الفريق شفهيًا والمقدّم يحكم من شاشة العرض." : "يجيب الفريق من جواله، والتصحيح تلقائي."}</p></div>
         <div><h2 class="h4">الصعوبة</h2>${sjSeg("data-uol", c.level, [["سهل","سهل"],["متوسط","متوسط"],["صعب","صعب"],["مختلط","مختلط"]])}</div>
       </div>
       <div class="sj-box"><h2 class="sjh">مجالات الأسئلة<small>${n(c.cats.length)} مختارة · ${n(uoPoolOf(c).length)} سؤالًا</small></h2>
@@ -11855,30 +11925,30 @@ function uoSetup(keepScroll){
           return `<button type="button" class="sj-cat ${k ? "" : "na"}" data-uoc="${i}" aria-pressed="${on}" ${k ? "" : "disabled"}>${I(P[m.icon] || P.general)}<span><b>${esc(x)}</b><small>${k ? n(k) + " سؤالًا" : "لا توجد أسئلة بهذا النوع"}</small></span></button>`; }).join("")}</div></div>
       <div class="sj-box sj-two">
         <div><h2 class="h4">وقت الإجابة</h2>${sjSeg("data-uoq", c.qtime, [[0,"بدون"],[15,"15ث"],[20,"20ث"],[30,"30ث"],[45,"45ث"],[60,"60ث"]])}
-          <p class="sj-sub">عدّاد يظهر على الشاشة وفي جوال الأسرة.</p></div>
+          <p class="sj-sub">عدّاد يظهر على الشاشة وفي جوال الفريق.</p></div>
         <div><h2 class="h4">وقت لعب الورقة</h2>${sjSeg("data-uot", c.ptime, [[0,"بدون"],[20,"20ث"],[30,"30ث"],[60,"60ث"]])}
-          <p class="sj-sub">بعد الإجابة الصحيحة. إذا انتهى تسحب الأسرة ورقة ويروح الدور.</p></div>
+          <p class="sj-sub">بعد الإجابة الصحيحة. إذا انتهى يسحب الفريق ورقة ويروح الدور.</p></div>
       </div>
       <div class="sj-box sj-two">
-        <div><h2 class="h4">نهاية المسابقة</h2>${sjSeg("data-uoe", c.end, [["first","أول أسرة تخلّص"],["three","المراكز الثلاثة"]])}
-          <p class="sj-sub">${c.end === "first" ? "تنتهي أول ما تخلّص أسرة أوراقها." : "تكمل الأسر بعد الفائز الأول لين يتحدد الثاني والثالث."}</p></div>
+        <div><h2 class="h4">نهاية المسابقة</h2>${sjSeg("data-uoe", c.end, [["first","أول فريق يخلّص"],["three","المراكز الثلاثة"]])}
+          <p class="sj-sub">${c.end === "first" ? "تنتهي أول ما يخلّص فريق أوراقه." : "تكمل الفرق بعد الفائز الأول لين يتحدد الثاني والثالث."}</p></div>
         <div><h2 class="h4">مدة المسابقة</h2>${sjSeg("data-uod", c.dur, [[0,"مفتوحة"],[15,"15د"],[20,"20د"],[30,"30د"],[45,"45د"]])}
-          <p class="sj-sub">${c.dur ? "عند انتهاء الوقت تفوز الأسرة الأقل أوراقًا." : "بدون حد للوقت، وتقدر تنهيها متى شئت."}</p></div>
+          <p class="sj-sub">${c.dur ? "عند انتهاء الوقت يفوز الفريق الأقل أوراقًا." : "بدون حد للوقت، وتقدر تنهيها متى شئت."}</p></div>
       </div>
       <div class="sj-box"><h2 class="sjh">لمسة تنافس<small>أوراق خاصة غير موجودة في أونو المعتادة</small></h2>
         <div class="uo-spsw">${sjSeg("data-uosw", c.specOn ? 1 : 0, [[1,"مفعّلة"],[0,"بدونها"]])}</div>
         ${c.specOn ? `<div class="uo-sps">${UO_SPK.map(x => `<button type="button" class="uo-sp" data-uosp="${x}" aria-pressed="${c.spec.includes(x)}">${uoCard("x" + x)}<span><b>${UO_SP[x].n}</b><small>${UO_SP[x].d}</small></span></button>`).join("")}</div>
           <p class="sj-sub">كل ورقة مختارة تنضاف مرتين لكل رزمة، وتنلعب على أي ورقة مثل تغيير اللون.</p>` : ""}</div>
       <div class="sj-box"><h2 class="sjh">طريقة السحب</h2>
-        ${sjSeg("data-uodr", c.draw, [["pick","الأسرة تختار ورقتها"],["rand","سحب عشوائي"]])}
-        <p class="sj-sub">${c.draw === "pick" ? "كل ما سحبت أسرة (بخطأ أو +2 أو +4 أو لأنها ما عندها ورقة) تظهر في جوالها 10 أوراق مقلوبة، وتختار منها بنفسها." : "الورقة تنسحب من الرزمة تلقائيًا."}</p></div>
+        ${sjSeg("data-uodr", c.draw, [["pick","الفريق يختار ورقته"],["rand","سحب عشوائي"]])}
+        <p class="sj-sub">${c.draw === "pick" ? "كل ما سحب فريق (بخطأ أو +2 أو +4 أو لأنه ما عنده ورقة) تظهر في جواله 10 أوراق مقلوبة، ويختار منها بنفسه." : "الورقة تنسحب من الرزمة تلقائيًا."}</p></div>
       <div class="sj-box"><h2 class="sjh">خيارات إضافية</h2>
         <div class="sj-helps mf-tools">
-          <button type="button" class="sj-help" data-uox="uno" aria-pressed="${!!c.uno}"><b>قول «أونو!»</b><small>تضغطه الأسرة في جوالها وتصرخ به بصوت، وأنت تأكد بعد دورها: قالوها أو يسحبون ورقتين.</small></button>
+          <button type="button" class="sj-help" data-uox="uno" aria-pressed="${!!c.uno}"><b>قول «أونو!»</b><small>يضغطه الفريق في جواله ويصرخ به بصوت، وأنت تأكد بعد دوره: قالوها أو يسحبون ورقتين.</small></button>
           <button type="button" class="sj-help" data-uox="sound" aria-pressed="${!!c.sound}"><b>الأصوات</b><small>رنّة للإجابة الصحيحة واللعب، وصوت للخطأ والسحب، واحتفال للفائز.</small></button>
         </div></div>
     </div></div>
-    ${bar(missing ? esc(missing) : `${n(F)} أسر · ${uoCardsTxt(c.hand)} لكل أسرة · ${D === 1 ? "رزمة واحدة" : n(D) + " رزم"}`, UOH && UOH.phase !== "end" ? "مسابقة جديدة" : "افتح غرفة المسابقة", "uoGo", !!missing, "start")}</section>`;
+    ${bar(missing ? esc(missing) : `${n(F)} فرق · ${uoCardsTxt(c.hand)} لكل فريق · ${D === 1 ? "رزمة واحدة" : n(D) + " رزم"}`, UOH && UOH.phase !== "end" ? "مسابقة جديدة" : "افتح غرفة المسابقة", "uoGo", !!missing, "start")}</section>`;
   window.scrollTo({top: keepScroll ? y : 0});
   const re = () => { uoSaveCfg(); uoSetup(true); };
   const seg = (attr, key, num) => $app.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { const v = b.getAttribute(attr); c[key] = num ? +v : v; re(); });
@@ -11934,7 +12004,7 @@ function uoPickAct(H, j){
 function uoThen(H, then, got){
   if (then.k === "drew"){ const t = H.turn, c = got[0];
     if (c && uoCanPlay(c, H.top, H.color)){ H.drew = c; H.stage = "play"; H.step++; H.deadline = H.cfg.ptime ? Date.now() + Math.min(H.cfg.ptime, 20) * 1000 : 0; return; }
-    uoFeed(H, t, `${H.names[t]} سحبت ورقة ومرّرت`); return uoTurn(H, uoNextIdx(H, t, 1)); }
+    uoFeed(H, t, `${H.names[t]} سحب ورقة ومرّر`); return uoTurn(H, uoNextIdx(H, t, 1)); }
   uoTurn(H, uoNextIdx(H, then.from, then.skip));
 }
 function uoQ(H){
@@ -11961,7 +12031,7 @@ function uoAnswer(H, ok, pick){
 function uoAfterRes(H){
   const t = H.turn;
   if (H.res && H.res.ok){ H.stage = "play"; H.step++; H.deadline = H.cfg.ptime ? Date.now() + H.cfg.ptime * 1000 : 0; return; }
-  uoFeed(H, t, `${H.names[t]} أخطأت وتسحب ${uoCardsTxt(H.cfg.pen)}`); uoSound("draw");
+  uoFeed(H, t, `${H.names[t]} أخطأ ويسحب ${uoCardsTxt(H.cfg.pen)}`); uoSound("draw");
   uoGive(H, t, H.cfg.pen, {k:"next", from:t, skip:1});
 }
 function uoEnded(H){ const F = H.names.length, act = F - H.out.length;
@@ -11978,17 +12048,17 @@ function uoPlay(H, code, col, said, tg){
   if (H.stage !== "play" || i < 0 || !uoCanPlay(code, H.top, H.color) || (H.drew && code !== H.drew)) return false;
   hand.splice(i, 1); H.pile.push(code); H.top = code; H.color = uoWild(code) ? (UO_CK.includes(col) ? col : uoBestCol(hand)) : code[0];
   H.last = {t, c:code, at:Date.now()};
-  const nm = H.names[t], v = uoV(code); let m = `${nm} لعبت ${uoLabel(code)}`;
-  if (uoWild(code)) m += ` واختارت ${UO_CL[H.color][0]}`;
+  const nm = H.names[t], v = uoV(code); let m = `${nm} لعب ${uoLabel(code)}`;
+  if (uoWild(code)) m += ` واختار ${UO_CL[H.color][0]}`;
   if (code[0] === "x" && hand.length){
-    if (v === "S"){ const o = uoTarget(H, t, tg); if (o >= 0){ const tmp = H.hands[t]; H.hands[t] = H.hands[o]; H.hands[o] = tmp; m += ` وبدّلت أوراقها مع ${H.names[o]}`; H.fx = {k:"S", a:t, b:o, at:Date.now()}; } }
-    if (v === "A"){ uoActive(H).filter(o => o !== t).forEach(o => uoDraw(H, o, 1)); m += " وكل الأسر سحبت ورقة"; H.fx = {k:"A", a:t, at:Date.now()}; }
+    if (v === "S"){ const o = uoTarget(H, t, tg); if (o >= 0){ const tmp = H.hands[t]; H.hands[t] = H.hands[o]; H.hands[o] = tmp; m += ` وبدّل أوراقه مع ${H.names[o]}`; H.fx = {k:"S", a:t, b:o, at:Date.now()}; } }
+    if (v === "A"){ uoActive(H).filter(o => o !== t).forEach(o => uoDraw(H, o, 1)); m += " وكل الفرق سحبت ورقة"; H.fx = {k:"A", a:t, at:Date.now()}; }
     if (v === "G"){ const o = uoTarget(H, t, tg); if (o >= 0){ const k = Math.min(2, hand.length); for (let j = 0; j < k; j++){ const x = hand.splice(Math.floor(Math.random() * hand.length), 1)[0]; H.hands[o].push(x); }
-        m += ` وأهدت ${H.names[o]} ${uoCardsTxt(k)}`; H.fx = {k:"G", a:t, b:o, at:Date.now()}; } }
+        m += ` وأهدى ${H.names[o]} ${uoCardsTxt(k)}`; H.fx = {k:"G", a:t, b:o, at:Date.now()}; } }
   }
   const mine = H.hands[t];
   if (mine.length === 1 && H.cfg.uno && code !== "xS"){ H.unoQ.push({t, said:!!said, at:Date.now()}); if (said){ H.uno = Date.now(); uoSound("uno"); } }
-  if (!mine.length){ H.out.push(t); H.unoQ = H.unoQ.filter(x => x.t !== t); m = `🏆 ${nm} خلّصت أوراقها${H.out.length > 1 ? " · المركز " + n(H.out.length) : ""}!`; }
+  if (!mine.length){ H.out.push(t); H.unoQ = H.unoQ.filter(x => x.t !== t); m = `🏆 ${nm} خلّص أوراقه${H.out.length > 1 ? " · المركز " + n(H.out.length) : ""}!`; }
   uoSound("play");
   if (!mine.length && uoEnded(H)){ uoFeed(H, t, m); uoFinish(H, "out"); return true; }
   const act = H.names.length - H.out.length; let skip = 1;
@@ -11997,18 +12067,18 @@ function uoPlay(H, code, col, said, tg){
   if ((v === "D" && code[0] !== "x") || code === "w4"){
     const vic = uoNextIdx(H, t, 1), k = v === "D" ? 2 : 4, sh = H.hands[vic].indexOf("xH");
     if (sh >= 0){ H.hands[vic].splice(sh, 1); H.deck.unshift("xH"); m += ` لكن درع ${H.names[vic]} صدّها!`; H.fx = {k:"H", a:vic, at:Date.now()}; uoFeed(H, t, m); uoTurn(H, vic); return true; }
-    m += ` و${H.names[vic]} تسحب ${uoCardsTxt(k)}`; uoFeed(H, t, m); uoGive(H, vic, k, {k:"next", from:t, skip:2}); return true; }
+    m += ` و${H.names[vic]} يسحب ${uoCardsTxt(k)}`; uoFeed(H, t, m); uoGive(H, vic, k, {k:"next", from:t, skip:2}); return true; }
   uoFeed(H, t, m);
   uoTurn(H, uoNextIdx(H, t, skip));
   return true;
 }
 function uoBestCol(hand){ const k = {r:0, y:0, g:0, b:0}; hand.forEach(c => { if (k[c[0]] != null) k[c[0]]++; }); return UO_CK.slice().sort((a, b) => k[b] - k[a])[0]; }
 function uoDrawAct(H){ if (H.stage !== "play" || H.drew) return; uoSound("draw"); uoGive(H, H.turn, 1, {k:"drew"}); }
-function uoPass(H){ if (H.stage !== "play" || !H.drew) return; const t = H.turn; uoFeed(H, t, `${H.names[t]} سحبت ورقة ومرّرت`); uoTurn(H, uoNextIdx(H, t, 1)); }
+function uoPass(H){ if (H.stage !== "play" || !H.drew) return; const t = H.turn; uoFeed(H, t, `${H.names[t]} سحب ورقة ومرّر`); uoTurn(H, uoNextIdx(H, t, 1)); }
 function uoUnoCheck(H, k, said){ const x = H.unoQ.splice(k, 1)[0]; if (!x) return;
-  if (said) return uoFeed(H, x.t, `✓ ${H.names[x.t]} قالت «أونو!»`);
+  if (said) return uoFeed(H, x.t, `✓ ${H.names[x.t]} قال «أونو!»`);
   if (H.out.includes(x.t)) return;
-  uoDraw(H, x.t, 2); uoSound("draw"); uoFeed(H, x.t, `${H.names[x.t]} ما قالت «أونو!» فسحبت ورقتين`); }
+  uoDraw(H, x.t, 2); uoSound("draw"); uoFeed(H, x.t, `${H.names[x.t]} ما قال «أونو!» فسحب ورقتين`); }
 function uoTimeout(H){
   const t = H.turn;
   if (H.stage === "q") return uoAnswer(H, false, null);
@@ -12016,7 +12086,7 @@ function uoTimeout(H){
   if (H.stage === "pick"){ const av = H.pk.opts.map((x, j) => x ? j : -1).filter(j => j >= 0); return uoPickAct(H, av[Math.floor(Math.random() * av.length)]); }
   if (H.stage === "play"){
     if (H.drew) return uoPass(H);
-    uoDraw(H, t, 1); uoSound("draw"); uoFeed(H, t, `انتهى وقت ${H.names[t]} فسحبت ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); }
+    uoDraw(H, t, 1); uoSound("draw"); uoFeed(H, t, `انتهى وقت ${H.names[t]} فسحب ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); }
 }
 const uoActor = H => H.stage === "pick" && H.pk ? H.pk.t : H.turn;
 function uoAct(H, a){
@@ -12059,7 +12129,7 @@ function uoRoom(H, devs){
       <div class="uo-sfan">${out >= 0 ? `<span class="uo-trophy">🏆</span>` : Array.from({length:Math.min(c, 9)}, (_, k) => `<i style="--k:${(k - (Math.min(c, 9) - 1) / 2).toFixed(1)}"></i>`).join("")}</div>
       <div class="uo-sb"><span class="uo-av">${n(i + 1)}</span><b>${esc(nm)}</b>${out >= 0 ? `<em class="w">${n(out + 1)}</em>` : `<em>${n(c)}</em>`}</div>
       ${c === 1 && out < 0 ? `<u class="uo-s1">${pend.has(i) ? "أونو؟" : "ورقة أخيرة!"}</u>` : ""}${devs[i] ? "" : `<s class="uo-soff" title="الجوال غير متصل">📵</s>`}</div>`; }).join("");
-  const fxTxt = fx ? (fx.k === "S" ? `🔄 تبديل بين ${esc(H.names[fx.a])} و${esc(H.names[fx.b])}` : fx.k === "A" ? "🌪️ الكل يسحب!" : fx.k === "G" ? `🎁 هدية إلى ${esc(H.names[fx.b])}` : `🛡️ ${esc(H.names[fx.a])} صدّت الهجوم`) : "";
+  const fxTxt = fx ? (fx.k === "S" ? `🔄 تبديل بين ${esc(H.names[fx.a])} و${esc(H.names[fx.b])}` : fx.k === "A" ? "🌪️ الكل يسحب!" : fx.k === "G" ? `🎁 هدية إلى ${esc(H.names[fx.b])}` : `🛡️ ${esc(H.names[fx.a])} صدّ الهجوم`) : "";
   return `<div class="uo-tbl"><div class="uo-dir ${H.dir < 0 ? "ccw" : ""}" aria-hidden="true"><svg viewBox="0 0 200 120" preserveAspectRatio="none" width="100%" height="100%"><ellipse cx="100" cy="60" rx="95" ry="55" pathLength="100" stroke-dasharray="20 5"/></svg></div>
       <div class="uo-mid"><div class="uo-deckp"><div class="uo-pile">${uoBack("s2")}${uoBack("s1")}${uoBack()}</div><small>${n(H.deck.length)}</small></div>
         <div class="uo-discp"><div class="uo-pile" style="--cc:${cc}"><span class="uo-glow"></span>${prev.map((c, k) => uoCard(c, "old", `style="--r:${[-14, 9, -5][k % 3]}deg"`)).join("")}${uoCard(H.top, "uo-in", `data-k="${H.pile.length}"`)}</div>
@@ -12070,7 +12140,7 @@ function uoRoom(H, devs){
 }
 function uoUnoBox(H){
   if (!H.unoQ.length) return "";
-  return `<div class="uo-unoq">${H.unoQ.map((x, k) => `<div class="uo-uq" style="--tc:${uoTc(x.t)}"><div><b>هل قالت ${esc(H.names[x.t])} «أونو!» بصوت؟</b>
+  return `<div class="uo-unoq">${H.unoQ.map((x, k) => `<div class="uo-uq" style="--tc:${uoTc(x.t)}"><div><b>هل قال ${esc(H.names[x.t])} «أونو!» بصوت؟</b>
     <small>${x.said ? "✓ ضغطوها في الجوال" : "✗ ما ضغطوها في الجوال"}</small></div>
     <button type="button" class="btn" data-uouq="${k}|1">إيه قالوها</button><button type="button" class="btn sec" data-uouq="${k}|0">لا، يسحبون 2</button></div>`).join("")}</div>`;
 }
@@ -12078,7 +12148,7 @@ function uoPanel(H){
   const t = H.turn, nm = esc(H.names[t]), q = H.q;
   const head = (lbl, total, who) => `<div class="uo-ph-h"><div><small>${lbl}</small><b>${who != null ? esc(H.names[who]) : nm}</b></div>${total && !H.pause ? uoTimerHTML(total * 1000, total, true) : H.pause ? `<span class="uo-pz">متوقفة</span>` : ""}</div>`;
   if (H.stage === "pick" && H.pk){ const P0 = H.pk;
-    return head("تسحب بنفسها", 15, P0.t) + `<p class="uo-hint">تختار ${P0.k - P0.got.length === 1 ? "ورقة" : n(P0.k - P0.got.length) + " أوراق"} من الأوراق المقلوبة في جوالها.</p>
+    return head("يسحب بنفسه", 15, P0.t) + `<p class="uo-hint">يختار ${P0.k - P0.got.length === 1 ? "ورقة" : n(P0.k - P0.got.length) + " أوراق"} من الأوراق المقلوبة في جواله.</p>
       <div class="uo-pkg">${P0.opts.map(x => x ? uoBack("") : `<span class="uo-pkx"></span>`).join("")}</div>`; }
   if (H.stage === "q" || H.stage === "res"){
     if (!q) return head("الدور على") + `<p class="uo-wait">ما فيه أسئلة كافية. اضغط «تخطي الدور».</p>`;
@@ -12086,17 +12156,17 @@ function uoPanel(H){
     const opts = q.kind === "open" ? "" : `<div class="uo-opts ${q.kind === "tf" ? "two" : ""}">${q.options.map((o, k) => {
       const cls = !judged ? "" : k === q.ai ? "correct" : k === q.pick ? "wrong" : "dim";
       return `<button type="button" class="uo-opt ${cls}" data-uoo="${k}" ${judged ? "disabled" : ""}><span class="k">${KEYS[k] || k + 1}</span><span>${esc(o)}</span></button>`; }).join("")}</div>`;
-    const foot = res ? `<div class="uo-res ${res.ok ? "ok" : "no"}"><b>${res.ok ? "إجابة صحيحة! تلعب ورقتها الآن" : `إجابة خاطئة: تسحب ${H.cfg.pen === 1 ? "ورقة" : "ورقتين"}`}</b>${q.kind === "open" ? `<span>الإجابة: ${esc(q.answerText)}</span>` : ""}</div>`
+    const foot = res ? `<div class="uo-res ${res.ok ? "ok" : "no"}"><b>${res.ok ? "إجابة صحيحة! يلعب ورقته الآن" : `إجابة خاطئة: يسحب ${H.cfg.pen === 1 ? "ورقة" : "ورقتين"}`}</b>${q.kind === "open" ? `<span>الإجابة: ${esc(q.answerText)}</span>` : ""}</div>`
       : q.kind === "open" ? (q.shown ? `<div class="uo-ans"><small>الإجابة</small><b>${esc(q.answerText)}</b></div><div class="uo-judge"><button type="button" class="btn" data-uoj="1">صح</button><button type="button" class="btn sec" data-uoj="0">خطأ</button></div>`
-        : `<div class="uo-judge"><span class="sj-sub">تجيب الأسرة شفهيًا، ثم أظهر الإجابة.</span><button type="button" class="btn" id="uoShowA">إظهار الإجابة</button></div>`)
-      : `<p class="uo-hint">تجيب الأسرة من جوالها، أو اضغط الخيار الذي قالته.</p>`;
+        : `<div class="uo-judge"><span class="sj-sub">يجيب الفريق شفهيًا، ثم أظهر الإجابة.</span><button type="button" class="btn" id="uoShowA">إظهار الإجابة</button></div>`)
+      : `<p class="uo-hint">يجيب الفريق من جواله، أو اضغط الخيار الذي قاله.</p>`;
     return head("سؤال", H.stage === "q" ? H.cfg.qtime : 0) + `<div class="uo-qmeta"><span>${esc(q.category)}</span>${q.difficulty ? `<span class="lvl-${esc(q.difficulty)}">${esc(q.difficulty)}</span>` : ""}${!judged ? `<button type="button" class="mini" id="uoSwap">سؤال آخر</button>` : ""}</div>
       <p class="uo-qt">${esc(q.question)}</p>${opts}${foot}`;
   }
   if (H.stage === "play"){
     const cnt = H.hands[t].length;
-    return head("تلعب الآن", H.drew ? Math.min(H.cfg.ptime, 20) : H.cfg.ptime) + `<div class="uo-playing"><div class="uo-fanb">${Array.from({length:Math.min(cnt, 9)}, (_, i) => `<div class="uo-cd uo-bk" style="--i:${i - (Math.min(cnt, 9) - 1) / 2}"><span>تنافس</span></div>`).join("")}</div>
-      <p>${H.drew ? "سحبت ورقة تنفع، تلعبها أو تمرّر" : "أجابت صحيحًا! تختار ورقتها من جوالها"}</p><small>معها ${uoCardsTxt(cnt)}</small></div>`;
+    return head("يلعب الآن", H.drew ? Math.min(H.cfg.ptime, 20) : H.cfg.ptime) + `<div class="uo-playing"><div class="uo-fanb">${Array.from({length:Math.min(cnt, 9)}, (_, i) => `<div class="uo-cd uo-bk" style="--i:${i - (Math.min(cnt, 9) - 1) / 2}"><span>تنافس</span></div>`).join("")}</div>
+      <p>${H.drew ? "سحب ورقة تنفع، يلعبها أو يمرّر" : "أجاب صح! يختار ورقته من جواله"}</p><small>معه ${uoCardsTxt(cnt)}</small></div>`;
   }
   return "";
 }
@@ -12112,25 +12182,25 @@ async function uoHost(){
     if (H.phase === "lobby"){
       if (draw.shell !== "lobby"){ draw.shell = "lobby";
         $app.innerHTML = `<section class="er-host view gut uo-host"><div class="wrap">
-          <div class="er-hh"><div><p class="eyebrow">${UO_NAME} · ${n(H.names.length)} أسر · ${uoCardsTxt(H.cfg.hand)} لكل أسرة</p><h1>اجهزوا يا الأسر!</h1></div>
+          <div class="er-hh"><div><p class="eyebrow">${UO_NAME} · ${n(H.names.length)} فرق · ${uoCardsTxt(H.cfg.hand)} لكل فريق</p><h1>اجهزوا يا الفرق!</h1></div>
             <div class="er-hb"><button type="button" class="mini" id="uoHBack">الإعدادات</button></div></div>
           ${ROOM ? "" : `<p class="ss-warn">لا يمكن ربط الجوالات من هنا. افتح الموقع المنشور وأنت مسجّل الدخول.</p>`}
-          <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>كل أسرة تصوّر الباركود بجوال واحد، أو تفتح الموقع وتختار «دخول اللاعبين» وتكتب الرمز، ثم تختار اسمها. أوراق الأسرة تظهر في جوالها وحدها.</p></div></div>
+          <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>كل فريق يصوّر الباركود بجوال واحد، أو يفتح الموقع ويختار «دخول اللاعبين» ويكتب الرمز، ثم يختار اسمه. أوراق الفريق تظهر في جواله وحده.</p></div></div>
           <div class="uo-lfams" id="uoHFams"></div>
           <div class="er-hfoot"><span id="uoHCount"></span><button type="button" class="btn lg" id="uoHStart">وزّع الأوراق وابدأ</button></div></div></section>`;
         document.getElementById("uoHBack").onclick = () => nav("uo");
         document.getElementById("uoHStart").onclick = () => { H.phase = "play"; H.startAt = Date.now(); H.durEnd = H.cfg.dur ? H.startAt + H.cfg.dur * 60000 : 0;
           uoFeed(H, 0, `بدأت المسابقة! الورقة الأولى ${uoLabel(H.top)}`); uoTurn(H, Math.floor(Math.random() * H.names.length)); draw.shell = null; act(); }; }
-      set("uoHFams", H.names.map((t, i) => `<div class="er-tcard" style="--tc:${uoTc(i)}"><b>${esc(t)}</b><span>${devs[i] ? "✓ الجوال متصل" : "بانتظار جوال الأسرة"}</span></div>`).join(""));
-      set("uoHCount", `${n(devs.filter(x => x).length)} من ${n(H.names.length)} أسر متصلة`);
+      set("uoHFams", H.names.map((t, i) => `<div class="er-tcard" style="--tc:${uoTc(i)}"><b>${esc(t)}</b><span>${devs[i] ? "✓ الجوال متصل" : "بانتظار جوال الفريق"}</span></div>`).join(""));
+      set("uoHCount", `${n(devs.filter(x => x).length)} من ${n(H.names.length)} فرق متصلة`);
       return; }
     if (H.phase === "end"){
       if (draw.shell === "end") return; draw.shell = "end";
       const R = H.rank || [], w = R[0], won = H.out.length > 0;
       $app.innerHTML = `<section class="er-host view gut uo-host"><div class="wrap"><div class="done uo-done" style="padding-block:24px 10px">
         <div class="uo-podium">${[1, 0, 2].filter(k => R[k] != null).map(k => `<div class="uo-pd p${k + 1}" style="--tc:${uoTc(R[k])}"><span>${k === 0 ? "🏆" : k === 1 ? "🥈" : "🥉"}</span><b>${esc(H.names[R[k]])}</b><i>${n(k + 1)}</i></div>`).join("")}</div>
-        <h1>${won ? `${esc(H.names[w])} فازت!` : "انتهت المسابقة"}</h1><p>${H.why === "time" ? "انتهى وقت المسابقة، والترتيب حسب الأوراق الباقية." : won ? "أول أسرة خلّصت أوراقها." : "الترتيب حسب الأوراق الباقية."}</p>
-        <ol class="sj-rank">${R.map((i, k) => `<li style="--tc:${uoTc(i)}"><i>${n(k + 1)}</i><b>${esc(H.names[i])}</b><span>${H.out.includes(i) ? "خلّصت أوراقها" : uoCardsTxt(H.hands[i].length)} · ${n(H.stats[i].ok)} إجابات صحيحة</span></li>`).join("")}</ol>
+        <h1>${won ? `${esc(H.names[w])} فاز!` : "انتهت المسابقة"}</h1><p>${H.why === "time" ? "انتهى وقت المسابقة، والترتيب حسب الأوراق الباقية." : won ? "أول فريق خلّص أوراقه." : "الترتيب حسب الأوراق الباقية."}</p>
+        <ol class="sj-rank">${R.map((i, k) => `<li style="--tc:${uoTc(i)}"><i>${n(k + 1)}</i><b>${esc(H.names[i])}</b><span>${H.out.includes(i) ? "خلّص أوراقه" : uoCardsTxt(H.hands[i].length)} · ${n(H.stats[i].ok)} إجابات صحيحة</span></li>`).join("")}</ol>
         <div class="cta"><button type="button" class="btn" id="uoHNew">مسابقة جديدة</button></div></div></div></section>`;
       document.getElementById("uoHNew").onclick = () => { UOH = null; uoHostSave(); nav("uo"); }; return; }
     if (draw.shell !== "play"){ draw.shell = "play";
@@ -12143,7 +12213,7 @@ async function uoHost(){
           <div class="uo-side"><div id="uoUnoQ"></div><div class="uo-panel" id="uoPanel"></div></div></div></div></section>`;
       document.getElementById("uoHQr").onclick = () => { const q = document.getElementById("uoQrPop"); q.hidden = !q.hidden; };
       document.getElementById("uoHPause").onclick = () => { if (H.pause){ if (H.deadline) H.deadline = Date.now() + H.pause; H.pause = 0; } else { H.pause = H.deadline ? Math.max(1000, H.deadline - Date.now()) : 1; } H.step++; act(); };
-      document.getElementById("uoHSkip").onclick = () => { if (H.pause) return; const t = H.turn; uoDraw(H, t, 1); uoFeed(H, t, `المقدّم تخطّى دور ${H.names[t]} وسحبت ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); act(); };
+      document.getElementById("uoHSkip").onclick = () => { if (H.pause) return; const t = H.turn; uoDraw(H, t, 1); uoFeed(H, t, `المقدّم تخطّى دور ${H.names[t]} وسحب ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); act(); };
       const e = document.getElementById("uoHEnd"); e.onclick = () => { if (!e.dataset.sure){ e.dataset.sure = 1; e.textContent = "متأكد؟"; return; } uoFinish(H, "host"); draw.shell = null; act(); }; }
     const ck = document.getElementById("uoClock"); if (ck) ck.textContent = uoClock(H.durEnd ? H.durEnd - now : now - H.startAt);
     const pb = document.getElementById("uoHPause"); if (pb) pb.textContent = H.pause ? "استئناف" : "إيقاف مؤقت";
@@ -12212,7 +12282,7 @@ function uoPhone(force){
     body = `<div class="uo-pq uo-ppk"><div class="uo-pqh"><b>${left2 === 1 ? "اختاروا ورقة وحدة" : `اختاروا ${n(left2)} أوراق`} من الأوراق المقلوبة</b></div>
       <div class="uo-pkg">${pk.av.map((a, j) => a ? `<button type="button" data-uopp="${j}" ${wait ? "disabled" : ""}>${uoBack("")}</button>` : `<span class="uo-pkx"></span>`).join("")}</div>
       <p class="uo-hint">حظكم بيدكم! الورقة تنضاف لأوراقكم تحت.</p></div>`; }
-  else if (pk){ body = `<div class="uo-pst"><b>${esc(s.names[pk.t] || "")} تختار ورقتها من الأوراق المقلوبة…</b></div>`; }
+  else if (pk){ body = `<div class="uo-pst"><b>${esc(s.names[pk.t] || "")} يختار ورقته من الأوراق المقلوبة…</b></div>`; }
   else if (mine && (s.stage === "q" || s.stage === "res") && q){
     const res = s.stage === "res" ? s.res : null;
     body = `<div class="uo-pq"><div class="uo-pqh"><b>دوركم! جاوبوا عشان تلعبون</b><span>${esc(q.category)}</span></div><p class="uo-qt">${esc(q.question)}</p>
@@ -12236,7 +12306,7 @@ function uoPhone(force){
       ${acts}</div>
     ${UOV.pick && mine && s.stage === "play" ? `<div class="uo-cpick"><div>${UOV.pick[0] === "x" ? `<div class="uo-cpx">${uoCard(UOV.pick)}<p>${UO_SP[uoV(UOV.pick)].d}</p></div>` : ""}
       ${!UOV.col ? `<h2>اختاروا اللون</h2><div class="uo-cpg">${UO_CK.map(k => `<button type="button" data-uopk="${k}" style="--cc:${UO_CL[k][1]}">${UO_CL[k][0]}</button>`).join("")}</div>`
-        : `<h2>${uoV(UOV.pick) === "S" ? "مع أي أسرة تبدّلون أوراقكم؟" : "لأي أسرة تهدون ورقتين؟"}</h2><div class="uo-tgs">${s.names.map((nm, i) => i === t || s.out.includes(i) ? "" : `<button type="button" data-uopt="${i}" style="--tc:${uoTc(i)}"><b>${esc(nm)}</b><span>${uoCardsTxt((s.hands[i] || []).length)}</span></button>`).join("")}</div>`}
+        : `<h2>${uoV(UOV.pick) === "S" ? "مع أي فريق تبدّلون أوراقكم؟" : "لأي فريق تهدون ورقتين؟"}</h2><div class="uo-tgs">${s.names.map((nm, i) => i === t || s.out.includes(i) ? "" : `<button type="button" data-uopt="${i}" style="--tc:${uoTc(i)}"><b>${esc(nm)}</b><span>${uoCardsTxt((s.hands[i] || []).length)}</span></button>`).join("")}</div>`}
       <button type="button" class="mini" data-uopk="">إلغاء</button></div></div>` : ""}
   </div>`;
   document.body.classList.add("uo-full");
@@ -12261,7 +12331,7 @@ async function uoJoin(){
   const draw = () => {
     if (!location.hash.startsWith("#uojoin")) return;
     const s = uoMe2.state;
-    if (!ROOM){ $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><h1>دخول الأسر</h1><p class="lead">تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حدّث الصفحة.</p></div></section>`; return; }
+    if (!ROOM){ $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><h1>دخول الفرق</h1><p class="lead">تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حدّث الصفحة.</p></div></section>`; return; }
     const inRoom = s && s.code && uoMe2.code === s.code;
     if (!inRoom){
       if (s && uoMe2.tried && uoMe2.typed === s.code){ uoMe2.code = s.code; store.set("uo-code", s.code); uoMe2.tried = false; return draw(); }
@@ -12279,8 +12349,8 @@ async function uoJoin(){
       return; }
     if (!UOM || UOM.g !== s.g || UOM.t >= s.names.length){
       const taken = {}; ROOM.peers().forEach(p => { const x = p.presence && p.presence.uo; if (x && !p.sameTab && x.g === s.g) taken[x.t] = 1; });
-      $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><p class="eyebrow">دخلت الغرفة ${tkCodeHTML(s.code)}</p><h1>اختاروا أسرتكم</h1>
-        <p class="lead">جوال واحد يكفي للأسرة، وأوراقكم ما تظهر إلا فيه. إذا كان لأسرتكم جوال متصل، هذا الجوال يعرض نفس الأوراق.</p>
+      $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><p class="eyebrow">دخلت الغرفة ${tkCodeHTML(s.code)}</p><h1>اختاروا فريقكم</h1>
+        <p class="lead">جوال واحد يكفي للفريق، وأوراقكم ما تظهر إلا فيه. إذا كان لفريقكم جوال متصل، هذا الجوال يعرض نفس الأوراق.</p>
         <div class="tk-pick er-pick uo-pick">${s.names.map((t, i) => `<button type="button" class="btn lg" data-uome="${i}" style="--tc:${uoTc(i)}">${esc(t)}${taken[i] ? ` <small>· متصل</small>` : ""}</button>`).join("")}</div></div></section>`;
       $app.querySelectorAll("[data-uome]").forEach(b => b.onclick = () => { UOM = {g:s.g, t:+b.dataset.uome}; UOV = {pick:"", col:"", uno:false, sent:0, shake:"", a:null}; uoMeSave(); uoPub(); draw(); });
       return; }
