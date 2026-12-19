@@ -348,6 +348,7 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .sj-tab[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--tc)}
 .sj-tab[aria-selected="true"] b{font-weight:700}
 .sj-tab.full span{color:var(--good)}
+.b4-short{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#FDF0CF;color:#6B4E00;font-size:14.5px}
 .sj-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .sj-cat{background:var(--tile);border:0;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:start;font-size:14px;color:var(--ink);box-shadow:inset 0 0 0 1.5px transparent;min-height:54px}
 .sj-cat svg{width:22px;height:22px;flex:none;color:var(--blue)}
@@ -8281,7 +8282,7 @@ const B4_CARDS = {
   minus: {name:"اخصم 20 نقطة", desc:"اختر فريقًا وتُخصم منه 20 نقطة."},
 };
 const b4DefName = i => "الفريق " + ["الأول","الثاني","الثالث","الرابع"][i];
-let b4Cfg = Object.assign({teams:4, names:["","","",""], n:4, time:30}, store.get("b4-cfg", {}));
+let b4Cfg = Object.assign({teams:4, names:["","","",""], n:4, time:30, gold:true, level:"*", cats:[]}, store.get("b4-cfg", {}));
 let B4 = store.get("b4-game", null);
 if (B4 && !(B4.h && B4.v && B4.scores)) B4 = null;
 let b4Timer = null, b4Audio = null;
@@ -8301,22 +8302,36 @@ const b4Name = i => (b4Cfg.names[i] || "").trim() || b4DefName(i);
 let B4Q = null;
 function b4Bank(){
   if (B4Q) return B4Q;
-  B4Q = BANK.filter(isLetterQ).map(q => ({id:q.id, tk:q.tk, letter:q.letter, question:q.question, answer:q.answerText, hard:q.difficulty === "صعب", category:q.category}))
+  B4Q = BANK.filter(isLetterQ).map(q => ({id:q.id, tk:q.tk, letter:q.letter, question:q.question, answer:q.answerText, hard:q.difficulty === "صعب", level:q.difficulty, category:q.category}))
     .sort((a,b) => LETTERS.indexOf(a.letter) - LETTERS.indexOf(b.letter) || (a.hard - b.hard) || String(a.id).localeCompare(String(b.id)));
   B4Q.forEach((q,i) => q.n = i + 1);
   return B4Q;
 }
-const b4For = (L, hard) => b4Bank().filter(q => q.letter === L && q.hard === hard);
+/* the questions a square can ask, by the contest's settings (o: b4Cfg or a running game):
+   normal squares follow the chosen level (or all levels when mixed); golden squares always ask hard questions;
+   both stay inside the chosen categories (none chosen = all) */
+const b4Fits = (q, o, gold) => (!o.cats || !o.cats.length || o.cats.includes(q.category)) && (gold ? q.hard : (!o.level || o.level === "*" || q.level === o.level));
+const b4For = (L, gold, o) => b4Bank().filter(q => q.letter === L && b4Fits(q, o || b4Cfg, gold));
+/* letters that can fill a board with these settings, and how many of them can carry a golden square */
+function b4Letters(o){
+  const ok = LETTERS.filter(L => b4For(L, false, o).length);
+  return {ok, gold: ok.filter(L => b4For(L, true, o).length)};
+}
 function b4Tidy(){
   b4Cfg.teams = Math.min(4, Math.max(2, +b4Cfg.teams || 4));
   b4Cfg.n = [3,4,5].includes(+b4Cfg.n) ? +b4Cfg.n : 4;
   b4Cfg.time = B4_TIMES.includes(+b4Cfg.time) ? +b4Cfg.time : 30;
+  b4Cfg.gold = b4Cfg.gold !== false;
+  if (!["*", ...LEVELS].includes(b4Cfg.level)) b4Cfg.level = "*";
+  const cats = allCats(); b4Cfg.cats = (b4Cfg.cats || []).filter(c => cats.includes(c));
   while (b4Cfg.names.length < 4) b4Cfg.names.push("");
 }
 /* ---------- setup ---------- */
 function b4Setup(keepScroll){
   b4StopTimer(); b4Tidy();
-  const y = window.scrollY, T = b4Cfg.teams;
+  const y = window.scrollY, T = b4Cfg.teams, cats = allCats(), NN = b4Cfg.n * b4Cfg.n;
+  const av = b4Letters(b4Cfg), G = b4Cfg.gold ? Math.min(b4Gold(b4Cfg.n), av.gold.length) : 0;
+  const short = av.ok.length < NN ? `الأسئلة المتاحة تكفي ${n(av.ok.length)} حرفًا فقط، واللوحة تحتاج ${n(NN)}. اختر مجالات أكثر أو مستوى آخر أو لوحة أصغر.` : "";
   $app.innerHTML = `<section class="view">
     <div class="hero gut" style="padding-block:40px 22px"><div class="wrap">
       <p class="eyebrow">مسابقة فرق</p><h1>بالأربع تربح.</h1>
@@ -8330,8 +8345,20 @@ function b4Setup(keepScroll){
       </div>
       <div class="sj-box sj-two">
         <div><h2 class="h4">حجم اللوحة</h2>${sjSeg("data-b4s", b4Cfg.n, [[3,"3×3"],[4,"4×4"],[5,"5×5"]])}
-          <p class="sj-sub">${n(b4Cfg.n * b4Cfg.n)} مربعًا، منها ${n(b4Gold(b4Cfg.n))} ${b4Gold(b4Cfg.n) === 1 ? "ذهبي" : "ذهبية"}.</p></div>
+          <p class="sj-sub">${n(NN)} مربعًا${G ? `، منها ${n(G)} ${G === 1 ? "ذهبي" : "ذهبية"}` : ""}.</p></div>
         <div><h2 class="h4">وقت الإجابة</h2>${sjSeg("data-b4time", b4Cfg.time, B4_TIMES.map(t => [t, t + " ث"]))}</div>
+      </div>
+      <div class="sj-box sj-two">
+        <div><h2 class="h4">المربعات الذهبية</h2>${sjSeg("data-b4g", b4Cfg.gold ? 1 : 0, [[1,"مفعّلة"],[0,"بدون"]])}
+          <p class="sj-sub">${b4Cfg.gold ? "مربعات بنقاط مضاعفة (40)، وأسئلتها صعبة دائمًا." : "كل المربعات عادية، وكل مربع يُقفل بـ20 نقطة."}</p></div>
+        <div><h2 class="h4">مستوى الأسئلة</h2>${sjSeg("data-b4l", b4Cfg.level, [["سهل","سهل"],["متوسط","متوسط"],["صعب","صعب"],["*","مختلط"]])}
+          <p class="sj-sub">${b4Cfg.level === "*" ? "أسئلة من كل المستويات." : `أسئلة المربعات العادية كلها «${b4Cfg.level}».`}${b4Cfg.gold ? " والمربعات الذهبية أسئلتها صعبة." : ""}</p></div>
+      </div>
+      <div class="sj-box"><h2 class="sjh">مجالات الأسئلة<small>${b4Cfg.cats.length ? n(b4Cfg.cats.length) + " مختارة" : "كل المجالات"} · ${n(av.ok.length)} حرفًا متاحًا</small></h2>
+        <p class="sj-sub" style="margin-top:0">اختر المجالات اللي تبي الأسئلة منها، أو اتركها كلها بدون اختيار. الإجابات في هذي المسابقة شفهية وتبدأ بحرف المربع.</p>
+        <div class="sj-cats" style="--tc:var(--blue)">${cats.map((c,i) => { const m = catMeta(c), on = b4Cfg.cats.includes(c);
+          return `<button type="button" class="sj-cat" data-b4c="${i}" aria-pressed="${on}">${I(P[m.icon] || P.general)}<span><b>${esc(c)}</b></span></button>`; }).join("")}</div>
+        ${short ? `<p class="b4-short" role="status">${short}</p>` : ""}
       </div>
       <div class="sj-box"><h2 class="sjh">طريقة اللعب</h2>
         <ol class="b4-rules">
@@ -8341,31 +8368,38 @@ function b4Setup(keepScroll){
           <li>ينتقل الدور للفريق التالي، أجاب أحد أو لم يُجب.</li>
           <li>لكل فريق سحبتان من كروت الحظ طوال المسابقة، يسحبها في دوره قبل اختيار المربع.</li>
         </ol>
-        <div class="b4-pts"><span><b>10</b>لكل ضلع ترسمه</span><span><b>20</b>لكل مربع تقفله بضلعه الرابع</span><span class="g"><b>40</b>لإقفال مربع ذهبي، وأسئلته أصعب</span></div>
+        <div class="b4-pts"><span><b>10</b>لكل ضلع ترسمه</span><span><b>20</b>لكل مربع تقفله بضلعه الرابع</span>${b4Cfg.gold ? `<span class="g"><b>40</b>لإقفال مربع ذهبي، وأسئلته أصعب</span>` : ""}</div>
         <p class="sj-sub" style="margin:0">تنتهي الجولة عند إقفال كل المربعات ويفوز بها صاحب أكثر النقاط، والمسابقة لمن يكسب أكثر الجولات.</p>
       </div>
       ${dispBox("b4")}
     </div></div>
-    ${bar(`${n(T)} فرق · لوحة ${b4Cfg.n}×${b4Cfg.n} · ${b4Cfg.time} ثانية`, B4 ? "مسابقة جديدة" : "ابدأ المسابقة", "b4Go", false, "start")}</section>`;
+    ${bar(short ? "الأسئلة ما تكفي هذي اللوحة" : `${n(T)} فرق · لوحة ${b4Cfg.n}×${b4Cfg.n} · ${b4Cfg.time} ثانية`, B4 ? "مسابقة جديدة" : "ابدأ المسابقة", "b4Go", !!short, "start")}</section>`;
   if (keepScroll) window.scrollTo({top:y}); else window.scrollTo({top:0});
   const re = () => { b4SaveCfg(); b4Setup(true); };
   $app.querySelectorAll("[data-b4t]").forEach(b => b.onclick = () => { b4Cfg.teams = +b.dataset.b4t; re(); });
   $app.querySelectorAll("[data-b4s]").forEach(b => b.onclick = () => { b4Cfg.n = +b.dataset.b4s; re(); });
   $app.querySelectorAll("[data-b4time]").forEach(b => b.onclick = () => { b4Cfg.time = +b.dataset.b4time; re(); });
+  $app.querySelectorAll("[data-b4g]").forEach(b => b.onclick = () => { b4Cfg.gold = b.dataset.b4g === "1"; re(); });
+  $app.querySelectorAll("[data-b4l]").forEach(b => b.onclick = () => { b4Cfg.level = b.dataset.b4l; re(); });
+  $app.querySelectorAll("[data-b4c]").forEach(b => b.onclick = () => { const c = cats[+b.dataset.b4c], a = b4Cfg.cats; a.includes(c) ? a.splice(a.indexOf(c), 1) : a.push(c); re(); });
   $app.querySelectorAll("[data-b4n]").forEach(inp => inp.oninput = () => { b4Cfg.names[+inp.dataset.b4n] = inp.value; b4SaveCfg(); });
   const r = document.getElementById("b4Resume"); if (r) r.onclick = () => nav("b4game");
-  document.getElementById("b4Go").onclick = b4New;
+  document.getElementById("b4Go").onclick = () => { if (!short) b4New(); };
 }
 const b4Gold = N => N === 3 ? 1 : N === 4 ? 2 : 3;
-function b4Board(N){
-  const letters = shuffle(LETTERS.filter(L => b4For(L, false).length && b4For(L, true).length)).slice(0, N * N);
-  return { letters, gold: shuffle([...Array(N * N).keys()]).slice(0, b4Gold(N)),
+function b4Board(N, o){
+  o = o || b4Cfg;
+  const av = b4Letters(o), want = o.gold === false ? 0 : b4Gold(N);
+  // golden squares go on letters that have hard questions; the rest of the board fills from the other letters
+  const goldL = shuffle(av.gold).slice(0, want), rest = shuffle(av.ok.filter(L => !goldL.includes(L))).slice(0, N * N - goldL.length);
+  const letters = shuffle([...goldL, ...rest]);
+  return { letters, gold: goldL.map(L => letters.indexOf(L)),
     h: Array((N + 1) * N).fill(-1), v: Array(N * (N + 1)).fill(-1), owner: Array(N * N).fill(-1) };
 }
 function b4New(){
   b4Tidy(); b4SaveCfg();
   const T = b4Cfg.teams, N = b4Cfg.n;
-  B4 = Object.assign(b4Board(N), { N, T, time:b4Cfg.time, names: Array.from({length:T}, (_,i) => b4Name(i)),
+  B4 = Object.assign(b4Board(N), { N, T, time:b4Cfg.time, goldOn:b4Cfg.gold, level:b4Cfg.level, cats:[...b4Cfg.cats], names: Array.from({length:T}, (_,i) => b4Name(i)),
     scores: Array(T).fill(0), wins: Array(T).fill(0), cards: Array(T).fill(2), round:1, starter:0, turn:0,
     phase:"pick", sel:null, q:null, used:[], extra:false, cardUsed:false, msg:"", hist:[] });
   b4Save(); nav("b4game");
@@ -8400,9 +8434,14 @@ function b4EndTurn(){
   g.phase = "pick"; b4Save(); b4Render();
 }
 function b4Ask(s){
-  const g = B4, L = g.letters[s], hard = g.gold.includes(s);
-  let pool = qUniq(b4For(L, hard)).filter(q => !g.used.includes(q.id) && !g.used.includes(qKey(q)));
-  if (!pool.length) pool = b4For(L, hard);
+  const g = B4, L = g.letters[s], hard = g.gold.includes(s), o = {gold: g.goldOn !== false, level: g.level || "*", cats: g.cats || []};
+  const fresh = list => qUniq(list).filter(q => !g.used.includes(q.id) && !g.used.includes(qKey(q)));
+  // a question never repeats inside the contest: if this letter runs out at the chosen level, take any unused question
+  // for the letter in the chosen categories, then from any category
+  let pool = fresh(b4For(L, hard, o));
+  if (!pool.length) pool = fresh(b4Bank().filter(q => q.letter === L && (!o.cats.length || o.cats.includes(q.category))));
+  if (!pool.length) pool = fresh(b4Bank().filter(q => q.letter === L));
+  if (!pool.length) pool = b4For(L, hard, o);
   const q = pool[Math.floor(Math.random() * pool.length)];
   g.used.push(qKey(q)); g.sel = s; g.q = q; g.phase = "question"; g.shown = false; g.left = g.time;
   b4Save(); b4Render();
@@ -8586,7 +8625,7 @@ function b4Round(){
   $app.querySelectorAll("[data-b4rw]").forEach(b => b.onclick = () => { const i = +b.dataset.b4rw; g.roundWinner = i; g.wins[i]++; b4Save(); b4Round(); });
   const nx = document.getElementById("b4Next"); if (nx) nx.onclick = () => {
     const starter = (g.starter + 1) % g.T;
-    B4 = Object.assign(g, b4Board(g.N), { scores: Array(g.T).fill(0), round: g.round + 1, starter, turn: starter, phase:"pick", sel:null, q:null,
+    B4 = Object.assign(g, b4Board(g.N, {gold: g.goldOn !== false, level: g.level || "*", cats: g.cats || []}), { scores: Array(g.T).fill(0), round: g.round + 1, starter, turn: starter, phase:"pick", sel:null, q:null,
       extra:false, cardUsed:false, card:null, msg:"", hist:[], roundWinner:null, tieQ:null });
     b4Save(); b4Render(); window.scrollTo({top:0}); };
   const fin = document.getElementById("b4Final"); if (fin) fin.onclick = b4Final;
