@@ -207,6 +207,7 @@ tr.src td[data-c="i"]::after{content:"من المرجع";font-size:11px;color:#0
 .orgr{display:grid;grid-template-columns:auto 1.1fr 1fr 1.4fr auto auto;gap:10px;align-items:end;border:1px solid var(--line);border-inline-start:4px solid var(--cc);border-radius:12px;padding:10px 12px;background:#fff}
 .odot{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--cc);margin-bottom:12px}.rsum .odot,.rep .odot{margin:0 0 0 6px;vertical-align:-1px}
 .ocnt{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;padding-bottom:4px}
+.btn.clr{color:#B44;border-color:#E9C4C4}.btn.clr:hover{background:#FBEFEF}.clrrow{display:flex;justify-content:flex-end;margin-top:12px}
 .odel{border:0;background:none;color:#B44;font:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px}
 .oadd,.tadd{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}.oadd input{flex:1;min-width:200px;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
 .tadd .fl:first-child{flex:2;min-width:220px}.tadd .fl{flex:1;min-width:150px}
@@ -1109,11 +1110,12 @@ function vSched(){
       <div style="display:flex;gap:8px;margin-top:10px"><input type="text" id="cgText" placeholder="أضف هدفًا من عندك، مثل: أن يحافظ الطالب على صلاة الفجر" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px"><button type="button" class="btn sec" id="cgAdd">إضافة هدف</button></div>
     </div>
     <div class="card sec" id="s-org">${secHead(3, "الهيكل واللجان", "حدّد مشرف كل لجنة وأعضاءها. كل برنامج تضيفه في الجدول ينزل على لجنته ومشرفها، ويطلع في تقرير «مسؤول المهام».")}
-      ${orgHTML(sc)}</div>
+      ${orgHTML(sc)}<div class="clrrow"><button type="button" class="btn sec clr" id="clrOrg">مسح الهيكلة</button></div></div>
     <div class="card sec" id="s-grid">${secHead(4, sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي", "كل صف لقاء وكل عمود فترة. اضغط أي خانة وأضف فقرتها من قائمة اللجنة، وعمّمها على كل الأسابيع بضغطة.")}
     <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه أو حذفه، واضغط وقت العمود لتغيير بدايته ونهايته (أقل فترة ربع ساعة).</span>
       <span><button type="button" class="btn sec" id="colAdd">+ فترة (عمود)</button>
       ${sc.mode === "term" ? `<button type="button" class="btn sec" id="rowAdd">+ لقاء أو صف بتاريخ</button>` : ""}
+      <button type="button" class="btn sec clr" id="clrGrid">مسح بيانات الجدول</button>
       ${Object.keys(sc.del || {}).length ? `<button type="button" class="btn sec" id="rowBack">استرجاع الصفوف المحذوفة (${AR_DIG(Object.keys(sc.del).length)})</button>` : ""}</span></div>
     <div class="gwrap"><table class="grid">
       <thead><tr><th class="rh">${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th class="rd">اليوم والتاريخ</th>${C.map(c => `<th class="ch" data-col="${c.k}"><span class="ct">${colTimeS(c)}</span><small>${c.name ? esc(c.name) + " · " : ""}${durTxt(c.min)}</small></th>`).join("")}</tr></thead>
@@ -1125,7 +1127,7 @@ function vSched(){
     ${goals.length ? coverageHTML(sc) : `<div class="empty" style="margin-top:8px">ما فيه أهداف مرتبطة. اربط الجدول بخطة الأهداف أو أضف أهدافك من فوق.</div>`}
     </div>
     <div class="card sec" id="s-tasks">${secHead(5, "مهام خارج الجدول", "مهام ما ترتبط بلقاء معيّن، مثل تجهيز الجوائز أو حجز المكان أو التنسيق مع أولياء الأمور. تنزل على اللجنة وتطلع في تقريرها.")}
-      ${tasksHTML(sc)}</div>
+      ${tasksHTML(sc)}${(sc.tasks || []).length ? `<div class="clrrow"><button type="button" class="btn sec clr" id="clrTasks">مسح كل المهام (${AR_DIG(sc.tasks.length)})</button></div>` : ""}</div>
     <div class="card sec" id="s-rep">${secHead(6, "مسؤول المهام", "تقرير لكل لجنة ومشرفها: برامجها في الجدول بتواريخها وأوقاتها وأنواعها، ومهامها خارج الجدول.")}
       ${repHTML(sc)}</div>
     <div class="card sec" id="s-out">${secHead(7, "التنسيق والتصدير", "نسّق خط الجدول، ثم صدّره PDF بهوية جهتك.")}
@@ -1172,6 +1174,16 @@ function vSched(){
     };
     bindFmt(); }
   bindOrg(sc, keep); bindTasks(sc, keep); bindRep(sc);
+  /* مسح: كل قسم يُمسح لحاله بعد التأكيد */
+  const clr = (id, msg, f, done) => { const b = $("#" + id); if (b) b.onclick = () => { if (!confirm(msg)) return; f(); keep(); toast(done); }; };
+  clr("clrGrid", "تمسح كل فقرات الجدول وأسماء اللقاءات وملاحظاتها والصفوف المضافة؟ الإعدادات والفترات والدوحات والهيكلة والمهام تبقى. ما يمديك ترجعها.",
+    () => { Object.assign(sc, { cells: {}, off: {}, tm: {}, ev: {}, lbl: {}, extra: [], sub: {}, del: {} }); }, "انمسحت بيانات الجدول");
+  clr("clrTasks", "تمسح كل المهام خارج الجدول؟ ما يمديك ترجعها.", () => { sc.tasks = []; }, "انمسحت المهام");
+  clr("clrOrg", "تمسح الهيكلة كلها (أسماء اللجان المعدلة، المشرفين، الأعضاء، واللجان المضافة)؟ فقرات ومهام اللجان المضافة تنتقل للفقرات العامة. ما يمديك ترجعها.",
+    () => { const x = new Set((sc.orgx || []).map(c => c.k));
+      Object.values(sc.cells || {}).forEach(r => Object.values(r).forEach(v => { if (x.has(v.cat)) v.cat = "oth"; }));
+      (sc.tasks || []).forEach(t => { if (x.has(t.comm)) t.comm = "oth"; });
+      sc.org = {}; sc.orgx = []; }, "انمسحت الهيكلة");
   secShow(sc);
   $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => secGo(b.dataset.go));
   $("#secAll").onclick = () => { SEC_ALL = !SEC_ALL; try { sessionStorage.setItem("tn-sch-all", SEC_ALL ? "1" : ""); } catch(e){} redo(); };
