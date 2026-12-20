@@ -1730,7 +1730,8 @@ async function newSched(){
 async function openPlan(id, where){
   if (id !== S.pid && !leaveOk()) return;
   await pflush();
-  if (id !== S.pid){ const p = await prpc("tn_plan_get", { p_id: id }); if (!p) return toast("ما لقيت الخطة.");
+  /* always take the saved copy from the server, even for the plan already open here: it may have changed on another device */
+  { const p = await prpc("tn_plan_get", { p_id: id }); if (!p) return toast("ما لقيت الخطة.");
     loadWork(p.data && p.data.S, p.data && p.data.SC, id, p.title); }
   const h = where === "sch" ? "#schedule" : "";
   if (location.hash === h) rerender(); else location.hash = h;
@@ -1808,6 +1809,8 @@ function gate(kind){
     if (h === "#newsched" || h === "#newplan"){ history.replaceState(null, "", location.pathname + location.search); return h === "#newsched" ? newSched() : newPlan(); }
     h === "#schedule" ? vSched() : h === "#plans" ? vPlans() : render(); pHeader(); };
   await pAdmin(); pHeader(); if (canPlans()) pList().catch(e => console.warn(e));
+  /* «خططي وجداولي» is the front page: opening the tool (صانع الأهداف or بناء الجدول) lands there first */
+  if (canPlans() && (location.hash === "" || location.hash === "#" || location.hash === "#schedule")) history.replaceState(null, "", location.pathname + location.search + "#plans");
   window.addEventListener("hashchange", route);
   route();
 })();
