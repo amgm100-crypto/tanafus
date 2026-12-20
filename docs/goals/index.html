@@ -183,6 +183,45 @@ tr.src td[data-c="i"]::after{content:"من المرجع";font-size:11px;color:#0
 .pg.on .ck{background:var(--cc);border-color:var(--cc)}
 .pg .rf{display:inline-block;margin-top:4px;font-size:11px;color:#0C5E4A;background:var(--em-soft);border-radius:999px;padding:0 7px}
 .doc .pcat{display:inline-block;font-size:10.5px;border-radius:999px;padding:0 7px;color:#fff;white-space:nowrap}
+.snav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:60px;z-index:6;background:rgba(247,245,239,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:14px;scrollbar-width:none}
+.snav::-webkit-scrollbar{display:none}
+.snav button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.snav button:hover{background:#fff}.snav i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--em-soft);color:#0C5E4A;font-size:12px}
+.card.sec{scroll-margin-top:130px}.card.sec[hidden]{display:none}
+.snav button[aria-selected="true"]{background:var(--night);color:#fff}.snav button[aria-selected="true"] i{background:var(--sand);color:var(--night)}
+.snav button.dirty::after{content:"";width:7px;height:7px;border-radius:50%;background:#E0A020;margin-inline-start:2px}
+.snav .sall{margin-inline-start:auto;color:var(--muted);font-weight:500;border:1px dashed var(--line)}
+.secnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.secnav[hidden]{display:none}.secnav .btn{padding:9px 16px;font-size:14px}
+.localnote{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;padding:12px 16px;border-radius:14px;background:#FFF4DA;border:1px solid #E9C46A;color:#6B4E0E;font-size:14.5px}
+.localnote .btn{padding:8px 16px;font-size:14px}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.sh .sub{margin:2px 0 0}
+.sn{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--night);color:var(--sand);font-weight:700;font-size:15px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.sgrid{grid-template-columns:1fr}}
+.ss{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#FDFCF9;display:grid;gap:12px;align-content:start}
+.ss h3{margin:0;font-size:15.5px}.ss .mode{margin:0}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600}.fl small{font-weight:400;color:var(--muted);font-size:12.5px}
+.fl input[type=text],.fl input[type=date],.fl input[type=time],.fl input[type=number],.fl select,.tlist input[type=text],.tlist input[type=date],.tlist select{font:inherit;font-weight:400;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-width:0;width:100%}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ss .calhol{margin:0}
+.orgl{display:grid;gap:8px}
+.orgr{display:grid;grid-template-columns:auto 1.1fr 1fr 1.4fr auto auto;gap:10px;align-items:end;border:1px solid var(--line);border-inline-start:4px solid var(--cc);border-radius:12px;padding:10px 12px;background:#fff}
+.odot{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--cc);margin-bottom:12px}.rsum .odot,.rep .odot{margin:0 0 0 6px;vertical-align:-1px}
+.ocnt{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;padding-bottom:4px}
+.odel{border:0;background:none;color:#B44;font:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px}
+.oadd,.tadd{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}.oadd input{flex:1;min-width:200px;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+.tadd .fl:first-child{flex:2;min-width:220px}.tadd .fl{flex:1;min-width:150px}
+.tscroll{overflow-x:auto}
+.tlist{width:100%;border-collapse:collapse;font-size:14px}.tlist th{background:var(--paper);font-size:13px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tlist td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.tlist tr.done input[type=text]{text-decoration:line-through;color:var(--muted)}
+.tlist input[type=checkbox]{width:18px;height:18px;accent-color:var(--em)}
+.rsum td{padding:9px 10px}
+.rep{border:1px solid var(--line);border-inline-start:4px solid var(--cc);border-radius:12px;padding:10px 14px;margin-top:10px;background:#fff}
+.rep summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}.rep h4{margin:12px 0 4px;font-size:14px}
+.rtypes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.rtypes span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--paper)}
+.rtypes i{font-style:normal;margin-inline-start:6px;font-weight:700;color:#0C5E4A}
+.rtasks{margin:0;padding-inline-start:20px;font-size:14px}.rtasks li.done{color:var(--muted)}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rbtns .btn{padding:8px 14px;font-size:14px}
+@media (max-width:760px){.orgr{grid-template-columns:auto 1fr 1fr;align-items:end}.orgr .fl:nth-of-type(3){grid-column:2/4}.orgr .ocnt{grid-column:2;text-align:start}.snav{top:56px}}
 .mode{display:flex;gap:8px;margin-bottom:14px}
 .mode button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;text-align:start}
 .mode button b{display:block;font-size:15.5px}.mode button small{color:var(--muted);font-size:12.5px}
@@ -233,7 +272,7 @@ table.sch .tm{white-space:nowrap;font-weight:600;font-size:12.5px;color:#0C5E4A}
 .dwi label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:6px}
 .dwi input,.dwi textarea{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;font-weight:400;font-size:14px}
 .dwf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.fmt{display:grid;gap:10px}
+.fmt{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .fmt-sc{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--paper);border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap}
 .fmt-sc button{border:0;background:none;font:inherit;font-size:13.5px;padding:6px 14px;border-radius:9px;color:var(--muted);cursor:pointer}
 .fmt-sc button[aria-selected="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -878,7 +917,19 @@ const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0"
 const ORD = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون"];
 const ORDF = ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة"];
 const COMM = PCATS.map(c => ({ ...c, l: c.n.replace("برنامج ", "اللجنة ").replace(/ي$/, "ية") })).concat([{ k: "oth", n: "فقرة عامة", l: "فقرات عامة", c: "#8A949D" }]);
-const CM = k => COMM.find(c => c.k === k) || COMM[COMM.length - 1];
+/* TN-SCHED-ORG: the organisation's structure. sc.org[k] = {name, sup, team} overrides a committee's name and holds its
+   supervisor and members; sc.orgx = committees the organisation added [{k, name, c}]. */
+const OC_COLORS = ["#2F7F9E", "#9A5BA5", "#C2593F", "#4E8D3A", "#B5803A", "#3F6CB5", "#A2526E", "#6B7F2F"];
+function comms(sc){
+  sc = sc || SC; const o = (sc && sc.org) || {}, x = (sc && sc.orgx) || [];
+  const one = (c, custom) => { const e = o[c.k] || {}, name = (e.name || "").trim();
+    const def = custom ? c.l : c.k === "oth" ? "فقرات عامة" : "اللجنة ال" + c.n.replace("برنامج ", "").replace(/ي$/, "ية");
+    return { k: c.k, c: c.c, custom, l: name || def, n: name || c.n, short: name || (c.k === "oth" ? "فقرة عامة" : c.n.replace("برنامج ", "")), sup: (e.sup || "").trim(), team: (e.team || "").trim() }; };
+  const base = COMM.filter(c => c.k !== "oth").map(c => one(c, false));
+  return base.concat(x.map(c => one({ k: c.k, c: c.c, n: c.name, l: c.name }, true)), [one(COMM[COMM.length - 1], false)]);
+}
+const CM = k => comms().find(c => c.k === k) || comms().slice(-1)[0];
+const teamOf = c => [c.sup, ...(c.team || "").split(/[،,\n]+/)].map(x => (x || "").trim()).filter(Boolean);
 const DEF_COLS = {
   term: ["العصر (١)","العصر (٢)","المغرب (١)","المغرب (٢)","العشاء (١)","العشاء (٢)","برنامج إضافي"],
   trip: ["بعد الفجر","الضحى (١)","الضحى (٢)","بعد الظهر","العصر","المغرب","العشاء"]
@@ -892,7 +943,7 @@ function schInit(){
     trip: { days: 3, start: "", from: "05:00" }, link: S.sel.length > 0, cg: (SC && SC.cg) || [], title: "",
     cols: { term: Array.from({ length: 7 }, () => ({ k: uid(), name: "", min: 30 })), trip: Array.from({ length: 7 }, () => ({ k: uid(), name: "", min: 60 })) },
     cells: {}, off: {}, tm: {}, ev: {}, lbl: {}, extra: [], lib: {} };
-  SC.dw ??= { on: false, list: [] }; SC.sub ??= {}; SC.del ??= {};
+  SC.dw ??= { on: false, list: [] }; SC.sub ??= {}; SC.del ??= {}; SC.org ??= {}; SC.orgx ??= []; SC.tasks ??= [];
   /* every column is a time slot: give old/new columns a start time, laid end to end from the meeting start */
   for (const m of ["term", "trip"]){ let t = hm(m === "trip" ? SC.trip.from : SC.term.from);
     SC.cols[m].forEach(c => { if (!c.from) c.from = hhmm(t); t = hm(c.from) + c.min; }); sortCols(SC.cols[m]); }
@@ -997,7 +1048,7 @@ function vSched(){
   let num = 0;
   const cellH = (r, c) => { const v = cellOf(sc, r.key, c.k); num++;
     const gi = v && v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
-    return `<td class="gc" data-r="${r.key}" data-c="${c.k}">${v ? `<div class="gcell" style="--cc:${CM(v.cat).c}"><span class="gn">${AR_DIG(num)}</span><b>${esc(v.name)}</b><small>${esc(CM(v.cat).n.replace("برنامج ", ""))}${gi >= 0 ? ` · الهدف ${AR_DIG(gi + 1)}` : ""}</small></div>` : `<button type="button" class="gadd" aria-label="إضافة فقرة"><span>${AR_DIG(num)}</span>+</button>`}</td>`; };
+    return `<td class="gc" data-r="${r.key}" data-c="${c.k}">${v ? `<div class="gcell" style="--cc:${CM(v.cat).c}"><span class="gn">${AR_DIG(num)}</span><b>${esc(v.name)}</b><small>${esc(CM(v.cat).short)}${gi >= 0 ? ` · الهدف ${AR_DIG(gi + 1)}` : ""}${v.who ? ` · ${esc(v.who)}` : ""}</small></div>` : `<button type="button" class="gadd" aria-label="إضافة فقرة"><span>${AR_DIG(num)}</span>+</button>`}</td>`; };
   const dwOn = sc.dw.on && sc.dw.list.length;
   let lastDw;
   const band = r => { if (!dwOn || r.dw == null || r.dw === lastDw) return ""; lastDw = r.dw;
@@ -1018,8 +1069,37 @@ function vSched(){
       <div class="chips-src"><span><a href="#" id="toGoals" style="color:inherit">← صانع الأهداف</a></span></div>
     </div></section>
     <div class="wrap" style="margin-top:-50px;position:relative;z-index:2">
-    <div class="card">
-      <h2>الأهداف المرتبطة بالجدول</h2>
+    ${canPlans() && !S.pid ? `<div class="localnote" role="status"><span><b>الجدول محفوظ في هذا الجهاز فقط.</b> احفظه في «جداولي» عشان تفتحه من أي جهاز، ويتحفظ بعدها تلقائيًا مع كل تعديل.</span><button type="button" class="btn sec" id="saveCloud">حفظ في جداولي</button></div>` : ""}
+    <nav class="snav" aria-label="أقسام الصفحة" role="tablist">${SECS.map(([id, t], i) => `<button type="button" role="tab" data-go="${id}"><i>${AR_DIG(i + 1)}</i>${t}</button>`).join("")}<button type="button" class="sall" id="secAll" aria-pressed="${SEC_ALL}">${SEC_ALL ? "قسم قسم" : "عرض الكل"}</button></nav>
+    <div class="card sec" id="s-set">${secHead(1, "إعدادات الجدول", "اختر نوع الجدول وفترته وأيام لقاءاته. التعديلات هنا ما تنطبق إلا بعد «حفظ الإعدادات».")}
+    <div class="sgrid">
+      <section class="ss"><h3>نوع الجدول وعنوانه</h3>
+        <div class="mode" id="mode"><button type="button" data-m="term" aria-pressed="${sc.mode === "term"}"><b>جدول فصلي</b><small>لقاءات أسبوعية أو بتواريخ تختارها</small></button>
+          <button type="button" data-m="trip" aria-pressed="${sc.mode === "trip"}"><b>جدول رحلة</b><small>أيام متتالية بفترات</small></button></div>
+        <label class="fl">عنوان الجدول<input type="text" id="schTitle" placeholder="مثل: الخطة الفصلية لنادي ..." value="${esc(sc.title)}"></label></section>
+      ${sc.mode === "term" ? `<section class="ss"><h3>الفترة والتقويم</h3>
+        <div class="fl">التقويم الدراسي<div class="days" id="tCal">${[["", "بدون تقويم"], ...Object.entries(SCAL).map(([k, c]) => [k, c.short])].map(([k, t]) => `<button type="button" data-cal="${k}" aria-pressed="${(D.term.cal || "") === k}">${t}</button>`).join("")}</div>
+          <small>اختر الفصل، وتنضبط البداية والأسابيع، وتتعلّم الإجازات الرسمية بنفسها.</small></div>
+        ${SCAL[D.term.cal] ? `<div class="calhol">${SCAL[D.term.cal].hol.map(h => `<span>${esc(h[2])}<i>${esc(hijriD(h[0]))}${h[1] !== h[0] ? " – " + esc(hijriD(h[1])) : ""}</i></span>`).join("")}</div>` : ""}
+        <div class="frow"><label class="fl">بداية الفصل<input type="date" id="tStart" value="${D.term.start}"></label>
+          ${D.term.manual ? "" : `<label class="fl">عدد الأسابيع<input type="number" id="tWeeks" min="1" max="30" value="${D.term.weeks}"></label>`}</div></section>
+      <section class="ss"><h3>اللقاءات</h3>
+        <div class="fl">طريقة اللقاءات<div class="days" id="tMan"><button type="button" data-v="0" aria-pressed="${!D.term.manual}">أسبوعية منتظمة</button><button type="button" data-v="1" aria-pressed="${D.term.manual}">تواريخ أحددها بنفسي</button></div></div>
+        ${D.term.manual ? `<p class="note" style="margin:0">أضف كل لقاء بتاريخه من زر «+ لقاء أو صف بتاريخ» فوق الجدول.</p>` : `<div class="fl">أيام اللقاء<div class="days" id="tDays">${WD.map((n, i) => `<button type="button" data-d="${i}" aria-pressed="${D.term.days.includes(i)}">${n}</button>`).join("")}</div></div>`}
+        <div class="frow"><label class="fl">يبدأ اللقاء<input type="time" id="tFrom" value="${D.term.from}"></label><label class="fl">وينتهي<input type="time" id="tTo" value="${D.term.to}"></label></div></section>`
+      : `<section class="ss"><h3>أيام الرحلة</h3>
+        <div class="frow"><label class="fl">عدد الأيام<input type="number" id="rDays" min="1" max="14" value="${D.trip.days}"></label>
+          <label class="fl">تاريخ أول يوم (اختياري)<input type="date" id="rStart" value="${D.trip.start || ""}"></label>
+          <label class="fl">بداية اليوم<input type="time" id="rFrom" value="${D.trip.from}"></label></div></section>`}
+      <section class="ss"><h3>نظام الدوحات</h3>
+        <label class="dwtog"><input type="checkbox" id="dwOn" ${sc.dw.on ? "checked" : ""}> تقسيم الجدول على دوحات</label>
+        <p class="note" style="margin:4px 0 0">كل دوحة لها عنوان رئيسي وعناوين فرعية وعدد ${sc.mode === "trip" ? "أيام" : "أسابيع"} خاص فيها.</p></section>
+    </div>
+    ${sc.dw.on ? dwPanel(sc, rows) : ""}
+    <div class="sbar${dirty ? " on" : ""}" id="sBar"><span id="sMsg">${dirty ? "عندك تعديلات على الإعدادات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الإعدادات محفوظة."}</span>
+      <span class="sbtns"><button type="button" class="btn sec" id="sUndo" ${dirty ? "" : "hidden"}>تراجع</button><button type="button" class="btn" id="sSave" ${dirty ? "" : "disabled"}>حفظ الإعدادات</button></span></div>
+    </div>
+    <div class="card sec" id="s-goals">${secHead(2, "الأهداف المرتبطة بالجدول", "اربط الجدول بخطة الأهداف أو أضف أهدافك، وتقدر تربط كل فقرة بهدف.")}
       <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:6px"><input type="checkbox" id="lnk" ${sc.link ? "checked" : ""} ${S.sel.length ? "" : "disabled"}>
         ربط بخطة الأهداف الحالية ${S.sel.length ? `<span class="note">(${AR_DIG(S.sel.length)} أهداف: «${esc((S.title || S.q || "").slice(0, 60))}»)</span>` : `<span class="note">— ما فيه خطة أهداف بعد، <a href="#" id="toGoals2">ابدأ من صانع الأهداف</a></span>`}</label>
       <div class="res" style="margin-top:10px">${goals.map((g, i) => `<div style="display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff">
@@ -1028,24 +1108,9 @@ function vSched(){
         ${g.custom ? `<button type="button" class="addrow" data-cgdel="${esc(g.k)}" style="color:#B44">حذف</button>` : ""}</div>`).join("")}</div>
       <div style="display:flex;gap:8px;margin-top:10px"><input type="text" id="cgText" placeholder="أضف هدفًا من عندك، مثل: أن يحافظ الطالب على صلاة الفجر" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px"><button type="button" class="btn sec" id="cgAdd">إضافة هدف</button></div>
     </div>
-    <div class="card">
-    <div class="mode" id="mode"><button type="button" data-m="term" aria-pressed="${sc.mode === "term"}"><b>جدول فصلي</b><small>لقاءات أسبوعية أو بتواريخ تختارها</small></button>
-      <button type="button" data-m="trip" aria-pressed="${sc.mode === "trip"}"><b>جدول رحلة</b><small>أيام متتالية بفترات</small></button></div>
-    ${sc.mode === "term" ? `<div class="calpick"><div><b>التقويم الدراسي</b><small>اختر الفصل، وتنضبط البداية والأسابيع، وتتعلّم الإجازات الرسمية بنفسها على أيام لقاءاتكم.</small></div>
-      <div class="days" id="tCal">${[["", "بدون تقويم"], ...Object.entries(SCAL).map(([k, c]) => [k, c.short])].map(([k, t]) => `<button type="button" data-cal="${k}" aria-pressed="${(D.term.cal || "") === k}">${t}</button>`).join("")}</div>
-      ${SCAL[D.term.cal] ? `<div class="calhol">${SCAL[D.term.cal].hol.map(h => `<span>${esc(h[2])}<i>${esc(hijriD(h[0]))}${h[1] !== h[0] ? " – " + esc(hijriD(h[1])) : ""}</i></span>`).join("")}</div>` : ""}</div>
-    <div class="setup">
-      <label>طريقة اللقاءات<div class="days" id="tMan"><button type="button" data-v="0" aria-pressed="${!D.term.manual}">أسبوعية منتظمة</button><button type="button" data-v="1" aria-pressed="${D.term.manual}">تواريخ أحددها بنفسي</button></div></label>
-      <label>بداية الفصل<input type="date" id="tStart" value="${D.term.start}"></label>
-      ${D.term.manual ? "" : `<label>عدد الأسابيع<input type="number" id="tWeeks" min="1" max="30" value="${D.term.weeks}" style="width:80px"></label>
-      <label>أيام اللقاء<div class="days" id="tDays">${WD.map((n, i) => `<button type="button" data-d="${i}" aria-pressed="${D.term.days.includes(i)}">${n}</button>`).join("")}</div></label>`}
-      <label>الوقت المعتاد: من<input type="time" id="tFrom" value="${D.term.from}"></label><label>إلى<input type="time" id="tTo" value="${D.term.to}"></label></div>`
-    : `<div class="setup"><label>عدد أيام الرحلة<input type="number" id="rDays" min="1" max="14" value="${D.trip.days}" style="width:80px"></label>
-      <label>تاريخ أول يوم (اختياري)<input type="date" id="rStart" value="${D.trip.start || ""}"></label><label>بداية اليوم<input type="time" id="rFrom" value="${D.trip.from}"></label></div>`}
-    <div class="sbar${dirty ? " on" : ""}" id="sBar"><span id="sMsg">${dirty ? "عندك تعديلات على الإعدادات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الإعدادات محفوظة."}</span>
-      <span class="sbtns"><button type="button" class="btn sec" id="sUndo" ${dirty ? "" : "hidden"}>تراجع</button><button type="button" class="btn" id="sSave" ${dirty ? "" : "disabled"}>حفظ الإعدادات</button></span></div>
-    <label class="dwtog"><input type="checkbox" id="dwOn" ${sc.dw.on ? "checked" : ""}> جدول بنظام الدوحات <span class="note">— كل دوحة لها عنوان رئيسي وعناوين فرعية وعدد ${sc.mode === "trip" ? "أيام" : "أسابيع"} خاص فيها</span></label>
-    ${sc.dw.on ? dwPanel(sc, rows) : ""}
+    <div class="card sec" id="s-org">${secHead(3, "الهيكل واللجان", "حدّد مشرف كل لجنة وأعضاءها. كل برنامج تضيفه في الجدول ينزل على لجنته ومشرفها، ويطلع في تقرير «مسؤول المهام».")}
+      ${orgHTML(sc)}</div>
+    <div class="card sec" id="s-grid">${secHead(4, sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي", "كل صف لقاء وكل عمود فترة. اضغط أي خانة وأضف فقرتها من قائمة اللجنة، وعمّمها على كل الأسابيع بضغطة.")}
     <div class="gtools"><span class="note">اضغط اسم اللقاء لتعديله أو إلغائه أو حذفه، واضغط وقت العمود لتغيير بدايته ونهايته (أقل فترة ربع ساعة).</span>
       <span><button type="button" class="btn sec" id="colAdd">+ فترة (عمود)</button>
       ${sc.mode === "term" ? `<button type="button" class="btn sec" id="rowAdd">+ لقاء أو صف بتاريخ</button>` : ""}
@@ -1054,15 +1119,19 @@ function vSched(){
       <thead><tr><th class="rh">${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th class="rd">اليوم والتاريخ</th>${C.map(c => `<th class="ch" data-col="${c.k}"><span class="ct">${colTimeS(c)}</span><small>${c.name ? esc(c.name) + " · " : ""}${durTxt(c.min)}</small></th>`).join("")}</tr></thead>
       <tbody>${rows.map(rowH).join("") || `<tr><td colspan="${C.length + 2}" class="span">ما فيه لقاءات. حدد أيام اللقاء أو أضف لقاءً بتاريخه.</td></tr>`}</tbody></table></div>
     <div class="stot"><span>${AR_DIG(live.length)} ${sc.mode === "trip" ? "أيام" : "لقاءً"} · ${AR_DIG(C.length)} فترات · مجموع الفترات ${durTxt(total)}${C.length ? ` · من ${fmt12(hm(C[0].from))} إلى ${fmt12(Math.max(...C.map(c => hm(c.from) + c.min)))}` : ""}${C.some((c, i) => i && hm(c.from) < hm(C[i - 1].from) + C[i - 1].min) ? ` <span class="warn">— فيه فترات متداخلة</span>` : ""}${sc.mode === "term" && C.length && (hm(C[0].from) < hm(sc.term.from) || Math.max(...C.map(c => hm(c.from) + c.min)) > hm(sc.term.to)) ? ` <span class="warn">— بعض الفترات خارج وقت اللقاء (${fmt12(hm(sc.term.from))}–${fmt12(hm(sc.term.to))})</span>` : ""}</span>
-      <span class="legend">${COMM.map(c => `<i style="--cc:${c.c}"></i>${esc(c.n.replace("برنامج ", ""))}`).join(" ")}</span></div>
+      <span class="legend">${comms(sc).map(c => `<i style="--cc:${c.c}"></i>${esc(c.short)}`).join(" ")}</span></div>
     <h3 style="margin:20px 0 4px;font-size:16px">تغطية الأهداف في الجدول</h3>
     <p class="note" style="margin:0">لكل هدف: كم فقرة تخدمه، ومجموع وقتها، وكم من مؤشراته مربوط بفقرات (اللقاءات الملغاة ما تنحسب).</p>
     ${goals.length ? coverageHTML(sc) : `<div class="empty" style="margin-top:8px">ما فيه أهداف مرتبطة. اربط الجدول بخطة الأهداف أو أضف أهدافك من فوق.</div>`}
     </div>
-    <div class="card"><h2>تنسيق النص</h2>${fmtBar(sc)}</div>
-    <div class="card"><h2>تصدير الجدول PDF</h2>
-      <div class="brandrow"><input type="text" id="schTitle" placeholder="عنوان الجدول، مثل: الخطة الفصلية لنادي ..." value="${esc(sc.title)}"><button class="btn gold" type="button" id="schPdf">تصدير PDF بهوية الجهة</button></div>
-      <p class="note">يطلع الجدول بالعرض مثل القالب، وبعده تفاصيل الفقرات وتغطية الأهداف.</p></div>
+    <div class="card sec" id="s-tasks">${secHead(5, "مهام خارج الجدول", "مهام ما ترتبط بلقاء معيّن، مثل تجهيز الجوائز أو حجز المكان أو التنسيق مع أولياء الأمور. تنزل على اللجنة وتطلع في تقريرها.")}
+      ${tasksHTML(sc)}</div>
+    <div class="card sec" id="s-rep">${secHead(6, "مسؤول المهام", "تقرير لكل لجنة ومشرفها: برامجها في الجدول بتواريخها وأوقاتها وأنواعها، ومهامها خارج الجدول.")}
+      ${repHTML(sc)}</div>
+    <div class="card sec" id="s-out">${secHead(7, "التنسيق والتصدير", "نسّق خط الجدول، ثم صدّره PDF بهوية جهتك.")}
+      ${fmtBar(sc)}
+      <div class="brandrow" style="margin-top:14px"><button class="btn gold" type="button" id="schPdf">تصدير الجدول PDF</button><button class="btn sec" type="button" id="repPdf2">تصدير تقرير مسؤول المهام PDF</button></div>
+      <p class="note">يطلع الجدول بالعرض مثل القالب، وبعده تفاصيل الفقرات وتغطية الأهداف. وعنوان الجدول تكتبه في الإعدادات.</p></div>
     </div>`;
   const keep = () => { saveSC(); redo(); };
   /* redraw without saving (the settings draft lives in SD) */
@@ -1070,7 +1139,7 @@ function vSched(){
   /* typing in a field: only the bar changes, so the field keeps its focus */
   function mark(){ const on = sdDirty(sc), b = $("#sBar"); if (!b) return; b.classList.toggle("on", on);
     $("#sMsg").textContent = on ? "عندك تعديلات على الإعدادات ما انحفظت. الجدول تحت يتحدّث بعد الحفظ." : "الإعدادات محفوظة.";
-    $("#sSave").disabled = !on; $("#sUndo").hidden = !on; }
+    $("#sSave").disabled = !on; $("#sUndo").hidden = !on; secDirty(on); }
   $("#sSave").onclick = () => { const was = sc.term.cal, r = sdApply(sc); saveSC(); redo();
     const C2 = cols(sc), end = C2.length ? Math.max(...C2.map(c => hm(c.from) + c.min)) : 0, over = sc.mode === "term" && sc.term.to && C2.length ? end - hm(sc.term.to) : 0;
     toast(sc.term.cal && sc.term.cal !== was && sc.mode === "term" ? `انحفظت الإعدادات على ${SCAL[sc.term.cal].n}، والإجازات متعلّمة`
@@ -1102,6 +1171,11 @@ function vSched(){
       $("#fReset").onclick = () => { if (sc.fmt) delete sc.fmt[FSC]; up(); };
     };
     bindFmt(); }
+  bindOrg(sc, keep); bindTasks(sc, keep); bindRep(sc);
+  secShow(sc);
+  $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => secGo(b.dataset.go));
+  $("#secAll").onclick = () => { SEC_ALL = !SEC_ALL; try { sessionStorage.setItem("tn-sch-all", SEC_ALL ? "1" : ""); } catch(e){} redo(); };
+  const sv = $("#saveCloud"); if (sv) sv.onclick = () => saveAsDlg();
   $("#schPdf").onclick = () => { $("#printArea").innerHTML = schedOnlyDoc(); const tt = document.title; document.title = (sc.title || "الجدول").slice(0, 80); setTimeout(() => { window.print(); document.title = tt; }, 60); };
   $("#mode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b || b.dataset.m === sc.mode) return; sc.mode = b.dataset.m; keep(); };
   if (sc.mode === "term"){
@@ -1226,16 +1300,19 @@ function closeDlg(){ const d = $("#dlg"); if (d){ d.hidden = true; d.innerHTML =
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDlg(); });
 function cellDlg(sc, rk, ck, keep){
   const rows = schRows(sc), r = rows.find(x => x.key === rk), c = cols(sc).find(x => x.k === ck), goals = schGoals(sc);
-  const cur = cellOf(sc, rk, ck) || { cat: "", name: "", goal: "", ind: [] };
+  const cur = cellOf(sc, rk, ck) || { cat: "", name: "", goal: "", ind: [], who: "" };
   const st = { ...cur, ind: [...(cur.ind || [])] };
   const draw = () => {
     const names = st.cat ? progNames(sc, st.cat) : [], custom = st.name && !names.includes(st.name);
     const g = gFind(sc, st.goal), inds = g ? gInd(g) : [];
     openDlg(`<h3>${esc(r.label)} · ${colTime(c)}${c.name ? " · " + esc(c.name) : ""} <span class="note">${r.date ? esc(hijri(r.date)) : ""}</span></h3>
-      <label class="lbl">اللجنة</label><div class="seg" id="dCat">${COMM.map(x => `<button type="button" data-v="${x.k}" aria-pressed="${st.cat === x.k}" style="--cc:${x.c}">${esc(x.l)}</button>`).join("")}</div>
+      <label class="lbl">اللجنة</label><div class="seg" id="dCat">${comms(sc).map(x => `<button type="button" data-v="${x.k}" aria-pressed="${st.cat === x.k}" style="--cc:${x.c}">${esc(x.l)}</button>`).join("")}</div>
+      ${st.cat ? `<p class="note" style="margin:4px 0 0">${CM(st.cat).sup ? `مشرف اللجنة: <b>${esc(CM(st.cat).sup)}</b>` : `ما حددت مشرف هذي اللجنة بعد. تقدر تحدده من «الهيكل واللجان».`}</p>` : ""}
       ${st.cat ? `<label class="lbl" for="dName">البرنامج</label>
         <select id="dName" class="dsel"><option value="">— اختر برنامجًا —</option>${names.map(n => `<option ${st.name === n ? "selected" : ""}>${esc(n)}</option>`).join("")}<option value="__new" ${custom ? "selected" : ""}>✎ اسم آخر أكتبه بنفسي…</option></select>
         ${custom || st._typing ? `<input id="dNew" class="dsel" style="margin-top:6px" placeholder="اسم البرنامج" value="${esc(custom ? st.name : "")}">` : ""}` : `<p class="note">اختر اللجنة أولًا، وتطلع لك برامجها.</p>`}
+      ${st.cat ? `<label class="lbl" for="dWho">المنفّذ <span class="note">(اختياري، إذا غير مشرف اللجنة)</span></label>
+        <input id="dWho" class="dsel" list="dWhoL" placeholder="${esc(CM(st.cat).sup || "اسم المنفّذ")}" value="${esc(st.who || "")}"><datalist id="dWhoL">${teamOf(CM(st.cat)).map(n => `<option value="${esc(n)}">`).join("")}</datalist>` : ""}
       <label class="lbl" for="dGoal">الهدف اللي تحققه الفقرة</label>
       <select id="dGoal" class="dsel"><option value="">— بدون ربط —</option>${goals.map((x, i) => `<option value="${x.k}" ${st.goal === x.k ? "selected" : ""}>${AR_DIG(i + 1)}. ${esc(x.text.slice(0, 70))}</option>`).join("")}</select>
       ${inds.length ? `<div class="indc" id="dInd">${inds.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${st.ind.includes(i)}" title="${esc(x.i)}">${esc(x.i.replace(/^(المستوى \S+ — |كمي: |نوعي: |المخرجات: |النتائج: |الأثر: )/, "").replace(/^(\S+: )?نسبة .*?الذين /, "$1").slice(0, 60))}</button>`).join("")}</div>` : ""}
@@ -1245,14 +1322,15 @@ function cellDlg(sc, rk, ck, keep){
         <button type="button" class="btn sec" id="dEmpty">تعميم على الخانات الفارغة فقط</button>
         ${cellOf(sc, rk, ck) ? `<button type="button" class="btn sec" id="dDel" style="color:#B44">مسح الفقرة</button>` : ""}
         <button type="button" class="btn sec" id="dX">إلغاء</button></div>`);
-    $("#dCat").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; st.cat = b.dataset.v; st.name = ""; draw(); };
+    $("#dCat").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; if (st.cat !== b.dataset.v) st.who = ""; st.cat = b.dataset.v; st.name = ""; draw(); };
     const dn = $("#dName"); if (dn) dn.onchange = e => { if (e.target.value === "__new"){ st._typing = true; st.name = ""; draw(); $("#dNew").focus(); } else { st._typing = false; st.name = e.target.value; } };
     const dw = $("#dNew"); if (dw) dw.oninput = e => { st.name = e.target.value.trim(); };
+    const dh = $("#dWho"); if (dh) dh.oninput = e => { st.who = e.target.value; };
     $("#dGoal").onchange = e => { st.goal = e.target.value; st.ind = []; draw(); };
     const di = $("#dInd"); if (di) di.onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i, j = st.ind.indexOf(i); j < 0 ? st.ind.push(i) : st.ind.splice(j, 1); b.setAttribute("aria-pressed", j < 0); };
     const val0 = () => { if (!st.cat){ toast("اختر اللجنة"); return null; } if (!st.name){ toast("اختر البرنامج أو اكتب اسمه"); return null; }
       if (!progNames(sc, st.cat).includes(st.name)) ((sc.lib[st.cat] ||= []).push(st.name));
-      return { cat: st.cat, name: st.name, goal: st.goal, ind: st.ind }; };
+      const who = (st.who || "").trim(); return Object.assign({ cat: st.cat, name: st.name, goal: st.goal, ind: st.ind }, who ? { who } : {}); };
     const targets = () => rows.filter(x => !x.off && !x.isNote);
     $("#dSave").onclick = () => { const v = val0(); if (!v) return; setCell(sc, rk, ck, v); closeDlg(); keep(); };
     $("#dAll").onclick = () => { const v = val0(); if (!v) return; const n = targets().length;
@@ -1336,6 +1414,143 @@ function coverage(sc){
     rows.forEach(r => C.forEach(c => { const v = cellOf(sc, r.key, c.k); if (v && v.goal === g.k){ n++; min += c.min; (v.ind || []).forEach(i => ind.add(i)); names.add(v.name); } }));
     return { g, n, min, ind: ind.size, tot: rws.length, names: [...names] }; });
 }
+/* the page shows one section at a time (tabs + previous/next), or all of them with «عرض الكل».
+   Moving between sections never loses anything: settings keep their unsaved draft until «حفظ الإعدادات». */
+let SEC_ON = (() => { try { return sessionStorage.getItem("tn-sch-tab") || "s-set"; } catch(e){ return "s-set"; } })();
+let SEC_ALL = (() => { try { return sessionStorage.getItem("tn-sch-all") === "1"; } catch(e){ return false; } })();
+function secShow(sc){
+  if (!SECS.some(([id]) => id === SEC_ON)) SEC_ON = "s-set";
+  SECS.forEach(([id, t], i) => { const el = document.getElementById(id); if (!el) return;
+    el.hidden = !SEC_ALL && id !== SEC_ON;
+    if (!el.querySelector(":scope > .secnav")){ const pv = SECS[i - 1], nx = SECS[i + 1], d = document.createElement("div"); d.className = "secnav";
+      d.innerHTML = `${pv ? `<button type="button" class="btn sec" data-go="${pv[0]}">→ ${pv[1]}</button>` : "<span></span>"}${nx ? `<button type="button" class="btn" data-go="${nx[0]}">${nx[1]} ←</button>` : "<span></span>"}`;
+      el.appendChild(d); } });
+  $app.querySelectorAll(".snav [data-go]").forEach(b => { const on = b.dataset.go === SEC_ON; b.setAttribute("aria-selected", !SEC_ALL && on); });
+  $app.querySelectorAll(".secnav").forEach(n => { n.hidden = SEC_ALL; });
+  secDirty(sdDirty(sc));
+}
+function secGo(id){
+  SEC_ON = id; try { sessionStorage.setItem("tn-sch-tab", id); } catch(e){}
+  if (SEC_ALL){ const t = document.getElementById(id); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" }); return; }
+  secShow(SC); const n = $(".snav"); if (n) window.scrollTo({ top: Math.max(0, n.getBoundingClientRect().top + scrollY - 70) });
+  const b = $app.querySelector(`.snav [data-go="${id}"]`); if (b) b.scrollIntoView({ block: "nearest", inline: "center" });
+}
+const secDirty = on => { const b = $app.querySelector('.snav [data-go="s-set"]'); if (b) b.classList.toggle("dirty", !!on); };
+const SECS = [["s-set", "الإعدادات"], ["s-goals", "الأهداف"], ["s-org", "الهيكل واللجان"], ["s-grid", "الجدول"], ["s-tasks", "مهام خارج الجدول"], ["s-rep", "مسؤول المهام"], ["s-out", "التصدير"]];
+const secHead = (n, t, sub) => `<div class="sh"><span class="sn">${AR_DIG(n)}</span><div><h2>${t}</h2><p class="sub">${sub}</p></div></div>`;
+
+/* everything each committee owns: its programmes in the live grid (by date, then period) and its tasks */
+function orgWork(sc){
+  const rows = schRows(sc).filter(r => !r.off && !r.isNote), C = cols(sc), goals = schGoals(sc), map = {};
+  comms(sc).forEach(c => { map[c.k] = { c, progs: [], tasks: [], min: 0 }; });
+  rows.forEach(r => C.forEach(c => { const v = cellOf(sc, r.key, c.k); if (!v) return; const m = map[v.cat] || map.oth;
+    const gi = v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
+    m.progs.push({ r, c, v, label: r.label, date: r.date, time: colTimeS(c), min: c.min, name: v.name, who: v.who || "", goal: gi >= 0 ? gi + 1 : 0 }); m.min += c.min; }));
+  (sc.tasks || []).forEach(t => { (map[t.comm] || map.oth).tasks.push(t); });
+  Object.values(map).forEach(m => { m.progs.sort((a, b) => (a.date ? +a.date : 0) - (b.date ? +b.date : 0) || hm(a.c.from) - hm(b.c.from));
+    m.tasks.sort((a, b) => (a.due || "9").localeCompare(b.due || "9"));
+    const t = {}; m.progs.forEach(x => { t[x.name] = (t[x.name] || 0) + 1; }); m.types = Object.entries(t).sort((a, b) => b[1] - a[1]); });
+  return comms(sc).map(c => map[c.k]);
+}
+const dueTxt = iso => iso ? new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { weekday: "short", day: "numeric", month: "long" }).format(new Date(iso + "T12:00:00")) : "بدون موعد";
+
+function orgHTML(sc){
+  const W = orgWork(sc), cnt = k => W.find(m => m.c.k === k) || { progs: [], tasks: [] };
+  return `<div class="orgl">${comms(sc).map(c => { const m = cnt(c.k);
+    return `<div class="orgr" style="--cc:${c.c}"><span class="odot" aria-hidden="true"></span>
+      <label class="fl">اسم اللجنة<input type="text" data-on="${c.k}" value="${esc(c.l)}" ${c.k === "oth" ? `placeholder="فقرات عامة"` : ""}></label>
+      <label class="fl">المشرف<input type="text" data-os="${c.k}" value="${esc(c.sup)}" placeholder="اسم مشرف اللجنة"></label>
+      <label class="fl">الأعضاء<input type="text" data-ot="${c.k}" value="${esc(c.team)}" placeholder="افصل الأسماء بفاصلة"></label>
+      <span class="ocnt">${AR_DIG(m.progs.length)} برنامج<br>${AR_DIG(m.tasks.length)} مهمة</span>
+      ${c.custom ? `<button type="button" class="odel" data-odel="${c.k}" aria-label="حذف ${esc(c.l)}">حذف</button>` : `<span></span>`}</div>`; }).join("")}</div>
+    <div class="oadd"><input type="text" id="ocNew" placeholder="أضف لجنة، مثل: لجنة الرحلات أو لجنة الضيافة"><button type="button" class="btn sec" id="ocAdd">+ إضافة لجنة</button></div>`;
+}
+function bindOrg(sc, keep){
+  const E = k => (sc.org[k] ||= {});
+  const put = (sel, f) => $app.querySelectorAll(`[${sel}]`).forEach(x => { x.oninput = () => { E(x.getAttribute(sel))[f] = x.value; saveSC(); }; x.onchange = () => keep(); });
+  put("data-on", "name"); put("data-os", "sup"); put("data-ot", "team");
+  $app.querySelectorAll("[data-odel]").forEach(b => b.onclick = () => { const k = b.dataset.odel, used = orgWork(sc).find(m => m.c.k === k);
+    if (used && (used.progs.length || used.tasks.length) && !confirm(`اللجنة عليها ${AR_DIG(used.progs.length)} برنامج و${AR_DIG(used.tasks.length)} مهمة، وبتنتقل إلى «فقرات عامة». تحذفها؟`)) return;
+    sc.orgx = sc.orgx.filter(x => x.k !== k); delete sc.org[k];
+    Object.values(sc.cells).forEach(r => Object.values(r).forEach(v => { if (v.cat === k) v.cat = "oth"; })); sc.tasks.forEach(t => { if (t.comm === k) t.comm = "oth"; }); keep(); });
+  const add = () => { const v = $("#ocNew").value.trim(); if (!v) return; sc.orgx.push({ k: "u" + uid(), name: v, c: OC_COLORS[sc.orgx.length % OC_COLORS.length] }); keep(); toast("أضيفت اللجنة، وصارت تطلع في قائمة لجان الجدول"); };
+  $("#ocAdd").onclick = add; $("#ocNew").onkeydown = e => { if (e.key === "Enter") add(); };
+}
+
+function tasksHTML(sc){
+  const L = sc.tasks || [], opts = sel => comms(sc).map(c => `<option value="${c.k}" ${sel === c.k ? "selected" : ""}>${esc(c.l)}</option>`).join("");
+  return `${L.length ? `<div class="tscroll"><table class="tlist"><thead><tr><th style="width:44px">تم</th><th>المهمة</th><th>اللجنة</th><th>المنفّذ</th><th>الموعد</th><th style="width:60px"></th></tr></thead><tbody>${L.map(t => `<tr class="${t.done ? "done" : ""}">
+      <td><input type="checkbox" data-td="${t.k}" ${t.done ? "checked" : ""} aria-label="تمت المهمة"></td>
+      <td><input type="text" data-tt="${t.k}" value="${esc(t.t)}" aria-label="المهمة"></td>
+      <td><select data-tc="${t.k}" aria-label="اللجنة">${opts(t.comm)}</select></td>
+      <td><input type="text" data-tw="${t.k}" value="${esc(t.who || "")}" placeholder="${esc(CM(t.comm).sup || "—")}" aria-label="المنفّذ"></td>
+      <td><input type="date" data-tu="${t.k}" value="${esc(t.due || "")}" aria-label="الموعد"></td>
+      <td><button type="button" class="odel" data-tx="${t.k}">حذف</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">ما فيه مهام بعد.</div>`}
+    <div class="tadd"><label class="fl">المهمة<input type="text" id="tkT" placeholder="مثل: تجهيز جوائز المسابقة الختامية"></label>
+      <label class="fl">اللجنة<select id="tkC">${opts("")}</select></label>
+      <label class="fl">الموعد<input type="date" id="tkD"></label>
+      <button type="button" class="btn" id="tkAdd">+ إضافة مهمة</button></div>`;
+}
+function bindTasks(sc, keep){
+  const T = k => sc.tasks.find(t => t.k === k);
+  $app.querySelectorAll("[data-tt]").forEach(x => { x.oninput = () => { T(x.dataset.tt).t = x.value; saveSC(); }; x.onchange = () => keep(); });
+  $app.querySelectorAll("[data-tw]").forEach(x => { x.oninput = () => { T(x.dataset.tw).who = x.value; saveSC(); }; x.onchange = () => keep(); });
+  $app.querySelectorAll("[data-tc]").forEach(x => x.onchange = () => { T(x.dataset.tc).comm = x.value; keep(); });
+  $app.querySelectorAll("[data-tu]").forEach(x => x.onchange = () => { T(x.dataset.tu).due = x.value; keep(); });
+  $app.querySelectorAll("[data-td]").forEach(x => x.onchange = () => { T(x.dataset.td).done = x.checked; keep(); });
+  $app.querySelectorAll("[data-tx]").forEach(b => b.onclick = () => { sc.tasks = sc.tasks.filter(t => t.k !== b.dataset.tx); keep(); });
+  const add = () => { const t = $("#tkT").value.trim(); if (!t){ toast("اكتب المهمة"); $("#tkT").focus(); return; }
+    sc.tasks.push({ k: uid(), t, comm: $("#tkC").value, due: $("#tkD").value, who: "", done: false }); keep(); toast("أضيفت المهمة"); };
+  $("#tkAdd").onclick = add; $("#tkT").onkeydown = e => { if (e.key === "Enter") add(); };
+}
+
+function repHTML(sc){
+  const W = orgWork(sc).filter(m => m.progs.length || m.tasks.length);
+  if (!W.length) return `<div class="empty">التقرير يتعبّى أول ما تضيف برامج في الجدول أو مهام.</div>`;
+  return `<div class="tscroll"><table class="tlist rsum"><thead><tr><th>اللجنة</th><th>المشرف</th><th>البرامج</th><th>أنواع البرامج</th><th>وقتها</th><th>المهام</th></tr></thead><tbody>${W.map(m => `<tr>
+      <td><span class="odot" style="--cc:${m.c.c}"></span><b>${esc(m.c.l)}</b></td><td>${m.c.sup ? esc(m.c.sup) : `<span class="note">لم يحدَّد</span>`}</td>
+      <td>${AR_DIG(m.progs.length)}</td><td>${AR_DIG(m.types.length)}</td><td>${m.min ? durTxt(m.min) : "—"}</td><td>${AR_DIG(m.tasks.length)}${m.tasks.length ? ` <span class="note">(${AR_DIG(m.tasks.filter(t => t.done).length)} تمت)</span>` : ""}</td></tr>`).join("")}</tbody></table></div>
+    ${W.map(m => `<details class="rep" style="--cc:${m.c.c}"><summary><span class="odot"></span><b>${esc(m.c.l)}</b><span class="note">${m.c.sup ? "المشرف: " + esc(m.c.sup) : "بدون مشرف"}، ${AR_DIG(m.progs.length)} برنامج، ${AR_DIG(m.tasks.length)} مهمة</span></summary>
+      ${m.c.team ? `<p class="note" style="margin:8px 0 0">الأعضاء: ${esc(m.c.team)}</p>` : ""}
+      ${m.types.length ? `<div class="rtypes">${m.types.map(([n, k]) => `<span>${esc(n)}<i>${AR_DIG(k)}</i></span>`).join("")}</div>` : ""}
+      ${m.progs.length ? `<div class="tscroll"><table class="tlist"><thead><tr><th>#</th><th>${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th>التاريخ</th><th>الوقت</th><th>البرنامج</th><th>المنفّذ</th></tr></thead><tbody>${m.progs.map((x, i) => `<tr><td>${AR_DIG(i + 1)}</td><td>${esc(x.label)}</td><td>${x.date ? esc(hijri(x.date)) : "—"}</td><td>${x.time}</td><td>${esc(x.name)}${x.goal ? ` <span class="note">(الهدف ${AR_DIG(x.goal)})</span>` : ""}</td><td>${esc(x.who || m.c.sup || "—")}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      ${m.tasks.length ? `<h4>المهام خارج الجدول</h4><ul class="rtasks">${m.tasks.map(t => `<li class="${t.done ? "done" : ""}">${t.done ? "✓ " : ""}${esc(t.t || "مهمة")}<span class="note"> — ${esc(dueTxt(t.due))}${t.who ? " · " + esc(t.who) : ""}</span></li>`).join("")}</ul>` : ""}
+      <div class="rbtns"><button type="button" class="btn sec" data-rcopy="${m.c.k}">نسخ ملخص اللجنة</button><button type="button" class="btn sec" data-rpdf="${m.c.k}">PDF لهذي اللجنة</button></div></details>`).join("")}
+    <div class="rbtns" style="margin-top:12px"><button type="button" class="btn" id="repPdf">تصدير التقرير كامل PDF</button></div>`;
+}
+/* a plain-text summary for one committee, ready to paste in WhatsApp */
+function repText(sc, k){
+  const m = orgWork(sc).find(x => x.c.k === k); if (!m) return "";
+  const L = [`*${m.c.l}*${sc.title ? " — " + sc.title : ""}`, `المشرف: ${m.c.sup || "لم يحدَّد"}`];
+  if (m.c.team) L.push(`الأعضاء: ${m.c.team}`);
+  L.push(`عدد البرامج: ${AR_DIG(m.progs.length)}${m.types.length ? ` (${m.types.map(([n, c]) => c > 1 ? `${n} ×${AR_DIG(c)}` : n).join("، ")})` : ""}`);
+  if (m.progs.length){ L.push("", "*البرامج:*"); m.progs.forEach((x, i) => L.push(`${AR_DIG(i + 1)}. ${x.label}${x.date ? " — " + hijri(x.date) : ""} — ${x.time} — ${x.name}${x.who && x.who !== m.c.sup ? ` (${x.who})` : ""}`)); }
+  if (m.tasks.length){ L.push("", "*المهام:*"); m.tasks.forEach(t => L.push(`- ${t.t}${t.due ? " — " + dueTxt(t.due) : ""}${t.who ? ` (${t.who})` : ""}${t.done ? " ✓" : ""}`)); }
+  return L.join("\n");
+}
+function repDoc(sc, only){
+  const b = brand(), W = orgWork(sc).filter(m => (m.progs.length || m.tasks.length) && (!only || m.c.k === only));
+  const date = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+  const head = `<div class="dh">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ""}<div><div class="on">${esc(b.org || "")}</div><h1>${only && W[0] ? esc(W[0].c.l) : "تقرير مسؤول المهام"}</h1></div></div>
+    <div class="dmeta"><span>الجدول: <b>${esc(sc.title || (sc.mode === "trip" ? "جدول الرحلة" : "الجدول الفصلي"))}</b></span><span>التاريخ: <b>${esc(date)}</b></span></div>`;
+  const sum = only ? "" : `<h2><i>الملخص</i>اللجان ومشرفوها</h2><table><thead><tr><th>اللجنة</th><th>المشرف</th><th style="width:11%">البرامج</th><th style="width:13%">الأنواع</th><th style="width:14%">الوقت</th><th style="width:11%">المهام</th></tr></thead><tbody>${W.map(m => `<tr><td><span class="pdot" style="background:${m.c.c}"></span>${esc(m.c.l)}</td><td>${esc(m.c.sup || "—")}</td><td>${AR_DIG(m.progs.length)}</td><td>${AR_DIG(m.types.length)}</td><td>${m.min ? durTxt(m.min) : "—"}</td><td>${AR_DIG(m.tasks.length)}</td></tr>`).join("")}</tbody></table>`;
+  const one = (m, i) => `<div style="${i || !only ? "page-break-before:always" : ""}"><h2><i>${esc(m.c.l)}</i>${m.c.sup ? "المشرف: " + esc(m.c.sup) : "بدون مشرف محدد"}</h2>
+    ${m.c.team ? `<p>الأعضاء: ${esc(m.c.team)}</p>` : ""}
+    <p>عدد البرامج: <b>${AR_DIG(m.progs.length)}</b>${m.min ? ` · مجموع وقتها: <b>${durTxt(m.min)}</b>` : ""}${m.types.length ? ` · الأنواع: ${m.types.map(([n, c]) => esc(n) + (c > 1 ? ` (${AR_DIG(c)})` : "")).join("، ")}` : ""}</p>
+    ${m.progs.length ? `<table><thead><tr><th style="width:5%">#</th><th style="width:16%">${sc.mode === "trip" ? "اليوم" : "اللقاء"}</th><th style="width:18%">التاريخ</th><th style="width:17%">الوقت</th><th>البرنامج</th><th style="width:16%">المنفّذ</th></tr></thead><tbody>${m.progs.map((x, i) => `<tr><td>${AR_DIG(i + 1)}</td><td>${esc(x.label)}</td><td>${x.date ? esc(hijri(x.date)) : "—"}</td><td>${x.time}</td><td>${esc(x.name)}${x.goal ? ` <small>(هـ${AR_DIG(x.goal)})</small>` : ""}</td><td>${esc(x.who || m.c.sup || "—")}</td></tr>`).join("")}</tbody></table>` : ""}
+    ${m.tasks.length ? `<h3 style="font-size:13px;margin:12px 0 4px">المهام خارج الجدول</h3><table><thead><tr><th>المهمة</th><th style="width:24%">الموعد</th><th style="width:18%">المنفّذ</th><th style="width:10%">الحالة</th></tr></thead><tbody>${m.tasks.map(t => `<tr><td>${esc(t.t)}</td><td>${esc(dueTxt(t.due))}</td><td>${esc(t.who || m.c.sup || "—")}</td><td>${t.done ? "تمت" : "—"}</td></tr>`).join("")}</tbody></table>` : ""}</div>`;
+  return `<div class="doc" style="--c1:${esc(b.c1)};--c2:${esc(b.c2)}">${head}${sum}${W.map(one).join("") || "<p>ما فيه برامج أو مهام.</p>"}
+    <div class="foot"><span>${esc(b.org)}</span><span>أُعدّ عبر بناء الجدول · منصة تنافس</span></div></div>`;
+}
+function printDoc(html, title){ $("#printArea").innerHTML = html; const tt = document.title; document.title = (title || "تقرير").slice(0, 80); setTimeout(() => { window.print(); document.title = tt; }, 60); }
+function bindRep(sc){
+  const full = () => printDoc(repDoc(sc), "مسؤول المهام — " + (sc.title || "الجدول"));
+  const a = $("#repPdf"); if (a) a.onclick = full; const b2 = $("#repPdf2"); if (b2) b2.onclick = full;
+  $app.querySelectorAll("[data-rpdf]").forEach(b => b.onclick = () => printDoc(repDoc(sc, b.dataset.rpdf), CM(b.dataset.rpdf).l));
+  $app.querySelectorAll("[data-rcopy]").forEach(b => b.onclick = async () => { const t = repText(sc, b.dataset.rcopy);
+    try { await navigator.clipboard.writeText(t); toast("انسخ الملخص، الصقه في رسالة لمشرف اللجنة"); }
+    catch(e){ const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("انسخ الملخص"); } });
+}
 function coverageHTML(sc){
   return `<table class="cov"><thead><tr><th>الهدف</th><th style="width:14%">الفقرات</th><th style="width:14%">الوقت الكلي</th><th style="width:22%">المؤشرات المرتبطة</th></tr></thead><tbody>${coverage(sc).map((c, i) =>
     `<tr><td>${AR_DIG(i + 1)}. ${esc(c.g.text)}${c.names.length ? `<div class="note">${esc(c.names.slice(0, 4).join("، "))}</div>` : ""}</td><td>${c.n ? AR_DIG(c.n) : `<span class="warn">لا شيء</span>`}</td><td>${c.min ? durTxt(c.min) : "—"}</td>
@@ -1355,7 +1570,7 @@ function schedDoc(force){
     if (r.isNote) return `<tr>${head}<td colspan="${C.length}" style="text-align:center;font-weight:600">${esc(r.note)}</td></tr>`;
     return `<tr>${head}${C.map(c => { const v = cellOf(sc, r.key, c.k); num++; const gi = v && v.goal ? goals.findIndex(g => g.k === v.goal) : -1;
       return `<td><span class="pnum">${AR_DIG(num)}</span>${v ? `<span class="pdot" style="background:${CM(v.cat).c}"></span>${esc(v.name)}${gi >= 0 ? `<small> (هـ${AR_DIG(gi + 1)})</small>` : ""}` : ""}</td>`; }).join("")}</tr>`; })()).join("")}</tbody></table>
-    <div class="dsrc">${COMM.map(c => `<span class="pdot" style="background:${c.c}"></span>${esc(c.l)}`).join(" &nbsp; ")}${goals.length ? " &nbsp;·&nbsp; (هـ١) = رقم الهدف" : ""}</div>`;
+    <div class="dsrc">${comms(sc).map(c => `<span class="pdot" style="background:${c.c}"></span>${esc(c.l)}${c.sup ? ` (${esc(c.sup)})` : ""}`).join(" &nbsp; ")}${goals.length ? " &nbsp;·&nbsp; (هـ١) = رقم الهدف" : ""}</div>`;
   const cov = coverage(sc);
   const dwSum = dwOn ? `<h2><i>الدوحات</i>توزيع الجدول على الدوحات</h2><table><thead><tr><th style="width:6%">#</th><th style="width:26%">الدوحة</th><th style="width:10%">${sc.mode === "trip" ? "الأيام" : "الأسابيع"}</th><th style="width:22%">من — إلى</th><th>العناوين الفرعية</th></tr></thead><tbody>${sc.dw.list.map((d, i) => { const rr = rows.filter(r => r.dw === i);
     return `<tr><td>${AR_DIG(i + 1)}</td><td>${esc(d.title || "—")}</td><td>${AR_DIG(d.pick ? (d.ws || []).length : d.weeks)}</td><td>${rr.length && rr[0].date ? `${esc(hijri(rr[0].date))} — ${esc(hijri(rr[rr.length - 1].date))}` : "—"}</td><td>${esc((d.subs || []).join("، ")) || "—"}</td></tr>`; }).join("")}</tbody></table>` : "";
