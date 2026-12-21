@@ -2463,6 +2463,7 @@ body[data-ct="em"]{--ct:var(--id-mint)}
 body[data-ct="er"]{--ct:#509CB5}
 /* ---- لعبة الكنز (TN-KZ) ---- */
 body[data-ct="kz"]{--ct:#1FA7B8}
+body[data-ct="sm"]{--ct:#D2673A}
 .kz-hero{background:linear-gradient(160deg,color-mix(in srgb,#36c4cc 22%,var(--bg)),var(--bg))}
 .kz-word{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--hair);background:var(--tile);color:var(--ink);font:inherit;font-size:20px;padding:0 14px;text-align:center}
 .kz-pin{font:800 30px/1.2 'Readex Pro',sans-serif;letter-spacing:.2em;direction:ltr;text-align:start;margin-bottom:6px}
@@ -5150,7 +5151,7 @@ const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null
 /* Thin line icons (24-unit grid, 1.5 stroke) */
 const I = (p, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 /* Icons: Lucide (lucide.dev, ISC license), drawn inline through I(). tnwa (WhatsApp) stays custom: Lucide has no brand icons. */
-const P = {uocards:'<rect x="3.2" y="6.5" width="10" height="14" rx="2" transform="rotate(-12 8.2 13.5)"/><rect x="10.5" y="3.5" width="10" height="14" rx="2" transform="rotate(10 15.5 10.5)"/><path d="M15.6 8.2l1.5 2.4-2.4 1.5-1.5-2.4z"/>', tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>', tnchat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>', tvisit0:'', tnvisit:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', tnscreen:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>', tnphone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>', 
+const P = {smaim:'<circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/>', uocards:'<rect x="3.2" y="6.5" width="10" height="14" rx="2" transform="rotate(-12 8.2 13.5)"/><rect x="10.5" y="3.5" width="10" height="14" rx="2" transform="rotate(10 15.5 10.5)"/><path d="M15.6 8.2l1.5 2.4-2.4 1.5-1.5-2.4z"/>', tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>', tnchat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>', tvisit0:'', tnvisit:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', tnscreen:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>', tnphone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>', 
   kzisle:`<path d="M3 18.5c2 1.3 4 1.3 6 0s4-1.3 6 0 4 1.3 6 0"/><path d="M6.5 15.5c1.4-2.6 3.4-3.8 5.5-3.8s4.1 1.2 5.5 3.8"/><path d="M12 11.7V4.5"/><path d="M12 4.5c-1.5-1.3-3.6-1.5-5.2-.6M12 4.5c1.5-1.3 3.6-1.5 5.2-.6M12 4.5c-.7 1.6-2.2 2.7-3.9 3M12 4.5c.7 1.6 2.2 2.7 3.9 3"/>`,
   erdoor:`<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M2 21h20"/><path d="M9 12h.01"/>`,
   erbulb:`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
@@ -5791,10 +5792,10 @@ window.addEventListener("orientationchange", () => setTimeout(dispCheck, 200));
 
 /* TN-ID: contest tint, play log, visitor count, owner report (hosted backend only for the numbers) */
 const TNS = {prev:"", vid:null, cnt:null, cntAt:0};
-const TNS_SETUP = {sj:"sj", b4:"b4", ss:"ss", mf:"mf", tk:"tk", em:"em", er:"er", kz:"kz", uo:"uo", teams:"enc"};
-const TNS_START = {sjgame:"sj", b4game:"b4", ssgame:"ss", mfplay:"mf", tkplay:"tk", emplay:"em", erhost:"er", erplay:"er", kzhost:"kz", uohost:"uo", play:"enc"};
-const TNS_NAMES = [["enc","الموسوعة"],["sj","سين جيم"],["b4","بالأربع تربح"],["ss","6×6"],["mf","حقل الألغام"],["tk","تكبيس"],["em","إعمار"],["er","غرفة الهروب"],["kz","لعبة الكنز"],["uo","أونو"]];
-function tnCt(h){ if (/^(cats|level|type|teams|play)$/.test(h)) return "enc"; const m = /^(sj|b4|ss|mf|tk|em|er|kz|uo)/.exec(h); return m ? m[1] : ""; }
+const TNS_SETUP = {sj:"sj", b4:"b4", ss:"ss", mf:"mf", tk:"tk", em:"em", er:"er", kz:"kz", uo:"uo", sm:"sm", teams:"enc"};
+const TNS_START = {sjgame:"sj", b4game:"b4", ssgame:"ss", mfplay:"mf", tkplay:"tk", emplay:"em", erhost:"er", erplay:"er", kzhost:"kz", uohost:"uo", smhost:"sm", play:"enc"};
+const TNS_NAMES = [["enc","الموسوعة"],["sj","سين جيم"],["b4","بالأربع تربح"],["ss","6×6"],["mf","حقل الألغام"],["tk","تكبيس"],["em","إعمار"],["er","غرفة الهروب"],["kz","لعبة الكنز"],["uo","أونو"],["sm","آخر صامد"]];
+function tnCt(h){ if (/^(cats|level|type|teams|play)$/.test(h)) return "enc"; const m = /^(sj|b4|ss|mf|tk|em|er|kz|uo|sm)/.exec(h); return m ? m[1] : ""; }
 function tnTrack(h){
   if (!TNS.seen){ TNS.seen = true; tnVisit(); }
   const ct = tnCt(h); if (ct) document.body.dataset.ct = ct; else delete document.body.dataset.ct;
@@ -5809,7 +5810,7 @@ function tnTrack(h){
 }
 /* TN-PLAYERS: contestants per play. Phone contests count the phones that joined (automatically, only ever up).
    Screen contests count the teams at first, and the presenter can type the real number from the display screen. */
-const TNS_PHONE = {tk:1, em:1, er:1, kz:1, uo:1};
+const TNS_PHONE = {tk:1, em:1, er:1, kz:1, uo:1, sm:1};
 function tnTeamsOf(ct){
   try { return ct === "enc" ? (game && game.teams) || 0 : ct === "sj" ? SJ.teams.length : ct === "b4" ? B4.T : ct === "ss" ? SS.n : ct === "mf" ? MF.teams.length : 0; } catch(e){ return 0; }
 }
@@ -5820,6 +5821,7 @@ function tnPhoneCount(ct){
     if (ct === "em") return flat(emDevices());
     if (ct === "er") return location.hash === "#erplay" ? 1 : ERH ? erHostTeams().devs.reduce((a, b) => a + b, 0) : 0;
     if (ct === "kz") return KZH ? kzRows(KZH).reduce((a, x) => a + x.devs, 0) : 0;
+    if (ct === "sm") return smCount();
     if (ct === "uo") return UOH ? uoDevs(UOH).reduce((a, b) => a + b, 0) : 0;
   } catch(e){} return 0;
 }
@@ -5884,6 +5886,7 @@ const TN_ABOUT = {
   sj:["لوحة مجالات بأسئلة قيمتها 200 و400 و600", "كل فريق يختار مجالاته ويختار سؤاله في دوره", "وسائل مساعدة يختارها المقدّم من ست وسائل", "أسئلة مفتوحة من موسوعة تنافس أو من أسئلة جهتك"],
   b4:["لوحة حروف من 3×3 إلى 5×5", "مربعات ذهبية بنقاط مضاعفة", "أربع بطاقات حظ تقلب النتيجة", "ورقة المقدّم تفتح على جواله"],
   ss:["كل فريق يرفع صوره بنفسه", "كل إجابة صحيحة تزيل 10% من التغبيش", "التخمين المبكر يكسب نقاطًا أكثر", "شعار جهتك على شريحة العرض"],
+  sm:["إلى 20 لاعبًا في نفس الجزيرة، كل لاعب من جواله", "خصوم يحركهم الجهاز يكمّلون العدد إلى 50، وبثلاثة مستويات", "شاشة عرض تتنقل بين اللاعبين، أو المقدّم يلعب معهم", "جزيرة ثلاثية الأبعاد بسبع مناطق: الديرة والقصر والسوق والمزرعة والنفود والجبل والمحطة", "المتنافسون روبوتات، بدون دم", "ترتيب المجموعة يتجمّع من جولة لجولة"],
   uo:["من فريقين إلى عشرين فريقًا، وكل فريق على جواله", "سؤال في بداية كل دور: الصح يلعب والخطأ يسحب", "كل أوراق أونو: منع وعكس و+2 و+4 وتغيير اللون", "جلسة حول طاولة على شاشة العرض: أسرتان متقابلتان، أو رباعية، أو خماسية، لين عشرين أسرة", "لمسة تنافس: تبديل الأوراق والكل يسحب والهدية والدرع", "الأسرة تختار ورقتها بنفسها من 10 أوراق مقلوبة", "«أونو!» بالجوال وبالصوت، والمقدّم يأكد"],
   kz:["جوال واحد لكل فريق وشاشة عرض بخريطة جزر حيّة", "بطاقات باركود تخبّونها في المكان", "عشرة أنواع تحديات: ذهنية ولغة عربية وسرعة وحركية", "كلمة سر تُجمع رموزها وتُرتَّب بالتلميحات"],
   mf:["شاشة واحدة بدون جوالات", "كل فريق يزرع ألغامه بالسر", "كاشف ودرع لكل فريق", "مكافأة «أخطر زارع» في النهاية"],
@@ -5894,7 +5897,7 @@ const TN_ABOUT = {
 function tnAbout(k){
   const isG = !!GM[k], c = isG ? GM[k] : CONTESTS.find(x => x.go === k); if (!c) return tn404();
   window.scrollTo({top:0}); document.body.dataset.ct = k;
-  const X = isG ? c : (TN_INFO[k] || {}), duo = !isG && ["tk", "em", "er", "kz", "uo"].includes(k), can = !tnLocked(k) && (isG || gameOk(k)), free = !isG && freeOn(k) && !SESSION && !CAN_EDIT;
+  const X = isG ? c : (TN_INFO[k] || {}), duo = !isG && ["tk", "em", "er", "kz", "uo", "sm"].includes(k), can = !tnLocked(k) && (isG || gameOk(k)), free = !isG && freeOn(k) && !SESSION && !CAN_EDIT;
   const KN = isG ? TN_KINDS.find(K => K.k === c.kind) : null;
   const price = isG ? "مجانية" : c.price || (free ? "مجانية لفترة" : `${k === "er" ? 99 : 39} ريال`), priceSub = isG ? (c.kind === "tools" || !window.TN ? "بدون تسجيل" : "بحساب فردي مجاني") : c.price ? "السعر" : free ? `حتى ${freeDate(k)}` : "للجهة، مرة واحدة";
   const img = (f, a, cls) => `<figure class="ab-fig ${cls}"><img src="shots/${f}.webp" alt="${a}" loading="lazy" decoding="async"><figcaption>${a}</figcaption></figure>`;
@@ -5903,7 +5906,7 @@ function tnAbout(k){
   const dev = TN_DEV[X.dev || (duo ? "phones" : "screen")].concat(isG && c.duel ? [["tnwa", "مع خويك", "اختر «العب مع خويك»، وأرسل له الرابط أو خله يصوّر الباركود. يدخل من جواله فورًا بدون تسجيل."]] : []);
   $app.innerHTML = `<section class="section gut view tn-about"><div class="wrap">
     <nav class="ab-crumb"><a href="#${isG ? c.kind : "contests"}">${isG ? KN.n : "المسابقات"}</a><span>‹</span><b>${c.name}</b></nav>
-    ${isG || ["sj", "b4", "ss", "er", "tk", "em", "mf", "kz", "uo"].includes(k) ? `<div class="ab-cover has-img"><img src="covers/${k}.webp" alt="${c.name}" decoding="async"><div class="ab-cv-row"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1></div>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>` : `<div class="ab-cover"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>`}
+    ${isG || ["sj", "b4", "ss", "er", "tk", "em", "mf", "kz", "uo", "sm"].includes(k) ? `<div class="ab-cover has-img"><img src="covers/${k}.webp" alt="${c.name}" decoding="async"><div class="ab-cv-row"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1></div>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>` : `<div class="ab-cover"><span class="ab-cv-ic">${I(isG ? c.ic : P[c.icon])}</span><h1 class="ab-cv-n">${c.name}</h1>${badge ? `<span class="ab-badge">✦ ${badge}</span>` : ""}</div>`}
     <div class="ab-title">${X.tag ? `<p class="ab-eye">${X.tag}</p>` : ""}<p class="lead">${c.desc}</p></div>
     <div class="ab-facts">
       <span>${I(AB_IC.people)}<b>${X.players || c.meta || "—"}</b><small>عدد اللاعبين</small></span>
@@ -6221,7 +6224,7 @@ async function tnReport(){
     <div class="tn-rep-sc"><table><thead><tr><th>الحساب</th>${TNS_NAMES.map(([, t]) => `<th>${t}</th>`).join("")}<th>المجموع</th><th>المتسابقون</th><th>آخر لعب</th></tr></thead>
     <tbody>${keys.length ? keys.map(k => { const a = by[k] || {n:{}, tot:0, last:""};
       return `<tr><td>${label(k)}</td>${TNS_NAMES.map(([c]) => `<td class="${a.n[c] ? "" : "z"}">${n(a.n[c] || 0)}</td>`).join("")}<td class="sum">${n(a.tot)}</td><td class="${a.pl ? "" : "z"}">${n(a.pl || 0)}</td><td>${day(a.last)}</td></tr>`; }).join("")
-      : `<tr><td colspan="12">لا يوجد لعب مسجّل بعد.</td></tr>`}</tbody></table></div>`;
+      : `<tr><td colspan="${TNS_NAMES.length + 4}">لا يوجد لعب مسجّل بعد.</td></tr>`}</tbody></table></div>`;
   host.appendChild(sec);
 }
 /*GAMES-START*/
@@ -6590,6 +6593,7 @@ function route(){
   if (!h.startsWith("mf")) mfStop();
   if (!h.startsWith("kz")) kzStop();
   if (!h.startsWith("uo")) uoStop();
+  smStop();
   if (!h.startsWith("tkjoin")) tkCamStop();
   if (!/^er(play|join)/.test(h)) erStop();
   if (h !== "erhost") erHostStop();
@@ -6600,15 +6604,17 @@ function route(){
     renderLinks(""); return acGate(); }
   orgqLeave();
   if (h === "accounts"){ game = null; renderLinks("accounts"); return acAdmin().then(tnSiteBox).then(tnFreeBox).then(tnInbox).then(tnReport).then(tnPeopleBox); }
-  if ((h.startsWith("g-") && tnLocked(h.slice(2).split("~")[0])) || (/^(sj|sjgame|b4|b4game|b4host.*|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards|uo|uohost)$/.test(h) && tnLocked(tnCt(h)))){ game = null; renderLinks("contests"); return tnLockPage(); }
-  if (/^(sj|b4|ss|mf|tk|em|er|kz|uo)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
-  if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards|uo|uohost)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
+  if ((h.startsWith("g-") && tnLocked(h.slice(2).split("~")[0])) || (/^(sj|sjgame|b4|b4game|b4host.*|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards|uo|uohost|sm|smhost)$/.test(h) && tnLocked(tnCt(h)))){ game = null; renderLinks("contests"); return tnLockPage(); }
+  if (/^(sj|b4|ss|mf|tk|em|er|kz|uo|sm)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
+  if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards|uo|uohost|sm|smhost)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
   if (h.startsWith("join")){ game = null; renderLinks(""); return joinPage(); }
   if (h === "kz" || h === "kzhost" || h === "kzcards" || h.startsWith("kzjoin")){ game = null; renderLinks("");
     if (h.startsWith("kzjoin")) return kzJoin();
     if (h === "kzhost") return kzHost();
     if (h === "kzcards") return kzCards();
     return kzSetup(); }
+  if (h === "sm" || h === "smhost" || h.startsWith("smjoin")){ game = null; renderLinks("");
+    return h === "sm" ? smSetup() : h === "smhost" ? smHost() : smJoin(); }
   if (/^(uo|uohost)$/.test(h) && bankWait()) return;
   if (h === "uo" || h === "uohost" || h.startsWith("uojoin")){ game = null; renderLinks("");
     if (h.startsWith("uojoin")) return uoJoin();
@@ -6713,7 +6719,7 @@ function tabbar(cur){
 function tnSheet(open){ const sh = document.getElementById("tnSheet"); if (sh) sh.hidden = !open; }
 document.querySelector("#tnSheet [data-sheet-close]").onclick = () => tnSheet(false);
 /* during a contest: hide the site menu (screen and phones); a small exit button asks once before leaving */
-const TN_GAME_RE = /^(sjgame|b4game|b4host.*|ssgame|tkplay|tkjoin.*|erhost|erplay|erjoin.*|emplay|emjoin.*|mfplay|kzhost|kzjoin.*|uohost|uojoin.*|play|join.*|g-.*)$/;
+const TN_GAME_RE = /^(sjgame|b4game|b4host.*|ssgame|tkplay|tkjoin.*|erhost|erplay|erjoin.*|emplay|emjoin.*|mfplay|kzhost|kzjoin.*|uohost|uojoin.*|smhost|smjoin.*|play|join.*|g-.*)$/;
 function tnGameMode(h){
   const on = TN_GAME_RE.test(h), pill = document.getElementById("tnGPill"), ex = document.getElementById("tnGExit");
   document.body.classList.toggle("tn-game", on); tnSheet(false);
@@ -6812,6 +6818,13 @@ const TN_INFO = {
       ["لمسة تنافس","أوراق خاصة اختيارية: تبديل الأوراق مع فريق، والكل يسحب، والهدية، والدرع اللي يصد +2 و+4. وفي كل سحب يقدر الفريق يختار ورقته من 10 أوراق مقلوبة."],
       ["قولوا «أونو!»","لما تبقى ورقتان يضغط الفريق «أونو!» في جواله ويصرخ بها كله، والمقدّم يأكد بعد دوره: قالوها، أو يسحب ورقتين. وأول فريق يخلّص أوراقه يفوز."]],
     tip:"مع الفرق الكثيرة اختاروا 5 أوراق ووقت إجابة 20 ثانية، عشان يدور الدور بسرعة وما يطول الانتظار."},
+  sm:{tag:"لعبة بقاء ثلاثية الأبعاد", players:"1–20 لاعبًا · جوال لكل لاعب", dur:"3–5 دقائق للجولة", dev:"phones",
+    steps:[["أنشئوا الغرفة","المقدّم يختار «شاشة عرض» أو «ألعب معهم»، فيظهر باركود ورمز من 6 أرقام."],
+      ["ادخلوا من الجوالات","كل لاعب يصوّر الباركود أو يكتب الرمز ويسجّل اسمه، والمقدّم يبدأ الجولة."],
+      ["اقفزوا وتجهّزوا","الطيارة تعبر الجزيرة، وكل لاعب يقفز فوق المنطقة اللي يبيها ويجمع السلاح والدرع وعدة الإصلاح من البيوت."],
+      ["ابقوا داخل الدائرة","العاصفة الرملية تضيق على مراحل، واللي برا الدائرة ينقص مؤشره."],
+      ["آخر من يبقى يفوز","كل ما تأخر خروج اللاعب زادت نقاطه، وكل إقصاء بـ 20 نقطة، والفوز بـ 200 إضافية. والنقاط تتجمّع بين الجولات."]],
+    tip:"العبوها والجوالات بالعرض وعلى نفس شبكة الواي فاي، وإذا كان الجهاز بطيئًا اختاروا الرسوم «خفيفة»."},
   mf:{tag:"فرق على شاشة واحدة", players:"2–8 فرق", dur:"مفتوحة أو 10–30 دقيقة", dev:"screen", tip:"أول مرة ابدأوا بـ 3 ألغام لكل فريق، وبعدها زيدوها لين تصير المخاطرة أكبر."}
 };
 const AB_IC = {
@@ -6845,6 +6858,7 @@ const CONTESTS = [
   {name:"حقل الألغام", icon:"mine", go:"mf", desc:"كل فريق يزرع ألغامه بالسر، ومن يدوس لغمًا ينفجر عليه", how:"كل فريق يزرع ألغامه بالسر في لوحة المربعات، ثم تتناوب الفرق على كشف المربعات بالأسئلة. المربع الآمن يكشف كم لغمًا حوله، واللغم ينفجر على من يدوسه ويكسب صاحبه.", meta:"⁦2–8⁩ فرق · شاشة واحدة"},
   {name:"لعبة الكنز", icon:"kzisle", go:"kz", desc:"الفرق تبحر من جزيرة لجزيرة وتحل التحديات لين تفتح صندوق الكنز", how:"تخبّون بطاقات باركود للجزر في المكان، وكل فريق يبحث عن جزره بترتيب خاص فيه ويحل في كل جزيرة ثلاث تحديات ذهنية ولغوية وحركية. التحديات تعطي رموز كلمة السر وتلميحات ترتيبها، وأول فريق يفتح الكنز يفوز.", meta:"⁦2–6⁩ فرق · جوال لكل فريق"},
   {name:"أونو", icon:"uocards", go:"uo", desc:"أونو بين الفرق بالأسئلة: جاوب صح والعب ورقتك، أخطأت؟ اسحب!", how:"كل فريق على جواله وأوراقه مخفية عن الباقين. في كل دور سؤال: الإجابة الصحيحة تفتح للفريق لعب ورقة بقواعد أونو المعتادة، والخاطئة تسحّبه ورقة. أول فريق يخلّص أوراقه يفوز.", meta:"⁦2–20⁩ فريقًا · جوالات"},
+  {name:"آخر صامد", icon:"smaim", go:"sm", desc:"50 متنافسًا على جزيرة وقت الغروب والعاصفة تضيّق عليهم، والفائز آخر من يبقى", how:"المجموعة كلها تدخل نفس الجزيرة من الجوالات برمز واحد، والخصوم يكمّلون العدد إلى 50. اقفز، وتجهّز، وابقَ داخل الدائرة قبل ما توصلك العاصفة الرملية. آخر من يبقى يفوز، والنقاط تتجمّع بين الجولات.", meta:"⁦1–20⁩ لاعبًا · جوالات"},
   {name:"خريطة العالم", icon:"geo", soon:"wm", desc:"الكرة الأرضية كاملة على شاشة العرض، وكل فريق يحاول يستولي على دول العالم ويوسّع مساحته", tags:["شاشة عرض فقط", "فرق تتنافس", "كل دول العالم"]},
   {name:"الاستيلاء على الغابة", icon:"paw", soon:"jg", desc:"كل فريق يخبّي حيواناته في أقفاصه بالسر، ثم تبدأ الهجمات على أقفاص الفرق الثانية. الأسد ملك الغابة وقيمته الأعلى", tags:["شاشة عرض فقط", "4 فرق", "أقفاص 4×4 إلى 6×6"]},
 ];
@@ -7752,7 +7766,7 @@ function landing(){
       <div class="contests tn-cards"${TN_GAMES.some(g => g.kind === TN_KIND) ? " hidden" : ""}>
         ${TN_KIND === "solo" && !TN_GAMES.some(g => g.kind === "solo") ? `<button type="button" class="contest live tn-qzc" id="tnQzGo"><span class="c-body"><span class="c-badge free">مجانية للجميع</span><span class="c-head">${I(P.ency)}<b>اختبر ثقافتك</b></span><small>عشرة أسئلة متنوعة من مجالات مختلفة، 20 ثانية لكل سؤال، وفي النهاية تقييمك من عشرة.</small><span class="go">العب الآن</span></span></button>` : ""}
         ${mine.filter(c => c.go).map(c => {
-          const duo = ["tk", "em", "er", "kz", "uo"].includes(c.go), img = (f, a, wd, ht) => `<img src="shots/${f}.webp" alt="${a}" width="${wd}" height="${ht}" loading="lazy" decoding="async">`;
+          const duo = ["tk", "em", "er", "kz", "uo", "sm"].includes(c.go), img = (f, a, wd, ht) => `<img src="shots/${f}.webp" alt="${a}" width="${wd}" height="${ht}" loading="lazy" decoding="async">`;
           const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال اللاعب في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
           const views = `<span class="c-views"><span>${I(P.tnscreen)}شاشة العرض</span>${duo ? `<span>${I(P.tnphone)}جوال اللاعب</span>` : `<span class="muted">بدون جوالات</span>`}</span>`;
           const free = freeOn(c.go) && !(ok && gameOk(c.go) && !CAN_EDIT && SESSION && !Array.isArray(SESSION.games)), live = gameOk(c.go), locked = ok && !live;
@@ -9466,7 +9480,15 @@ const JOIN_INFO = {
       "«منع» يتخطى اللي بعدكم، و«عكس» يقلب الاتجاه، و+2 و+4 تسحّب اللي بعدكم، وأوراق الألوان تخليكم تختارون اللون.",
       "إذا سحبتم تظهر لكم <b>10 أوراق مقلوبة</b> واختاروا منها بأيديكم. وفيه أوراق خاصة بنفسجية: تبديل، والكل يسحب، وهدية، ودرع.",
       "إذا بقت لكم ورقتان <b>اضغطوا «أونو!» وقولوها كلكم بصوت عالي</b>، المقدّم يسمعكم! وأول فريق يخلّص أوراقه يفوز."],
-    note:"لا تقفلون الصفحة، ولا تورّون جوالكم للفرق الثانية!" }
+    note:"لا تقفلون الصفحة، ولا تورّون جوالكم للفرق الثانية!" },
+  sm: { name:"آخر صامد", go:"smjoin", icon:"smaim", tag:"بقاء ثلاثي الأبعاد",
+    lead:"كلكم على نفس الجزيرة ضد 50 متنافسًا، والعاصفة الرملية تضيّق عليكم. الفائز آخر من يبقى.",
+    steps:["اكتب اسمك وادخل الغرفة، وانتظر المقدّم يبدأ الجولة.",
+      "اضغط <b>اقفز</b> فوق المنطقة اللي تبيها، ووجّه المظلة بالعصا.",
+      "العصا اليسرى للحركة، و<b>اسحب يمين الشاشة</b> للنظر. الغنائم تنلقط لما تمر عليها.",
+      "تابع الخريطة وابقَ <b>داخل الدائرة</b>، واستعمل «إصلاح» إذا نقص مؤشرك.",
+      "كل ما بقيت أكثر زادت نقاطك، وكل إقصاء بـ 20 نقطة."],
+    note:"العبها والجوال بالعرض، ولا تطلع من الصفحة في نص الجولة." }
 };
 let joinMe = { typed:"", tried:false, seen:{}, at:0 };
 const joinHashCode = () => { const m = decodeURIComponent(location.hash).match(/^#join\D?(\d{6})/); return m ? m[1] : ""; };
@@ -9513,7 +9535,7 @@ async function joinPage(){
   if (ROOM && !joinPage.wired){ joinPage.wired = true;
     const saw = kind => m => { const s = m.data || {}; if (!s.code) return; const fresh = joinMe.seen[s.code] !== kind; joinMe.seen[s.code] = kind;
       if (fresh && joinMe.tried && joinMe.typed === s.code && location.hash.startsWith("#join")) draw(); };
-    ROOM.on("tk.state", saw("tk"), () => {}); ROOM.on("er.state", saw("er"), () => {}); ROOM.on("em.g", saw("em"), () => {}); ROOM.on("kz.state", saw("kz"), () => {}); ROOM.on("uo.state", saw("uo"), () => {});
+    ROOM.on("tk.state", saw("tk"), () => {}); ROOM.on("er.state", saw("er"), () => {}); ROOM.on("em.g", saw("em"), () => {}); ROOM.on("kz.state", saw("kz"), () => {}); ROOM.on("uo.state", saw("uo"), () => {}); ROOM.on("sm.state", saw("sm"), () => {});
   }
   draw();
 }
@@ -12412,6 +12434,52 @@ async function uoJoin(){
 }
 /*UO-JS-END*/
 /*KZ-JS-START*/
+/* ================= Contest: آخر صامد (TN-SM) =================
+   3D survival round for a whole group. The game itself is samid/index.html and runs here in a
+   full-screen frame. The presenter's device runs the round (#smhost, playing or as a big screen);
+   players enter with the room code (#smjoin=<code>, reached from #join). Devices connect directly
+   (WebRTC); the channel samid-<code> does the introductions and is the fallback. The frame posts
+   {samid:"room"|"beat"|"result"|"exit"}. */
+const SMF = {fr:null, off:null, mode:"tv"};
+function smStop(){ if (!SMF.fr) return; const f = SMF.fr; SMF.fr = null; try { f.contentWindow.__leave && f.contentWindow.__leave(); } catch(e){}
+  removeEventListener("message", SMF.off); setTimeout(() => f.remove(), 60); document.documentElement.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function smOpen(mode, code, name, back){
+  smStop(); $app.innerHTML = `<div class="empty gut">آخر صامد</div>`;
+  const f = SMF.fr = document.createElement("iframe"); f.title = "آخر صامد"; f.allow = "fullscreen; autoplay; screen-wake-lock";
+  f.src = "samid/index.html?tn=1&mode=" + mode + (code ? "&code=" + code : "") + (name ? "&name=" + encodeURIComponent(name) : "");
+  f.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#1b1a26";
+  SMF.off = e => { if (!SMF.fr || e.source !== SMF.fr.contentWindow || e.origin !== location.origin || !e.data) return; const d = e.data;
+    if (d.samid === "exit"){ smStop(); nav(back); }
+    else if (d.samid === "room") SMF.fr.contentWindow.postMessage({samidQR: tkQR(tkLink(d.code))}, location.origin);
+    else if (d.samid === "beat"){ if (ROOM) ROOM.emit("sm.state", {code: d.code}).catch(() => {}); }
+    else if (d.samid === "result" && PERSON && window.TN) TN.score("sm", Math.max(0, Math.round(+d.score || 0)), null).catch(() => {}); };
+  addEventListener("message", SMF.off); document.body.appendChild(f); document.documentElement.style.overflow = "hidden"; f.onload = () => { try { f.contentWindow.focus(); } catch(e){} };
+}
+const smCount = () => { try { return SMF.fr.contentWindow.__G.NET.names_n(); } catch(e){ return 0; } };
+const smName = () => store.get("sm-name", "") || (PERSON && PERSON.name) || "";
+function smSetup(){
+  window.scrollTo({top:0});
+  $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join">
+    <p class="eyebrow">مسابقة جماعية بالجوالات</p><h1>آخر صامد</h1>
+    <p class="lead">أنشئ غرفة، ويدخل اللاعبون من جوالاتهم بالباركود أو الرمز. الكل ينزل على نفس الجزيرة، والخصوم يكمّلون العدد إلى 50.</p>
+    <div class="gm-modes" style="text-align:start">
+      <button type="button" class="gm-mode" data-smm="tv"><i>${I(P.tnscreen)}</i><b>شاشة عرض</b><small>هذا الجهاز يعرض المباراة ويتنقل بين اللاعبين. إلى 20 لاعبًا بجوالاتهم.</small></button>
+      <button type="button" class="gm-mode duo" data-smm="host"><i>${I(P.people)}</i><b>ألعب معهم</b><small>تنشئ الغرفة وتلعب من نفس الجهاز، ومعك إلى 19 لاعبًا.</small></button>
+      <button type="button" class="gm-mode" data-smm="solo"><i>${I(P.user1)}</i><b>تجربة لحالك</b><small>أنت ضد 49 خصمًا يحركهم الجهاز.</small></button></div>
+    <p class="sj-sub">خلّ صفحة الغرفة مفتوحة طول الجولة، لأن المباراة تشتغل من هذا الجهاز. الأفضل كمبيوتر أو آيباد.</p>
+    <p><a class="mini" href="#about-sm">طريقة اللعب</a></p></div></section>`;
+  $app.querySelectorAll("[data-smm]").forEach(b => b.onclick = () => { SMF.mode = b.dataset.smm; if (SMF.mode !== "solo") tkRoom(); nav("smhost"); });
+}
+const smHost = () => { if (SMF.mode !== "solo") tkRoom(); smOpen(SMF.mode, "", smName(), "sm"); };
+function smJoin(){
+  const m = decodeURIComponent(location.hash).match(/^#smjoin\D?(\d{6})/); if (!m) return nav("join");
+  $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><p class="eyebrow">الغرفة ${tkCodeHTML(m[1])}</p><h1>آخر صامد</h1>
+    <p class="lead">اكتب اسمك وادخل الجزيرة.</p>
+    <form class="tk-form" id="smForm"><input id="smName" class="tk-in" style="letter-spacing:0;font-size:22px" maxlength="14" placeholder="اسمك" value="${esc(smName())}" aria-label="اسمك"><button type="submit" class="btn lg">ادخل الغرفة</button></form>
+    <p class="sj-sub">العبها والجوال بالعرض، ولا تقفل الصفحة.</p></div></section>`;
+  document.getElementById("smForm").onsubmit = e => { e.preventDefault(); const v = document.getElementById("smName").value.trim(); if (!v) return document.getElementById("smName").focus(); store.set("sm-name", v); smOpen("join", m[1], v, "join"); };
+}
+
 /* ================= Contest: لعبة الكنز (treasure hunt, TN-KZ) =================
    Teams start on «جزيرة البداية» and sail island to island until «جزيرة الكنز». Each team gets
    its own island order. Every island has a printed QR card hidden in the venue; scanning it on
