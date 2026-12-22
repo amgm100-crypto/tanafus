@@ -1988,6 +1988,16 @@ html[data-orient="port"][data-orole="host"] .uo-table{grid-template-columns:1fr}
 .uo-shout{margin:0;text-align:center;font-weight:700;color:#9e1f1a;background:#FFF4D6;border-radius:12px;padding:8px 10px}
 @media (max-width:1100px){.uo-table{grid-template-columns:1fr}}
 .uo-mid{margin-bottom:6%}
+.uo3-cv{position:absolute;top:0;left:0;display:block;z-index:0}
+.uo-room.d3{background:#1d1512}.uo-room.d3::before{display:none}
+.uo-room.d3 .uo-roomin{z-index:1}
+.uo-room.d3 .uo-tbl{background:none;pointer-events:none;top:0;bottom:0;left:0;right:0;border-radius:0}
+.uo-room.d3 .uo-tbl::before,.uo-room.d3 .uo-tbl::after,.uo-room.d3 .uo-mid,.uo-room.d3 .uo-dir,.uo-room.d3 .uo-sfan{display:none}
+.uo-room.d3 .uo-seat{transition:none}
+.uo-room.d3 .uo-tick{bottom:auto;top:2.5%}.uo-room.d3 .uo-fxb{top:auto;bottom:3%}
+.uo3-deck,.uo3-col{display:none}
+.uo-room.d3 .uo3-deck,.uo-room.d3 .uo3-col{display:inline-flex;align-items:center;gap:6px;position:absolute;transform:translate(-50%,0);z-index:2;background:rgba(15,10,8,.72);color:#fff;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4);white-space:nowrap}
+.uo-room.d3 .uo3-col i{width:12px;height:12px;border-radius:50%;background:var(--cc);box-shadow:0 0 8px var(--cc)}
 @media (prefers-reduced-motion:reduce){.uo-dir ellipse,.uo-seat.on .uo-sb,.uo-s1{animation:none}}
 body.uo-full .gnav{display:none}
 body.uo-full .uo-ph{min-height:100vh}
@@ -12184,7 +12194,16 @@ function uoAct(H, a){
 }
 
 /* ---------- host: lobby, big screen, results (#uohost) ---------- */
-function uoStop(){ if (uoTimer){ clearInterval(uoTimer); uoTimer = null; } document.body.classList.remove("uo-full"); }
+function uoStop(){ if (uoTimer){ clearInterval(uoTimer); uoTimer = null; } document.body.classList.remove("uo-full"); if (window.UO3D) UO3D.dispose(); }
+/* UO-3D: the display screen's table in 3D (uno3d.js + three.js, loaded on first use). The presenter can switch back to 2D. */
+let UO_3D = store.get("uo-3d", true), UO_3DP = null;
+function uo3dLoad(){
+  if (window.UO3D) return Promise.resolve(true);
+  if (UO_3DP) return UO_3DP;
+  const add = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  UO_3DP = (window.THREE ? Promise.resolve() : add("samid/three-0.160.0.min.js")).then(() => add("uno3d.js")).then(() => !!window.UO3D).catch(() => { UO_3DP = null; return false; });
+  return UO_3DP;
+}
 function uoEmit(){ if (!ROOM || !UOH) return; const H = UOH, q = H.q, reveal = H.stage === "res" || (q && q.shown);
   ROOM.emit("uo.state", {g:H.id, code:H.code, names:H.names, phase:H.phase, step:H.step, turn:H.turn, dir:H.dir, top:H.top, color:H.color, stage:H.stage,
     q:q ? {kind:q.kind, question:q.question, options:q.options, category:q.category, difficulty:q.difficulty, ans:reveal ? (q.kind === "open" ? q.answerText : q.ai) : null, pick:q.pick} : null,
@@ -12220,6 +12239,7 @@ function uoRoom(H, devs){
           <small class="uo-colr" style="--cc:${cc}"><i></i>${UO_CL[H.color][0]}</small></div></div>
       <p class="uo-tick" id="uoTick">${H.feed[0] ? esc(H.feed[0].m) : ""}</p>
       ${fxTxt ? `<div class="uo-fxb">${fxTxt}</div>` : ""}</div>
+    <small class="uo3-deck">${n(H.deck.length)} ورقة</small><small class="uo3-col" style="--cc:${cc}"><i></i>${UO_CL[H.color][0]}</small>
     <div class="uo-seats" style="--swp:${sw}">${seats}</div>`;
 }
 function uoUnoBox(H){
@@ -12291,11 +12311,13 @@ async function uoHost(){
       $app.innerHTML = `<section class="view gut uo-host uo-stage"><div class="wrap">
         <div class="uo-top"><div><p class="eyebrow">${UO_NAME} · رمز الدخول ${H.code}</p><h1>أونو تنافس</h1></div>
           <div class="uo-clock"><small id="uoClkL">${H.durEnd ? "الباقي" : "الوقت"}</small><b id="uoClock" dir="ltr">00:00</b></div>
-          <div class="er-hb"><button type="button" class="mini" id="uoHQr">الباركود</button><button type="button" class="mini" id="uoHPause">إيقاف مؤقت</button><button type="button" class="mini" id="uoHSkip">تخطي الدور</button><button type="button" class="mini danger" id="uoHEnd">إنهاء</button></div></div>
+          <div class="er-hb"><button type="button" class="mini" id="uoH3d">${UO_3D ? "عرض مسطّح" : "عرض ثلاثي الأبعاد"}</button><button type="button" class="mini" id="uoHQr">الباركود</button><button type="button" class="mini" id="uoHPause">إيقاف مؤقت</button><button type="button" class="mini" id="uoHSkip">تخطي الدور</button><button type="button" class="mini danger" id="uoHEnd">إنهاء</button></div></div>
         <div class="er-qrpop" id="uoQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}</div></div></div>
         <div class="uo-table"><div class="uo-room"><div id="uoRoom" class="uo-roomin"></div><div class="uo-unofx" id="uoUno"></div></div>
           <div class="uo-side"><div id="uoUnoQ"></div><div class="uo-panel" id="uoPanel"></div></div></div></div></section>`;
       document.getElementById("uoHQr").onclick = () => { const q = document.getElementById("uoQrPop"); q.hidden = !q.hidden; };
+      document.getElementById("uoH3d").onclick = e => { UO_3D = !UO_3D; store.set("uo-3d", UO_3D); e.target.textContent = UO_3D ? "عرض مسطّح" : "عرض ثلاثي الأبعاد";
+        if (!UO_3D && window.UO3D) UO3D.dispose(); const r = document.querySelector(".uo-room"); if (r) r.classList.remove("d3"); draw(); };
       document.getElementById("uoHPause").onclick = () => { if (H.pause){ if (H.deadline) H.deadline = Date.now() + H.pause; H.pause = 0; } else { H.pause = H.deadline ? Math.max(1000, H.deadline - Date.now()) : 1; } H.step++; act(); };
       document.getElementById("uoHSkip").onclick = () => { if (H.pause) return; const t = H.turn; uoDraw(H, t, 1); uoFeed(H, t, `المقدّم تخطّى دور ${H.names[t]} وسحب ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); act(); };
       const e = document.getElementById("uoHEnd"); e.onclick = () => { if (!e.dataset.sure){ e.dataset.sure = 1; e.textContent = "متأكد؟"; return; } uoFinish(H, "host"); draw.shell = null; act(); }; }
@@ -12306,6 +12328,12 @@ async function uoHost(){
     if (rm){ const w = rm.clientWidth || 800, port = document.documentElement.dataset.orient === "port", h = Math.round(w * (port ? 1.05 : .66));
       if (rm.dataset.w !== w + "x" + h){ rm.dataset.w = w + "x" + h; rm.style.height = h + "px"; rm.style.setProperty("--rw", w + "px"); rm.style.setProperty("--pw", Math.round(Math.min(w * .105, h * .16)) + "px"); } }
     set("uoRoom", uoRoom(H, devs));
+    if (rm && UO_3D){
+      if (window.UO3D && UO3D.on && UO3D.host === rm){ UO3D.update(H, uoTc); }
+      else if (!uoHost.loading){ uoHost.loading = true;
+        uo3dLoad().then(ok => { uoHost.loading = false; const r = document.querySelector(".uo-room");
+          if (!ok || !r || !UO_3D || location.hash !== "#uohost") return;
+          if (UO3D.init(r)){ r.classList.add("d3"); UO3D.update(UOH, uoTc); } else { UO_3D = false; const b = document.getElementById("uoH3d"); if (b) b.hidden = true; } }); } }
     if (set("uoUnoQ", uoUnoBox(H))) $app.querySelectorAll("[data-uouq]").forEach(b => b.onclick = () => { const [k, v] = b.dataset.uouq.split("|"); uoUnoCheck(H, +k, v === "1"); act(); });
     if (set("uoPanel", uoPanel(H))){
       $app.querySelectorAll("[data-uoo]").forEach(b => b.onclick = () => { if (H.pause || H.stage !== "q") return; const p = +b.dataset.uoo; uoAnswer(H, p === H.q.ai, p); act(); });
