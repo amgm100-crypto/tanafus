@@ -600,7 +600,7 @@ function playerStep(dt){const t=myT();if(!t)return;
    الاتصال مباشر بين الأجهزة (WebRTC)، والتعارف والاحتياط عبر Supabase Realtime (من موقع تنافس). */
 const HOST=/[?&]tn=1/.test(location.search)&&parent!==self?m=>parent.postMessage(m,location.origin):null;
 const SB=HOST?(()=>{try{return parent.TN&&parent.TN.client}catch{return null}})():null;
-const MAXP=30,PID=(()=>{try{let p=sessionStorage.getItem('kz3_pid');if(!p){p=Math.random().toString(36).slice(2,10);sessionStorage.setItem('kz3_pid',p)}return p}catch{return Math.random().toString(36).slice(2,10)}})();
+const MAXP=30,PID=(()=>{try{let p=sessionStorage.getItem((()=>{try{return /^tnlab-/.test(parent.name)?parent.name+':':''}catch{return ''}})()+'kz3_pid');if(!p){p=Math.random().toString(36).slice(2,10);sessionStorage.setItem((()=>{try{return /^tnlab-/.test(parent.name)?parent.name+':':''}catch{return ''}})()+'kz3_pid',p)}return p}catch{return Math.random().toString(36).slice(2,10)}})();
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]};
 const NET={role:null,peers:new Map(),phase:'lobby',ls:0,err:'',nt:4,myTeam:store.get('team',0),names:[]};
 function chan(name,cb,ok){const c=SB.channel(name,{config:{broadcast:{self:false,ack:false}}});c.on('broadcast',{event:'x'},({payload:p})=>{if(p&&(!p.t||p.t===PID)&&p.f!==PID)cb(p)});c.subscribe(s=>{if(s==='SUBSCRIBED')ok&&ok();else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){NET.err='الاتصال ضعيف، نحاول من جديد…';lobby()}});return c}

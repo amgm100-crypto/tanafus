@@ -2567,6 +2567,41 @@ body[data-ct="tk"]{--ct:var(--id-saf)}
 body[data-ct="em"]{--ct:var(--id-mint)}
 body[data-ct="er"]{--ct:#509CB5}
 body[data-ct="kz"]{--ct:#1FA7B8}
+/* TN-ORGHOME */
+.om-tabs{margin:4px 0 14px}
+.om-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.om-kpis>div{background:var(--tile);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:2px}
+.om-kpis b{font-size:clamp(26px,4vw,36px);line-height:1.1;color:var(--blue)}.om-kpis small{color:var(--muted);font-size:13px}
+@media(max-width:700px){.om-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.om-gamesc{margin-bottom:14px}
+.om-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+@media(max-width:560px){.om-games{grid-template-columns:repeat(2,minmax(0,1fr))}.om-gt{padding:8px}.om-gt b{font-size:14px}.om-gt i{display:none}}
+.om-g{display:grid;text-align:start;background:var(--bg-alt);border-radius:16px;overflow:hidden;padding:0;border:1px solid var(--hair);color:inherit;cursor:pointer}
+.om-g:hover{border-color:var(--blue)}.om-g:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.om-gi{aspect-ratio:16/9;overflow:hidden;background:var(--hair)}.om-gi img{width:100%;height:100%;object-fit:cover;display:block}
+.om-gt{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;padding:10px 12px}
+.om-gt i{grid-row:span 2;width:30px;height:30px;display:grid;place-items:center;color:var(--blue)}.om-gt i svg{width:22px;height:22px}
+.om-gt b{font-size:16px}.om-gt em{font-style:normal;font-size:13px;font-weight:700;color:var(--blue)}
+.om-g.off .om-gi img{filter:grayscale(1);opacity:.55}.om-g.off em{color:var(--muted)}
+/* TN-LAB */
+body.lab-on .site-foot,body.lab-on footer{display:none}
+.lab{padding:10px max(12px,1.5vw) 14px}
+.lab-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.lab-bar>b{font-size:20px}.lab-bar>span{color:var(--muted);font-weight:600;margin-inline-end:auto}
+.lab-seg button{min-height:40px;padding:0 12px}
+.lab-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;height:calc(100vh - 150px);min-height:520px}
+.lab-host{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--tile)}
+.lab-host iframe{width:100%;height:100%;border:0;display:block}
+.lab-ph{display:grid;grid-auto-flow:column;gap:10px;height:100%}
+.lab-dev{display:grid;grid-template-rows:auto 1fr;gap:4px;justify-items:center;min-height:0}
+.lab-dev small{color:var(--muted);font-weight:700}
+.lab-scr{height:100%;aspect-ratio:390/844;border-radius:26px;border:6px solid #1b2530;background:#0d1720;overflow:hidden;position:relative;display:grid;place-items:center}
+.lab-scr p{color:#cfd8de;text-align:center;padding:16px;font-size:14px}
+.lab-scr iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(var(--k,1))}
+.lab-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+@media(max-width:900px){.lab-b{grid-template-columns:1fr;height:auto}.lab-host{height:60vh}.lab-ph{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.lab-scr{height:auto;width:100%}}
+.ab-admin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:color-mix(in srgb,var(--blue) 8%,var(--tile));border:1px dashed color-mix(in srgb,var(--blue) 40%,transparent);border-radius:18px;padding:14px 18px}
+.ab-admin small{color:var(--muted);flex:1;min-width:220px}
 body[data-ct="sm"]{--ct:#D2673A}
 body[data-ct] .eyebrow{color:color-mix(in srgb,var(--ct) 62%,var(--ink))!important}
 body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
@@ -5161,7 +5196,8 @@ const KIND_NAME = {mcq:"اختيار من متعدد", tf:"صح أو خطأ", op
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const n = x => Number(x).toLocaleString("en");
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} } };
+const LAB_PRE = /^tnlab-p\d$/.test(window.name || "") ? window.name + ":" : "";   /* a simulated phone in «تجربة من الكمبيوتر» keeps its own storage */
+const store = { get(k,d){ try{ const v = localStorage.getItem(LAB_PRE + k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem(LAB_PRE + k,JSON.stringify(v));}catch(e){} } };
 
 /* Thin line icons (24-unit grid, 1.5 stroke) */
 const I = (p, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -5933,12 +5969,14 @@ function tnAbout(k){
     ${(isG ? c.hl : TN_ABOUT[k]) ? `<div class="ab-card"><h2 class="ab-h">أبرز ما فيها</h2><ul class="ab-list">${(isG ? c.hl : TN_ABOUT[k]).map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul></div>` : ""}
     <div class="ab-card"><h2 class="ab-h">على أي جهاز؟</h2><div class="ab-devs">${dev.map(([ic, t, d]) => `<div class="ab-dev"><span>${I(P[ic])}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div></div>
     ${X.tip ? `<div class="ab-tip"><h2>${I(P.general)} معلومة سريعة</h2><p>${X.tip}</p></div>` : ""}
+    ${!isG && CAN_EDIT ? `<div class="ab-admin"><button type="button" class="btn" id="abLab">${I(P.tnscreen)} تجربة من الكمبيوتر</button><small>${duo ? "لمدير النظام فقط: شاشة العرض وجوالات وهمية جنبها على نفس الكمبيوتر، عشان تجرّب المسابقة لحالك." : "لمدير النظام فقط: افتح المسابقة وجرّبها على هذا الكمبيوتر مباشرة، حتى لو كانت مقفلة للزوار."}</small></div>` : ""}
     <div class="ab-cta">${tnLocked(k) ? `<p class="ab-lock">${I(P.lock || P.check)}${isG ? "هذي اللعبة" : "هذي المسابقة"} مقفلة حاليًا، وبتنفتح قريبًا بإذن الله.</p>` : isG && c.duel ? `<div class="ab-modes"><button type="button" class="ab-mode" data-pm="solo"><i>${I(P.user1)}</i><b>العب لحالك</b><small>${c.duel === "turn" ? "ضد الجهاز" : "تحدَّ نفسك"}</small></button><button type="button" class="ab-mode duo" data-pm="duo"><i>${I(P.people)}</i><b>العب مع خويك</b><small>كل واحد على جواله</small></button></div>` : can ? `<button type="button" class="btn lg" id="abPlay">${isG && c.kind === "tools" ? "افتح الأداة" : isG ? "ابدأ اللعب" : free ? "العب الآن مجانًا" : "العب الآن"}</button>` : plansOn() ? `<a class="btn lg" href="#order-one">اطلبها لجهتك · ${k === "er" ? 99 : 39} ريال</a><a class="btn sec lg" href="#plans">كل الباقات</a>` : ""}
       <button type="button" class="btn sec lg" id="abBack2">${isG ? "عودة إلى " + KN.n : "عودة للمسابقات"}</button></div>
   </div></section>`;
   const back = () => { if (history.length > 1 && TNS.prev && TNS.prev !== "about-" + k) history.back(); else nav(isG ? c.kind : "contests"); };
   document.getElementById("abBack2").onclick = back;
   const pl = document.getElementById("abPlay"); if (pl) pl.onclick = () => nav(isG ? "g-" + k : k);
+  const lb = document.getElementById("abLab"); if (lb) lb.onclick = () => nav(duo ? "lab-" + k : k);
   $app.querySelectorAll("[data-pm]").forEach(b => b.onclick = () => nav("g-" + k + "~" + b.dataset.pm));
 }
 /* ordering */
@@ -6647,6 +6685,7 @@ function routeMain(){
   tnSafe(() => { if (!h.startsWith("em")) emStop(); });
   tnSafe(() => { if (!h.startsWith("mf")) mfStop(); });
   tnSafe(() => { if (!h.startsWith("kz")) kzStop(); });
+  tnSafe(() => { if (!h.startsWith("lab-")) labStop(); });
   tnSafe(() => { if (!h.startsWith("uo")) uoStop(); });
   tnSafe(() => smStop());
   tnSafe(() => { if (!h.startsWith("tkjoin")) tkCamStop(); });
@@ -6663,6 +6702,7 @@ function routeMain(){
   if (/^(sj|b4|ss|mf|tk|em|er|kz|uo|sm)$/.test(h) && fregNeed(h)){ game = null; renderLinks(""); return tnFreeReg(h); }
   if (!gameOk(tnCt(h)) && /^(sj|sjgame|b4|b4game|b4host|ss|ssgame|tk|tkplay|er|erhost|erplay|em|emplay|mf|mfplay|kz|kzhost|kzcards|uo|uohost|sm|smhost)$/.test(h)){ game = null; renderLinks(""); return SESSION ? acNoGame(tnCt(h)) : acGate(); }
   if (h.startsWith("join")){ game = null; renderLinks(""); return joinPage(); }
+  if (h.startsWith("lab-")){ game = null; renderLinks(""); return CAN_EDIT ? labPage(h.slice(4)) : nav("contests"); }
   if (h === "kz" || h === "kzhost" || h === "kzcards" || h.startsWith("kzjoin")){ game = null; renderLinks("");
     if (h.startsWith("kzjoin")) return kzJoin();
     if (h === "kzhost") return kzHost();
@@ -7124,7 +7164,7 @@ function acBindLogin(after){
       if (!a || typeof a === "string"){ const m = a || "";
         return err.textContent = m === "taken" ? "اسم المستخدم مأخوذ، اختر غيره." : m === "limit" ? "سجّلت بهذا الرقم أكثر من مرة اليوم. تواصل معنا إذا احتجت مساعدة." : m === "busy" ? "التسجيل مزدحم الآن. حاول بعد قليل." : "تعذّر إنشاء الحساب الآن. حاول مرة ثانية."; }
       SESSION = {user:a.user, org:a.org, logo:a.logo || "", c1:a.c1, c2:a.c2, pin:a.pin || "", tok:a.tok || "", games:a.games || []}; store.set("tn-session", SESSION); acBrand();
-      LG_MODE = "in"; if (orgAfter()) return; flash("تم إنشاء حساب الجهة. بناء الخطط وبناء الجدول جاهزة لك."); nav("start");
+      LG_MODE = "in"; if (orgAfter()) return; flash("تم إنشاء حساب الجهة. بناء الخطط وبناء الجدول جاهزة لك."); nav(orgAcct() ? "org" : "start");
     } catch(x){ err.textContent = "تعذّر الاتصال الآن. حاول مرة ثانية."; }
     finally { if (go.isConnected) go.disabled = false; } };
   const pf = document.getElementById("acPinF");
@@ -7151,7 +7191,7 @@ function acBindLogin(after){
       if (a.active === false){ err.textContent = "هذا الحساب موقوف. تواصل مع إدارة تنافس."; return; }
       SESSION = {user:a.user, org:a.org, logo:a.logo || "", c1:a.c1, c2:a.c2, pin:a.pin || "", tok:a.tok || "", games:a.games || null}; store.set("tn-session", SESSION); acBrand();
       if (orgAfter()) return;
-      after ? after() : route();
+      after ? after() : orgAcct() ? nav("org") : route();
     } catch(x){ err.textContent = "تعذّر تسجيل الدخول الآن. حاول مرة ثانية."; }
     finally { if (go.isConnected) go.disabled = false; }
   };
@@ -7243,21 +7283,35 @@ async function orgMe(){
 }
 function orgMeDraw(){
   const M = OM, $ = id => document.getElementById(id), on1 = ssOn(M.c1);
-  const since = M.created ? pDay(M.created) : "";
+  const since = M.created ? pDay(M.created) : "", tab = M.tab || "home";
+  const has = k => !Array.isArray(M.games) || M.games.includes(k), G = CONTESTS.filter(c => c.go && !c.soon).map(c => ({c, own:has(c.go), open:has(c.go) && !tnLocked(c.go)})).sort((a, b) => b.open - a.open || b.own - a.own);
+  const nOpen = G.filter(x => x.open).length;
   $app.innerHTML = `<section class="section gut view tn-me om"><div class="wrap">
     <div class="me-head"><span class="me-av om-av" style="${M.logo ? "" : `background:${M.c1};color:${on1}`}">${M.logo ? `<img src="${M.logo}" alt="">` : esc((M.org || "؟").trim().charAt(0))}</span>
       <div><p class="eyebrow">حساب الجهة</p><h1>${esc(M.org)}</h1><p class="me-sub">اسم المستخدم: <span dir="ltr">${esc(M.user)}</span>${since ? ` · معنا من ${since}` : ""}</p></div>
       <div class="me-acts"><button type="button" class="mini" id="omOut">تسجيل الخروج</button></div></div>
+    <div class="me-seg om-tabs" role="tablist" aria-label="أقسام حساب الجهة">${[["home", "الرئيسية"], ["set", "إعدادات الحساب"]].map(([k, t]) => `<button type="button" role="tab" data-omtab="${k}" aria-selected="${tab === k}">${t}</button>`).join("")}</div>
+    <div id="omHome"${tab === "home" ? "" : " hidden"}>
+    <div class="om-kpis">
+      <div><b>${n(nOpen)}</b><small>${nOpen === 1 ? "مسابقة متاحة لكم" : "مسابقات متاحة لكم"}</small></div>
+      <div><b id="omKp">…</b><small>خطط محفوظة</small></div>
+      <div><b id="omKs">…</b><small>جداول محفوظة</small></div>
+      <div><b dir="ltr">${M.pin ? esc(M.pin) : "——"}</b><small>رمز المقدّم</small></div></div>
     <div class="om-tools">
       <button type="button" data-omt="goals"><span class="om-ic">${I(P.tngoal)}</span><b>بناء الخطط</b><small>صياغة الأهداف ومؤشراتها والبرامج</small></button>
       <button type="button" data-omt="schedule"><span class="om-ic">${I(P.tncal)}</span><b>بناء الجدول</b><small>جدول الفصل أو الرحلة</small></button>
       ${orgCanEdit() ? `<button type="button" data-omn="admin"><span class="om-ic">${I(P.user1)}</span><b>إدارة الأسئلة</b><small>أسئلة جهتك الخاصة</small></button>` : ""}
       <button type="button" data-omn="contests"><span class="om-ic">${I(P.tnscreen)}</span><b>المسابقات</b><small>المسابقات المتاحة لجهتك</small></button>
     </div>
+    <article class="me-card om-gamesc"><div class="om-h"><h2>مسابقاتي</h2><small>المسابقات المتاحة لجهتك جاهزة تبدأ فيها على شاشة العرض. ${G.some(x => !x.open) ? "اللي عليها قفل ما تنفتح الحين أو ما هي ضمن باقتكم." : ""}</small></div>
+      <div class="om-games">${G.map(({c, own, open}) => `<button type="button" class="om-g${open ? "" : " off"}" data-omg="${c.go}" data-open="${open ? 1 : 0}"><span class="om-gi"><img src="covers/${c.go}.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="om-gt"><i>${I(P[c.icon])}</i><b>${c.name}</b><em>${open ? "ابدأ" : own ? "مقفلة حاليًا" : "مو ضمن باقتكم"}</em></span></button>`).join("")}</div></article>
     <article class="me-card om-saved"><div class="me-card-h"><div class="om-h"><h2>خططي وجداولي</h2><small>كل خطة أو جدول تحفظه يبقى هنا. افتحه وكمّل عليه متى ما بغيت، وكل تعديل ينحفظ تلقائيًا.</small></div>
         <div class="om-sv-acts"><a class="btn" href="goals/#newplan">＋ خطة جديدة</a><a class="btn" href="goals/#newsched">＋ جدول جديد</a></div></div>
       <div class="me-seg" role="tablist" id="omSeg">${[["all", "الكل"], ["plan", "الخطط"], ["sched", "الجداول"]].map(([k, t]) => `<button type="button" role="tab" data-sf="${k}" aria-selected="${(OM.sf || "all") === k}">${t}</button>`).join("")}</div>
       <div id="omSaved"><p class="me-empty">…</p></div></article>
+    </div>
+    <div id="omSet"${tab === "set" ? "" : " hidden"}>
     <div class="om-grid">
       <form class="me-card ac-form" id="omBrand" novalidate>
         <div class="om-h"><h2>هوية الجهة</h2><small>تظهر في أعلى الموقع، وفي المسابقات، وفي ملفات PDF اللي تصدّرها من بناء الخطط والجدول.</small></div>
@@ -7303,8 +7357,11 @@ function orgMeDraw(){
         <button class="btn sec" type="submit" id="omPinGo">تغيير الرمز</button>
       </form>
     </div>
+    </div>
   </div></section>`;
   pwEyes($app);
+  $app.querySelectorAll("[data-omtab]").forEach(b => b.onclick = () => { M.tab = b.dataset.omtab; $app.querySelectorAll("[data-omtab]").forEach(x => x.setAttribute("aria-selected", x === b)); $("omHome").hidden = M.tab !== "home"; $("omSet").hidden = M.tab !== "set"; });
+  $app.querySelectorAll("[data-omg]").forEach(b => b.onclick = () => nav(b.dataset.open === "1" ? b.dataset.omg : "about-" + b.dataset.omg));
   $("omOut").onclick = acLogout;
   orgSaved();
   $app.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { OM.sf = b.dataset.sf; $app.querySelectorAll("[data-sf]").forEach(x => x.setAttribute("aria-selected", x === b)); orgSaved(true); });
@@ -7370,6 +7427,7 @@ async function orgSaved(cached){
   const all = OM.saved, kind = p => (p.meta && p.meta.kind) || "plan", f = OM.sf || "all";
   if (!all){ box.innerHTML = `<p class="me-empty">تعذّر تحميل خططك وجداولك الآن. حدّث الصفحة وحاول مرة ثانية.</p>`; return; }
   const nP = all.filter(p => kind(p) === "plan").length, nS = all.length - nP;
+  const kp = document.getElementById("omKp"), ks = document.getElementById("omKs"); if (kp) kp.textContent = n(nP); if (ks) ks.textContent = n(nS);
   document.querySelectorAll("#omSeg [data-sf]").forEach(b => { const c = b.dataset.sf === "all" ? all.length : b.dataset.sf === "plan" ? nP : nS; b.textContent = ({all:"الكل", plan:"الخطط", sched:"الجداول"})[b.dataset.sf] + (c ? ` (${n(c)})` : ""); });
   const L = f === "all" ? all : all.filter(p => kind(p) === f);
   if (!L.length){ box.innerHTML = `<p class="me-empty">${f === "sched" ? "ما عندك جداول محفوظة للحين. اضغط «＋ جدول جديد»، وبعد ما تبنيه اضغط «حفظ في جداولي» من أعلى صفحة الجدول."
@@ -12705,6 +12763,41 @@ function kzJoin(){
   document.getElementById("kzForm").onsubmit = e => { e.preventDefault(); const v = document.getElementById("kzName").value.trim(); if (!v) return document.getElementById("kzName").focus(); store.set("kz-name", v); kzOpen("client", m[1], v, "join"); };
 }
 /*KZ-JS-END*/
+/*LAB-JS-START*/
+/* ================= TN-LAB: «تجربة من الكمبيوتر» (system admin only) =================
+   For the contests that need phones: the presenter screen and 1–4 simulated phones side by side on one
+   computer. The host frame opens the contest normally; when its room code shows, each phone frame opens
+   the contest's join page with that code. Phone frames are named tnlab-p<n>, and store() keys inside them
+   are prefixed with that name, so every simulated phone has its own player identity. */
+const LAB_PH = {tk:1, er:1, em:1, kz:1, uo:1, sm:1};
+const LAB = {ct:"", n:store.get("lab-n", 2), code:"", t:null};
+function labStop(){ if (LAB.t){ clearInterval(LAB.t); LAB.t = null; } LAB.code = ""; document.body.classList.remove("lab-on"); }
+function labCode(){ try { const d = document.getElementById("labH").contentDocument; const el = d.querySelector(".tk-code"); if (el) return el.textContent.replace(/\D/g, "").slice(0, 6);
+    const f = d.querySelector("iframe"), r = f && f.contentDocument && f.contentDocument.getElementById("rcode"); if (r) return r.textContent.replace(/\D/g, "").slice(0, 6); } catch(e){} return ""; }
+function labPhones(){ const box = document.getElementById("labP"); if (!box) return; const go = (JOIN_INFO[LAB.ct] || {}).go;
+  const fit = () => box.querySelectorAll(".lab-scr").forEach(el => el.style.setProperty("--k", el.clientWidth / 390));
+  box.innerHTML = Array.from({length:LAB.n}, (_, i) => `<div class="lab-dev"><small>جوال ${n(i + 1)}</small><div class="lab-scr">${LAB.code && go
+    ? `<iframe name="tnlab-p${i + 1}" title="جوال ${n(i + 1)}" src="index.html#${go}=${LAB.code}" allow="autoplay; screen-wake-lock"></iframe>`
+    : `<p>بانتظار فتح الغرفة في شاشة العرض…</p>`}</div></div>`).join("");
+  fit(); requestAnimationFrame(fit); LAB.fit = fit;
+  if (LAB.code) for (let i = 1; i <= LAB.n; i++) ["kz-name", "sm-name"].forEach(k => { try { if (!localStorage.getItem(`tnlab-p${i}:${k}`)) localStorage.setItem(`tnlab-p${i}:${k}`, JSON.stringify("جوال " + i)); } catch(e){} }); }
+function labPage(ct){
+  labStop(); const c = CONTESTS.find(x => x.go === ct); if (!c || !CAN_EDIT) return nav("contests");
+  if (!LAB_PH[ct]) return nav(ct);
+  LAB.ct = ct; document.body.classList.add("lab-on"); window.scrollTo({top:0});
+  $app.innerHTML = `<section class="lab view"><div class="lab-bar"><b>تجربة من الكمبيوتر</b><span>${c.name}</span>
+      <div class="seg lab-seg" role="group" aria-label="عدد الجوالات">${[1,2,3,4].map(k => `<button type="button" data-labn="${k}" aria-pressed="${k === LAB.n}">${n(k)} ${k === 1 ? "جوال" : "جوالات"}</button>`).join("")}</div>
+      <button type="button" class="mini" id="labRe">جوالات جديدة</button><button type="button" class="mini" id="labX">رجوع</button></div>
+    <div class="lab-b"><div class="lab-host"><iframe id="labH" name="tnlab-h" title="شاشة العرض" src="index.html#${ct}" allow="fullscreen; autoplay; screen-wake-lock"></iframe></div>
+      <div class="lab-ph" id="labP"></div></div>
+    <p class="lab-note">افتح الغرفة في شاشة العرض، والجوالات تدخل الغرفة تلقائيًا أول ما يظهر رمزها. كل جوال لاعب مستقل، وتقدر تتحكم فيه بالفأرة ولوحة المفاتيح. هذي الصفحة لمدير النظام فقط.</p></section>`;
+  labPhones();
+  $app.querySelectorAll("[data-labn]").forEach(b => b.onclick = () => { LAB.n = +b.dataset.labn; store.set("lab-n", LAB.n); $app.querySelectorAll("[data-labn]").forEach(x => x.setAttribute("aria-pressed", x === b)); labPhones(); });
+  document.getElementById("labRe").onclick = () => { for (let i = 1; i <= 4; i++) try { Object.keys(localStorage).filter(k => k.startsWith(`tnlab-p${i}:`)).forEach(k => localStorage.removeItem(k)); } catch(e){} labPhones(); };
+  document.getElementById("labX").onclick = () => nav("about-" + ct);
+  LAB.t = setInterval(() => { if (!location.hash.startsWith("#lab-")) return labStop(); LAB.fit && LAB.fit(); const k = labCode(); if (k.length === 6 && k !== LAB.code){ LAB.code = k; labPhones(); } }, 1000);
+}
+/*LAB-JS-END*/
 
 /*EM-JS-START*/
 /* ================= Contest: إعمار =================

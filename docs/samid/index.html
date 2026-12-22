@@ -786,7 +786,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)
    المقدّم (host) يشغّل المباراة كلها على جهازه: الخصوم والغنائم والعاصفة. كل لاعب (client) يحرّك نفسه ويرسل
    حالته وطلقاته. الاتصال مباشر بين الأجهزة (WebRTC)، والتعارف والاحتياط عبر Supabase Realtime. */
 const SB=HOST?(()=>{try{return parent.TN&&parent.TN.client}catch{return null}})():null;
-const MAXP=20,KI=['fist',...GK],PID=(()=>{try{let p=sessionStorage.getItem('sam_pid');if(!p){p=Math.random().toString(36).slice(2,10);sessionStorage.setItem('sam_pid',p)}return p}catch{return Math.random().toString(36).slice(2,10)}})();
+const MAXP=20,KI=['fist',...GK],PID=(()=>{try{let p=sessionStorage.getItem((()=>{try{return /^tnlab-/.test(parent.name)?parent.name+':':''}catch{return ''}})()+'sam_pid');if(!p){p=Math.random().toString(36).slice(2,10);sessionStorage.setItem((()=>{try{return /^tnlab-/.test(parent.name)?parent.name+':':''}catch{return ''}})()+'sam_pid',p)}return p}catch{return Math.random().toString(36).slice(2,10)}})();
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]};
 Object.assign(NET,{peers:new Map(),tab:{},rows:[],phase:'lobby',ls:0,snapT:-1,err:''});
 const b64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)},ub64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
