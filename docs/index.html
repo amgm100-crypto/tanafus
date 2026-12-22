@@ -2492,6 +2492,7 @@ body[data-ct="tk"]{--ct:var(--id-saf)}
 body[data-ct="em"]{--ct:var(--id-mint)}
 body[data-ct="er"]{--ct:#509CB5}
 body[data-ct="kz"]{--ct:#1FA7B8}
+body[data-ct="sm"]{--ct:#D2673A}
 body[data-ct] .eyebrow{color:color-mix(in srgb,var(--ct) 62%,var(--ink))!important}
 body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 /* home about band */
@@ -6761,6 +6762,21 @@ const TN_INFO = {
     tip:"أطول مسابقة عندنا: خصّصوا لكل غرفة وقتها كامل، وخلّوا الفريق يتوزع على أركانها. اختاروا من الإعدادات الغرف اللي تناسب وقتكم: المختبر الأخير غرفة رعب وإثارة، وكشتة الغضا ألغازها من واقع البر في عنيزة، وغرفة ريم قصة إنسانية عن الوقوف مع صديق يمر بضيقة."},
   tk:{tag:"فرق بالجوالات وشاشة عرض", players:"2–6 فرق", dur:"3 أو 5 أو 10 جولات، أو مفتوحة", dev:"phones", tip:"تأكدوا إن جوالات اللاعبين متصلة بالإنترنت قبل البداية، لأن الكبسة تنحسب بالثانية."},
   em:{tag:"فرق بالجوالات وشاشة عرض", players:"2–10 فرق", dur:"5 أو 7 أو 10 جولات، أو مفتوحة", dev:"phones", tip:"مع الطلاب الكبار جرّبوا نشرة الأرصاد بخيار «تلميح»، يخليهم يستنتجون الأزمة قبل وقتها."},
+  uo:{tag:"فرق بالجوالات وشاشة عرض", players:"2–20 فريقًا · جوال لكل فريق", dur:"مفتوحة أو 15–45 دقيقة", dev:"phones",
+    steps:[["جهّزوا الطاولة","اختاروا عدد الفرق وأوراق البداية ومجالات الأسئلة ووقت الإجابة، فيظهر على شاشة العرض باركود ورمز دخول."],
+      ["ادخلوا من الجوالات","كل فريق يصوّر الباركود بجوال واحد ويختار اسمه، فتنوزع عليه أوراقه وتظهر في جواله وحده."],
+      ["جاوبوا قبل اللعب","في دور كل فريق يظهر سؤال على الشاشة وفي جواله. الإجابة الصحيحة تفتح له اللعب، والخاطئة تسحّبه ورقة ويروح الدور."],
+      ["العبوا أونو","ينزّل الفريق ورقة بنفس اللون أو الرقم أو الرمز، أو يسحب. «منع» و«عكس» و+2 و+4 وتغيير اللون كلها تشتغل مثل أونو المعروفة."],
+      ["لمسة تنافس","أوراق خاصة اختيارية: تبديل الأوراق مع فريق، والكل يسحب، والهدية، والدرع اللي يصد +2 و+4. وفي كل سحب يقدر الفريق يختار ورقته من 10 أوراق مقلوبة."],
+      ["قولوا «أونو!»","لما تبقى ورقتان يضغط الفريق «أونو!» في جواله ويصرخ بها كله، والمقدّم يأكد بعد دوره: قالوها، أو يسحب ورقتين. وأول فريق يخلّص أوراقه يفوز."]],
+    tip:"مع الفرق الكثيرة اختاروا 5 أوراق ووقت إجابة 20 ثانية، عشان يدور الدور بسرعة وما يطول الانتظار."},
+  sm:{tag:"لعبة بقاء ثلاثية الأبعاد", players:"1–20 لاعبًا · جوال لكل لاعب", dur:"1–5 دقائق للجولة", dev:"phones",
+    steps:[["أنشئوا الغرفة","المقدّم يختار «شاشة عرض» أو «ألعب معهم»، فيظهر باركود ورمز من 6 أرقام."],
+      ["ادخلوا من الجوالات","كل لاعب يصوّر الباركود أو يكتب الرمز ويسجّل اسمه، والمقدّم يبدأ الجولة."],
+      ["اقفزوا وتجهّزوا","الطيارة تعبر عنيزة، وكل لاعب يقفز فوق المنطقة اللي يبيها ويجمع السلاح والدرع وعدة الإصلاح من البيوت."],
+      ["ابقوا داخل الدائرة","العاصفة الرملية تضيق على مراحل، واللي برا الدائرة ينقص مؤشره."],
+      ["آخر من يبقى يفوز","كل ما تأخر خروج اللاعب زادت نقاطه، وكل إقصاء بـ 20 نقطة، والفوز بـ 200 إضافية. والنقاط تتجمّع بين الجولات."]],
+    tip:"العبوها والجوالات بالعرض وعلى نفس شبكة الواي فاي، وإذا كان الجهاز بطيئًا اختاروا الرسوم «خفيفة»."},
   kz:{tag:"مغامرة ثلاثية الأبعاد بالجوالات", players:"2–6 فرق · جوال لكل طالب", dur:"30–45 دقيقة", dev:"phones",
     steps:[["افتح الغرفة","شغّل اللعبة على شاشة العرض، ويدخل الطلاب بالباركود أو الرمز ويختار كل واحد فريقه."],
       ["أبحروا","كل فريق يمشي لنهاية الرصيف ويركب قاربه، وواحد منهم يقود القارب لجزيرته. كل فريق له ترتيب جزر مختلف، وعمود ضوء يدله على جزيرته."],
@@ -12414,6 +12430,52 @@ async function uoJoin(){
 }
 /*UO-JS-END*/
 /*KZ-JS-START*/
+/* ================= Contest: آخر صامد (TN-SM) =================
+   3D survival round for a whole group. The game itself is samid/index.html and runs here in a
+   full-screen frame. The presenter's device runs the round (#smhost, playing or as a big screen);
+   players enter with the room code (#smjoin=<code>, reached from #join). Devices connect directly
+   (WebRTC); the channel samid-<code> does the introductions and is the fallback. The frame posts
+   {samid:"room"|"beat"|"result"|"exit"}. */
+const SMF = {fr:null, off:null, mode:"tv"};
+function smStop(){ if (!SMF.fr) return; const f = SMF.fr; SMF.fr = null; try { f.contentWindow.__leave && f.contentWindow.__leave(); } catch(e){}
+  removeEventListener("message", SMF.off); setTimeout(() => f.remove(), 60); document.documentElement.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function smOpen(mode, code, name, back){
+  smStop(); $app.innerHTML = `<div class="empty gut">آخر صامد</div>`;
+  const f = SMF.fr = document.createElement("iframe"); f.title = "آخر صامد"; f.allow = "fullscreen; autoplay; screen-wake-lock";
+  f.src = "samid/index.html?tn=1&mode=" + mode + (code ? "&code=" + code : "") + (name ? "&name=" + encodeURIComponent(name) : "");
+  f.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#1b1a26";
+  SMF.off = e => { if (!SMF.fr || e.source !== SMF.fr.contentWindow || e.origin !== location.origin || !e.data) return; const d = e.data;
+    if (d.samid === "exit"){ smStop(); nav(back); }
+    else if (d.samid === "room") SMF.fr.contentWindow.postMessage({samidQR: tkQR(tkLink(d.code))}, location.origin);
+    else if (d.samid === "beat"){ if (ROOM) ROOM.emit("sm.state", {code: d.code}).catch(() => {}); }
+    else if (d.samid === "result" && PERSON && window.TN) TN.score("sm", Math.max(0, Math.round(+d.score || 0)), null).catch(() => {}); };
+  addEventListener("message", SMF.off); document.body.appendChild(f); document.documentElement.style.overflow = "hidden"; f.onload = () => { try { f.contentWindow.focus(); } catch(e){} };
+}
+const smCount = () => { try { return SMF.fr.contentWindow.__G.NET.names_n(); } catch(e){ return 0; } };
+const smName = () => store.get("sm-name", "") || (PERSON && PERSON.name) || "";
+function smSetup(){
+  window.scrollTo({top:0});
+  $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join">
+    <p class="eyebrow">مسابقة جماعية بالجوالات</p><h1>آخر صامد</h1>
+    <p class="lead">أنشئ غرفة، ويدخل اللاعبون من جوالاتهم بالباركود أو الرمز. الكل ينزل على عنيزة، وتحدد في الغرفة عدد المتنافسين من 5 إلى 50.</p>
+    <div class="gm-modes" style="text-align:start">
+      <button type="button" class="gm-mode" data-smm="tv"><i>${I(P.tnscreen)}</i><b>شاشة عرض</b><small>هذا الجهاز يعرض المباراة ويتنقل بين اللاعبين. إلى 20 لاعبًا بجوالاتهم.</small></button>
+      <button type="button" class="gm-mode duo" data-smm="host"><i>${I(P.people)}</i><b>ألعب معهم</b><small>تنشئ الغرفة وتلعب من نفس الجهاز، ومعك إلى 19 لاعبًا.</small></button>
+      <button type="button" class="gm-mode" data-smm="solo"><i>${I(P.user1)}</i><b>تجربة لحالك</b><small>أنت ضد خصوم يحركهم الجهاز، وتحدد عددهم.</small></button></div>
+    <p class="sj-sub">خلّ صفحة الغرفة مفتوحة طول الجولة، لأن المباراة تشتغل من هذا الجهاز. الأفضل كمبيوتر أو آيباد.</p>
+    <p><a class="mini" href="#about-sm">طريقة اللعب</a></p></div></section>`;
+  $app.querySelectorAll("[data-smm]").forEach(b => b.onclick = () => { SMF.mode = b.dataset.smm; if (SMF.mode !== "solo") tkRoom(); nav("smhost"); });
+}
+const smHost = () => { if (SMF.mode !== "solo") tkRoom(); smOpen(SMF.mode, "", smName(), "sm"); };
+function smJoin(){
+  const m = decodeURIComponent(location.hash).match(/^#smjoin\D?(\d{6})/); if (!m) return nav("join");
+  $app.innerHTML = `<section class="section gut view"><div class="wrap sheet tk-join"><p class="eyebrow">الغرفة ${tkCodeHTML(m[1])}</p><h1>آخر صامد</h1>
+    <p class="lead">اكتب اسمك وادخل الساحة.</p>
+    <form class="tk-form" id="smForm"><input id="smName" class="tk-in" style="letter-spacing:0;font-size:22px" maxlength="14" placeholder="اسمك" value="${esc(smName())}" aria-label="اسمك"><button type="submit" class="btn lg">ادخل الغرفة</button></form>
+    <p class="sj-sub">العبها والجوال بالعرض، ولا تقفل الصفحة.</p></div></section>`;
+  document.getElementById("smForm").onsubmit = e => { e.preventDefault(); const v = document.getElementById("smName").value.trim(); if (!v) return document.getElementById("smName").focus(); store.set("sm-name", v); smOpen("join", m[1], v, "join"); };
+}
+
 /* ================= Contest: لعبة الكنز (TN-KZ) =================
    3D treasure hunt for teams. The game itself is kanz/index.html and runs here in a full-screen frame.
    The presenter's device is the big screen and runs the room (#kzhost); each student enters with the
