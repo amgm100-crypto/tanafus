@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>if(self===top)location.replace("../#about-kz")</script><link rel="icon" href="../app-icon.svg">
+<title>جزيرة الكنز</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Alexandria:wght@400;600;800&display=swap">
+<style>
+/* VOICE: مغامرة بحرية واقعية للطلاب
+   IDEA: أرخبيل استوائي حقيقي: جزيرة بداية بمرسى، جزر وسط فيها صناديق مخبّأة ونقوش، وجزيرة كنز مضاءة بالمشاعل
+   PICTURE: المشهد ثلاثي الأبعاد نفسه يملأ الشاشة، والواجهة شفافة فوقه
+   COLOUR and TYPE: فيروزي البحر، رمل فاتح، خشب، ذهب الكنز؛ Lalezar للعناوين وAlexandria للنص
+   LAYOUT: شاشة كاملة: الوقت والمهمة فوق، الخريطة يمين، الرموز تحت، والتحكم باللمس على الجوال */
+:root{color-scheme:dark;--ink:#fbf6ec;--dim:#d6e6ea;--pan:rgba(6,32,46,.62);--teal:#36d6cf;--gold:#ffd23f;--red:#ff6a3d;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b3b52;color:var(--ink);font:16px/1.5 Alexandria,Tahoma,sans-serif;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+
+<style>
+#hud{position:fixed;inset:var(--st) var(--sr) var(--sb) var(--sl);pointer-events:none;font-variant-numeric:tabular-nums}
+#hud>*{position:absolute}
+#pad{position:fixed!important;inset:0;pointer-events:auto;touch-action:none}
+#top{top:10px;left:12px;display:flex;gap:8px;align-items:stretch}
+.stat{background:var(--pan);padding:4px 14px 6px;border-bottom:3px solid var(--teal);text-align:center;font-size:13px;color:var(--dim);line-height:1.25;border-radius:10px}
+.stat b{display:block;font:400 26px/1 Lalezar,Alexandria;color:var(--ink)}
+#team{border-color:var(--tc)}
+#goal{top:10px;left:50%;transform:translateX(-50%);background:var(--pan);border-radius:14px;padding:8px 18px;text-align:center;max-width:min(560px,52vw);font-weight:600}
+#goal small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+#mapw{top:10px;right:12px;width:170px;pointer-events:auto}
+#mini{width:170px;height:110px;display:block;border-radius:14px;border:2px solid rgba(255,255,255,.4);background:#0a4a68}
+#bag{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:var(--pan);padding:8px 12px;border-radius:16px;pointer-events:auto}
+#bag span{min-width:40px;height:44px;border-radius:10px;background:#f2d49b;color:#3b2a08;display:grid;place-items:center;font:400 26px/1 Lalezar,Alexandria}
+#bag span.q{background:rgba(255,255,255,.14);color:rgba(255,255,255,.5)}
+#bag button{background:rgba(255,255,255,.14);border-radius:10px;min-height:44px;padding:0 12px;font-weight:600}
+#msg{top:22%;left:0;right:0;text-align:center;font:400 30px/1.25 Lalezar,Alexandria;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .35s;padding:0 20px}
+#act{bottom:92px;left:50%;transform:translateX(-50%);pointer-events:auto;background:var(--gold);color:#3b2a08;font:400 24px/1 Lalezar,Alexandria;padding:12px 30px 14px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);min-height:52px}
+#act kbd{font:600 13px Alexandria;background:rgba(0,0,0,.15);border-radius:6px;padding:2px 7px;margin-inline-start:8px}
+#act.off{background:rgba(255,255,255,.75)}
+#stick{width:124px;height:124px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(6,32,46,.3);left:26px;bottom:36px}
+#stick i{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.65)}
+.tb{pointer-events:auto;width:56px;height:56px;border-radius:50%;background:var(--pan);border:2px solid rgba(255,255,255,.45)!important;display:grid;place-items:center;font-size:13px;font-weight:600}
+#bRun{right:24px;bottom:40px}#bTv{right:24px;bottom:108px}
+#feed{top:74px;left:12px;display:grid;gap:4px;justify-items:start;font-size:14px}
+#feed div{background:var(--pan);padding:3px 12px;border-radius:8px;border-inline-start:4px solid var(--tc);animation:fin .4s ease-out}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}}
+#keys{bottom:14px;right:12px;font-size:13px;color:var(--dim);background:var(--pan);padding:6px 10px;border-radius:10px;max-width:260px}
+@media(orientation:portrait){#goal{top:64px;max-width:calc(100% - 24px)}#mapw,#mini{width:128px}#mini{height:84px}#bag{bottom:178px}#act{bottom:244px}#keys{display:none}#feed{top:130px}}
+@media(pointer:fine){.tch{display:none!important}}
+@media(pointer:coarse){#keys{display:none}}
+</style>
+<div id="hud" class="hide">
+ <div id="pad"></div>
+ <div id="top"><div class="stat" id="team">فريقك<b id="tname"></b></div><div class="stat">الوقت<b id="clock" dir="ltr">00:00</b></div></div>
+ <div id="goal"><span id="gt"></span><small id="gs"></small></div>
+ <div id="mapw"><canvas id="mini" width="340" height="220"></canvas></div>
+ <div id="feed"></div>
+ <div id="board"></div>
+ <div id="msg" role="status"></div>
+ <button id="act" class="hide"></button>
+ <div id="bag"></div>
+ <div id="stick" class="tch"><i></i></div>
+ <button id="bRun" class="tb tch" aria-label="ركض">ركض</button>
+ <button id="bTv" class="tb" aria-label="عرض المقدّم" style="right:24px;bottom:176px">عرض</button>
+ <div id="keys">الحركة: W A S D · ركض: Shift · فعل: E · النظر: اسحب بالفأرة · عرض المقدّم: V</div>
+</div>
+
+<style>
+.scr{position:fixed;inset:0;padding:calc(18px + var(--st)) calc(20px + var(--sr)) calc(18px + var(--sb)) calc(20px + var(--sl));overflow-y:auto;touch-action:pan-y}
+#menu{display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(to top,rgba(4,26,38,.9),rgba(4,26,38,.35) 55%,rgba(4,26,38,.05) 85%)}
+h1{font:400 clamp(60px,15vmin,128px)/.95 Lalezar,Alexandria;margin:0;text-shadow:0 4px 30px rgba(0,30,40,.6)}
+#menu p{margin:6px 0 0;font-size:17px;max-width:34em;text-shadow:0 1px 8px #000}
+.go{background:var(--gold);color:#3b2a08;font:400 30px/1 Lalezar,Alexandria;padding:12px 48px 15px;min-height:58px;border-radius:16px}
+.go:disabled{opacity:.6}
+.sec{background:rgba(255,255,255,.16);min-height:52px;padding:0 24px;font-weight:600;border-radius:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:flex;border-radius:12px;overflow:hidden}.seg button{background:rgba(6,32,46,.62);min-height:48px;padding:0 16px}.seg button[aria-pressed=true]{background:var(--teal);color:#05312f;font-weight:600}
+.fs{display:grid;gap:4px;font-size:14px;text-shadow:0 1px 6px #000}
+.note{font-size:13px;color:var(--dim)}
+</style>
+<main id="menu" class="scr">
+ <div><h1>جزيرة الكنز</h1><p>أبحر مع فريقك من جزيرة البداية، وفتّش كل جزيرة عن صناديقها المخبّأة ونقوشها، وحلّ تحدياتها. اجمعوا رموز كلمة السر، ورتّبوها بالتلميحات، وكونوا أول من يفتح كنز الجزيرة الأخيرة.</p></div>
+ <div>
+  <div class="row" style="margin-bottom:14px">
+   <div class="fs">الرسوم<div class="seg" id="gq"><button>خفيفة</button><button>عالية</button></div></div>
+  </div>
+  <div class="row"><button class="go" id="go" disabled>نجهّز</button><button class="sec hide" id="bye">رجوع لتنافس</button></div>
+  <p class="note">نسخة تجريبية: أنت طالب في «الصقور» ومعك زميلان، والفرق الثلاث الثانية يحرّكها الجهاز.</p>
+ </div>
+</main>
+
+<style>
+#modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(3,22,32,.55);padding:16px;z-index:5}
+#card{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fbf6ec;color:#16323f;border-radius:24px;padding:20px;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);touch-action:pan-y}
+#card h2{font:400 30px/1.15 Lalezar,Alexandria;margin:0}
+#card .tag{justify-self:start;background:#0a6a8a;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+#card p{margin:0}
+.cb{min-height:50px;border-radius:14px;background:#0a6a8a;color:#fff;font-weight:700;font-size:18px;padding:0 18px}
+.cb.sec2{background:#e7ded0;color:#16323f}
+.cgrid{display:grid;gap:8px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nb{min-height:54px;border-radius:12px;border:2px solid #e2d6c3;background:#fff;color:#16323f;font:700 20px/1.2 Alexandria;padding:6px}
+.nb.sel{background:#f2d49b;border-color:#f2d49b}.nb.gone{visibility:hidden}
+.eb{aspect-ratio:1;min-height:0;font-size:26px}
+.mc{aspect-ratio:1;border-radius:12px;background:#0a6a8a;color:#fff;font-size:28px;font-weight:800}.mc.up{background:#f2d49b;color:#3b2a08}.mc.ok{background:#2f9e6e}
+.pad{aspect-ratio:1.4;border-radius:16px;opacity:.45;transition:opacity .15s,transform .15s}.pad.lit{opacity:1;transform:scale(1.05)}
+.ans{min-height:56px;border:2px dashed #d8cab2;border-radius:14px;display:grid;place-items:center;font:400 32px/1.2 Lalezar,Alexandria}
+.ans span{font:600 14px Alexandria;color:#6b7c84}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tiles button{min-width:50px;height:54px;padding:0 10px;border-radius:12px;background:#f2d49b;color:#3b2a08;font:400 28px/1 Lalezar,Alexandria}
+.tiles.w button{font:700 18px Alexandria}.tiles button:disabled{opacity:.25}
+.bar2{display:flex;justify-content:space-between;font-weight:700}
+.warn{background:#ffe1d8;color:#8a2a0c;border-radius:12px;padding:8px 12px;font-weight:600}
+.hl{margin:0;padding:10px 28px 10px 12px;background:#fff4d6;border-radius:12px;display:grid;gap:3px;font-weight:600}
+.big{font-size:54px;text-align:center;line-height:1}
+.c{text-align:center}
+</style>
+<style>
+#room{background:rgba(4,26,38,.84);display:flex;flex-wrap:wrap;gap:20px 40px;align-content:safe center;justify-content:center}
+#room>div{flex:1 1 260px;max-width:540px}
+#room h2{font:400 clamp(38px,9vmin,64px)/1 Lalezar,Alexandria;margin:0 0 8px}
+#rcode{font:800 clamp(44px,11vmin,84px)/1.1 Alexandria,Arial;direction:ltr;text-align:right;letter-spacing:2px;color:var(--gold)}
+#rqr{width:min(46vmin,230px);background:#fff;padding:8px;margin-top:10px;border-radius:12px}#rqr svg{display:block;width:100%;height:auto}
+#rst{color:var(--dim);margin:6px 0 10px}
+#rteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.rt{text-align:start;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;border-inline-start:6px solid var(--tc);display:grid;gap:4px;min-height:64px;align-content:start}
+.rt.on{background:rgba(255,255,255,.24);outline:2px solid var(--tc)}
+.rt b{font:400 22px/1.1 Lalezar,Alexandria}.rt span{display:flex;flex-wrap:wrap;gap:4px}.rt i{font-style:normal;font-size:13px;background:rgba(0,0,0,.25);padding:1px 8px;border-radius:8px}.rt i.w{opacity:.55}.rt i.me{background:var(--tc);color:#10202a}
+input[type=text]{font:inherit;color:var(--ink);background:rgba(6,32,46,.62);border:0;border-bottom:2px solid var(--dim);height:48px;padding:0 12px;width:220px;user-select:text;-webkit-user-select:text}
+#board{bottom:14px;left:50%;transform:translateX(-50%);display:none;gap:8px;width:min(1100px,calc(100% - 24px));grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#board div{background:var(--pan);border-radius:14px;padding:8px 12px;border-inline-start:6px solid var(--tc);display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
+#board i{font:400 30px/1 Lalezar;font-style:normal;color:var(--tc);grid-row:span 3}#board b{font:400 20px/1.1 Lalezar,Alexandria}#board small,#board span{font-size:13px;color:var(--dim)}
+#hud.tv #board{display:grid}#hud.tv :is(#bag,#act,#keys,#stick,#bRun){display:none!important}#hud.tv #clock{font-size:44px}
+</style>
+<div id="room" class="scr hide"><div><h2>جزيرة الكنز</h2><div id="rcode"></div><div id="rqr"></div></div>
+<div><p id="rst" role="status"></p><label id="rname" class="fs">اسمك<input id="nm" type="text" maxlength="14" autocomplete="off"></label><div class="fs" id="rntw">عدد الفرق<div class="seg" id="rnt"></div></div><h3 id="rth" style="margin:12px 0 6px;font-size:16px">الفرق</h3><div id="rteams"></div><div class="row"><button class="go" id="rgo">ابدأ الرحلة</button><button class="sec" id="rout">خروج</button></div></div></div>
+<div id="modal" class="hide"><div id="card" role="dialog" aria-modal="true"></div></div>
+
+<style>
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0b3b52;font:400 34px Lalezar,Alexandria;z-index:9}
+#end{background:rgba(3,22,32,.75);display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;z-index:6}
+#end h2{font:400 clamp(44px,11vmin,84px)/1 Lalezar,Alexandria;margin:0}
+#rank{list-style:none;padding:0;margin:0;display:grid;gap:6px;min-width:min(380px,90vw)}
+#rank li{display:flex;justify-content:space-between;gap:16px;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:12px;border-inline-start:6px solid var(--tc);font-weight:600}
+</style>
+<div id="end" class="scr hide"><h2 id="et"></h2><p id="es" style="margin:0"></p><ol id="rank"></ol><div class="row" style="justify-content:center"><button class="go" id="again">جولة جديدة</button><button class="sec" id="look">تابع الجزر</button></div></div>
+<div id="load">نجهّز الجزر…</div>
+
+<script src="../samid/three-0.160.0.min.js"></script>
+<script>{
+"use strict";
+/* ===== أدوات ===== */
+const ASSET='../samid/as/';
+const $=i=>document.getElementById(i),T=THREE,{sin,cos,PI,abs,min,max,hypot,floor,sqrt,atan2,random:R}=Math;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const angd=(a,b)=>{let d=(a-b)%(2*PI);return d>PI?d-2*PI:d<-PI?d+2*PI:d};
+const hash=(x,y)=>{let s=sin(x*127.1+y*311.7)*43758.5453;return s-floor(s)};
+const vn=(x,y)=>{const a=floor(x),b=floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);return lerp(lerp(hash(a,b),hash(a+1,b),u),lerp(hash(a,b+1),hash(a+1,b+1),u),v)};
+const fbm=(x,y)=>vn(x,y)*.55+vn(x*2.1,y*2.1)*.28+vn(x*4.3,y*4.3)*.17;
+const ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+let _s=11;const sr=()=>{_s=(_s*16807)%2147483647;return _s/2147483647};
+const shuf=(a,r=R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('kz3_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kz3_'+k,JSON.stringify(v))}catch{}}};
+
+/* ===== الأرخبيل =====
+   الشرق +x. جزيرة البداية شرقًا، وجزيرة الكنز غربًا، وأربع جزر بينهما لكل منها طابع. البحر مستوى 0. */
+const ISL=[
+ {k:'S',name:'جزيرة البداية',x:262,z:12,r:52,hm:3.4,th:'start'},
+ {k:'M',name:'جزيرة النخيل',x:128,z:-98,r:46,hm:5.5,th:'palm'},
+ {k:'M',name:'جزيرة الصخور',x:116,z:104,r:44,hm:12,th:'rock'},
+ {k:'M',name:'جزيرة الأكواخ',x:-26,z:-112,r:48,hm:4.2,th:'hut'},
+ {k:'M',name:'جزيرة المرجان',x:-34,z:100,r:42,hm:6.5,th:'palm'},
+ {k:'T',name:'جزيرة الكنز',x:-222,z:4,r:58,hm:6,th:'treasure'}];
+ISL.forEach((I,i)=>{I.i=i;I.s=i*7.31+2});
+function islandH(I,x,z){const dx=x-I.x,dz=z-I.z,d=hypot(dx,dz);if(d>I.r*1.9)return -99;const a=atan2(dz,dx);
+ const rr=I.r*(1+.12*sin(3*a+I.s)+.07*sin(5*a+I.s*2.3)+.05*sin(9*a+I.s*.7)+(fbm(x*.03+I.s,z*.03)-.5)*.16),t=d/rr;
+ if(t>1){/* رف ضحل بلون فيروزي ثم انحدار للعمق */return lerp(-.05,-1.6,ss(1,1.18,t))+lerp(0,-12,ss(1.18,1.75,t))}
+ let h=lerp(0,1.35,ss(1,.8,t));const inl=ss(.82,.25,t);
+ if(I.th==='rock'){const pk=ss(.75,.0,hypot(dx+I.r*.15,dz-I.r*.1)/rr);h+=inl*(1.5+fbm(x*.06,z*.06)*3)+pk*pk*I.hm+ (fbm(x*.12+3,z*.12)-.4)*inl*2.2}
+ else h+=inl*(I.hm*(.35+.65*fbm(x*.035+I.s,z*.035)))*(I.th==='treasure'?.8:1);
+ if(I.th==='treasure'){const c=hypot(dx,dz);h=lerp(h,1.9,ss(14,7,c))}
+ if(I.th==='start'){const c=hypot(dx,dz);h=lerp(h,1.7,ss(16,8,c))}
+ return h}
+function rawH(x,z){let h=-14+fbm(x*.01,z*.01)*3;for(const I of ISL){const v=islandH(I,x,z);if(v>h)h=v}return h}
+const WX0=-340,WX1=350,WZ0=-210,WZ1=210,CELL=2,NX=(WX1-WX0)/CELL,NZ=(WZ1-WZ0)/CELL,H=new Float32Array((NX+1)*(NZ+1));
+for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++)H[j*(NX+1)+i]=rawH(WX0+i*CELL,WZ0+j*CELL);
+function hAt(x,z){const fx=clamp((x-WX0)/CELL,0,NX-.001),fz=clamp((z-WZ0)/CELL,0,NZ-.001),i=floor(fx),j=floor(fz),u=fx-i,v=fz-j,o=j*(NX+1)+i;return lerp(lerp(H[o],H[o+1],u),lerp(H[o+NX+1],H[o+NX+2],u),v)}
+const islandAt=(x,z)=>ISL.find(I=>hypot(x-I.x,z-I.z)<I.r*1.35);
+
+/* المراسي: من مركز الجزيرة باتجاه ثابت، رصيف يبدأ من البر ويدخل في الماء */
+ISL.forEach(I=>{const toC=atan2(-I.z,-I.x),a=I.k==='S'?PI:I.k==='T'?0:toC+(I.i%2?.5:-.5);I.da=a;let r=I.r*.5;while(r<I.r*2&&hAt(I.x+cos(a)*r,I.z+sin(a)*r)>.2)r+=.5;I.shore=r;
+ const L=I.k==='S'?30:18;I.d0={x:I.x+cos(a)*(r-7),z:I.z+sin(a)*(r-7)};I.d1={x:I.x+cos(a)*(r+L),z:I.z+sin(a)*(r+L)};
+ I.moor={x:I.x+cos(a)*(r+L+5),z:I.z+sin(a)*(r+L+5)};I.out={x:I.x+cos(a)*(r+L+34),z:I.z+sin(a)*(r+L+34)}});
+
+/* ===== المحرك: سماء وضوء وضباب ===== */
+const SUN=new T.Vector3(-.42,.74,-.52).normalize(),V3=v=>`vec3(${v.x.toFixed(4)},${v.y.toFixed(4)},${v.z.toFixed(4)})`;
+let HQ=store.get('gq',TOUCH?0:1);
+const rd=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
+rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.0;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+const NOISE=`float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
+T.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFv;\n#endif';T.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFv=mvPosition.xyz;\n#endif';
+T.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying vec3 vFv;uniform float fogNear;uniform float fogFar;\n#endif';
+T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
+ {float d=length(vFv);float f=1.-exp(-pow(d/fogFar,1.7));gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,f);}
+#endif`;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.1,2200);scene.fog=new T.Fog('#bfdbe8',1,1300);
+const quad=new T.Mesh(new T.PlaneGeometry(2,2)),qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1);quad.frustumCulled=false;qs.add(quad);
+const FSV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+function pass(m,t){quad.material=m;rd.setRenderTarget(t);rd.render(qs,qc)}
+const skyRT=new T.WebGLRenderTarget(2048,1024,{type:T.HalfFloatType,depthBuffer:false,wrapS:T.RepeatWrapping});
+pass(new T.ShaderMaterial({vertexShader:FSV,fragmentShader:`varying vec2 vUv;${NOISE}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*vn2(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+void main(){float th=(vUv.x-.5)*6.28318,ph=(vUv.y-.5)*3.14159;vec3 d=vec3(cos(ph)*cos(th),sin(ph),cos(ph)*sin(th)),S=${V3(SUN)};
+ float s=max(dot(d,S),0.),y=max(d.y,0.);
+ vec3 hz=mix(vec3(.72,.86,.95),vec3(1.2,1.08,.9),pow(s,4.)),zen=vec3(.13,.36,.74);
+ vec3 c=mix(hz,zen,1.-exp(-y*3.2));
+ vec2 p=d.xz/(y+.18)*1.1;float w=fb(p*.7+3.),n=fb(p+w*1.6),n2=fb(p+S.xz*.2+w*1.6);float cv=smoothstep(.55,.85,n)*.75;
+ float lit=clamp((n-n2)*5.+.45,0.,1.);vec3 cl=mix(vec3(.62,.68,.78),vec3(1.35,1.32,1.28),lit);
+ c=mix(c,cl,cv*smoothstep(.02,.16,d.y));
+ c+=vec3(1.4,1.2,.9)*pow(s,40.)*.6+vec3(30.,27.,22.)*smoothstep(.99955,.99985,s)*(1.-cv*.7);
+ if(d.y<0.)c=mix(hz*.85,vec3(.05,.25,.36),min(1.,-d.y*4.));gl_FragColor=vec4(c,1.);}`}),skyRT);
+skyRT.texture.mapping=T.EquirectangularReflectionMapping;
+const pm=new T.PMREMGenerator(rd),env=pm.fromEquirectangular(skyRT.texture).texture;scene.environment=env;rd.setRenderTarget(null);
+const EQ='vec2 eq(vec3 d){return vec2(atan(d.z,d.x)*.1591549+.5,asin(clamp(d.y,-1.,1.))*.3183099+.5);}';
+const sky=new T.Mesh(new T.SphereGeometry(1800,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{t:{value:skyRT.texture}},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform sampler2D t;varying vec3 d;${EQ}void main(){gl_FragColor=vec4(texture2D(t,eq(normalize(d))).rgb,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}));sky.renderOrder=-5;sky.frustumCulled=false;scene.add(sky);
+const sun=new T.DirectionalLight('#fff1dc',3.4);sun.castShadow=true;{const s=sun.shadow;s.mapSize.set(2048,2048);Object.assign(s.camera,{left:-55,right:55,top:55,bottom:-55,near:1,far:320});s.bias=-.0005;s.normalBias=.05}
+scene.add(sun,sun.target,new T.HemisphereLight('#cfe6ff','#b59a72',1.05));
+
+/* ===== التحميل ===== */
+const texL=new T.TextureLoader();let loadN=0,loadT=0;
+const prog=()=>{const b=$('go');if(PB_.ready&&loadN>=loadT){b.disabled=false;b.textContent='ابدأ الرحلة';$('load').classList.add('hide')}else{b.disabled=true;b.textContent='نجهّز '+ar(min(99,Math.round(loadN/max(1,loadT)*100)))+'٪'}};
+function mapTex(f,c){loadT++;const t=texL.load(ASSET+f,()=>{loadN++;prog()},undefined,()=>{loadN++;prog()});t.anisotropy=4;if(c)t.colorSpace=T.SRGBColorSpace;return t}
+/* صور السطح: 0 رمل، 1 طين، 2 صخر، 3 خشب، 4 حصى، 5 معدن، 6 قماش */
+const TS=512,TA=new T.DataArrayTexture(new Uint8Array(TS*TS*4*7).fill(128),TS,TS,7);TA.format=T.RGBAFormat;TA.wrapS=TA.wrapT=T.RepeatWrapping;TA.minFilter=T.LinearMipmapLinearFilter;TA.magFilter=T.LinearFilter;TA.generateMipmaps=true;TA.anisotropy=4;TA.needsUpdate=true;
+function loadTiles(){for(let i=0;i<7;i++){loadT++;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=TS;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,TS,TS);TA.image.data.set(x.getImageData(0,0,TS,TS).data,TS*TS*4*i);TA.needsUpdate=true;loadN++;prog()};im.onerror=()=>{loadN++;prog()};im.src=ASSET+'t'+(i==6?3:i)+'_s.webp'}}
+function detail(m,k=1){m.customProgramCacheKey=()=>'dt'+k;m.onBeforeCompile=s=>{s.uniforms.tA={value:TA};const ter=k>1;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;varying vec3 vWn;'+(ter?'attribute vec3 aS;varying vec3 vS;':'attribute float aL;varying float vL;')).replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nvWp=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;vWn=mat3(instanceMatrix)*normal;\n#else\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=normal;\n#endif\n'+(ter?'vS=aS;':'vL=aL;'));
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vWp;varying vec3 vWn;precision highp sampler2DArray;uniform sampler2DArray tA;vec3 gT;${ter?'varying vec3 vS;':'varying float vL;'}${NOISE}
+ vec3 smp(vec2 u,float l){vec3 a=texture(tA,vec3(u,l)).rgb,b=texture(tA,vec3(u.yx*.31+.37,l)).rgb;return vec3(a.r*.62+b.r*.38,mix(a.gb,b.gb,.3));}`).replace('#include <color_fragment>',ter?`#include <color_fragment>
+ {vec2 q=vWp.xz;float mac=vn2(q*.09)*.5+vn2(q*.37)*.5;vec3 a=smp(q*.3,0.);if(vS.x>.02)a=mix(a,smp(abs(vWn.y)>.72?q*.16:(abs(vWn.x)>abs(vWn.z)?vWp.zy:vWp.xy)*.16,2.),clamp(vS.x*1.5,0.,1.));if(vS.y>.02)a=mix(a,smp(q*.34,4.),vS.y);
+ diffuseColor.rgb*=(.5+a.r)*(.86+.28*mac);vec2 g=a.gb*2.-1.;gT=vec3(g.x,0.,g.y);}`:`#include <color_fragment>
+ {vec3 an=abs(vWn);float l=floor(vL+.5);vec2 u;vec3 X,Y;if(an.y>.6){u=vWp.xz;X=vec3(1,0,0);Y=vec3(0,0,1);}else if(an.x>an.z){u=vWp.zy;X=vec3(0,0,1);Y=vec3(0,1,0);}else{u=vWp.xy;X=vec3(1,0,0);Y=vec3(0,1,0);}
+ float sc=l<1.5?.36:l<2.5?.24:l<3.5?.85:l<4.5?.34:l<5.5?.42:2.2;if(l==3.&&an.y<.6)u=u.yx;vec3 a=smp(u*sc,l);float mac=vn2(u*.33+vWp.y*.1)*.6+vn2(u*1.1)*.4;diffuseColor.rgb*=(a.r*2.)*(.82+.36*mac);vec2 g=a.gb*2.-1.;gT=X*g.x+Y*g.y;}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(gT,0.)).xyz*'+(ter?'.8':'.85')+'*(1.-smoothstep(40.,150.,length(vViewPosition))*.75));')};return m}
+
+/* ===== باني الأشكال ===== */
+const _c=new T.Color(),_m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler(),_v=new T.Vector3(),BX=new T.BoxGeometry(1,1,1);
+class Geo{constructor(L){this.p=[];this.n=[];this.c=[];this.l=[];this.L=L}
+ add(g,col,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,L){g=g.index?g.toNonIndexed():g.clone();g.applyMatrix4(_m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz)),new T.Vector3(sx,sy,sz)));_c.set(col);const P=g.attributes.position.array,Q=g.attributes.normal.array;for(let i=0;i<P.length;i++){this.p.push(P[i]);this.n.push(Q[i])}const ly=L??this.L??1;for(let i=0;i<P.length/3;i++){this.c.push(_c.r,_c.g,_c.b);this.l.push(ly)}return this}
+ box(x,y,z,w,h,d,col,ry=0,L,rx=0,rz=0){return this.add(BX,col,x,y,z,rx,ry,rz,w,h,d,L)}
+ cyl(x,y,z,r,h,col,seg=10,r2=r,L,rx=0,rz=0){return this.add(new T.CylinderGeometry(r2,r,h,seg),col,x,y,z,rx,0,rz,1,1,1,L)}
+ build(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T.Float32BufferAttribute(this.c,3));g.setAttribute('aL',new T.Float32BufferAttribute(this.l,1));return g}}
+const std=(o={})=>new T.MeshStandardMaterial({vertexColors:true,roughness:.8,envMapIntensity:.8,...o});
+const DM=detail(std());
+const inst=(g,m,n,sh=1)=>{const q=new T.InstancedMesh(g,m,max(1,n));q.castShadow=!!sh;q.receiveShadow=!!sh;q.frustumCulled=false;q.count=n;scene.add(q);return q};
+const meshOf=(geo,sh=1,m=DM)=>{const q=new T.Mesh(geo.build(),m);q.castShadow=q.receiveShadow=!!sh;scene.add(q);return q};
+
+/* ===== الأرض ===== */
+{const sand=new T.Color('#ead6a6'),wet=new T.Color('#bfa47a'),g1=new T.Color('#4f8a34'),g2=new T.Color('#7fa04a'),dirt=new T.Color('#9a7a52'),rock=new T.Color('#9a9488'),c=new T.Color();
+ const g=new T.BufferGeometry(),P=[],C=[],S=[],I=[],ix=(i,j)=>j*(NX+1)+i;
+ for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=WX0+i*CELL,z=WZ0+j*CELL,h=H[ix(i,j)],e=CELL,sl=i>0&&i<NX&&j>0&&j<NZ?hypot(H[ix(i+1,j)]-H[ix(i-1,j)],H[ix(i,j+1)]-H[ix(i,j-1)])/(2*e):0;P.push(x,h,z);
+  const I0=islandAt(x,z),th=I0?I0.th:'',gr=ss(1.5,2.6,h+(fbm(x*.08,z*.08)-.5)*1.6)*(th==='rock'?.55:1);
+  c.copy(wet).lerp(sand,ss(.05,.7,h)).lerp(g1,gr).lerp(g2,gr*clamp(fbm(x*.05+9,z*.05)*1.6-.3,0,1));
+  if(th==='treasure'&&I0&&hypot(x-I0.x,z-I0.z)<16)c.lerp(sand,.85);if(th==='start'&&I0&&hypot(x-I0.x,z-I0.z)<14)c.lerp(dirt,.6);
+  const rk=clamp((sl-.45)*2.2,0,1)+(th==='rock'?ss(4,8,h)*.8:0);c.lerp(rock,clamp(rk,0,1));if(h<0)c.multiplyScalar(.85);
+  C.push(c.r,c.g,c.b);S.push(clamp(rk,0,1),0,0);
+  if(i<NX&&j<NZ){const o=ix(i,j);if(max(H[o],H[o+1],H[o+NX+1],H[o+NX+2])>-6)I.push(o,o+NX+2,o+1,o,o+NX+1,o+NX+2)}}
+ g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setAttribute('aS',new T.Float32BufferAttribute(S,3));g.setIndex(I);g.computeVertexNormals();
+ const m=new T.Mesh(g,detail(new T.MeshStandardMaterial({vertexColors:true,roughness:.95,envMapIntensity:.6}),2));m.receiveShadow=true;scene.add(m)}
+
+/* ===== البحر: لون حسب العمق، ورغوة عند الشاطئ ===== */
+const depT=(()=>{const W=512,Hh=Math.round(512*(WZ1-WZ0)/(WX1-WX0)),d=new Uint8Array(W*Hh*4);for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const x=WX0+(i+.5)/W*(WX1-WX0),z=WZ0+(j+.5)/Hh*(WZ1-WZ0),h=hAt(x,z),o=(j*W+i)*4;d[o]=clamp(Math.round(-h/14*255),0,255);d[o+1]=d[o+2]=0;d[o+3]=255}
+ const t=new T.DataTexture(d,W,Hh,T.RGBAFormat);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})();
+const sea=new T.Mesh(new T.PlaneGeometry(4000,4000).rotateX(-PI/2),new T.ShaderMaterial({uniforms:{t:{value:skyRT.texture},dep:{value:depT},T:{value:0},fogC:{value:scene.fog.color}},vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',fragmentShader:`uniform sampler2D t,dep;uniform float T;uniform vec3 fogC;varying vec3 w;${EQ}${NOISE}
+void main(){vec3 v=w-cameraPosition;float d=length(v);v/=d;vec2 g=vec2(0.);float a=.03;vec2 k=vec2(.22,.11);for(int i=0;i<7;i++){float p=dot(w.xz,k)+T*sqrt(length(k)*9.8)*.6+float(i)*1.7;g+=k*cos(p)*a/length(k);k=mat2(1.18,1.05,-1.05,1.18)*k;a*=.84;}
+ g*=1./(1.+d*.005);g+=(vec2(vn2(w.xz*1.6+T*.7),vn2(w.xz*1.6-T*.7+9.))-.5)*.14/(1.+d*.02);vec3 n=normalize(vec3(-g.x,1.,-g.y)),r=reflect(v,n);r.y=abs(r.y)+.02;
+ vec2 du=vec2((w.x-(${WX0.toFixed(1)}))/${(WX1-WX0).toFixed(1)},(w.z-(${WZ0.toFixed(1)}))/${(WZ1-WZ0).toFixed(1)});float de=(du.x<0.||du.x>1.||du.y<0.||du.y>1.)?1.:texture2D(dep,du).r;de*=14.;
+ vec3 sh=vec3(.30,.86,.84),md=vec3(.05,.55,.68),dp=vec3(.02,.20,.36);vec3 body=mix(sh,md,smoothstep(.2,2.6,de));body=mix(body,dp,smoothstep(2.6,10.,de));
+ float caus=vn2(w.xz*.5+T*.3)*vn2(w.xz*.9-T*.25);body+=vec3(.25,.3,.25)*caus*(1.-smoothstep(.3,2.5,de))*.6;
+ float f=.02+.98*pow(1.-max(dot(-v,n),0.),5.);vec3 c=mix(body,min(texture2D(t,eq(normalize(r))).rgb,vec3(8.)),f*.85);
+ float fo=(1.-smoothstep(.05,.42+.18*sin(T*1.3+w.x*.2+w.z*.17),de))*(.55+.45*vn2(w.xz*1.3+T*.5));c=mix(c,vec3(1.05),clamp(fo,0.,1.)*.85);
+ float sp=pow(max(dot(r,${V3(SUN)}),0.),300.);c+=vec3(3.,2.8,2.4)*sp;
+ float fg=1.-exp(-pow(d/1300.,1.7));c=mix(c,fogC,fg);
+ gl_FragColor=vec4(c,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}));sea.position.y=0;sea.receiveShadow=false;scene.add(sea);
+
+/* ===== النخيل والشجيرات والصخور ===== */
+const palms=[],shrubs=[],rocks=[],solids=[];
+const solid=(x,z,r)=>solids.push({x,z,r});
+const freeAt=(x,z,r)=>!solids.some(s=>hypot(s.x-x,s.z-z)<s.r+r)&&!ISL.some(I=>hypot(x-I.d0.x,z-I.d0.z)<6||hypot(x-I.x,z-I.z)<(I.k==='S'||I.k==='T'?18:0));
+function scatter(I){const n=I.th==='palm'?70:I.th==='treasure'?55:I.th==='hut'?38:I.th==='rock'?16:40,nr=I.th==='rock'?60:14,ns=I.th==='palm'?60:40;
+ for(let t=0,k=0;k<n&&t<900;t++){const a=sr()*2*PI,d=sqrt(sr())*I.r*.95,x=I.x+cos(a)*d,z=I.z+sin(a)*d,h=hAt(x,z);if(h<.5||!freeAt(x,z,1.2))continue;const s=.8+sr()*.45;palms.push([x,h-.1,z,s,sr()*6.3]);solid(x,z,.45);k++}
+ for(let t=0,k=0;k<nr&&t<900;t++){const a=sr()*2*PI,d=sqrt(sr())*I.r*1.05,x=I.x+cos(a)*d,z=I.z+sin(a)*d,h=hAt(x,z);if(h<-.4||!freeAt(x,z,1))continue;const s=I.th==='rock'?.7+sr()*2.6:.4+sr()*1.1;rocks.push([x,h-.15*s,z,s,sr()*6.3]);if(s>.7)solid(x,z,s*.85);k++}
+ for(let t=0,k=0;k<ns&&t<900;t++){const a=sr()*2*PI,d=sqrt(sr())*I.r*.9,x=I.x+cos(a)*d,z=I.z+sin(a)*d,h=hAt(x,z);if(h<1.2||!freeAt(x,z,.6))continue;shrubs.push([x,h-.05,z,.6+sr()*.7,sr()*6.3]);k++}}
+
+/* ===== المجسّمات: أكواخ ومراسي ولافتات ===== */
+const world=new Geo(3),glowG=new Geo(1);
+const WOOD='#6b4a2c',WOOD2='#8a6440',THATCH='#c9a866';
+function hut(x,z,a,s=1){const y=hAt(x,z),c=cos(a),sn=sin(a),R2=(u,v)=>[x+u*c-v*sn,z+u*sn+v*c];
+ for(const[u,v]of[[-1.8,-1.8],[1.8,-1.8],[-1.8,1.8],[1.8,1.8]]){const[p,q]=R2(u*s,v*s);world.cyl(p,y+.4,q,.14,1.4,'#5a3d24',6)}
+ const B=(u,v,w,hh,d,yy,col,L)=>{const[p,q]=R2(u*s,v*s);world.box(p,y+yy,q,w*s,hh,d*s,col,-a,L)};
+ B(0,0,4.2,.18,4.2,.95,WOOD2);B(0,-2,4,2.2,.16,2.1,WOOD);B(0,2,4,.9,.16,1.5,WOOD);B(-2,0,.16,2.2,4,2.1,WOOD);B(2,0,.16,2.2,4,2.1,WOOD);B(-1.3,2,1.4,2.2,.16,2.1,WOOD);B(1.3,2,1.4,2.2,.16,2.1,WOOD);B(0,2,1.2,.5,.16,2.95,WOOD);
+ world.add(new T.ConeGeometry(3.9*s,2.4,4),THATCH,x,y+4.3,z,0,PI/4-a,0,1,1,1,1);world.add(new T.ConeGeometry(4.15*s,.5,4),'#a88a4e',x,y+3.2,z,0,PI/4-a,0,1,1,1,1);
+ solid(x,z,3*s);const[p,q]=R2(0,3.2*s);return{x:p,z:q}}
+function pier(I){const a=I.da,c=cos(a),s=sin(a),L=hypot(I.d1.x-I.d0.x,I.d1.z-I.d0.z),W=I.k==='S'?4:2.8;
+ for(let d=0;d<=L;d+=.62){const x=I.d0.x+c*d,z=I.d0.z+s*d;world.box(x,1.25,z,.5,.12,W,(floor(d/.62)%3)?WOOD2:'#7a5634',-a)}
+ for(let d=0;d<=L;d+=3.1)for(const k of[-1,1]){const x=I.d0.x+c*d-s*k*W/2,z=I.d0.z+s*d+c*k*W/2;world.cyl(x,-.5,z,.16,3.6,'#4f3720',7)}
+ for(let d=0;d<=L;d+=3.1)for(const k of[-1,1]){const x=I.d0.x+c*d-s*k*(W/2+.05),z=I.d0.z+s*d+c*k*(W/2+.05);world.cyl(x,1.85,z,.07,1.1,'#5a3d24',6)}
+ for(let d=0;d<L;d+=.5)for(const k of[-1,1]){const x=I.d0.x+c*d-s*k*(W/2+.05),z=I.d0.z+s*d+c*k*(W/2+.05);world.box(x,2.35,z,.55,.08,.08,'#5a3d24',-a)}}
+/* لافتة بنص عربي على لوح خشب */
+function textTex(lines,w,h,o={}){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const paint=()=>{const x=cv.getContext('2d');x.clearRect(0,0,w,h);x.fillStyle=o.bg||'#7a5634';x.fillRect(0,0,w,h);
+ if(o.grain!==false)for(let i=0;i<60;i++){x.strokeStyle=`rgba(40,22,10,${.08+hash(i,3)*.12})`;x.lineWidth=1+hash(i,w)*2;x.beginPath();const y=hash(i,7)*h;x.moveTo(0,y);x.bezierCurveTo(w*.3,y+hash(i,8)*8-4,w*.6,y+hash(i,9)*8-4,w,y+hash(i,5)*6-3);x.stroke()}
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';lines.forEach((L,i)=>{x.font=L.f||`400 ${L.s||64}px Lalezar, Alexandria, sans-serif`;if(o.carve){x.fillStyle='rgba(255,255,255,.35)';x.fillText(L.t,w/2+2,L.y*h+3);x.fillStyle='rgba(20,16,12,.82)';x.fillText(L.t,w/2,L.y*h)}else{x.fillStyle=L.c||'#fdf3dc';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=6;x.fillText(L.t,w/2,L.y*h);x.shadowBlur=0}});
+ t.needsUpdate=true};paint();redraws.push(paint);return t}
+function sign(x,z,a,lines,w=3.2,h=1.4,y0=2.2){const y=hAt(x,z);world.cyl(x-sin(a)*w*.42,y+y0/2,z+cos(a)*w*.42,.09,y0+h,'#4f3720',6);world.cyl(x+sin(a)*w*.42,y+y0/2,z-cos(a)*w*.42,.09,y0+h,'#4f3720',6);
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:textTex(lines,512,Math.round(512*h/w)),roughness:.9,side:T.DoubleSide}));m.position.set(x,y+y0+h/2-.1,z);m.rotation.y=-a+PI/2;m.castShadow=true;scene.add(m);return m}
+
+/* الجزر: محتواها حسب طابعها */
+const chests=[],stones=[],flags=[],redraws=[];let treasure=null;
+const WORD='كنوز',NI=4;
+ISL.forEach(I=>{pier(I);scatter(I)});
+ISL.forEach(I=>{const a=I.da;sign(I.d0.x-cos(a)*2.5+sin(a)*3.2,I.d0.z-sin(a)*2.5-cos(a)*3.2,a+PI/2,[{t:I.name,y:.5,s:78}],3.6,1.3,1.6);
+ if(I.th==='hut')for(let k=0;k<5;k++){const b=a+PI+(k-2)*.7,d=I.r*.45+(k%2)*6,x=I.x+cos(b)*d,z=I.z+sin(b)*d;if(hAt(x,z)>1)I['hut'+k]=hut(x,z,b+PI/2+.3,1+(k%2)*.15)}
+ if(I.th==='palm'||I.th==='rock'){const b=a+2.2,x=I.x+cos(b)*I.r*.4,z=I.z+sin(b)*I.r*.4;if(hAt(x,z)>1&&I.th!=='rock')I.hut0=hut(x,z,b,.9)}});
+
+/* ===== صناديق ونقوش: لكل جزيرة وسط ثلاثة صناديق مخبّأة ونقش واحد ===== */
+function chestMesh(sc,gold){const g=new T.Group(),b=new Geo(3),l=new Geo(3),W=.9*sc,Hh=.55*sc,D=.6*sc;
+ b.box(0,Hh/2,0,W,Hh,D,'#6e4325');for(const u of[-.36,.36])b.box(u*W,Hh/2,0,.07*sc,Hh+.01,D+.02,'#c79a2e',0,5);b.box(0,Hh*.12,0,W+.02,.06*sc,D+.02,'#c79a2e',0,5);
+ if(gold)for(let i=0;i<26;i++)b.cyl((R()-.5)*W*.8,Hh+.02+R()*.08*sc,(R()-.5)*D*.7,.06*sc,.02*sc,'#ffcc33',10,.06*sc,5);
+ l.add(new T.CylinderGeometry(D/2,D/2,W,14,1,false,0,PI),'#7a4b2a',0,0,D/2,0,0,PI/2,1,1,1);for(const u of[-.36,.36])l.add(new T.CylinderGeometry(D/2+.012,D/2+.012,.07*sc,14,1,false,0,PI),'#c79a2e',u*W,0,D/2,0,0,PI/2,1,1,1,5);
+ l.box(0,0,D+.01,.14*sc,.2*sc,.04,'#e0b23a',0,5);
+ const m1=new T.Mesh(b.build(),DM),m2=new T.Mesh(l.build(),DM);m1.castShadow=m1.receiveShadow=m2.castShadow=true;const pv=new T.Group();pv.position.set(0,Hh,-D/2);pv.add(m2);g.add(m1,pv);g.lid=pv;return g}
+function placeSpot(I,k,avoid){for(let t=0;t<400;t++){const a=sr()*2*PI,d=(.35+sr()*.55)*I.r,x=I.x+cos(a)*d,z=I.z+sin(a)*d,h=hAt(x,z);if(h<.8||avoid.some(p=>hypot(p.x-x,p.z-z)<14)||hypot(x-I.d0.x,z-I.d0.z)<10)continue;
+  /* قرب صخرة أو نخلة أو كوخ عشان يكون مخبّأ */const near=rocks.concat(palms).find(r=>hypot(r[0]-x,r[2]-z)<2.6&&hypot(r[0]-x,r[2]-z)>1.2);if(!near&&t<300)continue;return{x,z,h}}return{x:I.x,z:I.z,h:hAt(I.x,I.z)}}
+const STONE_TXT=[];{const L=[...WORD];STONE_TXT.push({t:`أول رمز «${L[0]}»`,h:`كلمة السر تبدأ بالرمز «${L[0]}»`},{t:`آخر رمز «${L[L.length-1]}»`,h:`آخر رمز في كلمة السر هو «${L[L.length-1]}»`});for(let i=1;i<L.length-2;i++)STONE_TXT.push({t:`«${L[i]}» قبل «${L[i+1]}»`,h:`الرمز «${L[i]}» يجي مباشرة قبل «${L[i+1]}»`})}
+while(STONE_TXT.length<NI)STONE_TXT.push({t:`«${[...WORD][1]}» بعد «${[...WORD][0]}»`,h:`الرمز «${[...WORD][1]}» يجي مباشرة بعد «${[...WORD][0]}»`});
+const MID=ISL.filter(I=>I.k==='M');
+MID.forEach((I,mi)=>{const used=[];for(let k=0;k<3;k++){const p=placeSpot(I,k,used);used.push(p);const m=chestMesh(1,0);m.position.set(p.x,p.h-.03,p.z);m.rotation.y=sr()*6.3;scene.add(m);chests.push({I:I.i,k,x:p.x,z:p.z,m,open:{}});solid(p.x,p.z,.6)}
+ const p=placeSpot(I,9,used),s=new Geo(2);s.add(new T.BoxGeometry(2.2,1.6,.45),'#a49d90',0,.75,0,.05,0,.04);s.add(new T.BoxGeometry(2.5,.3,.7),'#8f887c',0,.05,0);const m=new T.Mesh(s.build(),DM);m.castShadow=m.receiveShadow=true;
+ const tx=STONE_TXT[mi],pl=new T.Mesh(new T.PlaneGeometry(1.9,1.2),new T.MeshStandardMaterial({map:textTex([{t:'نقش قديم',y:.22,s:44},{t:tx.t,y:.62,s:70}],512,320,{bg:'#a49d90',carve:true,grain:false}),roughness:.95,transparent:false}));pl.position.set(0,.85,.235);
+ const g=new T.Group();g.add(m,pl);g.position.set(p.x,p.h-.05,p.z);g.rotation.y=atan2(I.x-p.x,I.z-p.z);scene.add(g);stones.push({I:I.i,x:p.x,z:p.z,h:tx.h,read:{}});solid(p.x,p.z,1.1)});
+/* جزيرة الكنز: منصة حجرية بمشاعل، وصندوق كبير يلمع، وعمود ضوء يُرى من بعيد */
+{const I=ISL[5],y=hAt(I.x,I.z),s=new Geo(2);s.cyl(I.x,y+.15,I.z,6.5,.5,'#b7ad9a',32);s.cyl(I.x,y+.5,I.z,4.2,.4,'#c4baa6',32);
+ for(let k=0;k<8;k++){const a=k/8*2*PI,x=I.x+cos(a)*6,z=I.z+sin(a)*6;s.cyl(x,y+1.1,z,.12,2,'#4f3720',6,.12,3);glowG.add(new T.SphereGeometry(.22,8,6),'#ffb347',x,y+2.25,z);solid(x,z,.3)}
+ for(let k=0;k<14;k++){const a=k/14*2*PI+.2,x=I.x+cos(a)*9.5,z=I.z+sin(a)*9.5;s.add(new T.DodecahedronGeometry(.6+R()*.4),'#9d968a',x,y+.2,z,R(),R(),R(),1,.7,1)}
+ meshOf(s);const m=chestMesh(2.1,1);m.position.set(I.x,y+.7,I.z);m.rotation.y=PI/2;scene.add(m);solid(I.x,I.z,1.6);
+ const beam=new T.Mesh(new T.CylinderGeometry(1.3,2.6,140,24,1,true),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{T:sea.material.uniforms.T},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float T;varying vec2 u;void main(){float a=(1.-u.y)*.55*(.7+.3*sin(T*2.+u.y*9.));gl_FragColor=vec4(1.,.82,.35,a*smoothstep(0.,.08,u.y));}'}));beam.position.set(I.x,y+70,I.z);scene.add(beam);
+ const lt=new T.PointLight('#ffb347',30,22,1.6);lt.position.set(I.x,y+4,I.z);scene.add(lt);treasure={I:5,x:I.x,z:I.z,m,beam,lt,y}}
+/* جزيرة البداية: قوس ورايات الفرق ونار مخيّم */
+const TCOL=['#ff6a3d','#ffd23f','#3fa9ff','#b07bff','#2fd18a','#ff5fa8'];
+{const I=ISL[0],y=hAt(I.x,I.z),a=I.da;const ax=I.x+cos(a)*8,az=I.z+sin(a)*8;
+ for(const k of[-1,1])world.cyl(ax-sin(a)*k*3.2,y+2.4,az+cos(a)*k*3.2,.22,4.8,'#5a3d24',8);world.box(ax,y+4.9,az,.4,.45,7.4,'#6b4a2c',-a);
+ const ar2=new T.Mesh(new T.PlaneGeometry(6.2,1.4),new T.MeshStandardMaterial({map:textTex([{t:'جزيرة البداية',y:.52,s:96}],768,174),side:T.DoubleSide,roughness:.9}));ar2.position.set(ax,y+4.1,az);ar2.rotation.y=-a+PI/2;scene.add(ar2);
+ TCOL.forEach((tc,k)=>{const b=a+PI+(k-2.5)*.36,x=I.x+cos(b)*11,z=I.z+sin(b)*11,yy=hAt(x,z);world.cyl(x,yy+3,z,.07,6,'#d9d2c4',6,.07,5);const f=new T.Mesh(new T.PlaneGeometry(1.8,1.1,8,1),new T.MeshStandardMaterial({color:tc,side:T.DoubleSide,roughness:.8}));f.position.set(x+.9,yy+5.4,z);f.castShadow=true;f.userData.flag=1;scene.add(f);flags.push(f);solid(x,z,.2)});
+ for(let k=0;k<8;k++){const b=k/8*2*PI;world.add(new T.DodecahedronGeometry(.32),'#8d877c',I.x+cos(b)*1.1,y+.1,I.z+sin(b)*1.1,b,b,0,1,.6,1,2)}for(let k=0;k<5;k++)world.cyl(I.x+(R()-.5)*.6,y+.15,I.z+(R()-.5)*.6,.08,1.2,'#4f3720',5,.08,3,(R()-.5)*1.2,PI/2);
+ glowG.add(new T.ConeGeometry(.45,1.2,7),'#ff9a3c',I.x,y+.7,I.z);solid(I.x,I.z,1.4)}
+meshOf(world);{const gm=new T.MeshBasicMaterial({vertexColors:true});gm.color.setScalar(2.6);scene.add(new T.Mesh(glowG.build(),gm))}
+
+/* ===== المجسمات المكررة ===== */
+const view0={palms:()=>{}};
+{const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),k=.72+fbm(X*1.7+9,Y*1.9+Z*1.3+5)*.5;p.setXYZ(i,X*k,Y*k*.75,Z*k)}g.computeVertexNormals();const ge=new Geo(2);const q=inst(ge.add(g,'#a39d92').build(),detail(std({roughness:.95})),rocks.length);rocks.forEach(([x,y,z,s,a],i)=>q.setMatrixAt(i,_m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(a*.1,a,0)),new T.Vector3(s,s*.8,s))))}
+{const g=new Geo(3);for(let i=0;i<9;i++)g.cyl(sin(i*.3)*.12,.35+i*.74,0,.185-i*.004,.78,'#7d6952',10,.18-i*.004);for(let i=0;i<34;i++){const y=.12+i*.195,x=sin(i*.079)*.12,R0=.185-i*.0009;for(let j=0;j<6;j++){const a=j*1.047+i*.52;g.add(BX,(i+j)%3?'#8a755b':'#756049',x+cos(a)*R0,y,sin(a)*R0,0,-a,-.32,.045,.13,.13)}}
+ const pmT=detail(std({roughness:.95})),q=inst(g.build(),pmT,palms.length),g9=new Geo(3);for(let i=0;i<5;i++)g9.cyl(sin(i*.5)*.12,.6+i*1.33,0,.19-i*.006,1.4,'#7d6952',6,.185-i*.006);const q9=inst(g9.build(),pmT,palms.length,0);
+ const f=new T.BufferGeometry(),P=[],Nn=[],Uu=[],I=[];for(let i=0;i<30;i++){const a=i*2.399,ring=i/30,up=1.25-ring*1.75,L=3.1+hash(i,2)*.6,seg=6;let x=.1,y=6.72-ring*.25,t=up;const wd=.52,b=P.length/3,ca=cos(a),sa=sin(a);for(let k=0;k<=seg;k++){for(const v of[-1,0,1]){const w=v*wd,h=y-abs(v)*.16*(1-k/seg*.4);P.push(x*ca-w*sa,h,x*sa+w*ca);Nn.push(ca*-sin(t)*.4+(-sa)*v*.35,.9,sa*-sin(t)*.4+ca*v*.35);Uu.push(k/seg,.5+v*.5)}x+=cos(t)*L/seg;y+=sin(t)*L/seg;t-=.13+.34*k/seg+(1-ring)*.05;if(k<seg)for(const c of[0,1]){const o=b+k*3+c;I.push(o,o+3,o+1,o+1,o+3,o+4)}}}
+ f.setAttribute('position',new T.Float32BufferAttribute(P,3));f.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));f.setAttribute('uv',new T.Float32BufferAttribute(Uu,2));f.setIndex(I);const fm=mapTex('frond.webp',1),mt=new T.MeshStandardMaterial({map:fm,alphaTest:.4,side:T.DoubleSide,roughness:.75,envMapIntensity:.9});mt.color.setRGB(1.05,1.25,1.0);const q2=inst(f,mt,palms.length);q2.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:fm,alphaTest:.4,side:T.DoubleSide});
+ const f8=f.clone();{const I8=[];for(let i=0;i<30;i+=1.6){const b=floor(i)*21;for(let k=0;k<6;k+=2)for(const c of[0,1]){const o=b+k*3+c;I8.push(o,o+6,o+1,o+1,o+6,o+7)}}f8.setIndex(I8)}const q8=inst(f8,mt,palms.length,0);
+ const d=new Geo(1);for(let i=0;i<4;i++){const a=i*1.6+.5;for(let j=0;j<8;j++)d.add(new T.SphereGeometry(.11,6,5),'#5a4a20',cos(a)*(.38+hash(i,j)*.12),6.35-hash(j,i)*.45,sin(a)*(.38+hash(j,i+5)*.12))}const q3=inst(d.build(),std(),palms.length);
+ const PM=palms.map(([x,y,z,s,a])=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(.06*sin(a*3),a,.07*cos(a*5))),new T.Vector3(s,s,s)));
+ view0.palms=()=>{let a=0,b=0;const X=cam.position.x,Z=cam.position.z,L=HQ?(TOUCH?60:90):45;palms.forEach((p,i)=>{const dd=hypot(p[0]-X,p[2]-Z);if(dd<L){q.setMatrixAt(a,PM[i]);q2.setMatrixAt(a,PM[i]);q3.setMatrixAt(a++,PM[i])}else{q9.setMatrixAt(b,PM[i]);q8.setMatrixAt(b++,PM[i])}});for(const m of[q,q2,q3]){m.count=a;m.visible=a>0;m.instanceMatrix.needsUpdate=true}for(const m of[q9,q8]){m.count=b;m.visible=b>0;m.instanceMatrix.needsUpdate=true}};
+ const sg=new T.BufferGeometry(),p2=[],n2=[],u2=[],i2=[];for(let k=0;k<4;k++){const a=k*PI/4,c=cos(a),s=sin(a),b=p2.length/3;for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]]){p2.push((u-.5)*2.5*c,v*2-.05,(u-.5)*2.5*s);n2.push((u-.5)*c*.8,.8,(u-.5)*s*.8);u2.push(u,v)}i2.push(b,b+1,b+2,b,b+2,b+3)}sg.setAttribute('position',new T.Float32BufferAttribute(p2,3));sg.setAttribute('normal',new T.Float32BufferAttribute(n2,3));sg.setAttribute('uv',new T.Float32BufferAttribute(u2,2));sg.setIndex(i2);const st=mapTex('shrub.webp',1),sm=new T.MeshStandardMaterial({map:st,alphaTest:.35,side:T.DoubleSide,roughness:.9,envMapIntensity:.8});sm.color.setRGB(.95,1.35,.85);const q4=inst(sg,sm,shrubs.length);q4.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:st,alphaTest:.35,side:T.DoubleSide});shrubs.forEach(([x,y,z,s,a],i)=>q4.setMatrixAt(i,_m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(0,a,0)),new T.Vector3(s,s*(.75+hash(i,1)*.5),s))))}
+
+/* ===== القوارب: هيكل منحني وشراع بلون الفريق ===== */
+function boatMesh(col){const g=new T.Group(),G=new Geo(3),P=[],N=12,L=6.4;const sec=(t)=>{const z=(t-.5)*L,w=1.35*Math.pow(1-Math.pow(abs(t-.45)/.55,2.2),.55)+.02,bow=ss(.7,1,t);return{z,w,top:.95+bow*.35,bot:-.35+bow*.5}};
+ const geo=new T.BufferGeometry(),pos=[],idx=[];const ring=[];for(let i=0;i<=N;i++){const s=sec(i/N),r=[];for(let k=0;k<=6;k++){const a=k/6*PI,x=-cos(a)*s.w,y=s.top-(s.top-s.bot)*sin(a)*(1-abs(cos(a))*.25);r.push(pos.length/3);pos.push(x,y,s.z)}ring.push(r)}
+ for(let i=0;i<N;i++)for(let k=0;k<6;k++){const a=ring[i][k],b=ring[i][k+1],c=ring[i+1][k],d=ring[i+1][k+1];idx.push(a,c,b,b,c,d)}geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+ G.add(geo,'#7b5232');
+ for(let i=1;i<N;i+=2){const s=sec(i/N);G.box(0,.55,s.z,s.w*1.85,.08,.42,'#a47a4e')}
+ G.cyl(0,2.9,.4,.09,4.6,'#5a3d24',8);G.box(0,1.0,.4,.12,.12,3,'#5a3d24');G.box(0,1.15,-1.6,1.8,.1,.5,'#8a6440');G.box(0,1.15,1.4,1.8,.1,.5,'#8a6440');
+ const m=new T.Mesh(G.build(),DM);m.castShadow=m.receiveShadow=true;g.add(m);
+ const sg=new T.PlaneGeometry(2.6,3.6,6,8),p=sg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,(1-((x/1.3)**2))*.38*(1-abs(y)/3.6))}sg.computeVertexNormals();
+ const sail=new T.Mesh(sg,new T.MeshStandardMaterial({color:col,side:T.DoubleSide,roughness:.85}));sail.position.set(0,3.2,.55);sail.rotation.y=PI/2;sail.castShadow=true;g.add(sail);
+ const fl=new T.Mesh(new T.PlaneGeometry(.7,.4),new T.MeshStandardMaterial({color:col,side:T.DoubleSide}));fl.position.set(0,5.25,.75);fl.rotation.y=PI/2;g.add(fl);
+ const wk=new T.Mesh(new T.PlaneGeometry(4,9),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{T:sea.material.uniforms.T,s:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform float T,s;varying vec2 u;${NOISE}void main(){float x=abs(u.x-.5)*2.,y=u.y;float v=smoothstep(.15,0.,abs(x-(1.-y)*.85))*(1.-y)+smoothstep(.35,0.,x)*(1.-y)*.6;float n=vn2(vec2(u.x*20.,u.y*30.+T*6.));gl_FragColor=vec4(1.,1.,1.,v*n*s*.8);}`}));wk.rotation.x=-PI/2;wk.position.set(0,.06-0,-L/2-4.2);wk.renderOrder=1;g.add(wk);g.wake=wk;
+ scene.add(g);return g}
+
+/* ===== الأشخاص (Rocketbox، رخصة MIT) — مشي وركض ملتقطان، وكل النسخ بأمر رسم واحد ===== */
+const NB=22,ROWS=32,PB_={ch:[],cl:[],par:[],ready:false};let time=0;
+const qm=(o,oi,a,ai,b,bi)=>{const x=a[ai],y=a[ai+1],z=a[ai+2],w=a[ai+3],X=b[bi],Y=b[bi+1],Z=b[bi+2],Q=b[bi+3];o[oi]=x*Q+w*X+y*Z-z*Y;o[oi+1]=y*Q+w*Y+z*X-x*Z;o[oi+2]=z*Q+w*Z+x*Y-y*X;o[oi+3]=w*Q-x*X-y*Y-z*Z};
+const qv=(o,oi,q,qi,x,y,z)=>{const a=q[qi],b=q[qi+1],c=q[qi+2],w=q[qi+3],tx=2*(b*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-b*x);o[oi]=x+w*tx+b*tz-c*ty;o[oi+1]=y+w*ty+c*tx-a*tz;o[oi+2]=z+w*tz+a*ty-b*tx};
+const qax=(x,y,z,a)=>{const s=sin(a/2);return[x*s,y*s,z*s,cos(a/2)]};
+const GQ=new Float32Array(NB*4),GP=new Float32Array(NB*3),LQ=new Float32Array(NB*4),LQ2=new Float32Array(NB*4),TQ=new Float32Array(NB*4),TQ2=new Float32Array(NB*4);
+function clip(c,ph,o){const C=PB_.cl[c],f=((ph%1)+1)%1*(C.n-1),i=floor(f),k=f-i,a=i*NB*4,b=min(i+1,C.n-1)*NB*4;for(let j=0;j<NB*4;j++)o[j]=C.q[a+j]*(1-k)+C.q[b+j]*k;const u=C.t[i],v=C.t[min(i+1,C.n-1)];return[lerp(u[0],v[0],k),lerp(u[1],v[1],k),lerp(u[2],v[2],k)]}
+const mixQ=(a,b,k)=>{for(let i=0;i<NB*4;i+=4){const d=a[i]*b[i]+a[i+1]*b[i+1]+a[i+2]*b[i+2]+a[i+3]*b[i+3],s=d<0?-k:k;for(let j=0;j<4;j++)a[i+j]=a[i+j]*(1-k)+b[i+j]*s}};
+function solve(e,cv,row){const ch=PB_.ch[cv],par=PB_.par,sp=e.spd;
+ const W1=PB_.cl[1],R1=PB_.cl[2],F1=PB_.cl[3],stride=sp<2.6?W1.dist:sp<6.3?lerp(W1.dist,R1.dist,clamp((sp-2.6)/1.2,0,1)):lerp(R1.dist,F1.dist*.62,clamp((sp-6.3)/1.4,0,1));
+ let dt=time-(e.pt??time);if(dt<0||dt>.3)dt=.016;e.pt=time;e.ph=((e.ph??e.id*.37)+sp*dt/(stride||1.5))%1;e.ck=lerp(e.ck||0,e.cr?1:0,.15);
+ let t=clip(0,time*.36+e.id*.31,LQ);
+ if(sp>.15){const a=sp<3?1:2,k=min(1,sp/1.6);let u=clip(a,e.ph,LQ2);if(sp>=2.2&&sp<3.8){const z=clamp((sp-2.2)/1.6,0,1);TQ.set(LQ2);const p=clip(a==1?2:1,e.ph,LQ2);mixQ(TQ,LQ2,a==1?z:1-z);LQ2.set(TQ);u=u.map((q,i)=>lerp(q,p[i],a==1?z:1-z))}mixQ(LQ,LQ2,k);t=t.map((q,i)=>lerp(q,u[i],k))}
+ if(e.ck>.02){const u=clip(4,time*.14+e.id*.2,TQ2);mixQ(LQ,TQ2,e.ck);t[1]=lerp(t[1],u[1],e.ck)}
+ const Rq=qax(0,1,0,e.yaw),Pq=qax(1,0,0,-.04*min(1,sp/6)),RP=[0,0,0,0];qm(RP,0,Rq,0,Pq,0);
+ for(let i=0;i<NB;i++){let l=hypot(LQ[i*4],LQ[i*4+1],LQ[i*4+2],LQ[i*4+3])||1;for(let j=0;j<4;j++)LQ[i*4+j]/=l;
+  if(par[i]<0){qm(GQ,0,RP,0,LQ,0);GP[0]=e.x;GP[1]=e.y+t[1]*(ch.h/.8985);GP[2]=e.z;const o=[0,0,0];qv(o,0,Rq,0,t[0],0,0);GP[0]+=o[0];GP[2]+=o[2]}
+  else{const p=par[i];qm(GQ,i*4,GQ,p*4,LQ,i*4);const o=ch.lt;qv(GP,i*3,GQ,p*4,o[i*3],o[i*3+1],o[i*3+2]);GP[i*3]+=GP[p*3];GP[i*3+1]+=GP[p*3+1];GP[i*3+2]+=GP[p*3+2]}}
+ const D=ch.data,ib=ch.ib;for(let i=0;i<NB;i++){const x=GQ[i*4],y=GQ[i*4+1],z=GQ[i*4+2],w=GQ[i*4+3],m0=1-2*(y*y+z*z),m1=2*(x*y-z*w),m2=2*(x*z+y*w),m3=2*(x*y+z*w),m4=1-2*(x*x+z*z),m5=2*(y*z-x*w),m6=2*(x*z-y*w),m7=2*(y*z+x*w),m8=1-2*(x*x+y*y),o=(row*NB*3+i*3)*4,b=i*12,M=[m0,m1,m2,GP[i*3],m3,m4,m5,GP[i*3+1],m6,m7,m8,GP[i*3+2]];
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++)D[o+r*4+c]=M[r*4]*ib[b+c]+M[r*4+1]*ib[b+4+c]+M[r*4+2]*ib[b+8+c]+(c==3?M[r*4+3]:0)}}
+const SKH=`attribute vec4 aJ,aW;attribute float aRow;uniform highp sampler2D bt;mat4 bmx(float j){int x=int(j+.5)*3,y=int(aRow+.5);vec4 a=texelFetch(bt,ivec2(x,y),0),b=texelFetch(bt,ivec2(x+1,y),0),c=texelFetch(bt,ivec2(x+2,y),0);return mat4(a.x,b.x,c.x,0.,a.y,b.y,c.y,0.,a.z,b.z,c.z,0.,a.w,b.w,c.w,1.);}\n`;
+const skin=(m,tex,col)=>{m.customProgramCacheKey=()=>'sk'+col;m.onBeforeCompile=s=>{s.uniforms.bt={value:tex};s.vertexShader=(col?'attribute vec3 aT;varying vec3 vT;\n':'')+SKH+s.vertexShader.replace('#include <beginnormal_vertex>','mat4 sk=aW.x*bmx(aJ.x)+aW.y*bmx(aJ.y)+aW.z*bmx(aJ.z)+aW.w*bmx(aJ.w);vec3 objectNormal=normalize(mat3(sk)*normal);').replace('#include <begin_vertex>',(col?'vT=aT;':'mat4 sk=aW.x*bmx(aJ.x)+aW.y*bmx(aJ.y)+aW.z*bmx(aJ.z)+aW.w*bmx(aJ.w);')+'vec3 transformed=(sk*vec4(position,1.)).xyz;');if(col)s.fragmentShader='varying vec3 vT;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=vT;')};return m};
+async function loadPeople(){loadT+=2;const[m,b]=await Promise.all([fetch(ASSET+'people.json').then(r=>r.json()).then(x=>(loadN++,prog(),x)),fetch(ASSET+'people.bin').then(r=>r.arrayBuffer()).then(x=>(loadN++,prog(),x))]);
+ const arr=(k,[o,n])=>new k(b,o,n);PB_.par=m.par;PB_.cl=m.clips.map(c=>({...c,q:arr(Int16Array,c.q)}));
+ m.chars.forEach((c,ci)=>{const o={bp:[],bq:new Float32Array(NB*4),lt:new Float32Array(NB*3),ib:new Float32Array(NB*12),h:-c.foot,data:new Float32Array(NB*3*4*ROWS)},mt=[];
+  c.bind.forEach((g,i)=>{const M=new T.Matrix4().set(...g,0,0,0,1);mt.push(M);const q=new T.Quaternion(),p=new T.Vector3(),s=new T.Vector3();M.decompose(p,q,s);o.bp.push([p.x,p.y,p.z]);o.bq.set([q.x,q.y,q.z,q.w],i*4);const I=M.clone().invert(),E=I.elements;for(let r=0;r<3;r++)for(let k=0;k<4;k++)o.ib[i*12+r*4+k]=E[k*4+r];if(m.par[i]>=0){const l=p.clone().applyMatrix4(mt[m.par[i]].clone().invert());o.lt.set([l.x,l.y,l.z],i*3)}});
+  o.tex=new T.DataTexture(o.data,NB*3,ROWS,T.RGBAFormat,T.FloatType);o.tex.needsUpdate=true;
+  const map=mapTex('c'+ci+'_1k.webp',1);
+  const mat=skin(new T.MeshStandardMaterial({map,roughness:.78,metalness:0,alphaTest:.45,envMapIntensity:.8}),o.tex,1),dep=skin(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map,alphaTest:.45}),o.tex,0);
+  o.lod=c.lod.map(L=>{const g=new T.InstancedBufferGeometry(),A=(n,a,s,z)=>g.setAttribute(n,new T.BufferAttribute(a,s,z));const P=arr(Int16Array,L.p),p=new Float32Array(P.length);for(let i=0;i<p.length;i++)p[i]=P[i]/8192;A('position',p,3);A('normal',arr(Int8Array,L.n),3,true);A('uv',arr(Uint16Array,L.u),2,true);A('aJ',arr(Uint8Array,L.j),4);A('aW',arr(Uint8Array,L.w),4,true);g.setIndex(new T.BufferAttribute(arr(Uint16Array,L.i),1));g.setAttribute('aRow',new T.InstancedBufferAttribute(new Float32Array(ROWS),1));g.setAttribute('aT',new T.InstancedBufferAttribute(new Float32Array(ROWS*3),3));g.instanceCount=0;const q=new T.Mesh(g,mat);q.customDepthMaterial=dep;q.castShadow=q.receiveShadow=true;q.frustumCulled=false;q.visible=false;scene.add(q);return q});PB_.ch.push(o)});
+ PB_.ready=true;prog()}
+const charOf=e=>(e.id*5+1)%8;
+function drawChars(){if(!PB_.ready)return;const n=PB_.ch.map(()=>[0,0]);let r=0;
+ for(const e of ents){const c=charOf(e),ch=PB_.ch[c];solve(e,c,e.id);const d=hypot(e.x-cam.position.x,e.z-cam.position.z),l=d<30?0:1,q=ch.lod[l],i=n[c][l]++;q.geometry.attributes.aRow.array[i]=e.id;q.geometry.attributes.aT.array.set(e.tint,i*3);
+  ringI.setMatrixAt(r,_m.compose(_v.set(e.x,e.y+.05,e.z),_q.identity(),_v2.setScalar(1)));ringI.setColorAt(r++,_c.set(TEAMS[e.team].c).multiplyScalar(1.6))}
+ ringI.count=r;ringI.instanceMatrix.needsUpdate=true;if(ringI.instanceColor)ringI.instanceColor.needsUpdate=true;
+ PB_.ch.forEach((c,i)=>{if(n[i][0]+n[i][1])c.tex.needsUpdate=true;c.lod.forEach((q,l)=>{q.geometry.instanceCount=n[i][l];q.visible=n[i][l]>0;q.geometry.attributes.aRow.needsUpdate=q.geometry.attributes.aT.needsUpdate=true})})}
+const _v2=new T.Vector3();
+const ringI=new T.InstancedMesh(new T.RingGeometry(.38,.5,24).rotateX(-PI/2),new T.MeshBasicMaterial({transparent:true,opacity:.85,depthWrite:false}),40);ringI.frustumCulled=false;ringI.count=0;ringI.renderOrder=1;scene.add(ringI);
+
+/* ===== التحديات (تُفتح من الصناديق) ===== */
+const C_WL=['مكتبة','حاسوب','بوصلة','منارة','شراع','خريطة','مجداف','سفينة','جزيرة','مرجان','لؤلؤة'],C_SAY=['من جد وجد','العلم نور','الصبر مفتاح الفرج','من سار على الدرب وصل','خير الأمور أوسطها','في التأني السلامة'];
+const C_ODD=[['أسد','نمر','فهد','تفاحة'],['مكة','الرياض','جدة','القاهرة'],['أحمر','أزرق','أخضر','كرسي'],['قلم','دفتر','مسطرة','سمكة'],['المريخ','زحل','عطارد','الشمس'],['كتب','قرأ','ذهب','جميل'],['تمر','رمان','عنب','ملعقة'],['صقر','حمامة','نسر','حوت']];
+const C_SP=[['شيء','شئ','شيئ'],['مستشفى','مستشفا','مستشفي'],['هؤلاء','هاؤلاء','هئولاء'],['إنسان','انسان','أنسان'],['لكن','لاكن','لكين'],['هذا','هاذا','هازا'],['رأى','راى','رءا'],['سماء','سماأ','سمائ']];
+const C_EYE=[['ب','ت'],['ح','خ'],['ع','غ'],['س','ش'],['ص','ض'],['ط','ظ'],['ر','ز'],['د','ذ'],['ف','ق']];
+const CT={letters:{n:'ترتيب الحروف',d:'رتّبوا الحروف المبعثرة لتكوين الكلمة'},words:{n:'رتّب الحكمة',d:'رتّبوا الكلمات لتكوين حكمة أو مثل'},memory:{n:'لعبة الذاكرة',d:'طابقوا الأزواج الستة خلال 60 ثانية'},simon:{n:'تسلسل الألوان',d:'احفظوا تسلسل الألوان الخمسة وكرّروه'},speed:{n:'سباق الأرقام',d:'اضغطوا الأرقام من 1 إلى 12 بالترتيب خلال 25 ثانية'},odd:{n:'الكلمة الدخيلة',d:'اكتشفوا الكلمة الغريبة في 3 جولات'},spell:{n:'عين الإملاء',d:'اختاروا الكتابة الصحيحة في 3 جولات'},sum:{n:'صيد الرقم',d:'اختاروا بطاقات مجموعها يساوي الرقم المطلوب'},eye:{n:'عين الصقر',d:'اكتشفوا الحرف المختلف في 3 جولات'}};
+const CK=Object.keys(CT);
+function cMake(type){const c={type};if(type==='letters')c.w=C_WL[floor(R()*C_WL.length)];if(type==='words')c.w=C_SAY[floor(R()*C_SAY.length)];
+ if(type==='odd')c.rounds=shuf(C_ODD).slice(0,3).map(o=>({a:o[3],o:shuf(o)}));if(type==='spell')c.rounds=shuf(C_SP).slice(0,3).map(o=>({a:o[0],o:shuf(o)}));
+ if(type==='eye')c.rounds=shuf(C_EYE).slice(0,3).map(([x,y])=>R()<.5?{b:x,d:y,pos:floor(R()*16)}:{b:y,d:x,pos:floor(R()*16)});
+ if(type==='sum'){c.cards=Array.from({length:8},()=>1+floor(R()*9));c.target=shuf([0,1,2,3,4,5,6,7]).slice(0,3).reduce((x,i)=>x+c.cards[i],0)}
+ const g={};if(type==='letters'||type==='words'){g.u=type==='letters'?[...c.w]:c.w.split(' ');let o;do{o=shuf(g.u.map((_,i)=>i))}while(o.every((v,i)=>g.u[v]===g.u[i]));g.o=o;g.p=[]}
+ if(type==='memory'){g.cards=shuf(['★','●','▲','◆','♥','☀','★','●','▲','◆','♥','☀']);g.open=[];g.done=[];g.end=performance.now()+60000}
+ if(type==='simon'){g.seq=Array.from({length:5},()=>floor(R()*4));g.ph='idle';g.lit=-1;g.k=0}if(type==='speed'){g.nums=shuf([1,2,3,4,5,6,7,8,9,10,11,12]);g.next=1;g.end=0}
+ if(type==='odd'||type==='spell'||type==='eye')g.r=0;if(type==='sum')g.sel=[];c.g=g;return c}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let MOD=null;const B=(a,v,l,cls,ex)=>`<button type="button" class="${cls||''}" data-c="${a}" data-v="${v}"${ex||''}>${l}</button>`;
+function cHTML(c){const g=c.g,left=g.end?max(0,Math.ceil((g.end-performance.now())/1000)):0;
+ if(c.type==='letters'||c.type==='words'){const sep=c.type==='letters'?'':' ';return `<div class="ans">${g.p.length?esc(g.p.map(i=>g.u[i]).join(sep)):`<span>اضغطوا ${sep?'الكلمات':'الحروف'} بالترتيب</span>`}</div><div class="tiles${sep?' w':''}">${g.o.map(i=>B('pk',i,esc(g.u[i]),'',g.p.includes(i)?' disabled':'')).join('')}</div><div class="row">${B('chk',0,'تحقق','cb')}${B('clr',0,'مسح','cb sec2')}</div>`}
+ if(c.type==='memory')return `<div class="bar2"><span>أزواج: ${ar(g.done.length/2)}/٦</span><span>⏱ ${ar(left)}</span></div><div class="cgrid c4">${g.cards.map((s,i)=>{const up=g.open.includes(i),ok=g.done.includes(i);return B('flip',i,up||ok?s:'?','mc'+(ok?' ok':up?' up':''))}).join('')}</div>`;
+ if(c.type==='simon')return `<div class="cgrid c2">${['#FF6A3D','#FFD23F','#20C997','#3FA9FF'].map((col,i)=>B('pad',i,'','pad'+(g.lit===i?' lit':''),` style="background:${col}" aria-label="لون ${i+1}"${g.ph!=='input'?' disabled':''}`)).join('')}</div>${g.ph==='idle'?B('show',0,'شاهدوا التسلسل','cb'):g.ph==='show'?'<p class="c">ركّزوا…</p>':`<p class="c">كرّروا: ${ar(g.k)}/٥</p>`}`;
+ if(c.type==='speed')return g.end?`<div class="bar2"><span>التالي: ${ar(g.next)}</span><span>⏱ ${ar(left)}</span></div><div class="cgrid c3">${g.nums.map(x=>B('num',x,ar(x),'nb'+(x<g.next?' gone':''))).join('')}</div>`:B('go',0,'ابدأوا السباق','cb');
+ if(c.type==='odd'||c.type==='spell'){const r=c.rounds[g.r];return `<div class="bar2"><span>الجولة ${ar(g.r+1)} من ٣</span></div><p><b>${c.type==='odd'?'أي كلمة ما تنتمي للمجموعة؟':'أي كتابة صحيحة؟'}</b></p><div class="cgrid c2">${r.o.map(o=>B('rd',esc(o),esc(o),'nb')).join('')}</div>`}
+ if(c.type==='eye'){const r=c.rounds[g.r];return `<div class="bar2"><span>الجولة ${ar(g.r+1)} من ٣</span></div><div class="cgrid c4">${Array.from({length:16},(_,i)=>B('eye',i,i===r.pos?r.d:r.b,'nb eb')).join('')}</div>`}
+ if(c.type==='sum'){const s=g.sel.reduce((x,i)=>x+c.cards[i],0);return `<div class="bar2"><span>المطلوب: <b style="font-size:26px">${ar(c.target)}</b></span><span>مجموعكم: ${ar(s)}</span></div><div class="cgrid c4">${c.cards.map((x,i)=>B('sel',i,ar(x),'nb'+(g.sel.includes(i)?' sel':''))).join('')}</div>${B('chk',0,'تحقق','cb')}`}return ''}
+function modal(html){$('card').innerHTML=html;$('modal').classList.remove('hide')}
+function closeModal(){$('modal').classList.add('hide');MOD=null}
+function cRender(){if(!MOD)return;if(MOD.kind==='c'){const c=MOD.c;if(MOD.lock>performance.now()){modal(`<span class="tag">${CT[c.type].n}</span><h2>ما نجحتوا هالمرة</h2><div class="big">⏳</div><p class="warn c">تقدرون تحاولون بعد ${ar(Math.ceil((MOD.lock-performance.now())/1000))} ثانية</p>${B('x',0,'ابعدوا عن الصندوق','cb sec2')}`);return}
+  modal(`<span class="tag">${CT[c.type].n}</span><h2>${MOD.title}</h2><p>${CT[c.type].d}</p>${cHTML(c)}${B('x',0,'إغلاق','cb sec2')}`)}
+ else if(MOD.kind==='t')tRender()}
+function cWin(){const o=MOD.onWin;closeModal();o()}
+function cFail(){MOD.lock=performance.now()+15000;MOD.c=cMake(MOD.c.type);cRender()}
+$('card').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b||b.disabled||!MOD)return;const a=b.dataset.c,v=b.dataset.v;
+ if(a==='x'){closeModal();return}if(MOD.kind==='t')return tAct(a,v);if(MOD.kind==='r'){closeModal();return}
+ const c=MOD.c,g=c.g,rp=()=>{if(MOD&&MOD.c===c)cRender()};
+ if(a==='pk')g.p.push(+v);else if(a==='clr'){g.p=[]}
+ else if(a==='chk'){if(c.type==='sum')return g.sel.reduce((x,i)=>x+c.cards[i],0)===c.target?cWin():cFail();if(g.p.length<g.u.length)return;return g.p.every((x,k)=>g.u[x]===g.u[k])?cWin():cFail()}
+ else if(a==='flip'){const k=+v;if(g.busy||g.open.includes(k)||g.done.includes(k))return;g.open.push(k);if(g.open.length===2){const[x,y]=g.open;if(g.cards[x]===g.cards[y]){g.done.push(x,y);g.open=[];if(g.done.length===12)return cWin()}else{g.busy=1;setTimeout(()=>{g.open=[];g.busy=0;rp()},800)}}}
+ else if(a==='show'){g.ph='show';g.seq.forEach((col,k)=>{setTimeout(()=>{g.lit=col;rp()},k*750+300);setTimeout(()=>{g.lit=-1;rp()},k*750+800)});setTimeout(()=>{g.ph='input';rp()},g.seq.length*750+400)}
+ else if(a==='pad'){const k=+v;g.lit=k;setTimeout(()=>{g.lit=-1;rp()},200);if(k!==g.seq[g.k])return cFail();g.k++;if(g.k===g.seq.length)return setTimeout(cWin,250)}
+ else if(a==='go')g.end=performance.now()+25000;else if(a==='num'){if(+v===g.next){g.next++;if(g.next>12)return cWin()}}
+ else if(a==='rd'){if(v!==c.rounds[g.r].a)return cFail();g.r++;if(g.r===3)return cWin()}else if(a==='eye'){if(+v!==c.rounds[g.r].pos)return cFail();g.r++;if(g.r===3)return cWin()}
+ else if(a==='sel'){const k=+v,j=g.sel.indexOf(k);j<0?g.sel.push(k):g.sel.splice(j,1)}
+ cRender()});
+
+/* ===== الفرق والطلاب =====
+   لكل فريق قارب وترتيب جزر خاص فيه. لكل جزيرة رمز واحد في أحد صناديقها الثلاثة. ثلاثة أوضاع:
+   تجربة لحالك (الفرق الثانية يحركها الجهاز)، وشاشة عرض المقدّم، وجوال الطالب. */
+const TNM=['الصقور','النجوم','الفرسان','الرواد','المبدعون','الأبطال'];
+let TEAMS=[],ents=[],me=null,finishers=[];
+const MIDI=MID.map(I=>I.i);
+const BOATS=TCOL.map(c=>{const m=boatMesh(c);m.visible=false;return m});
+const TAGS=TCOL.map((c,i)=>{const cv=document.createElement('canvas');cv.width=256;cv.height=72;const x=cv.getContext('2d');const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;const paint=()=>{x.clearRect(0,0,256,72);x.fillStyle=c;x.beginPath();x.roundRect(4,8,248,56,28);x.fill();x.fillStyle='#10202a';x.font='400 40px Lalezar, Alexandria';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(TNM[i],128,38);tx.needsUpdate=true};paint();redraws.push(paint);
+ const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));s.scale.set(.13,.0366,1);s.renderOrder=9;s.visible=false;scene.add(s);return s});
+function teamDefs(os){return os.map((o,ti)=>{let r=MIDI.slice();const off=ti%r.length;r=r.slice(off).concat(r.slice(0,off));if(ti%2)r.reverse();const perm=shuf([...WORD].map((_,i)=>i)),lo={};r.forEach((ii,k)=>lo[ii]=[floor(R()*3),[...WORD][perm[k]]]);return{o,route:r,lo}})}
+function berth(ti){const I0=ISL[0],a=I0.da,side=(ti%2?1:-1),along=7+floor(ti/2)*9;return{x:I0.d0.x+cos(a)*along-sin(a)*side*4.6,z:I0.d0.z+sin(a)*along+cos(a)*side*4.6,yaw:a}}
+function addEnt(p){const t=TEAMS[p.team],I0=ISL[0],a=I0.da,k=t.mem.length,b=a+PI+(p.team-(TEAMS.length-1)/2)*.38,d=6+(k>>1)*1.6;
+ const e={id:p.id,team:p.team,n:p.name||'',pid:p.pid,bot:!!p.bot,x:I0.x+cos(b)*d+((k%2)-.5)*1.4,z:I0.z+sin(b)*d,y:0,yaw:a+PI/2,spd:0,cr:0,tint:[.9+hash(p.id,1)*.2,.9+hash(p.id,2)*.2,.9+hash(p.id,3)*.2]};e.y=hAt(e.x,e.z);ents.push(e);t.mem.push(e);return e}
+function newGame(def){TEAMS=def.teams.map((d,ti)=>{const bt=berth(ti),o=d.o;BOATS.forEach((m,i)=>m.visible=i<def.teams.length?m.visible:m.visible);
+ return{i:ti,o,n:TNM[o],c:TCOL[o],route:d.route,letterOf:Object.fromEntries(Object.entries(d.lo).map(([k,v])=>[k,{chest:v[0],ch:v[1]}])),step:0,done:0,bag:[],hints:[],opened:{},oc:{},read:{},mem:[],mode:'land',isl:0,ai:{s:'toBoat',w:0},cap:null,tag:TAGS[o],boat:{m:BOATS[o],x:bt.x,z:bt.z,yaw:bt.yaw,spd:0}}});
+ BOATS.forEach(m=>m.visible=false);TAGS.forEach(s=>s.visible=false);TEAMS.forEach(t=>t.boat.m.visible=true);flags.forEach((f,i)=>f.visible=TEAMS.some(t=>t.o===i));
+ ents=[];finishers=[];def.players.forEach(addEnt);me=ents.find(e=>e.id===def.you)||null;if(me)me.me=true;clock=0;tOpen=0;camMode=me?'me':'tv';
+ if(me)inp.yaw=ISL[0].da+PI;hudBag()}
+const myT=()=>me?TEAMS[me.team]:null;
+/* عمود ضوء خفيف فوق جزيرة الفريق الحالية */
+const goalBeam=new T.Mesh(new T.CylinderGeometry(.8,1.6,90,16,1,true),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{T:sea.material.uniforms.T},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float T;varying vec2 u;void main(){float a=(1.-u.y)*.4*(.7+.3*sin(T*3.));gl_FragColor=vec4(.5,1.,.95,a*smoothstep(0.,.1,u.y));}'}));goalBeam.visible=false;scene.add(goalBeam);
+
+/* ===== الحركة ===== */
+function pushOut(e,r=.35){for(const s of solids){const dx=e.x-s.x,dz=e.z-s.z,d=hypot(dx,dz),m=s.r+r;if(d<m&&d>1e-4){e.x=s.x+dx/d*m;e.z=s.z+dz/d*m}}}
+const onPier=(x,z)=>{for(const I of ISL){const a=I.da,c=cos(a),s=sin(a),dx=x-I.d0.x,dz=z-I.d0.z,u=dx*c+dz*s,v=-dx*s+dz*c,L=hypot(I.d1.x-I.d0.x,I.d1.z-I.d0.z),W=(I.k==='S'?4:2.8)/2;if(u>-1&&u<L+.3&&abs(v)<W-.1)return 1.31}return 0};
+function groundY(x,z){const p=onPier(x,z);return p?max(p,hAt(x,z)):hAt(x,z)}
+function walkTo(e,tx,tz,sp,dt){const dx=tx-e.x,dz=tz-e.z,d=hypot(dx,dz);if(d<.25){e.spd=lerp(e.spd,0,min(1,dt*8));return true}
+ const s=min(sp,d/dt*.9);const ox=e.x,oz=e.z;e.x+=dx/d*s*dt;e.z+=dz/d*s*dt;pushOut(e);if(groundY(e.x,e.z)<-.55&&!onPier(e.x,e.z)){e.x=ox;e.z=oz}
+ e.yaw=lerp(e.yaw,e.yaw+angd(atan2(-dx,-dz),e.yaw),min(1,dt*7));e.spd=lerp(e.spd,hypot(e.x-ox,e.z-oz)/dt,min(1,dt*10));e.y=max(groundY(e.x,e.z),-.5);return false}
+const SEATS=[[0,-1.9],[-.45,1.5],[.45,1.5],[-.5,-.2],[.5,-.2],[0,.65],[-.5,2.3],[.5,2.3]];
+const seat=(t,k)=>{const b=t.boat,c=cos(b.yaw),s=sin(b.yaw),off=SEATS[k%SEATS.length],u=off[1],v=off[0];return{x:b.x+sin(b.yaw)*u+c*v,z:b.z+cos(b.yaw)*u-s*v}};
+function sitIn(e,t){const p=seat(t,t.mem.indexOf(e));e.x=p.x;e.z=p.z;e.y=.95+sin(time*1.8+t.i)*.06;e.yaw=t.boat.yaw;e.spd=0;e.cr=1}
+function toPier(e,t,J){const k=t.mem.indexOf(e);e.x=J.d1.x-cos(J.da)*(1+k*.9)+(k%2?.5:-.5)*-sin(J.da);e.z=J.d1.z-sin(J.da)*(1+k*.9)+(k%2?.5:-.5)*cos(J.da);e.y=1.31;e.cr=0;e.yaw=J.da+PI}
+/* زملاء يحركهم الجهاز يتبعون القائد في صف خلفه */
+function follow(t,dt,lead){t.mem.forEach((e,k)=>{if(e===lead||!e.bot)return;if(t.mode==='boat')return sitIn(e,t);e.cr=0;if(!lead)return;
+ const a=lead.yaw,bx=lead.x+sin(a)*(1.5+k*1.1)+cos(a)*(k%2?.9:-.9),bz=lead.z+cos(a)*(1.5+k*1.1)-sin(a)*(k%2?.9:-.9),d=hypot(bx-e.x,bz-e.z);
+ if(d>40){e.x=bx;e.z=bz;e.y=groundY(bx,bz)}else walkTo(e,bx,bz,d>4?6.2:d>1.2?3.2:1.2,dt)})}
+/* القارب: يدفع للأمام ويلف، ويوقف عند الشاطئ */
+function sail(t,thr,turn,dt){const b=t.boat;b.spd=lerp(b.spd,thr*13,min(1,dt*(thr?0.7:1.2)));b.yaw+=turn*dt*(.55+min(1,abs(b.spd)/6)*.5);
+ const nx=b.x-sin(b.yaw)*b.spd*dt,nz=b.z-cos(b.yaw)*b.spd*dt,fx=nx-sin(b.yaw)*3.4*Math.sign(b.spd||1),fz=nz-cos(b.yaw)*3.4*Math.sign(b.spd||1);
+ if(hAt(fx,fz)>-1.1||nearPier(fx,fz)){b.spd*=-.2}else{b.x=nx;b.z=nz}b.x=clamp(b.x,WX0+20,WX1-20);b.z=clamp(b.z,WZ0+20,WZ1-20)}
+const nearPier=(x,z)=>ISL.some(I=>{const a=I.da,c=cos(a),s=sin(a),dx=x-I.d0.x,dz=z-I.d0.z,u=dx*c+dz*s,v=-dx*s+dz*c,L=hypot(I.d1.x-I.d0.x,I.d1.z-I.d0.z);return u>0&&u<L+.5&&abs(v)<(I.k==='S'?2.4:1.8)});
+function placeBoat(t){const b=t.boat;b.m.position.set(b.x,.18+sin(time*1.6+t.i)*.08,b.z);b.m.rotation.set(sin(time*1.1+t.i)*.03,b.yaw+PI,sin(time*1.4+t.i*2)*.04);b.m.wake.material.uniforms.s.value=clamp(abs(b.spd)/8,0,1)}
+
+/* ===== قواعد الفريق: المقدّم (أو جهازك في التجربة) هو اللي يقرر ===== */
+const stepIsl=t=>t.step<t.route.length?t.route[t.step]:5;
+const islDone=(t,i)=>(t.opened[i]||0)>=3;
+function rule(t,k,a,b,from){
+ if(k==='board'){const I=ISL[t.isl];if(t.mode!=='land'||t.done||(t.isl!==0&&!islDone(t,t.isl)))return null;t.mode='boat';t.cap=from;t.boat.x=I.moor.x;t.boat.z=I.moor.z;t.boat.yaw=I.da+PI;t.boat.spd=0;return{t:'msg',m:`أبحروا نحو ${ISL[stepIsl(t)].name}`}}
+ if(k==='land'){const J=ISL[a];if(t.mode!=='boat'||a!==stepIsl(t))return null;t.mode='land';t.isl=a;t.cap=null;t.boat.spd=0;t.boat.x=J.moor.x;t.boat.z=J.moor.z;t.boat.yaw=J.da+PI;return{t:'msg',m:J.k==='T'?'جزيرة الكنز! روحوا للصندوق الكبير':`${J.name}: فتّشوا عن 3 صناديق ونقش`}}
+ if(k==='chest'){const key=a+'-'+b;if(a!==stepIsl(t)||t.oc[key]||t.mode!=='land'||t.isl!==a)return null;t.oc[key]=1;t.opened[a]=(t.opened[a]||0)+1;const L=t.letterOf[a];let r;
+  if(L&&L.chest===b){t.bag.push(L.ch);r={t:'L',v:L.ch}}else r={t:'N'};if(islDone(t,a)){t.step++;r.done=ISL[a].name}return r}
+ if(k==='stone'){if(t.read[a])return null;const s=stones.find(s=>s.I===a);t.read[a]=1;t.hints.push(s.h);return{t:'H',v:s.h}}
+ if(k==='open'){if(t.done||t.step<t.route.length)return null;t.done=max(.1,clock);finishers.push(t);return{t:'win'}}return null}
+/* ذكاء الفرق في التجربة: تفتش وتحل وتبحر */
+function routeTo(from,to){const pts=[from.out,to.out,to.moor];const a=from.out,b=to.out;for(const I of ISL){if(I===from||I===to)continue;const vx=b.x-a.x,vz=b.z-a.z,L2=vx*vx+vz*vz,k=clamp(((I.x-a.x)*vx+(I.z-a.z)*vz)/L2,0,1),px=a.x+vx*k,pz=a.z+vz*k,d=hypot(I.x-px,I.z-pz);if(d<I.r*1.8){const nx=px-I.x,nz=pz-I.z,l=hypot(nx,nz)||1;pts.splice(1,0,{x:I.x+nx/l*I.r*2.1,z:I.z+nz/l*I.r*2.1})}}return pts}
+function aiTeam(t,dt){if(t.done)return;const lead=t.mem[0],A=t.ai,I=ISL[t.isl];A.w-=dt;
+ if(t.mode==='boat'){const p=A.path[0];if(!p){rule(t,'land',A.dest);t.mem.forEach(e=>toPier(e,t,ISL[t.isl]));A.s=t.isl===5?'treasure':'search';A.k=0;A.w=0;return}
+  const b=t.boat,dx=p.x-b.x,dz=p.z-b.z,d=hypot(dx,dz),want=atan2(-dx,-dz),turn=clamp(angd(want,b.yaw)*1.6,-1,1);sail(t,d<10&&A.path.length===1?.25:abs(angd(want,b.yaw))>1?.35:1,turn,dt);if(d<(A.path.length===1?3:9))A.path.shift();follow(t,dt,null);return}
+ if(A.s==='toBoat'){if(A.w>0){follow(t,dt,lead);lead.spd=lerp(lead.spd,0,dt*5);return}if(walkTo(lead,I.d1.x,I.d1.z,3.4,dt)){const dest=stepIsl(t);A.dest=dest;A.path=routeTo(I,ISL[dest]);rule(t,'board');flash(`${t.n} أبحروا نحو ${ISL[dest].name}`,t)}follow(t,dt,lead);return}
+ if(A.s==='search'){const c=chests.filter(c=>c.I===t.isl)[A.k];if(!c){const st=stones.find(s=>s.I===t.isl);if(st&&!t.read[st.I]){if(walkTo(lead,st.x+1.6,st.z+1.6,3.4,dt))rule(t,'stone',st.I);follow(t,dt,lead);return}
+   A.s='toBoat';A.w=2;flash(`${t.n} أنهوا ${I.name}`,t);follow(t,dt,lead);return}
+  if(A.solving){lead.spd=lerp(lead.spd,0,dt*6);lead.cr=1;if(A.w<=0){A.solving=0;lead.cr=0;rule(t,'chest',c.I,c.k);A.k++}}
+  else if(walkTo(lead,c.x+1.3,c.z+1.3,3.3,dt)){A.solving=1;A.w=18+R()*22}follow(t,dt,lead);return}
+ if(A.s==='treasure'){if(!A.solving){if(walkTo(lead,treasure.x+3.2,treasure.z+2.2,3.6,dt)){A.solving=1;A.w=25+R()*25}}else if(A.w<=0){rule(t,'open');flash(`${t.n} فتحوا الكنز!`,t)}follow(t,dt,lead)}}
+
+/* ===== اللاعب ===== */
+const K={},inp={mx:0,my:0,yaw:PI/2,pitch:-.22,run:0};let state='menu',clock=0,camMode='tv',tvA=0,tvT=0,tvJ=0,tOpen=0;
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;K[e.code]=1;if(e.code==='KeyE'&&state==='play'&&!MOD)act();if(e.code==='KeyV'&&me)toggleTv();if(e.code==='Escape'&&MOD)closeModal()});addEventListener('keyup',e=>K[e.code]=0);
+let drag=null;const pad=$('pad'),stick={id:null};
+pad.addEventListener('pointerdown',e=>{if(TOUCH&&e.clientX<innerWidth*.42&&e.clientY>innerHeight*.45){stick.id=e.pointerId;stick.x0=e.clientX;stick.y0=e.clientY;return}drag={id:e.pointerId,x:e.clientX,y:e.clientY};pad.setPointerCapture(e.pointerId)});
+pad.addEventListener('pointermove',e=>{if(stick.id===e.pointerId){const dx=e.clientX-stick.x0,dy=e.clientY-stick.y0,l=hypot(dx,dy),k=min(1,l/52);inp.mx=dx/(l||1)*k;inp.my=dy/(l||1)*k;$('stick').firstChild.style.transform=`translate(${inp.mx*36}px,${inp.my*36}px)`;return}
+ if(drag&&drag.id===e.pointerId){inp.yaw-=(e.clientX-drag.x)*.0055;inp.pitch=clamp(inp.pitch-(e.clientY-drag.y)*.004,-1.1,.35);drag.x=e.clientX;drag.y=e.clientY}});
+const upP=e=>{if(stick.id===e.pointerId){stick.id=null;inp.mx=inp.my=0;$('stick').firstChild.style.transform=''}if(drag&&drag.id===e.pointerId)drag=null};pad.addEventListener('pointerup',upP);pad.addEventListener('pointercancel',upP);
+$('bRun').onclick=()=>{inp.run^=1;$('bRun').style.background=inp.run?'rgba(54,214,207,.7)':''};$('bTv').onclick=()=>toggleTv();
+pad.addEventListener('wheel',e=>{camD=clamp(camD+e.deltaY*.01,3.5,16)},{passive:true});let camD=6.5;
+function toggleTv(){if(!me)return;camMode=camMode==='tv'?'me':'tv';$('bTv').textContent=camMode==='tv'?'رجوع':'عرض'}
+function near(){const t=myT();if(!t||t.done)return null;if(t.mode==='boat'){if(t.cap!==PID&&NET.role)return null;const J=ISL.find(I=>hypot(I.moor.x-t.boat.x,I.moor.z-t.boat.z)<22);return J?{k:'land',J}:null}
+ const c=chests.find(c=>hypot(c.x-me.x,c.z-me.z)<2.4&&!t.oc[c.I+'-'+c.k]);if(c)return{k:'chest',c};
+ const s=stones.find(s=>hypot(s.x-me.x,s.z-me.z)<3&&!t.read[s.I]);if(s)return{k:'stone',s};
+ const I=ISL[t.isl];if(I&&hypot(I.d1.x-me.x,I.d1.z-me.z)<4)return{k:'boat',I};
+ if(hypot(treasure.x-me.x,treasure.z-me.z)<4.2)return{k:'treasure'};return null}
+/* طلب حدث للفريق: في التجربة يُطبَّق فورًا، وفي الغرفة يروح للمقدّم */
+function ask(k,a,b){const t=myT();if(NET.role==='client'){tx(NET.host,['ev',k,a,b]);return}const r=rule(t,k,a,b,PID);if(r)gotR(r)}
+function gotR(r){const t=myT();if(!t)return;
+ if(r.t==='L')reward('لقيتوا رمزًا من كلمة السر!',`<div class="c"><span style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:18px;background:#f2d49b;font:400 50px Lalezar">${esc(r.v)}</span></div><p class="c">مكانه في الكلمة؟ هذا عليكم.</p>`);
+ else if(r.t==='N')reward('الصندوق فاضي!','<div class="big">🪙</div><p class="c">بس الحل يحسب لكم. الرمز في صندوق ثاني بهذي الجزيرة.</p>');
+ else if(r.t==='H')reward('نقش قديم',`<p class="hl">${esc(r.v)}</p><p class="c">انحفظ التلميح عند كل فريقك.</p>`);
+ else if(r.t==='win'){openTreasure()}else if(r.t==='msg')flash(r.m);
+ if(r.done)flash(`أنهيتوا ${r.done}! ارجعوا للقارب`);hudBag()}
+function act(){const n=near(),t=myT();if(!n)return;
+ if(n.k==='chest'){const c=n.c,tg=stepIsl(t);if(c.I!==tg){flash(t.step>=t.route.length?'ما بقي إلا الكنز… أبحروا لجزيرة الكنز':`صندوق مقفل: هذي مو جزيرتكم الحين. وجهتكم ${ISL[tg].name}`);return}
+  const ty=CK[(c.I*3+c.k+t.o)%CK.length];MOD={kind:'c',c:cMake(ty),title:`صندوق ${ar(c.k+1)} في ${ISL[c.I].name}`,lock:0,onWin:()=>ask('chest',c.I,c.k)};cRender();return}
+ if(n.k==='stone'){ask('stone',n.s.I);return}
+ if(n.k==='boat'){if(t.isl!==0&&!islDone(t,t.isl)){flash('خلّصوا صناديق الجزيرة الثلاثة أول');return}ask('board');return}
+ if(n.k==='land'){const J=n.J,tg=stepIsl(t);if(J.i!==tg){flash(J.k==='S'?'هذي جزيرة البداية':J.k==='T'?'الكنز ما ينفتح إلا بعد كل الجزر':`${J.name} مو في طريقكم الحين`);return}ask('land',J.i);return}
+ if(n.k==='treasure'){if(t.step<t.route.length){flash('اجمعوا رموز كل الجزر أول');return}MOD={kind:'t',pick:[]};tRender()}}
+function reward(h,body){MOD={kind:'r'};modal(`<h2>${h}</h2>${body}${B('x',0,'تمام','cb')}`)}
+function tRender(){const t=myT(),p=MOD.pick,ans=p.map(i=>t.bag[i]).join('');modal(`<span class="tag">جزيرة الكنز</span><h2>رتّبوا كلمة السر</h2>${t.hints.length?`<ol class="hl">${t.hints.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:''}<div class="ans">${ans?esc(ans):'<span>…</span>'}</div><div class="tiles">${t.bag.map((l,i)=>B('tile',i,esc(l),'',p.includes(i)?' disabled':'')).join('')}</div>${MOD.err?'<p class="warn">الترتيب غير صحيح، جرّبوا مرة ثانية</p>':''}<div class="row">${B('open',0,'افتح الكنز','cb')}${B('tclr',0,'مسح','cb sec2')}</div>`)}
+function tAct(a,v){const t=myT();if(a==='tile'){MOD.pick.push(+v);MOD.err=0}else if(a==='tclr')MOD.pick=[];else if(a==='open'){if(MOD.pick.map(i=>t.bag[i]).join('')===WORD){closeModal();ask('open');return}MOD.pick=[];MOD.err=1}tRender()}
+function openTreasure(){tOpen=.001;flash('فتحتوا الكنز!');if(!NET.role)setTimeout(endScreen,3200)}
+function endScreen(rows){state='end';rows=rows||TEAMS.slice().sort((a,b)=>(a.done||9e9)-(b.done||9e9)||b.step-a.step).map(t=>[t.n,t.c,t.done,t.step]);const t=myT();
+ $('et').textContent=t?(t.done?(rows[0][0]===t.n?'أنتم أول من فتح الكنز!':'فتحتوا الكنز!'):'انتهت الرحلة'):(rows[0]&&rows[0][2]?`${rows[0][0]} فتحوا الكنز أولًا!`:'انتهت الرحلة');$('es').textContent='كلمة السر: '+WORD;
+ $('rank').innerHTML=rows.map((r,k)=>`<li style="--tc:${r[1]}"><span>${ar(k+1)}. ${esc(r[0])}</span><span>${r[2]?fmt(r[2]):`${ar(r[3])} من ${ar(NI)} جزر`}</span></li>`).join('');$('again').classList.toggle('hide',NET.role==='client');$('end').classList.remove('hide');$('hud').classList.add('hide')}
+$('again').onclick=()=>{if(NET.role==='host'){$('end').classList.add('hide');toLobby()}else location.reload()};$('look').onclick=()=>{$('end').classList.add('hide');$('hud').classList.remove('hide');state='play';camMode='tv'};
+const fmt=s=>{s=floor(s);return String(floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function flash(m,t){if(t&&t!==myT()){const f=$('feed'),d=document.createElement('div');d.style.setProperty('--tc',t.c);d.textContent=m;f.prepend(d);while(f.children.length>4)f.lastChild.remove();setTimeout(()=>d.remove(),9000);return}const e=$('msg');e.textContent=m;e.style.opacity=1;clearTimeout(flash.t);flash.t=setTimeout(()=>e.style.opacity=0,3200)}
+function hudBag(){const t=myT();$('bag').classList.toggle('hide',!t);if(!t)return;$('bag').innerHTML=[...WORD].map((_,i)=>t.bag[i]?`<span>${t.bag[i]}</span>`:'<span class="q">؟</span>').join('')+`<button id="hb">💡 ${ar(t.hints.length)}</button>`;$('hb').onclick=()=>{MOD={kind:'r'};modal(`<h2>التلميحات</h2>${t.hints.length?`<ol class="hl">${t.hints.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:'<p>اقرأوا النقوش القديمة في الجزر عشان تجمعون تلميحات ترتيب كلمة السر.</p>'}${B('x',0,'تمام','cb')}`)}}
+
+function playerStep(dt){const t=myT();if(!t)return;
+ if(t.mode==='boat'&&(!NET.role||t.cap===PID)){let fx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+inp.mx,fz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+inp.my;if(MOD)fx=fz=0;sail(t,clamp(-fz,-.4,1),clamp(-fx,-1,1),dt);inp.yaw=lerp(inp.yaw,inp.yaw+angd(t.boat.yaw,inp.yaw),min(1,dt*1.2));sitIn(me,t);follow(t,dt,null);return}
+ if(t.mode==='boat'){sitIn(me,t);inp.yaw=lerp(inp.yaw,inp.yaw+angd(t.boat.yaw,inp.yaw),min(1,dt*1.2));return}
+ if(me.cr)me.cr=0;if(me.y<.9&&onPier(me.x,me.z))me.y=1.31;
+ if(MOD){me.spd=lerp(me.spd,0,dt*8);follow(t,dt,me);return}
+ let fx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+inp.mx,fz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0)+inp.my;
+ const l=hypot(fx,fz);if(l>1){fx/=l;fz/=l}const run=K.ShiftLeft||K.ShiftRight||inp.run||l>.95&&TOUCH,sp=(run?6.2:3.3)*min(1,l);
+ const c=cos(inp.yaw),s=sin(inp.yaw),wx=fx*c+fz*s,wz=-fx*s+fz*c;
+ if(l>.05)walkTo(me,me.x+wx*2,me.z+wz*2,sp,dt);else{me.spd=lerp(me.spd,0,min(1,dt*10));me.y=groundY(me.x,me.z)}
+ follow(t,dt,me)}
+
+/* ===== اللعب الجماعي =====
+   شاشة المقدّم تدير الغرفة وتقرر تقدّم الفرق. كل جوال يحرّك طالبه ويرسل مكانه، والمقدّم يوزّع مواقع الكل.
+   الاتصال مباشر بين الأجهزة (WebRTC)، والتعارف والاحتياط عبر Supabase Realtime (من موقع تنافس). */
+const HOST=/[?&]tn=1/.test(location.search)&&parent!==self?m=>parent.postMessage(m,location.origin):null;
+const SB=HOST?(()=>{try{return parent.TN&&parent.TN.client}catch{return null}})():null;
+const MAXP=30,PID=(()=>{try{let p=sessionStorage.getItem('kz3_pid');if(!p){p=Math.random().toString(36).slice(2,10);sessionStorage.setItem('kz3_pid',p)}return p}catch{return Math.random().toString(36).slice(2,10)}})();
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]};
+const NET={role:null,peers:new Map(),phase:'lobby',ls:0,err:'',nt:4,myTeam:store.get('team',0),names:[]};
+function chan(name,cb,ok){const c=SB.channel(name,{config:{broadcast:{self:false,ack:false}}});c.on('broadcast',{event:'x'},({payload:p})=>{if(p&&(!p.t||p.t===PID)&&p.f!==PID)cb(p)});c.subscribe(s=>{if(s==='SUBSCRIBED')ok&&ok();else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){NET.err='الاتصال ضعيف، نحاول من جديد…';lobby()}});return c}
+const xs=(c,o)=>{try{c&&c.send({type:'broadcast',event:'x',payload:{f:PID,...o}})}catch{}};
+const sig=o=>xs(NET.S,o);
+function sdpReady(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,1800);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
+const relayOn=()=>{if(!NET.R)NET.R=chan('kanz-'+NET.code+'-r',p=>{const q=NET.role=='host'?NET.peers.get(p.f):NET.host;if(!q)return;if(NET.role=='client'&&p.f!==NET.hid)return;got(q,p.d)},()=>{if(NET.role=='client')xs(NET.R,{t:NET.hid,d:['hi']})})};
+function tx(q,d,fast){if(!q)return;if(q.e&&q.e.readyState==='open'){if(fast&&q.e.bufferedAmount>60000)return;try{q.e.send(JSON.stringify(d))}catch{}}else if(q.relay){if(fast&&(q.rl=(q.rl||0)+1)%3)return;xs(NET.R,{t:q.pid,d})}else if(!fast)(q.q=q.q||[]).push(d)}
+const all=(d,fast)=>{for(const q of NET.peers.values())if(!q.off)tx(q,d,fast)};
+function up(q){q.up=true;q.last=performance.now();if(q.q){const a=q.q;q.q=null;a.forEach(d=>tx(q,d))}lobby()}
+function wire(q,ch){ch.onmessage=e=>got(q,JSON.parse(e.data));ch.onopen=()=>up(q);ch.onclose=()=>{if(q.up&&!q.relay){q.up=false;NET.role=='client'?lost():gone(q)}}}
+/* --- المقدّم --- */
+function hostRoom(){if(!SB){NET.err='الاتصال غير متاح';return lobby()}NET.role='host';NET.code=String(100000+floor(R()*900000));NET.phase='lobby';awake();
+ NET.S=chan('kanz-'+NET.code,p=>{let q=NET.peers.get(p.f);
+  if(p.k==='join'){if(!q){if([...NET.peers.values()].filter(x=>!x.off).length>=MAXP)return sig({t:p.f,k:'full'});q={pid:p.f};NET.peers.set(p.f,q)}q.off=false;q.name=String(p.n||'طالب').slice(0,14);q.team=clamp(p.tm|0,0,5);q.last=performance.now();sig({t:p.f,k:'wel',ph:NET.phase});lob()}
+  else if(q&&p.k==='offer')answer(q,p.d);else if(q&&p.k==='relay'){q.relay=true;relayOn();up(q)}else if(q&&p.k==='bye')gone(q,1)},()=>{NET.err='';lob();lobby()});
+ NET.beat=setInterval(()=>{lob();HOST&&HOST({kanz:'beat',code:NET.code});const t=performance.now();for(const q of NET.peers.values())if(!q.off&&t-q.last>(NET.phase=='play'?20000:16000))gone(q)},3000);HOST&&HOST({kanz:'room',code:NET.code});lobby()}
+async function answer(q,d){try{q.pc&&q.pc.close();const pc=q.pc=new RTCPeerConnection(ICE);pc.ondatachannel=e=>{q.e=e.channel;wire(q,q.e);if(q.e.readyState==='open')up(q)};await pc.setRemoteDescription(d);await pc.setLocalDescription(await pc.createAnswer());await sdpReady(pc);sig({t:q.pid,k:'answer',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch{}}
+const plist=()=>[...NET.peers.values()].filter(q=>!q.off).map(q=>[q.pid,q.name,q.up?1:0,q.team]);
+const lob=()=>sig({k:'lob',ph:NET.phase,nt:NET.nt,names:plist()});
+function gone(q,bye){if(q.off)return;q.off=true;q.up=false;try{q.pc&&q.pc.close()}catch{}q.e=null;q.relay=false;if(bye||NET.phase==='lobby')NET.peers.delete(q.pid);lob();lobby()}
+function hostStart(){const P=[...NET.peers.values()].filter(q=>!q.off&&q.up&&q.team<NET.nt);if(!P.length)return;const used=[...new Set(P.map(q=>q.team))].sort((a,b)=>a-b);
+ const def={teams:teamDefs(used),players:P.map((q,i)=>({id:i,pid:q.pid,name:q.name,team:used.indexOf(q.team)}))};newGame(def);NET.phase='play';NET.fin=0;
+ for(const q of P){q.ent=ents.find(e=>e.pid===q.pid);tx(q,['go',def,q.ent.id])}lob();begin()}
+function hostTick(dt){if(NET.phase!=='play')return;NET.ls-=dt;if(NET.ls<=0){NET.ls=.1;all(['s',+clock.toFixed(2),ents.map(e=>[e.id,+e.x.toFixed(2),+e.y.toFixed(2),+e.z.toFixed(2),+e.yaw.toFixed(2),+e.spd.toFixed(1),e.cr?1:0]),TEAMS.map(t=>[+t.boat.x.toFixed(2),+t.boat.z.toFixed(2),+t.boat.yaw.toFixed(3),+t.boat.spd.toFixed(1)])],1)}
+ if(!NET.fin&&TEAMS.length&&TEAMS.every(t=>t.done))finish()}
+const teamsState=()=>TEAMS.map(t=>({step:t.step,done:t.done,bag:t.bag,hints:t.hints,opened:t.opened,oc:t.oc,read:t.read,mode:t.mode,isl:t.isl,cap:t.cap}));
+function pushTeams(){all(['ts',teamsState()])}
+function finish(){if(NET.fin)return;NET.fin=1;const rows=TEAMS.slice().sort((a,b)=>(a.done||9e9)-(b.done||9e9)||b.step-a.step).map(t=>[t.n,t.c,t.done,t.step]);all(['end',rows]);setTimeout(()=>endScreen(rows),tOpen?2500:300);NET.phase='lobby';for(const q of NET.peers.values())q.ent=null;lob()}
+/* --- الطالب --- */
+function joinRoom(code){NET.role='client';NET.code=code;NET.phase='join';if(!SB){NET.err='الاتصال غير متاح';return lobby()}awake();const hi=()=>sig({k:'join',n:myName(),tm:NET.myTeam});NET.hi=hi;
+ NET.S=chan('kanz-'+code,p=>{if(p.k==='wel'){if(!NET.host||NET.hid!==p.f){NET.hid=p.f;NET.host={pid:p.f};offer()}NET.err='';if(NET.phase==='join')NET.phase=p.ph==='play'?'wait':'lobby';lobby()}
+  else if(p.k==='full'){NET.err='الغرفة مكتملة';lobby()}else if(p.k==='answer'){const pc=NET.host&&NET.host.pc;pc&&pc.signalingState==='have-local-offer'&&pc.setRemoteDescription(p.d).catch(()=>{})}
+  else if(p.k==='lob'){NET.hb=performance.now();NET.names=p.names;NET.nt=p.nt;if(NET.host&&!p.names.some(x=>x[0]===PID))hi();if(NET.phase==='wait'&&p.ph==='lobby')NET.phase='lobby';if(NET.phase!=='play')lobby()}
+  else if(p.k==='bye'&&p.f===NET.hid){NET.err='المقدّم قفل الغرفة';NET.dead=1;dropAll();toLobby()}},hi);
+ NET.beat=setInterval(()=>{if(NET.dead)return;if(!NET.host)return hi();const q=NET.host,t=performance.now();if(q.up)tx(q,['a']);if(NET.phase==='play'&&t-(NET.sn||t)>25000)lost();else if(NET.phase!=='play'&&t-(NET.hb||t)>15000){NET.err='ما فيه رد من المقدّم';NET.hb=t;lobby();hi()}},3000);lobby()}
+async function offer(){const q=NET.host,rel=()=>{if(q.up||q!==NET.host)return;q.relay=true;relayOn();sig({t:q.pid,k:'relay'});up(q)};if(!window.RTCPeerConnection)return rel();try{q.pc&&q.pc.close();const pc=q.pc=new RTCPeerConnection(ICE);q.e=pc.createDataChannel('e');wire(q,q.e);await pc.setLocalDescription(await pc.createOffer());await sdpReady(pc);sig({t:q.pid,k:'offer',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}});setTimeout(rel,8000)}catch{rel()}}
+function dropAll(){const q=NET.host;NET.host=null;if(q){q.up=false;try{q.pc&&q.pc.close()}catch{}}}
+function lost(){if(NET.dead)return;dropAll();NET.err='انقطع الاتصال، نحاول نرجّعك للغرفة…';NET.phase='join';toLobby()}
+function clientTick(dt){NET.ls-=dt;if(NET.ls>0||!me)return;NET.ls=NET.host&&NET.host.relay?.3:.1;const t=myT(),b=t.mode==='boat'&&t.cap===PID?[+t.boat.x.toFixed(2),+t.boat.z.toFixed(2),+t.boat.yaw.toFixed(3),+t.boat.spd.toFixed(1)]:0;tx(NET.host,['p',+me.x.toFixed(2),+me.y.toFixed(2),+me.z.toFixed(2),+me.yaw.toFixed(2),+me.spd.toFixed(1),me.cr?1:0,b],1)}
+/* --- استقبال --- */
+function applyTeams(S){S.forEach((s,i)=>{const t=TEAMS[i];if(!t)return;const was=t.mode,wasI=t.isl;Object.assign(t,s);if(t===myT()&&me){if(was!=='boat'&&t.mode==='boat'){if(t.cap!==PID){inp.yaw=t.boat.yaw;flash(`أبحر فريقكم نحو ${ISL[stepIsl(t)].name}`)}}else if(was==='boat'&&t.mode==='land'){toPier(me,t,ISL[t.isl]);inp.yaw=ISL[t.isl].da+PI;flash(t.isl===5?'جزيرة الكنز! روحوا للصندوق الكبير':`${ISL[t.isl].name}: فتّشوا عن 3 صناديق ونقش`)}}});hudBag()}
+function got(q,m){q.last=performance.now();const k=m[0];
+ if(NET.role==='host'){if(NET.phase!=='play')return;const e=q.ent;if(!e)return;
+  if(k==='p'){const n=e.nt||(e.nt={});n.x=m[1];n.y=m[2];n.z=m[3];n.yaw=m[4];n.s=m[5];e.cr=m[6];const t=TEAMS[e.team];if(m[7]&&t.cap===q.pid){const b=t.boat;b.x=m[7][0];b.z=m[7][1];b.yaw=m[7][2];b.spd=m[7][3]}}
+  else if(k==='ev'){const t=TEAMS[e.team],r=rule(t,m[1],m[2],m[3],q.pid);if(r){if(r.t!=='msg')tx(q,['rw',r]);pushTeams();if(r.t==='win')flash(`${t.n} فتحوا الكنز!`,{c:t.c});else if(m[1]==='board')flash(`${t.n} أبحروا نحو ${ISL[stepIsl(t)].name}`,t);else if(r.done)flash(`${t.n} أنهوا ${r.done}`,t)}}return}
+ if(k==='go'){NET.phase='play';NET.sn=performance.now();newGame(m[1]);me=ents.find(e=>e.id===m[2]);if(me)me.me=true;camMode='me';inp.yaw=ISL[0].da+PI;begin();return}
+ if(NET.phase!=='play')return;NET.sn=performance.now();
+ if(k==='s'){clock=m[1];for(const r of m[2]){const e=ents.find(x=>x.id===r[0]);if(!e||e===me)continue;const n=e.nt||(e.nt={});n.x=r[1];n.y=r[2];n.z=r[3];n.yaw=r[4];n.s=r[5];e.cr=r[6]}m[3].forEach((b,i)=>{const t=TEAMS[i];if(!t||(t.cap===PID&&t.mode==='boat'&&t===myT()))return;const n=t.boat.nt||(t.boat.nt={});n.x=b[0];n.z=b[1];n.yaw=b[2];t.boat.spd=b[3]})}
+ else if(k==='ts')applyTeams(m[1]);else if(k==='rw')gotR(m[1]);else if(k==='end'){setTimeout(()=>endScreen(m[1]),tOpen?2500:300)}}
+function netFollow(dt){const k=min(1,dt*10);for(const e of ents){if(e===me||!e.nt)continue;const n=e.nt,far=hypot(n.x-e.x,n.z-e.z)>15;e.x=far?n.x:lerp(e.x,n.x,k);e.y=far?n.y:lerp(e.y,n.y,k);e.z=far?n.z:lerp(e.z,n.z,k);e.yaw+=angd(n.yaw,e.yaw)*k;e.spd=lerp(e.spd,n.s,k)}
+ for(const t of TEAMS){const b=t.boat,n=b.nt;if(!n||(t===myT()&&t.mode==='boat'&&t.cap===PID))continue;const far=hypot(n.x-b.x,n.z-b.z)>25;b.x=far?n.x:lerp(b.x,n.x,k);b.z=far?n.z:lerp(b.z,n.z,k);b.yaw+=angd(n.yaw,b.yaw)*k}}
+/* --- الغرفة --- */
+let wl=null;function awake(){try{navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{})}catch{}}
+const myName=()=>($('nm').value||'').trim()||'طالب';
+const show=(...a)=>{for(const i of['menu','end','hud','room'])$(i).classList.toggle('hide',!a.includes(i))};
+function toLobby(){state='menu';show('room');lobby()}
+function lobby(){if(state!=='menu'||!NET.role)return;show('room');const H=NET.role==='host',L=H?plist():NET.names||[];$('rqr').classList.toggle('hide',!H);$('rcode').textContent=String(NET.code||'').replace(/(...)(...)/,'$1 $2');
+ const byT=Array.from({length:NET.nt},(_,i)=>L.filter(x=>x[3]===i));
+ $('rst').textContent=NET.err||(H?(L.length?`${ar(L.length)} طالب في الغرفة`:'خلّ الطلاب يصوّرون الباركود أو يكتبون الرمز في «دخول اللاعبين»'):NET.phase==='join'?'ندخلك الغرفة…':NET.phase==='wait'?'فيه جولة شغالة، وتدخل معهم في الجاية':NET.host&&NET.host.up?'أنت داخل. اختر فريقك وانتظر المقدّم يبدأ':'نوصّلك بالمقدّم…');
+ const rh=byT.map((m,i)=>`<button type="button" class="rt${!H&&NET.myTeam===i?' on':''}" data-rt="${i}" style="--tc:${TCOL[i]}"${H?' tabindex="-1"':''}><b>${TNM[i]}</b><span>${m.length?m.map(x=>`<i class="${x[2]?'':'w'}${x[0]===PID?' me':''}">${esc(x[1])}</i>`).join(''):'<i class="w">ما فيه أحد</i>'}</span></button>`).join('');if($('rteams').dataset.h!==rh){$('rteams').dataset.h=rh;$('rteams').innerHTML=rh}
+ $('rntw').classList.toggle('hide',!H);[...$('rnt').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===NET.nt));
+ $('rname').classList.toggle('hide',H);$('rth').textContent=H?'الفرق':'الفرق: اضغط على فريقك';$('rgo').classList.toggle('hide',!H);const ok=L.filter(x=>x[2]&&x[3]<NET.nt).length;$('rgo').disabled=!ok||!PB_.ready;$('rgo').textContent=PB_.ready?'ابدأ الرحلة':'نجهّز…'}
+$('rteams').onclick=e=>{const b=e.target.closest('[data-rt]');if(!b||NET.role!=='client')return;NET.myTeam=+b.dataset.rt;store.set('team',NET.myTeam);NET.hi&&NET.hi();lobby()};
+$('rnt').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}">${ar(n)}</button>`).join('');$('rnt').querySelectorAll('button').forEach(b=>b.onclick=()=>{NET.nt=+b.dataset.n;lob();lobby()});
+function leaveRoom(){if(!NET.role)return;sig({k:'bye'});clearInterval(NET.beat);for(const q of NET.peers.values())try{q.pc&&q.pc.close()}catch{}if(NET.host&&NET.host.pc)try{NET.host.pc.close()}catch{}const S=NET.S,Q=NET.R;setTimeout(()=>{try{S&&SB.removeChannel(S);Q&&SB.removeChannel(Q)}catch{}},250);NET.role=null}
+window.__leave=leaveRoom;window.__count=()=>plist().length;addEventListener('pagehide',leaveRoom);
+addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.kanzQR)$('rqr').innerHTML=e.data.kanzQR});
+$('rgo').onclick=hostStart;$('rout').onclick=()=>{leaveRoom();HOST?HOST({kanz:'exit'}):location.reload()};
+$('nm').value=store.get('nm','')||new URLSearchParams(location.search).get('name')||'';$('nm').oninput=e=>{store.set('nm',e.target.value);clearTimeout(NET.nmT);NET.nmT=setTimeout(()=>NET.hi&&NET.hi(),600)};
+
+/* ===== الواجهة والخريطة ===== */
+const mini=$('mini'),mx=mini.getContext('2d'),mapImg=(()=>{const c=document.createElement('canvas');c.width=340;c.height=220;const x=c.getContext('2d'),im=x.createImageData(340,220);for(let j=0;j<220;j++)for(let i=0;i<340;i++){const wx=WX0+(i+.5)/340*(WX1-WX0),wz=WZ0+(j+.5)/220*(WZ1-WZ0),h=hAt(wx,wz),o=(j*340+i)*4;const col=h>1.5?[78,138,60]:h>0?[234,214,166]:h>-1.8?[70,196,196]:h>-6?[20,130,160]:[10,74,104];im.data.set([...col,255],o)}x.putImageData(im,0,0);return c})();
+const M2=(x,z)=>[(x-WX0)/(WX1-WX0)*340,(z-WZ0)/(WZ1-WZ0)*220];
+function drawMini(){mx.drawImage(mapImg,0,0);const t=myT();if(t){const g=ISL[stepIsl(t)],[gx,gz]=M2(g.x,g.z);mx.strokeStyle='#5ff';mx.lineWidth=3;mx.beginPath();mx.arc(gx,gz,14+sin(time*4)*3,0,7);mx.stroke()}
+ TEAMS.forEach(T2=>{const p=T2.mode==='boat'?T2.boat:T2.mem[0];if(!p)return;const[x,z]=M2(p.x,p.z);mx.fillStyle=T2.c;mx.strokeStyle='#fff';mx.lineWidth=2;mx.beginPath();mx.arc(x,z,T2===t?7:5,0,7);mx.fill();mx.stroke()});
+ if(!me)return;const p=t.mode==='boat'?t.boat:me,[x,z]=M2(p.x,p.z),a=t.mode==='boat'?t.boat.yaw:inp.yaw;mx.fillStyle='#fff';mx.beginPath();mx.moveTo(x-sin(a)*14,z-cos(a)*14);mx.lineTo(x-sin(a+2.6)*7,z-cos(a+2.6)*7);mx.lineTo(x-sin(a-2.6)*7,z-cos(a-2.6)*7);mx.fill()}
+function hud(){$('clock').textContent=fmt(clock);const t=myT(),btn=$('act');
+ if(!t){$('gt').textContent='سباق جزيرة الكنز';$('gs').textContent=`رمز الدخول ${String(NET.code||'').replace(/(...)(...)/,'$1 $2')}`;btn.classList.add('hide');
+  const B2=$('board'),rows=TEAMS.slice().sort((a,b)=>(a.done||9e9)-(b.done||9e9)||(b.step*3+(b.opened[stepIsl(b)]||0))-(a.step*3+(a.opened[stepIsl(a)]||0)));const h=rows.map((x,k)=>`<div style="--tc:${x.c}"><i>${ar(k+1)}</i><b>${x.n}</b><small>${x.done?'فتح الكنز · '+fmt(x.done):x.step>=x.route.length?'متجه للكنز':x.mode==='boat'?`يبحر إلى ${ISL[stepIsl(x)].name.replace('جزيرة ','')}`:`الجزر ${ar(x.step)}/${ar(NI)} · ${ar(x.opened[x.isl]||0)}/٣ صناديق`}</small><span>${ar(x.bag.length)} رموز · ${ar(x.hints.length)} تلميح</span></div>`).join('');if(B2.dataset.h!==h){B2.dataset.h=h;B2.innerHTML=h}return}
+ const tg=stepIsl(t),G=ISL[tg];let a='',b='';
+ if(t.done){a='فتحتوا الكنز!';b='تابعوا باقي الفرق'}else if(t.mode==='boat'){a=`أبحروا إلى ${G.name}`;b=NET.role&&t.cap!==PID?'زميلك يقود القارب':hypot(G.moor.x-t.boat.x,G.moor.z-t.boat.z)<22?'وصلتوا! انزلوا للرصيف':'اتبعوا عمود الضوء · W للأمام · A/D للّف'}
+ else if(t.isl===0){a=`اركبوا القارب وأبحروا إلى ${G.name}`;b='القارب عند نهاية الرصيف'}
+ else if(t.isl===5){a='افتحوا صندوق الكنز';b='رتّبوا رموزكم بالتلميحات'}
+ else{const o=t.opened[t.isl]||0;if(o>=3){a='أنهيتوا الجزيرة! ارجعوا للقارب';b=`الوجهة الجاية: ${G.name}`}else{a=`فتّشوا ${ISL[t.isl].name}`;b=`الصناديق ${ar(o)} من ٣ · ونقش قديم فيه تلميح`}}
+ $('gt').textContent=a;$('gs').textContent=b;const n=near();
+ if(n&&!MOD&&state==='play'){btn.classList.remove('hide');btn.innerHTML=({chest:'افتح الصندوق',stone:'اقرأ النقش',boat:'اركب القارب',land:'انزل للرصيف',treasure:'افتح الكنز'})[n.k]+(TOUCH?'':'<kbd>E</kbd>')}else btn.classList.add('hide')}
+$('act').onclick=()=>act();
+
+/* ===== الحلقة ===== */
+function size(){const w=innerWidth,h=innerHeight;rd.setPixelRatio(min(devicePixelRatio||1,HQ?1.75:1));rd.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?70:58;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+let last=performance.now(),acc=0;
+function frame(now){requestAnimationFrame(frame);let dt=min(.05,(now-last)/1000);last=now;time+=dt;step(dt);draw(dt)}
+function step(dt){sea.material.uniforms.T.value+=dt;if(state!=='play'&&state!=='end')return;if(NET.role!=='client')clock+=dt;
+ playerStep(dt);if(!NET.role)TEAMS.forEach(t=>{if(t!==myT())aiTeam(t,dt)});if(NET.role)netFollow(dt);if(NET.role==='host')hostTick(dt);if(NET.role==='client')clientTick(dt);TEAMS.forEach(placeBoat);
+ if(MOD&&MOD.kind==='c'){const g=MOD.c.g;if(g.end&&performance.now()>g.end&&!MOD.lock)cFail();if((acc+=dt)>.5){acc=0;if(g.end||MOD.lock)cRender()}}
+ if(tOpen){tOpen=min(1,tOpen+dt*.6);treasure.m.lid.rotation.x=-tOpen*1.9;treasure.lt.intensity=30+tOpen*120}
+ const t=myT();chests.forEach(c=>{const o=t&&t.oc[c.I+'-'+c.k]?1:0;c.m.lid.rotation.x=lerp(c.m.lid.rotation.x,-o*1.7,dt*3)});
+ for(const f of flags){const p=f.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,sin(time*5+x*2.5)*.12*(x+.9))}p.needsUpdate=true}
+ hud();if((acc2+=dt)>.1){acc2=0;drawMini()}}
+let acc2=0;
+function draw(dt){const t=myT();
+ if(state==='menu'||(camMode==='tv'&&!TEAMS.length)){const a=time*.04;cam.position.set(60+cos(a)*300,95,sin(a)*230);cam.lookAt(10,0,0)}
+ else if(camMode==='tv'){tvA+=dt*.05;tvT+=dt;const cyc=tvT%26,tm=TEAMS[floor(tvT/26)%TEAMS.length],p=tm&&(tm.mode==='boat'?tm.boat:tm.mem[0]);
+  /* لقطة عامة للأرخبيل، ثم تتبّع فريق لثوانٍ، وهكذا بالتناوب */
+  if(cyc<15||!p){const cx=10+cos(tvA)*60,cz=sin(tvA)*40;_v.set(cx+cos(tvA*.7)*230,160,cz+sin(tvA*.7)*170);if(cyc<.05||tvJ)cam.position.copy(_v);else cam.position.lerp(_v,min(1,dt*2));tvJ=0;cam.lookAt(cx*.3,0,cz*.3)}
+  else{const a=tvT*.18,py=(tm.mode==='boat'?0:(p.y||0));_v.set(p.x+sin(a)*16,py+8,p.z+cos(a)*16);if(cyc<15.05)cam.position.copy(_v);else cam.position.lerp(_v,min(1,dt*3));cam.lookAt(p.x,py+1.5,p.z);tvJ=1}}
+ else{const tg=t.mode==='boat'?t.boat:me,dist=t.mode==='boat'?16:camD,py=t.mode==='boat'?3:1.6;const cx=tg.x+sin(inp.yaw)*cos(inp.pitch)*dist,cz=tg.z+cos(inp.yaw)*cos(inp.pitch)*dist;let cy=(tg.y||0)+py-sin(inp.pitch)*dist;cy=max(cy,groundY(cx,cz)+.6,.8);
+  cam.position.lerp(_v.set(cx,cy,cz),min(1,dt*10));cam.lookAt(tg.x,(tg.y||0)+py*.9,tg.z)}
+ sky.position.copy(cam.position);const f=cam.getWorldDirection(_v);const tx2=cam.position.x+f.x*30,tz2=cam.position.z+f.z*30;sun.target.position.set(tx2,0,tz2);sun.position.set(tx2,0,tz2).addScaledVector(SUN,160);
+ const wide=camMode==='tv'||state==='menu';sun.shadow.camera.left=sun.shadow.camera.bottom=wide?-160:-55;sun.shadow.camera.right=sun.shadow.camera.top=wide?160:55;sun.shadow.camera.updateProjectionMatrix();
+ if(t){const G=ISL[stepIsl(t)];goalBeam.position.set(G.x,45+hAt(G.x,G.z),G.z);goalBeam.visible=!t.done&&G.k!=='T'&&state==='play'}else goalBeam.visible=false;
+ TEAMS.forEach(T2=>{const p=T2.mode==='boat'?T2.boat:T2.mem[0];if(!p){T2.tag.visible=false;return}T2.tag.position.set(p.x,(T2.mode==='boat'?6.4:(p.y||0)+2.55),p.z);T2.tag.visible=state!=='menu'&&(camMode==='tv'||T2!==t||t.mode==='boat');const d=hypot(p.x-cam.position.x,p.z-cam.position.z);if(camMode!=='tv'&&d<5)T2.tag.visible=false;T2.tag.scale.set(.13,.0366,1).multiplyScalar(cam.aspect<1?1.6:1)});
+ view0.palms();drawChars();rd.render(scene,cam)}
+
+/* ===== البداية ===== */
+function begin(){state='play';show('hud');$('end').classList.add('hide');const t=myT();$('hud').classList.toggle('tv',!t);$('team').classList.toggle('hide',!t);if(t){$('tname').textContent=t.n;$('team').style.setProperty('--tc',t.c);flash('اركبوا قاربكم عند نهاية الرصيف وأبحروا!')}hudBag();$('bTv').classList.toggle('hide',!t)}
+function solo(){newGame({teams:teamDefs([0,1,2,3]),players:[0,1,2,3].flatMap(ti=>[0,1,2].map(k=>({id:ti*3+k,team:ti,bot:!(ti===0&&k===0),name:''}))),you:0});begin()}
+const gq=$('gq').children;[...gq].forEach((b,i)=>{b.setAttribute('aria-pressed',HQ==i);b.onclick=()=>{HQ=i;store.set('gq',i);[...gq].forEach((x,k)=>x.setAttribute('aria-pressed',k==i));size()}});
+$('go').onclick=solo;
+{const q=new URLSearchParams(location.search),mode=q.get('mode'),code=q.get('code');if(HOST){$('bye').classList.remove('hide');$('bye').onclick=()=>HOST({kanz:'exit'})}
+ if(mode==='tv')hostRoom();else if(mode==='client'&&code)joinRoom(code);if(NET.role){state='menu';show('room')}}
+const onReady=()=>{if(NET.role)lobby()};
+document.fonts&&document.fonts.load('400 40px Lalezar').then(()=>redraws.forEach(f=>f())).catch(()=>{});
+loadTiles();loadPeople().then(onReady).catch(e=>{console.error(e);$('go').textContent='تعذّر التحميل'});prog();
+window.__G={get TEAMS(){return TEAMS},ISL,chests,stones,get me(){return me},inp,act,get state(){return state},treasure,toggleTv,get MOD(){return MOD},near,NET};
+requestAnimationFrame(frame);
+}</script>
+</body></html>
