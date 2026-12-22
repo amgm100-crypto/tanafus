@@ -2930,7 +2930,9 @@ body.tn-game .tn-ghead{display:flex;position:sticky;top:0;z-index:30;align-items
 .tn-ghead button .i{width:15px;height:15px;stroke-width:2}
 .tn-ghead.sure button{background:var(--bad);border-color:var(--bad);color:#fff}
 /* the play screens: a plain warm paper ground, crisp hairline cards, no washes or dot patterns */
-:root:not([data-theme="dark"]) body.tn-game{--bg:#F5F3EE;--bg-alt:#EEEAE1;--tile:#FFFFFF;--hair:#E3DED2;--shadow:0 0 0 1px #E6E1D5,0 1px 2px rgba(38,50,62,.05)}
+/* الألوان الفاتحة للنهاري فقط: قبل كانت تنطبق على جهاز ليلي بدون اختيار يدوي فيصير الخط الفاتح على أبيض */
+:root[data-theme="light"] body.tn-game{--bg:#F5F3EE;--bg-alt:#EEEAE1;--tile:#FFFFFF;--hair:#E3DED2;--shadow:0 0 0 1px #E6E1D5,0 1px 2px rgba(38,50,62,.05)}
+@media not all and (prefers-color-scheme:dark){:root:not([data-theme="dark"]) body.tn-game{--bg:#F5F3EE;--bg-alt:#EEEAE1;--tile:#FFFFFF;--hair:#E3DED2;--shadow:0 0 0 1px #E6E1D5,0 1px 2px rgba(38,50,62,.05)}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.tn-game{--shadow:0 0 0 1px var(--hair)}}
 :root[data-theme="dark"] body.tn-game{--shadow:0 0 0 1px var(--hair)}
 body.tn-game,body.tn-game[data-ct]{background:var(--bg)!important;background-attachment:scroll!important}
@@ -2939,6 +2941,7 @@ body.tn-game #app{padding-bottom:24px}
 body.tn-game .em-play{top:54px}
 html:has(body.tn-game){background:#F5F3EE}
 :root[data-theme="dark"]:has(body.tn-game){background:#1C252F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):has(body.tn-game){background:#1C252F}}
 @media (max-width:600px){body.tn-game .em-play{top:48px}body.tn-game .tn-ghead{height:48px;gap:10px}.tn-ghead .gh-logo svg{height:20px}.tn-ghead .gh-name{font-size:15px}.tn-ghead button{height:32px;font-size:13px;padding:0 10px}}
 @media print{.tabbar,.tn-sheet,.tn-ghead{display:none!important}}
 /*NAVM-END*/
