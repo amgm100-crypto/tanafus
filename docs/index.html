@@ -1061,6 +1061,26 @@ button.er-story{font:inherit;text-align:start;border:0;cursor:pointer;width:100%
   .er-views button[aria-pressed="true"] span{display:inline}
   .er-facts b{font-size:19px}
 }
+/* TN-ER3D: المشي داخل الغرف الواقعية */
+.er-game.real{background:#0B0D10}
+.er-game.real .er-tags,.er-game.real .er-stage{isolation:isolate}
+.er-lbar{width:min(260px,70vw);height:6px;border-radius:6px;background:rgba(38,50,62,.14);overflow:hidden;justify-self:center}
+.er-lbar i{display:block;height:100%;width:8%;background:var(--tc,#0071E3);border-radius:6px;transition:width .3s}
+.er-tag.min{padding:7px;gap:0;background:rgba(20,28,36,.5);box-shadow:none}.er-tag.min span{display:none}
+.er-tag.min::before{content:"";position:absolute;inset:-9px}
+.er-game.real .er-tag{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.er-joy{position:absolute;left:max(22px,env(safe-area-inset-left,0px));bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 92px);width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);touch-action:none;display:none;z-index:2}
+.er-joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@media (pointer:coarse){.er-joy{display:block}}
+.er-use{position:absolute;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 112px);z-index:2;border:0;border-radius:980px;background:#F5C542;color:#26323E;font:inherit;font-size:17px;font-weight:700;padding:15px 24px;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;max-width:52vw}
+.er-use:active{transform:scale(.96)}
+@media (pointer:fine){.er-use{right:auto;left:50%;transform:translateX(-50%)}.er-use:active{transform:translateX(-50%) scale(.96)}.er-use::after{content:"E";display:inline-block;margin-inline-start:10px;border-radius:7px;background:rgba(38,50,62,.14);padding:0 8px}}
+.er-game.cine .er-joy,.er-game.cine .er-use,.er-game:has(.er-panel:not([hidden])) .er-joy,.er-game:has(.er-panel:not([hidden])) .er-use{display:none}
+.er-chars{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.er-chars>span{width:100%;text-align:center;font-weight:700;font-size:15px}
+.er-chars button{border:0;padding:0;border-radius:16px;overflow:hidden;background:#DDE3EA;box-shadow:0 0 0 2px #DFE1E5;width:68px;cursor:pointer}.er-chars img{display:block;width:100%;height:auto}
+.er-chars button[aria-checked="true"]{box-shadow:0 0 0 3px var(--tc)}
+@media (max-width:734px){.er-game.real .er-views{bottom:auto;top:calc(max(10px,env(safe-area-inset-top,0px)) + 106px);flex-direction:column}.er-game.real .er-views button span{display:none}}
+@media (max-height:500px){.er-game.real .er-time{min-width:0;padding:4px 14px 5px}.er-game.real .er-time b{font-size:22px}.er-game.real .er-chip.team{display:none}.er-game.real .er-panel{top:8px;bottom:8px;max-height:none;z-index:4}.er-game.real:has(.er-panel:not([hidden])) .er-bag{display:none}.er-joy{bottom:max(14px,env(safe-area-inset-bottom,0px));width:112px;height:112px}.er-use{bottom:max(20px,env(safe-area-inset-bottom,0px))}.er-game.real .er-views button span{display:none}.er-game.real .er-digit{width:34px;height:42px}.er-game.real .er-digit b{font-size:18px}.er-game.real .er-bag-in{padding:5px 10px}}
 
 /* host screen */
 .er-host{padding-block:26px 40px;background:var(--bg-alt);min-height:calc(100vh - 48px)}
@@ -10411,6 +10431,12 @@ function erBuildRoom(seed, r, base){
    the room stays visible from any angle. Tap a station (or its name tag) and
    your character walks to it; tap the floor to walk anywhere. Drag to turn
    the room, pinch or scroll to zoom. */
+/* TN-ER3D: الغرف الواقعية (escape/er3d.js). إذا تعذّر تشغيلها على الجهاز نرجع للمشهد القديم ErScene */
+function erReal(){ if (window.ErReal) return Promise.resolve(); if (erReal.p) return erReal.p;
+  const add = u => new Promise((res, rej) => { const e = document.createElement("script"); e.src = u; e.onload = res; e.onerror = () => { e.remove(); rej(new Error(u)); }; document.head.appendChild(e); });
+  return erReal.p = add("escape/three-r160.js").then(() => add("escape/er3d.js?v=1")).catch(e => { erReal.p = null; throw e; }); }
+const ER_CHARS = 4, erChar = () => { const c = store.get("er-char", null); return Number.isInteger(c) && c >= 0 && c < ER_CHARS ? c : 0; };
+function erLoading(){ let e = document.getElementById("erLoad"); if (!e){ e = document.createElement("div"); e.id = "erLoad"; e.className = "er-loading"; const s = document.querySelector(".er-game"); if (s) s.insertBefore(e, document.getElementById("erModal")); } return e; }
 function erThree(){
   if (window.THREE) return Promise.resolve(window.THREE);
   if (erThree.p) return erThree.p;
@@ -11284,7 +11310,7 @@ function erTeamStates(){
   return list;
 }
 function erPublish(){ const X = ERX; if (!X || !X.net || !ROOM || X.spec) return; clearTimeout(X.pubT);
-  X.pubT = setTimeout(() => { const m = X.me; ROOM.presence({er:{g:X.G.id, t:X.team, s:Object.keys(m.s), k:m.k, p:m.p, h:m.h, b:m.b, o:m.o, f:m.f, out:m.out || undefined, x:+(m.x||0).toFixed(2), z:+(m.z||0).toFixed(2), r:X.room, j:m.j, n:X.pname || undefined, spec:X.spec || undefined}}).catch(() => {}); }, 250); }
+  X.pubT = setTimeout(() => { const m = X.me; ROOM.presence({er:{g:X.G.id, t:X.team, s:Object.keys(m.s), k:m.k, p:m.p, h:m.h, b:m.b, o:m.o, f:m.f, out:m.out || undefined, x:+(m.x||0).toFixed(2), z:+(m.z||0).toFixed(2), r:X.room, c:erChar(), j:m.j, n:X.pname || undefined, spec:X.spec || undefined}}).catch(() => {}); }, 250); }
 function erSave(){ if (ERX) store.set(erMeKey, ERX.me); }
 /* TN-ERAWAY: leaving the game page during a room (to send a puzzle to an AI app, say) costs the team 5 minutes,
    and the big screen shows who left and how many times. A short blink (under 3 s, e.g. a notification) is forgiven. */
@@ -11309,7 +11335,7 @@ async function erStart(G, team, net){
     <header class="er-hud" id="erHud"></header><div class="er-views" id="erViews"></div><div class="er-bag" id="erBag"></div>
     <aside class="er-panel" id="erPanel" hidden></aside><div class="er-modal" id="erModal" hidden></div><div class="er-toast" id="erToast" aria-live="polite"></div>
     <div class="er-loading" id="erLoad"><div class="er-spin"></div><p>جارٍ تجهيز الغرفة…</p></div></section>`;
-  try { await erThree(); } catch(e){ document.getElementById("erLoad").innerHTML = `<p>تعذّر تحميل محرك الغرفة ثلاثية الأبعاد. تأكد من اتصال الإنترنت ثم أعد المحاولة.</p><button class="btn" type="button" onclick="location.reload()">إعادة المحاولة</button>`; return; }
+  try { await erReal().catch(() => { ERX && (ERX.flat = true); return erThree(); }); } catch(e){ document.getElementById("erLoad").innerHTML = `<p>تعذّر تحميل محرك الغرفة ثلاثية الأبعاد. تأكد من اتصال الإنترنت ثم أعد المحاولة.</p><button class="btn" type="button" onclick="location.reload()">إعادة المحاولة</button>`; return; }
   if (!ERX || ERX.me !== me) return;
   if (net && ROOM){ ERX.unPeers = ROOM.onPeers(() => {}, () => {}); }
   ERX.tick = setInterval(erTick, 250);
@@ -11320,9 +11346,17 @@ function erLoadRoom(r){
   const X = ERX, T = window.THREE, el = document.getElementById("erStage"); if (!el) return;
   if (X.scene){ X.scene.dispose(); X.scene = null; } X.room = r; X.open = null; erClosePanel(true);
   const data = erRoomData(r);
-  X.scene = new ErScene(T, el, r, { color: X.col,
-    onPick: sid => erGoSt(sid), onMove: (x, z) => { X.me.x = x; X.me.z = z; erPublish(); }, onFrame: erTagsFrame, onScare: erScare });
+  const ev = { color: X.col, onPick: sid => erGoSt(sid), onMove: (x, z) => { X.me.x = x; X.me.z = z; erPublish(); }, onFrame: erTagsFrame, onScare: erScare }, real = !X.flat && !!window.ErReal;
+  if (real){ const flat = () => { if (ERX !== X || X.flat) return; X.flat = true; erThree().then(() => { if (ERX === X) erLoadRoom(X.room); }).catch(() => {}); };
+    const ld = erLoading(); ld.innerHTML = `<div class="er-spin"></div><p>جارٍ تجهيز ${data.room.name}…</p><div class="er-lbar"><i id="erLbar"></i></div>`;
+    try { X.scene = new ErReal(el, r, ER_ROOMS[r], Object.assign(ev, { char: erChar(), exposure: 1.45, nextKey: to => (ER_ROOMS[to] || {}).key,
+      useLabel: id => id === "chest" ? "افتح " + ER_CHEST[r] : id[0] === "k" ? "سؤال إضافي" : "افحص " + (ER_ROOMS[r].st.find(s => s.id === id) || {}).name,
+      onProgress: k => { const b = document.getElementById("erLbar"); if (b) b.style.width = Math.round(8 + k * 92) + "%"; }, onReady: () => { const l = document.getElementById("erLoad"); if (l) l.remove(); }, onError: flat })); }
+    catch(e){ flat(); return; }
+  } else X.scene = new ErScene(T, el, r, ev);
   const sec = document.querySelector(".er-game"); if (sec) sec.classList.toggle("horror", !!ER_THEME[r].horror);
+  if (real && ER_ROOMS[r].key === "r6" && X.me.x === 4 && X.me.z === 3.4){ X.me.x = .2; X.me.z = 2.6; }
+  else if (real && X.me.x === 4 && X.me.z === 3.4) X.me.z = 1.9;
   if (X.me.x != null && X.me.room === r){ X.scene.me.position.set(X.me.x, 0, X.me.z); if (X.me.z > 3) X.scene.me.rotation.y = Math.PI; } X.me.room = r;
   erBuildStates(); if (X.viewMode && X.viewMode !== "home") X.scene.setMode(X.viewMode); erViews();
   const tags = document.getElementById("erTags");
@@ -11332,7 +11366,8 @@ function erLoadRoom(r){
   tags.querySelectorAll("[data-ersid]").forEach(b => b.onclick = () => erGoSt(b.dataset.ersid));
   if (!X.G.know) Object.values(X.scene.know).forEach(k => k.g.visible = false);
   ERA.ambient(r); erHud(); erBag(); erSync(); erPublish();
-  const ld = document.getElementById("erLoad"); if (ld) ld.remove();
+  if (!real){ const ld = document.getElementById("erLoad"); if (ld) ld.remove(); }
+  sec && sec.classList.toggle("real", real);
 }
 /* the other rooms' buildings show whether they are done, next or later */
 function erBuildStates(){ const X = ERX, S = X && X.scene; if (!S || !S.setBuildingStates) return; const G = X.G, pk = erPickOf(G), m = X.merged || {open:[], fail:[]}, i = pk.indexOf(X.room), st = {};
@@ -11340,8 +11375,9 @@ function erBuildStates(){ const X = ERX, S = X && X.scene; if (!S || !S.setBuild
   S.setBuildingStates(st); }
 /* three ways to look: the room, the whole junction from above, or behind your own player */
 const ER_VIEWS = [["home","المنظر الأصلي",`<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/>`],["top","منظر علوي",`<path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v12.5"/>`],["follow","منظور اللاعب",`<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M8.5 21l3.5-7 3.5 7M7 11h10"/>`]];
+const ER_VIEWS_R = {home:"خلف اللاعب", top:"من فوق", follow:"بعين اللاعب"};
 function erViews(){ const X = ERX, el = document.getElementById("erViews"); if (!el || !X) return; const cur = X.viewMode || "home";
-  el.innerHTML = ER_VIEWS.map(([k, t, ic]) => `<button type="button" data-erv2="${k}" aria-pressed="${k === cur}" title="${t}">${I(ic)}<span>${t}</span></button>`).join("");
+  const rl = X.scene && X.scene.real; el.innerHTML = ER_VIEWS.map(([k, t, ic]) => [k, rl ? ER_VIEWS_R[k] : t, ic]).map(([k, t, ic]) => `<button type="button" data-erv2="${k}" aria-pressed="${k === cur}" title="${t}">${I(ic)}<span>${t}</span></button>`).join("");
   el.querySelectorAll("[data-erv2]").forEach(b => b.onclick = () => { const k = b.dataset.erv2; X.viewMode = k; if (X.scene){ if (k === "home" && X.scene.mode === "home"){ X.scene.userMoved = false; } X.scene.setMode(k); } ERA.sfx("tap"); erViews(); }); }
 const ER_WHISPER = ["نَواة تراقبكم…","لا تلتفتوا خلفكم","الأنظمة خارج السيطرة","هل سمعتم هذا الصوت؟","الكهرباء تنقطع… أسرعوا","أحدٌ ما يتحرك في الظلام","لن تخرجوا من هنا…","باقي القليل…"];
 function erScare(){ const X = ERX, sec = document.querySelector(".er-game"); if (!X || !sec || X.cine) return; ERA.sfx("scare");
@@ -11351,7 +11387,7 @@ function erScare(){ const X = ERX, sec = document.querySelector(".er-game"); if 
   const ov = document.createElement("div"); ov.className = "er-scareov"; ov.setAttribute("aria-hidden", "true"); ov.innerHTML = `<b>${ER_WHISPER[Math.floor(Math.random() * ER_WHISPER.length)]}</b>`; sec.appendChild(ov); setTimeout(() => ov.remove(), 3100); }
 function erTagsFrame(){
   const X = ERX; if (!X || !X.scene) return; const S = X.scene, tags = document.getElementById("erTags"); if (!tags) return;
-  tags.classList.toggle("far", S.mode === "top" || S.mode === "cine");
+  tags.classList.toggle("far", !S.real && S.mode === "top" || S.mode === "cine");
   /* players' names, small, over their heads */
   const who = [["me", S.me, X.pname || (X.net ? "أنا" : "أنت"), X.col]].concat(Object.entries(S.peers).map(([id, p]) => ["p" + id, p.g, p.name || "لاعب", null]));
   const seen = {};
@@ -11362,6 +11398,7 @@ function erTagsFrame(){
     const q = S.project(g.position.x, g.position.y + 1.62, g.position.z); e.hidden = !q.on; e.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -100%)`; });
   tags.querySelectorAll(".er-who").forEach(e => { if (!seen[e.dataset.who]) e.remove(); });
   tags.querySelectorAll("[data-ersid]").forEach(b => { const sid = b.dataset.ersid; let p, y;
+    if (S.real){ const i = S.tagInfo(sid), w = b.offsetParent; if (!i || !i.q.on || S.focused){ b.hidden = true; return; } b.hidden = false; const full = S.mode === "top" || S.near === sid || i.d < 3.6 || b.dataset.state === "ready"; b.classList.toggle("min", !full); b.style.transform = `translate(${i.q.x}px, ${i.q.y}px) translate(-50%, -100%)`; b.style.zIndex = Math.max(1, 30 - Math.round(i.d * 2)); return; }
     if (sid === "chest"){ p = S.chest.g.position; y = 1.5; } else if (sid[0] === "k"){ const k = S.know[sid]; if (!k || !k.g.visible){ b.hidden = true; return; } p = k.g.position; y = 1.55; } else { const s = S.stations[sid]; p = s.g.position; y = s.tagY; }
     const q = S.project(p.x, y, p.z); b.hidden = !q.on; b.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -100%)`; });
 }
@@ -11394,7 +11431,7 @@ function erSync(){
   Object.keys(S.know).forEach(k => { const used = m.know[X.room + k] != null; S.know[k].g.visible = X.G.know && !used; });
   if (X.net && ROOM && !X.cine){ const seen = {};
     ROOM.peers().forEach(p => { const s = p.presence && p.presence.er; if (!s || p.sameTab || s.g !== X.G.id || s.spec || s.x == null) return; if (X.G.mode !== "coop" && s.t !== X.team) return; if (s.r != null ? s.r !== X.room : (s.o || []).filter(Boolean).length + (s.f || []).filter(Boolean).length < X.room) return;
-      seen[p.peer] = 1; S.peerAvatar(p.peer, ER_COL[(s.t || 0) % 10], s.x, s.z, s.n || "لاعب"); });
+      seen[p.peer] = 1; S.peerAvatar(p.peer, ER_COL[(s.t || 0) % 10], s.x, s.z, s.n || "لاعب", s.c); });
     Object.keys(S.peers).forEach(id => { if (!seen[id]) S.dropPeer(id); }); }
   const bs = ER_ROOMS.map((_, i) => (m.open[i] ? "o" : "") + (m.fail[i] ? "f" : "")).join(); if (bs !== X.bsSig){ X.bsSig = bs; erBuildStates(); }
   const sig = [...m.solved].join() + "|" + m.hints.length + "|" + m.bonus + "|" + JSON.stringify(m.know);
@@ -11559,9 +11596,11 @@ function erIntro(r, again){
     <div class="er-facts"><span><b>${n(G.mins)}</b><small>دقيقة ${room.time}</small></span><span><b>6</b><small>ألغاز وصندوق</small></span><span><b>${n(Math.max(0, X.pr ? X.pr.hintsLeft : G.hints))}</b><small>تلميحات للفريق</small></span></div>
     <div class="er-knownote er-awaynote"><b>!</b><p><strong>لا تطلع من صفحة اللعبة:</strong> كل خروج (لتطبيق ثاني أو لتصوير اللغز وإرساله) يظهر باسمك على الشاشة الكبيرة، وللمقدّم أن يخصم <strong>5 دقائق</strong> من وقت فريقك.</p></div>
     ${G.know ? `<div class="er-knownote"><b>؟</b><p><strong>الصناديق الذهبية «سؤال إضافي»:</strong> في الغرفة صندوقان، في كل واحد سؤال من الموسوعة. الإجابة الصحيحة تعطي فريقكم <strong>تلميحًا إضافيًا</strong> فوق تلميحاتكم، والخاطئة تخصم ${n(G.pen)} ثانية. لكل صندوق محاولة واحدة فقط.</p></div>` : ""}
-    <p class="er-small">اضغطوا على أي ركن أو على اسمه ليمشي إليه اللاعب. اسحبوا لتدوير الغرفة، وكبّروا بإصبعين أو بعجلة الفأرة. وغيّروا المنظر من الأزرار: الأصلي، أو العلوي لترى الإشارة كلها، أو منظور اللاعب.</p>
+    ${X.scene && X.scene.real ? `<div class="er-chars" role="radiogroup" aria-label="اختر شخصيتك"><span>اختر شخصيتك</span>${Array.from({length:ER_CHARS}, (_, i) => `<button type="button" role="radio" data-erch="${i}" aria-checked="${i === erChar()}" aria-label="الشخصية ${n(i + 1)}"><img src="escape/as/ch${i}.webp" alt="" width="96" height="120"></button>`).join("")}</div>
+    <p class="er-small">${window.matchMedia("(pointer:coarse)").matches ? "امشِ بعصا التحكم في زاوية الشاشة، واسحب على الشاشة لتلتفت." : "امشِ بالأسهم أو W A S D، ومع Shift تركض، واسحب بالفأرة لتلتفت، واضغط E للفحص."} وإذا وقفت عند شيء يطلع لك زر «افحص». أو اضغط على الشيء مباشرة ويمشي له اللاعب بنفسه.</p>` : `<p class="er-small">اضغطوا على أي ركن أو على اسمه ليمشي إليه اللاعب. اسحبوا لتدوير الغرفة، وكبّروا بإصبعين أو بعجلة الفأرة.</p>`}
     <button type="button" class="btn lg" id="erGo">${again ? "متابعة" : G.startAt || X.net ? "ادخلوا الغرفة" : "ابدأ العدّ التنازلي"}</button>`, "story");
   ERA.sfx("open");
+  document.querySelectorAll("[data-erch]").forEach(b => b.onclick = () => { store.set("er-char", +b.dataset.erch); document.querySelectorAll("[data-erch]").forEach(x => x.setAttribute("aria-checked", x === b)); ERA.sfx("tap"); if (X.scene && X.scene.setChar) X.scene.setChar(+b.dataset.erch); erPublish(); });
   document.getElementById("erGo").onclick = () => { ERA.init(); if (ERA.ambRoom !== r || !ERA.amb) ERA.ambient(r); X.me.seen[r] = 1; erSave(); erHideModal();
     if (!G.startAt && !X.net){ G.startAt = Date.now(); store.set("er-local", G); } erTick(); };
 }

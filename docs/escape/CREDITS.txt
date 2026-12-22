@@ -1,0 +1,3 @@
+Models, textures and HDRIs: Poly Haven (polyhaven.com), CC0.
+Characters: Microsoft Rocketbox, MIT (see ../samid/as/ROCKETBOX-LICENSE.txt).
+three.js r160, MIT.
