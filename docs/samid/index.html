@@ -873,7 +873,8 @@ function leaveRoom(){if(!NET.role)return;sig({k:'bye'});clearInterval(NET.beat);
 window.__leave=leaveRoom;NET.names_n=()=>names().length;addEventListener('pagehide',leaveRoom);
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.samidQR){$('rqr').innerHTML=e.data.samidQR}});
 let RLINK='';addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if(e.data.samidLink){RLINK=e.data.samidLink;$('rcopy').hidden=false}if('tnCopied' in e.data){const b=$('rcopy');b.textContent=e.data.tnCopied?'تم النسخ ✓':'ما انتسخ';setTimeout(()=>b.textContent='نسخ رابط اللاعبين',1800)}});
-$('rcopy').onclick=()=>{if(RLINK)parent.postMessage({tnCopy:RLINK},location.origin)};
+$('rcopy').onclick=async()=>{if(!RLINK)return;const b=$('rcopy');let ok=false;try{await navigator.clipboard.writeText(RLINK);ok=true}catch{try{const t=document.createElement('textarea');t.value=RLINK;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,RLINK.length);ok=document.execCommand('copy');t.remove()}catch{}}
+ if(!ok){try{parent.postMessage({tnCopy:RLINK},location.origin);return}catch{}}b.textContent=ok?'تم النسخ ✓':'ما انتسخ';setTimeout(()=>b.textContent='نسخ رابط اللاعبين',1800)};
 $('rgo').onclick=hostStart;$('rout').onclick=()=>{leaveRoom();HOST&&HOST({samid:'exit'})};
 
 /* ===== الحلقة ===== */

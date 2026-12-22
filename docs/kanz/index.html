@@ -559,7 +559,7 @@ function near(){const t=myT();if(!t||t.done)return null;if(t.mode==='boat'){if(t
  const I=ISL[t.isl];if(I&&hypot(I.d1.x-me.x,I.d1.z-me.z)<4)return{k:'boat',I};
  if(hypot(treasure.x-me.x,treasure.z-me.z)<4.2)return{k:'treasure'};return null}
 /* طلب حدث للفريق: في التجربة يُطبَّق فورًا، وفي الغرفة يروح للمقدّم */
-function ask(k,a,b){const t=myT();if(NET.role==='client'){tx(NET.host,['ev',k,a,b]);return}const r=rule(t,k,a,b,PID);if(r)gotR(r)}
+function ask(k,a,b){const t=myT();if(NET.role==='client'){tx(NET.host,['ev',k,a,b]);return}const r=rule(t,k,a,b,PID);if(r){if(NET.role==='host')pushTeams();gotR(r)}}
 function gotR(r){const t=myT();if(!t)return;
  if(r.t==='L')reward('لقيتوا رمزًا من كلمة السر!',`<div class="c"><span style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:18px;background:#f2d49b;font:400 50px Lalezar">${esc(r.v)}</span></div><p class="c">مكانه في الكلمة؟ هذا عليكم.</p>`);
  else if(r.t==='N')reward('الصندوق فاضي!','<div class="big">🪙</div><p class="c">بس الحل يحسب لكم. الرمز في صندوق ثاني بهذي الجزيرة.</p>');
@@ -614,17 +614,17 @@ const all=(d,fast)=>{for(const q of NET.peers.values())if(!q.off)tx(q,d,fast)};
 function up(q){q.up=true;q.last=performance.now();if(q.q){const a=q.q;q.q=null;a.forEach(d=>tx(q,d))}lobby()}
 function wire(q,ch){ch.onmessage=e=>got(q,JSON.parse(e.data));ch.onopen=()=>up(q);ch.onclose=()=>{if(q.up&&!q.relay){q.up=false;NET.role=='client'?lost():gone(q)}}}
 /* --- المقدّم --- */
-function hostRoom(){if(!SB){NET.err='الاتصال غير متاح';return lobby()}NET.role='host';NET.code=String(100000+floor(R()*900000));NET.phase='lobby';awake();
+function hostRoom(play){if(!SB){NET.err='الاتصال غير متاح';return lobby()}NET.role='host';NET.play=!!play;NET.code=String(100000+floor(R()*900000));NET.phase='lobby';awake();
  NET.S=chan('kanz-'+NET.code,p=>{let q=NET.peers.get(p.f);
   if(p.k==='join'){if(!q){if([...NET.peers.values()].filter(x=>!x.off).length>=MAXP)return sig({t:p.f,k:'full'});q={pid:p.f};NET.peers.set(p.f,q)}q.off=false;q.name=String(p.n||'طالب').slice(0,14);q.team=clamp(p.tm|0,0,5);q.last=performance.now();sig({t:p.f,k:'wel',ph:NET.phase});lob()}
   else if(q&&p.k==='offer')answer(q,p.d);else if(q&&p.k==='relay'){q.relay=true;relayOn();up(q)}else if(q&&p.k==='bye')gone(q,1)},()=>{NET.err='';lob();lobby()});
  NET.beat=setInterval(()=>{lob();HOST&&HOST({kanz:'beat',code:NET.code});const t=performance.now();for(const q of NET.peers.values())if(!q.off&&t-q.last>(NET.phase=='play'?20000:16000))gone(q)},3000);HOST&&HOST({kanz:'room',code:NET.code});lobby()}
 async function answer(q,d){try{q.pc&&q.pc.close();const pc=q.pc=new RTCPeerConnection(ICE);pc.ondatachannel=e=>{q.e=e.channel;wire(q,q.e);if(q.e.readyState==='open')up(q)};await pc.setRemoteDescription(d);await pc.setLocalDescription(await pc.createAnswer());await sdpReady(pc);sig({t:q.pid,k:'answer',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch{}}
-const plist=()=>[...NET.peers.values()].filter(q=>!q.off).map(q=>[q.pid,q.name,q.up?1:0,q.team]);
+const plist=()=>(NET.play?[[PID,myName(),1,NET.myTeam]]:[]).concat([...NET.peers.values()].filter(q=>!q.off).map(q=>[q.pid,q.name,q.up?1:0,q.team]));
 const lob=()=>sig({k:'lob',ph:NET.phase,nt:NET.nt,names:plist()});
 function gone(q,bye){if(q.off)return;q.off=true;q.up=false;try{q.pc&&q.pc.close()}catch{}q.e=null;q.relay=false;if(bye||NET.phase==='lobby')NET.peers.delete(q.pid);lob();lobby()}
-function hostStart(){const P=[...NET.peers.values()].filter(q=>!q.off&&q.up&&q.team<NET.nt);if(!P.length)return;const used=[...new Set(P.map(q=>q.team))].sort((a,b)=>a-b);
- const def={teams:teamDefs(used),players:P.map((q,i)=>({id:i,pid:q.pid,name:q.name,team:used.indexOf(q.team)}))};newGame(def);NET.phase='play';NET.fin=0;
+function hostStart(){const P=[...NET.peers.values()].filter(q=>!q.off&&q.up&&q.team<NET.nt),mine=NET.play&&NET.myTeam<NET.nt;if(!P.length&&!mine)return;const used=[...new Set(P.map(q=>q.team).concat(mine?[NET.myTeam]:[]))].sort((a,b)=>a-b);
+ const def={teams:teamDefs(used),players:P.map((q,i)=>({id:i,pid:q.pid,name:q.name,team:used.indexOf(q.team)})).concat(mine?[{id:P.length,pid:PID,name:myName(),team:used.indexOf(NET.myTeam)}]:[])};newGame(def);NET.phase='play';NET.fin=0;me=mine?ents.find(e=>e.pid===PID)||null:null;if(me){me.me=true;camMode='me';inp.yaw=ISL[0].da+PI}else camMode='tv';
  for(const q of P){q.ent=ents.find(e=>e.pid===q.pid);tx(q,['go',def,q.ent.id])}lob();begin()}
 function hostTick(dt){if(NET.phase!=='play')return;NET.ls-=dt;if(NET.ls<=0){NET.ls=.1;all(['s',+clock.toFixed(2),ents.map(e=>[e.id,+e.x.toFixed(2),+e.y.toFixed(2),+e.z.toFixed(2),+e.yaw.toFixed(2),+e.spd.toFixed(1),e.cr?1:0]),TEAMS.map(t=>[+t.boat.x.toFixed(2),+t.boat.z.toFixed(2),+t.boat.yaw.toFixed(3),+t.boat.spd.toFixed(1)])],1)}
  if(!NET.fin&&TEAMS.length&&TEAMS.every(t=>t.done))finish()}
@@ -662,18 +662,19 @@ function toLobby(){state='menu';show('room');lobby()}
 function lobby(){if(state!=='menu'||!NET.role)return;show('room');const H=NET.role==='host',L=H?plist():NET.names||[];$('rqr').classList.toggle('hide',!H);$('rcode').textContent=String(NET.code||'').replace(/(...)(...)/,'$1 $2');
  const byT=Array.from({length:NET.nt},(_,i)=>L.filter(x=>x[3]===i));
  $('rst').textContent=NET.err||(H?(L.length?`${ar(L.length)} طالب في الغرفة`:'خلّ الطلاب يصوّرون الباركود أو يكتبون الرمز في «دخول اللاعبين»'):NET.phase==='join'?'ندخلك الغرفة…':NET.phase==='wait'?'فيه جولة شغالة، وتدخل معهم في الجاية':NET.host&&NET.host.up?'أنت داخل. اختر فريقك وانتظر المقدّم يبدأ':'نوصّلك بالمقدّم…');
- const rh=byT.map((m,i)=>`<button type="button" class="rt${!H&&NET.myTeam===i?' on':''}" data-rt="${i}" style="--tc:${TCOL[i]}"${H?' tabindex="-1"':''}><b>${TNM[i]}</b><span>${m.length?m.map(x=>`<i class="${x[2]?'':'w'}${x[0]===PID?' me':''}">${esc(x[1])}</i>`).join(''):'<i class="w">ما فيه أحد</i>'}</span></button>`).join('');if($('rteams').dataset.h!==rh){$('rteams').dataset.h=rh;$('rteams').innerHTML=rh}
+ const rh=byT.map((m,i)=>`<button type="button" class="rt${(!H||NET.play)&&NET.myTeam===i?' on':''}" data-rt="${i}" style="--tc:${TCOL[i]}"${H&&!NET.play?' tabindex="-1"':''}><b>${TNM[i]}</b><span>${m.length?m.map(x=>`<i class="${x[2]?'':'w'}${x[0]===PID?' me':''}">${esc(x[1])}</i>`).join(''):'<i class="w">ما فيه أحد</i>'}</span></button>`).join('');if($('rteams').dataset.h!==rh){$('rteams').dataset.h=rh;$('rteams').innerHTML=rh}
  $('rntw').classList.toggle('hide',!H);[...$('rnt').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===NET.nt));
- $('rname').classList.toggle('hide',H);$('rth').textContent=H?'الفرق':'الفرق: اضغط على فريقك';$('rgo').classList.toggle('hide',!H);const ok=L.filter(x=>x[2]&&x[3]<NET.nt).length;$('rgo').disabled=!ok||!PB_.ready;$('rgo').textContent=PB_.ready?'ابدأ الرحلة':'نجهّز…'}
-$('rteams').onclick=e=>{const b=e.target.closest('[data-rt]');if(!b||NET.role!=='client')return;NET.myTeam=+b.dataset.rt;store.set('team',NET.myTeam);NET.hi&&NET.hi();lobby()};
+ $('rname').classList.toggle('hide',H&&!NET.play);$('rth').textContent=H&&!NET.play?'الفرق':'الفرق: اضغط على فريقك';$('rgo').classList.toggle('hide',!H);const ok=L.filter(x=>x[2]&&x[3]<NET.nt).length;$('rgo').disabled=!ok||!PB_.ready;$('rgo').textContent=PB_.ready?'ابدأ الرحلة':'نجهّز…'}
+$('rteams').onclick=e=>{const b=e.target.closest('[data-rt]');if(!b||!(NET.role==='client'||NET.play))return;NET.myTeam=+b.dataset.rt;store.set('team',NET.myTeam);NET.hi&&NET.hi();if(NET.play)lob();lobby()};
 $('rnt').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}">${ar(n)}</button>`).join('');$('rnt').querySelectorAll('button').forEach(b=>b.onclick=()=>{NET.nt=+b.dataset.n;lob();lobby()});
 function leaveRoom(){if(!NET.role)return;sig({k:'bye'});clearInterval(NET.beat);for(const q of NET.peers.values())try{q.pc&&q.pc.close()}catch{}if(NET.host&&NET.host.pc)try{NET.host.pc.close()}catch{}const S=NET.S,Q=NET.R;setTimeout(()=>{try{S&&SB.removeChannel(S);Q&&SB.removeChannel(Q)}catch{}},250);NET.role=null}
 window.__leave=leaveRoom;window.__count=()=>plist().length;addEventListener('pagehide',leaveRoom);
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.kanzQR)$('rqr').innerHTML=e.data.kanzQR});
 let RLINK='';addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if(e.data.kanzLink){RLINK=e.data.kanzLink;$('rcopy').hidden=false}if('tnCopied' in e.data){const b=$('rcopy');b.textContent=e.data.tnCopied?'تم النسخ ✓':'ما انتسخ';setTimeout(()=>b.textContent='نسخ رابط اللاعبين',1800)}});
-$('rcopy').onclick=()=>{if(RLINK)parent.postMessage({tnCopy:RLINK},location.origin)};
+$('rcopy').onclick=async()=>{if(!RLINK)return;const b=$('rcopy');let ok=false;try{await navigator.clipboard.writeText(RLINK);ok=true}catch{try{const t=document.createElement('textarea');t.value=RLINK;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,RLINK.length);ok=document.execCommand('copy');t.remove()}catch{}}
+ if(!ok){try{parent.postMessage({tnCopy:RLINK},location.origin);return}catch{}}b.textContent=ok?'تم النسخ ✓':'ما انتسخ';setTimeout(()=>b.textContent='نسخ رابط اللاعبين',1800)};
 $('rgo').onclick=hostStart;$('rout').onclick=()=>{leaveRoom();HOST?HOST({kanz:'exit'}):location.reload()};
-$('nm').value=store.get('nm','')||new URLSearchParams(location.search).get('name')||'';$('nm').oninput=e=>{store.set('nm',e.target.value);clearTimeout(NET.nmT);NET.nmT=setTimeout(()=>NET.hi&&NET.hi(),600)};
+$('nm').value=store.get('nm','')||new URLSearchParams(location.search).get('name')||'';$('nm').oninput=e=>{store.set('nm',e.target.value);clearTimeout(NET.nmT);NET.nmT=setTimeout(()=>{NET.hi&&NET.hi();if(NET.play){lob();lobby()}},600)};
 
 /* ===== الواجهة والخريطة ===== */
 const mini=$('mini'),mx=mini.getContext('2d'),mapImg=(()=>{const c=document.createElement('canvas');c.width=340;c.height=220;const x=c.getContext('2d'),im=x.createImageData(340,220);for(let j=0;j<220;j++)for(let i=0;i<340;i++){const wx=WX0+(i+.5)/340*(WX1-WX0),wz=WZ0+(j+.5)/220*(WZ1-WZ0),h=hAt(wx,wz),o=(j*340+i)*4;const col=h>1.5?[78,138,60]:h>0?[234,214,166]:h>-1.8?[70,196,196]:h>-6?[20,130,160]:[10,74,104];im.data.set([...col,255],o)}x.putImageData(im,0,0);return c})();
@@ -725,7 +726,7 @@ function solo(){newGame({teams:teamDefs([0,1,2,3]),players:[0,1,2,3].flatMap(ti=
 const gq=$('gq').children;[...gq].forEach((b,i)=>{b.setAttribute('aria-pressed',HQ==i);b.onclick=()=>{HQ=i;store.set('gq',i);[...gq].forEach((x,k)=>x.setAttribute('aria-pressed',k==i));size()}});
 $('go').onclick=solo;
 {const q=new URLSearchParams(location.search),mode=q.get('mode'),code=q.get('code');if(HOST){$('bye').classList.remove('hide');$('bye').onclick=()=>HOST({kanz:'exit'})}
- if(mode==='tv')hostRoom();else if(mode==='client'&&code)joinRoom(code);if(NET.role){state='menu';show('room')}}
+ if(mode==='tv'||mode==='host')hostRoom(mode==='host');else if(mode==='client'&&code)joinRoom(code);if(NET.role){state='menu';show('room')}}
 const onReady=()=>{if(NET.role)lobby()};
 document.fonts&&document.fonts.load('400 40px Lalezar').then(()=>redraws.forEach(f=>f())).catch(()=>{});
 loadTiles();loadPeople().then(onReady).catch(e=>{console.error(e);$('go').textContent='تعذّر التحميل'});prog();
