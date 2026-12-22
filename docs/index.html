@@ -610,6 +610,53 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .tk-team strong{font-size:clamp(26px,3.4vw,38px);color:var(--tc);font-variant-numeric:tabular-nums;line-height:1.1}
 .tk-team small{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
 .tk-team small svg{width:14px;height:14px}
+.tk-team{position:relative;transition:transform .25s,box-shadow .25s}
+.tk-team.now{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--tc),0 10px 26px color-mix(in srgb,var(--tc) 30%,transparent)}
+.tk-live{position:absolute;top:8px;inset-inline-end:10px;font:800 clamp(18px,2.2vw,26px)/1 'Readex Pro',sans-serif;font-style:normal;color:#fff;background:var(--tc);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px color-mix(in srgb,var(--tc) 45%,transparent)}
+/* تكبيس: live tap counts on the display screen */
+.tk-clock.tk-ring{position:relative;background:conic-gradient(var(--rc,var(--tc,var(--blue))) calc(var(--p,100)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0);transition:none}
+.tk-clock.tk-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--tile)}
+.tk-clock.tk-ring span{position:relative}
+.tk-clock.tk-ring.low{--rc:var(--bad);color:var(--bad);animation:tkLow .5s ease-in-out infinite alternate}
+@keyframes tkLow{to{transform:scale(1.06)}}
+.tk-solo{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 16%,var(--tile)),var(--tile) 60%);box-shadow:inset 0 0 0 3px var(--tc),var(--shadow);gap:8px}
+.tk-solo-h{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,30px);flex-wrap:wrap}
+.tk-solo-h h2 span{color:var(--tc)}
+.tk-solo-n{display:grid;justify-items:center;line-height:1}
+.tk-solo-n b{font:800 clamp(130px,22vw,280px)/.95 'Readex Pro',sans-serif;color:var(--tc);font-variant-numeric:tabular-nums;text-shadow:0 8px 30px color-mix(in srgb,var(--tc) 35%,transparent)}
+.tk-solo-n small{font-size:clamp(20px,2.4vw,30px);font-weight:700;color:var(--muted)!important;margin-top:4px}
+.tk-solo-meta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tk-solo-meta span{background:var(--bg-alt);border-radius:999px;padding:8px 16px;font-size:17px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.tk-solo-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-solo-meta svg{width:18px;height:18px;color:var(--tc)}
+.tk-pad{border:0;border-radius:14px;background:color-mix(in srgb,var(--tc) 14%,var(--bg-alt));color:var(--ink);padding:10px 22px;font:inherit;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tk-pad:active{transform:scale(.97)}
+.pop{animation:tkPop .18s ease-out}
+@keyframes tkPop{40%{transform:scale(1.09)}}
+.tk-race{gap:16px}
+.tk-lanes{display:grid;gap:10px;width:100%;grid-template-columns:1fr}
+.tk-lanes.two{grid-template-columns:1fr 1fr}
+.tk-lane{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;border:0;border-radius:16px;background:var(--bg-alt);padding:12px 18px;overflow:hidden;color:var(--ink);font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;min-height:64px;transition:box-shadow .2s}
+.tk-lane i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 22%,transparent),color-mix(in srgb,var(--tc) 48%,transparent));transition:width .18s ease-out;border-inline-end:4px solid var(--tc)}
+[dir=rtl] .tk-lane i{background:linear-gradient(270deg,color-mix(in srgb,var(--tc) 22%,transparent),color-mix(in srgb,var(--tc) 48%,transparent))}
+.tk-lane span,.tk-lane b{position:relative}
+.tk-lane-n{font-size:clamp(18px,2vw,24px);font-weight:700;text-align:start;display:flex;align-items:center;gap:8px;min-width:0}
+.tk-lane-n em{font-style:normal;font-size:13px;color:var(--muted);font-weight:500}
+.tk-lane-n svg{width:24px;height:24px;color:#e0a100;display:none}
+.tk-lane b{font:800 clamp(30px,3.6vw,48px)/1 'Readex Pro',sans-serif;color:var(--tc);font-variant-numeric:tabular-nums;min-width:2ch;text-align:end}
+.tk-lane.lead{box-shadow:inset 0 0 0 3px var(--tc),0 8px 22px color-mix(in srgb,var(--tc) 30%,transparent)}
+.tk-lane.lead .tk-lane-n svg{display:block}
+.tk-tres{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.tk-tres>small{color:var(--muted);font-size:15px;margin-inline-end:4px}
+.tk-tr{display:inline-flex;align-items:center;gap:8px;background:var(--bg-alt);border-radius:999px;padding:6px 8px 6px 16px;border:2px solid transparent}
+[dir=rtl] .tk-tr{padding:6px 16px 6px 8px}
+.tk-tr b{font-size:16px}
+.tk-tr strong{font:800 20px/1 'Readex Pro',sans-serif;color:#fff;background:var(--tc);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.tk-tr.win{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--bg-alt))}
+.tk-q .tk-tres{justify-content:flex-start}
+.tk-kbd{display:inline-block;font-size:.6em;font-weight:600;line-height:1;padding:.35em .55em;border-radius:6px;background:rgba(255,255,255,.25);margin-inline-start:.6em;vertical-align:middle}
+.b4-acts .mini svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.pop,.tk-ring.low{animation:none}}
 .tk-panel{background:var(--tile);border-radius:24px;padding:clamp(22px,4vw,40px);display:grid;gap:14px;justify-items:center;text-align:center;box-shadow:var(--shadow)}
 .tk-panel h2{margin:0;font-size:clamp(30px,5vw,54px);line-height:1.15}
 .tk-panel p{margin:0;font-size:18px;color:var(--muted);max-width:60ch}
@@ -643,6 +690,34 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .tk-big b{font-size:clamp(90px,30vw,180px);line-height:1;font-variant-numeric:tabular-nums}
 .tk-big small{font-size:30px;font-weight:700}
 .tk-big.hit{animation:tkhit .12s ease}
+.tk-tapper{position:fixed;inset:0;z-index:40;padding:0;display:grid;grid-template-rows:auto auto 1fr auto;color:#fff;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--tc) 78%,#fff) 0,var(--tc) 45%,color-mix(in srgb,var(--tc) 62%,#000) 100%)}
+.tk-tp-bar{height:10px;background:rgba(0,0,0,.25)}
+.tk-tp-bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:right;box-shadow:0 0 12px #fff}
+.tk-tp-top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 0;font-size:20px;font-weight:700}
+.tk-tp-top span{font:800 30px/1 'Readex Pro',sans-serif;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.22);border-radius:999px;padding:8px 16px}
+.tk-tp-mid{display:grid;place-items:center;align-content:center;gap:6px;pointer-events:none}
+.tk-tp-mid b{font:800 clamp(120px,40vw,240px)/1 'Readex Pro',sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.tk-tp-mid small{font-size:clamp(22px,7vw,34px);font-weight:800;letter-spacing:.02em;opacity:.95}
+.tk-tp-hint{text-align:center;padding:0 16px calc(18px + env(safe-area-inset-bottom));font-size:16px;opacity:.8}
+.tk-tapper.hit{animation:none}
+.tk-tapper::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.tk-tapper.flash::after{animation:tkFlash .16s ease-out}
+@keyframes tkFlash{from{opacity:.16}to{opacity:0}}
+.tk-tapper.flash .tk-tp-mid b{animation:tkPop .16s ease-out}
+.tk-rip{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:5px solid rgba(255,255,255,.9);pointer-events:none;animation:tkRip .45s ease-out forwards}
+@keyframes tkRip{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tk-plus{position:absolute;pointer-events:none;font:800 32px/1 'Readex Pro',sans-serif;direction:ltr;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);animation:tkPlus .6s ease-out forwards}
+@keyframes tkPlus{to{transform:translateY(-90px) scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tk-rip,.tk-plus,.tk-tapper.flash::after{animation:none;opacity:0}}
+.tk-safe{display:grid;gap:6px;border-radius:16px;padding:14px;margin-top:14px;background:var(--bg-alt);text-align:center}
+.tk-safe .btn{display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.tk-safe .btn svg{width:20px;height:20px}
+.tk-safe p{margin:0;font-size:13px;color:var(--muted)}
+.tk-safe.on{background:color-mix(in srgb,var(--good) 12%,var(--bg-alt))}
+body.tk-lock{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.tk-lock .gnav,body.tk-lock #tabbar,body.tk-lock .tn-ghead,body.tk-lock footer{display:none!important}
+.tk-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 @keyframes tkhit{50%{transform:scale(.97)}}
 @media (max-width:734px){.tk-key{display:none}.tk-teams{grid-template-columns:repeat(min(var(--n),3),minmax(0,1fr))}}
 
@@ -5091,7 +5166,7 @@ const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null
 /* Thin line icons (24-unit grid, 1.5 stroke) */
 const I = (p, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 /* Icons: Lucide (lucide.dev, ISC license), drawn inline through I(). tnwa (WhatsApp) stays custom: Lucide has no brand icons. */
-const P = {smaim:'<circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/>', uocards:'<rect x="3.2" y="6.5" width="10" height="14" rx="2" transform="rotate(-12 8.2 13.5)"/><rect x="10.5" y="3.5" width="10" height="14" rx="2" transform="rotate(10 15.5 10.5)"/><path d="M15.6 8.2l1.5 2.4-2.4 1.5-1.5-2.4z"/>', tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>', tnchat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>', tvisit0:'', tnvisit:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', tnscreen:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>', tnphone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>', 
+const P = {tkvol:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>', tkmute:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>', tklock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', tkzap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>', tkcrown:'<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>', smaim:'<circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/>', uocards:'<rect x="3.2" y="6.5" width="10" height="14" rx="2" transform="rotate(-12 8.2 13.5)"/><rect x="10.5" y="3.5" width="10" height="14" rx="2" transform="rotate(10 15.5 10.5)"/><path d="M15.6 8.2l1.5 2.4-2.4 1.5-1.5-2.4z"/>', tnwa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.8z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.2-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8z"/>', tnmail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>', tnchat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>', tvisit0:'', tnvisit:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', tnscreen:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>', tnphone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>', 
   kzisle:`<path d="M3 18.5c2 1.3 4 1.3 6 0s4-1.3 6 0 4 1.3 6 0"/><path d="M6.5 15.5c1.4-2.6 3.4-3.8 5.5-3.8s4.1 1.2 5.5 3.8"/><path d="M12 11.7V4.5"/><path d="M12 4.5c-1.5-1.3-3.6-1.5-5.2-.6M12 4.5c1.5-1.3 3.6-1.5 5.2-.6M12 4.5c-.7 1.6-2.2 2.7-3.9 3M12 4.5c.7 1.6 2.2 2.7 3.9 3"/>`,
   erdoor:`<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M2 21h20"/><path d="M9 12h.01"/>`,
   erbulb:`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
@@ -6568,6 +6643,7 @@ function routeMain(){
   /* TN-SAFE: each game's clean-up runs on its own, so one broken game can't stop the rest of the site */
   tnSafe(() => { if (!h.startsWith("g-")) gmStop(); });
   tnSafe(() => { if (!h.startsWith("tk")) tkStop(); });
+  tnSafe(() => tkSafe.apply());
   tnSafe(() => { if (!h.startsWith("em")) emStop(); });
   tnSafe(() => { if (!h.startsWith("mf")) mfStop(); });
   tnSafe(() => { if (!h.startsWith("kz")) kzStop(); });
@@ -8935,6 +9011,27 @@ const TK_CD = 5;                  // seconds of countdown before the automatic a
 let tkLocal = {};                 // host on-screen pad taps for the open window: {team: n}
 const tkFirstSeen = {};           // peer -> first time seen (device order per team)
 const tkSaveCfg = () => store.set("tk-cfg", tkCfg);
+let TK_SND = store.get("tk-snd", true), TK_AC = null, tkLastLeft = -1;
+/* sound effects on the display screen (Web Audio, no files) */
+function tkSfx(k){
+  if (!TK_SND) return;
+  try { TK_AC = TK_AC || new (window.AudioContext || window.webkitAudioContext)(); const a = TK_AC; if (a.state === "suspended") a.resume();
+    const t0 = a.currentTime + .01, out = a.createGain(); out.gain.value = .2; out.connect(a.destination);
+    const tone = (f, s, d, type, v, f2) => { const o = a.createOscillator(), g = a.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t0 + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + s + d);
+      g.gain.setValueAtTime(0, t0 + s); g.gain.linearRampToValueAtTime(v || .8, t0 + s + .012); g.gain.exponentialRampToValueAtTime(.001, t0 + s + d); o.connect(g); g.connect(out); o.start(t0 + s); o.stop(t0 + s + d + .05); };
+    const F = {tick: () => tone(880, 0, .1, "square", .45),
+      go: () => { tone(523, 0, .12, "square", .6); tone(659, .1, .12, "square", .6); tone(1047, .2, .35, "square", .7); },
+      end: () => { tone(196, 0, .7, "sawtooth", .8, 140); tone(247, 0, .7, "square", .35, 165); },
+      ok: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .085, .28, "triangle", .9)),
+      no: () => { tone(233, 0, .28, "sawtooth", .7, 196); tone(175, .24, .5, "sawtooth", .7, 110); },
+      win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .14, i === 6 ? .9 : .32, "triangle", .9))};
+    if (F[k]) F[k](); } catch(e){}
+}
+/* the tap results after a window: every team that tapped, most first */
+function tkTapsHTML(lbl){
+  const ks = Object.keys(TK.taps || {}).map(Number).sort((a, b) => (TK.taps[b] || 0) - (TK.taps[a] || 0)); if (!ks.length) return "";
+  return `<div class="tk-tres"><small>${lbl || "نتيجة التكبيس"}</small>${ks.map(t => `<span class="tk-tr${t === TK.ans ? " win" : ""}" style="--tc:${TK_COL[t]}"><b>${esc(TK.names[t])}</b><strong>${n(TK.taps[t] || 0)}</strong></span>`).join("")}</div>`;
+}
 const tkSave = () => { if (TK){ const s = Object.assign({}, TK); delete s.hist; store.set("tk-game", Object.assign(s, {hist: (TK.hist || []).slice(-30)})); } else store.set("tk-game", null); };
 const tkName = i => (tkCfg.names[i] || "").trim() || tkDefName(i);
 async function tkRoom(){ if (!tkRoomTried){ tkRoomTried = true; ROOM = await useCap("room");
@@ -9063,7 +9160,7 @@ function tkNextQ(){
 function tkOpen(teams, phase){
   tkSnap(); tkLocal = {};
   TK.win = { id: Math.random().toString(36).slice(2, 9), teams }; TK.phase = phase; TK.q = null; TK.taps = {};
-  TK.endsAt = Date.now() + TK.dur * 1000;
+  TK.endsAt = Date.now() + TK.dur * 1000; tkLastLeft = -1; tkSfx("go");
   tkSave(); tkBroadcast(); tkRender();
   tkWinTimer = setTimeout(tkClose, TK.dur * 1000 + 1500);   // a short grace for the last phone reports
 }
@@ -9072,7 +9169,7 @@ function tkCountAll(){
 }
 function tkClose(){
   tkWinTimer = null; if (!TK || !TK.win) return;
-  TK.taps = tkCounts();
+  TK.taps = tkCounts(); tkSfx("end");
   if (TK.phase === "tap"){ const t = TK.win.teams[0]; TK.ans = t; TK.val = TK.taps[t] || 0; TK.q = tkNextQ(); TK.phase = "q"; TK.shown = false; }
   else { const vals = TK.win.teams.map(t => TK.taps[t] || 0), best = Math.max(...vals), top = TK.win.teams.filter(t => (TK.taps[t] || 0) === best);
     if (top.length > 1 || best === 0){ TK.phase = "rtie"; TK.tie = top.length > 1 ? top : []; }
@@ -9081,6 +9178,7 @@ function tkClose(){
 }
 function tkJudge(ok, none){
   tkSnap(); const t = TK.ans, v = TK.val;
+  if (!none) tkSfx(ok ? "ok" : "no");
   if (none) TK.log = `${TK.names[t]}: بدون احتساب`;
   else if (ok && TK.phase === "rq"){   // the round's winner chooses on its phones: add to its score, or take it off another team
     TK.phase = "rpick"; TK.pid = Math.random().toString(36).slice(2, 9); TK.q = null; TK.log = `${TK.names[t]} أجاب صح على سؤال نهاية الجولة`;
@@ -9092,7 +9190,7 @@ function tkJudge(ok, none){
 }
 function tkApplyPick(c){
   if (!TK || TK.phase !== "rpick") return;
-  tkSnap(); const t = TK.ans, v = TK.val;
+  tkSnap(); const t = TK.ans, v = TK.val; tkSfx("ok");
   if (!(Number.isInteger(c) && c >= 0 && c < TK.names.length && c !== t)){ TK.scores[t] += v; TK.log = `${TK.names[t]} أضاف ${v} لرصيده`; }
   else { TK.scores[c] -= v; TK.log = `${TK.names[t]} خصم ${v} من ${TK.names[c]}`; }
   TK.pid = null; TK.round++; TK.turn = 0; TK.phase = TK.rounds && TK.round > TK.rounds ? "end" : "ready";
@@ -9108,15 +9206,20 @@ function tkLive(){
   const by = tkDevices();
   $app.querySelectorAll("[data-tkdev]").forEach(el => { const t = +el.dataset.tkdev; el.textContent = `${(by[t] || []).length}/${TK.dev}`; });
   $app.querySelectorAll("[data-tkwho]").forEach(el => { const h = tkWho(by[+el.dataset.tkwho]); if (el.innerHTML !== h) el.innerHTML = h; });
-  if (TK.win){ const c = tkCounts(), mx = Math.max(10, ...Object.values(c));
-    TK.win.teams.forEach(t => { const b = $app.querySelector(`[data-tkbar="${t}"]`); if (b){ b.style.setProperty("--w", ((c[t] || 0) / mx * 100) + "%"); b.querySelector("b").textContent = c[t] || 0; } });
-    const left = Math.max(0, Math.ceil((TK.endsAt - Date.now()) / 1000)); const cl = document.getElementById("tkClock"); if (cl) cl.textContent = left; }
+  if (TK.win){ const c = tkCounts(), vals = TK.win.teams.map(t => c[t] || 0), mx = Math.max(10, ...vals), top = Math.max(0, ...vals), many = TK.win.teams.length > 1;
+    TK.win.teams.forEach(t => { const v = String(c[t] || 0);
+      $app.querySelectorAll(`[data-tkn="${t}"]`).forEach(el => { if (el.textContent !== v){ el.textContent = v; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } });
+      const b = $app.querySelector(`[data-tkbar="${t}"]`); if (b){ b.style.setProperty("--w", ((c[t] || 0) / mx * 100) + "%"); b.classList.toggle("lead", many && top > 0 && (c[t] || 0) === top); } });
+    const ms = Math.max(0, TK.endsAt - Date.now()), left = Math.ceil(ms / 1000), cl = document.getElementById("tkClock");
+    if (cl){ cl.style.setProperty("--p", Math.min(100, ms / (TK.dur * 1000) * 100).toFixed(1)); cl.classList.toggle("low", left <= 3 && ms > 0); const cn = cl.querySelector("span"); if (cn && cn.textContent !== String(left)) cn.textContent = left; }
+    const rt = document.getElementById("tkRate"); if (rt){ const el = (TK.dur * 1000 - ms) / 1000; rt.textContent = el > .4 ? (top / el).toFixed(1) : "0"; }
+    if (left !== tkLastLeft){ if (tkLastLeft > 0 && left > 0 && left <= 3) tkSfx("tick"); tkLastLeft = left; } }
 }
 const tkWho = list => (list || []).map(p => `<span>${esc((p.presence.tk.name || "").trim() || "بدون اسم")}</span>`).join("");
 function tkTeamsHTML(){
   const by = tkDevices();
-  return `<div class="tk-teams" style="--n:${TK.names.length}">${TK.names.map((t,i) => `<div class="tk-team ${(TK.phase === "ready" || TK.phase === "tap" || TK.phase === "q") && i === TK.turn ? "now" : ""}" style="--tc:${TK_COL[i]}">
-    <b>${esc(t)}</b><strong>${TK.scores[i]}</strong><small>${I(P.tkphone)}<span data-tkdev="${i}">${(by[i] || []).length}/${TK.dev}</span>${TK_KEYS[i] ? `<span class="tk-key"> · مفتاح ${TK_KEYS[i].toUpperCase()}</span>` : ""}</small>
+  return `<div class="tk-teams" style="--n:${TK.names.length}">${TK.names.map((t,i) => `<div class="tk-team ${((TK.phase === "ready" || TK.phase === "tap") && i === TK.turn) || ((TK.phase === "q" || TK.phase === "rq" || TK.phase === "rpick") && i === TK.ans) ? "now" : ""}" style="--tc:${TK_COL[i]}">
+    ${TK.win && TK.win.teams.includes(i) && TK.win.teams.length > 1 ? `<em class="tk-live tk-count" data-tkn="${i}">${tkCounts()[i] || 0}</em>` : ""}<b>${esc(t)}</b><strong dir="ltr" style="text-align:start">${TK.scores[i] < 0 ? "−" + Math.abs(TK.scores[i]) : TK.scores[i]}</strong><small>${I(P.tkphone)}<span data-tkdev="${i}">${(by[i] || []).length}/${TK.dev}</span>${TK_KEYS[i] ? `<span class="tk-key"> · مفتاح ${TK_KEYS[i].toUpperCase()}</span>` : ""}</small>
     <div class="tk-who" data-tkwho="${i}">${tkWho(by[i])}</div></div>`).join("")}</div>`;
 }
 async function tkRender(){
@@ -9130,7 +9233,7 @@ async function tkRender(){
   if (TK.phase === "rcount"){ const l = (TK.cdEnd || 0) - Date.now();
     if (l <= 0){ tkOpen(TK.names.map((_,i) => i), "rtap"); return; }
     tkCdTimer = setTimeout(() => { tkCdTimer = null; if (TK && TK.phase === "rcount") tkOpen(TK.names.map((_,i) => i), "rtap"); }, l);
-    tkTick = setInterval(() => { const e = document.getElementById("tkCd"); if (e) e.textContent = Math.max(1, Math.ceil((((TK && TK.cdEnd) || 0) - Date.now()) / 1000)); }, 150); }
+    tkTick = setInterval(() => { const e = document.getElementById("tkCd"); if (e){ const v = String(Math.max(1, Math.ceil((((TK && TK.cdEnd) || 0) - Date.now()) / 1000))); if (e.textContent !== v){ e.textContent = v; tkSfx("tick"); } } }, 150); }
   tkBeat = setInterval(tkBroadcast, 2000); tkBroadcast();
   if (TK.win) tkTick = setInterval(tkLive, 150);
   if (TK.phase === "rpick") tkTick = setInterval(tkPollPick, 300);
@@ -9145,16 +9248,16 @@ async function tkRender(){
       <div class="tk-link"><span dir="ltr">${esc(link)}</span><button type="button" class="mini" id="tkCopy">نسخ رابط اللاعبين</button></div></div></div>
       <div class="tk-panel" style="padding-block:20px">
       ${ROOM ? "" : `<p class="ss-warn">ربط الجوالات غير متاح على هذا الجهاز، فاستخدموا الأزرار على الشاشة أو مفاتيح لوحة المفاتيح للتكبيس.</p>`}
-      <button class="btn lg" type="button" id="tkStart">ابدأ الجولة الأولى</button></div>`;
+      <button class="btn lg" type="button" id="tkStart">ابدأ الجولة الأولى<span class="tk-kbd">مسافة</span></button></div>`;
   } else if (ph === "ready"){
     main = `<div class="tk-panel"><small>الجولة ${n(TK.round)}${TK.rounds ? " من " + n(TK.rounds) : ""} · دور الفريق ${n(cur + 1)} من ${n(T)}</small>
       <h2>دور <span style="color:${TK_COL[cur]}">${esc(TK.names[cur])}</span></h2>
       <p>عند الضغط يبدأ التكبيس على جوالات الفريق لمدة ${n(TK.dur)} ثوانٍ، ومجموع الكبسات قيمة السؤال.</p>
-      <button class="btn lg" type="button" id="tkTap" style="background:${TK_COL[cur]}">ابدأ التكبيس</button></div>`;
+      <button class="btn lg" type="button" id="tkTap" style="background:${TK_COL[cur]}">ابدأ التكبيس<span class="tk-kbd">مسافة</span></button></div>`;
   } else if (ph === "rready"){
     main = `<div class="tk-panel"><small>نهاية الجولة ${n(TK.round)}</small><h2>تكبيس للجميع</h2>
       <p>كل الفرق تكبس معًا ${n(TK.dur)} ثوانٍ، والفريق الأكثر كبسًا يأخذ السؤال.</p>
-      <button class="btn lg" type="button" id="tkAll">ابدأ التكبيس للجميع</button></div>`;
+      <button class="btn lg" type="button" id="tkAll">ابدأ التكبيس للجميع<span class="tk-kbd">مسافة</span></button></div>`;
   } else if (ph === "rcount"){
     main = `<div class="tk-panel tk-go"><small>نهاية الجولة ${n(TK.round)}</small><h2>تكبيس للجميع بعد</h2>
       <div class="tk-clock tk-cd" id="tkCd">${Math.max(1, Math.ceil((TK.cdEnd - Date.now()) / 1000))}</div>
@@ -9162,14 +9265,24 @@ async function tkRender(){
   } else if (ph === "rtie"){
     main = `<div class="tk-panel"><h2>${TK.tie.length ? "تعادل!" : "لم يكبس أحد"}</h2>
       <p>${TK.tie.length ? TK.tie.map(t => esc(TK.names[t])).join(" و") + " بنفس عدد الكبسات (" + TK.taps[TK.tie[0]] + "). يُعاد التكبيس للجميع." : "يُعاد التكبيس للجميع."}</p>
+      ${tkTapsHTML()}
       <div class="cta"><button class="btn lg" type="button" id="tkAll">أعد التكبيس للجميع</button><button class="btn lg sec" type="button" id="tkNext">التالي</button></div>
       <p class="sj-sub">«التالي» يتجاوز سؤال نهاية الجولة بدون نقاط وينتقل لما بعده.</p></div>`;
   } else if (ph === "tap" || ph === "rtap"){
-    const teams = TK.win.teams;
-    main = `<div class="tk-panel tk-go"><div class="tk-clock" id="tkClock">${TK.dur}</div>
-      <h2>${ph === "tap" ? `كبّس يا <span style="color:${TK_COL[teams[0]]}">${esc(TK.names[teams[0]])}</span>!` : "كبّسوا جميعًا!"}</h2>
-      <div class="tk-bars">${teams.map(t => `<button type="button" class="tk-bar" data-tkbar="${t}" data-tkpad="${t}" style="--tc:${TK_COL[t]};--w:0%"><span>${esc(TK.names[t])}${TK_KEYS[t] ? " · " + TK_KEYS[t].toUpperCase() : ""}</span><b>0</b><i></i></button>`).join("")}</div>
-      <p class="sj-sub">أزرار الشاشة للتجربة أو اللعب بلا جوالات.</p></div>`;
+    const teams = TK.win.teams, c0 = tkCounts(), ms0 = Math.max(0, TK.endsAt - Date.now());
+    const clock = `<div class="tk-clock tk-ring" id="tkClock" style="--p:${Math.min(100, ms0 / (TK.dur * 1000) * 100).toFixed(1)}"><span>${Math.ceil(ms0 / 1000)}</span></div>`;
+    const key = t => TK_KEYS[t] && teams.length <= TK_KEYS.length ? ` · ${TK_KEYS[t].toUpperCase()}` : "";
+    if (ph === "tap"){ const t = teams[0];
+      main = `<div class="tk-panel tk-go tk-solo" style="--tc:${TK_COL[t]};--rc:${TK_COL[t]}">
+        <div class="tk-solo-h">${clock}<h2>كبّس يا <span>${esc(TK.names[t])}</span>!</h2></div>
+        <div class="tk-solo-n tk-count"><b data-tkn="${t}">${c0[t] || 0}</b><small>كبسة</small></div>
+        <div class="tk-solo-meta"><span class="tk-count">${I(P.tkzap)}السرعة <b id="tkRate">0</b> كبسة/ث</span><span>${I(P.tkphone)}أجهزة الفريق <b data-tkdev="${t}">${(tkDevices()[t] || []).length}/${TK.dev}</b></span></div>
+        <button type="button" class="tk-pad" data-tkpad="${t}">زر الشاشة للتجربة${key(t)}</button></div>`;
+    } else {
+      main = `<div class="tk-panel tk-go tk-race"><div class="tk-solo-h">${clock}<h2>كبّسوا جميعًا!</h2></div>
+        <div class="tk-lanes tk-count${teams.length > 8 ? " two" : ""}">${teams.map(t => `<button type="button" class="tk-lane" data-tkbar="${t}" data-tkpad="${t}" style="--tc:${TK_COL[t]};--w:0%"><i></i><span class="tk-lane-n">${I(P.tkcrown)}${esc(TK.names[t])}<em>${key(t).replace(" · ", "")}</em></span><b data-tkn="${t}">${c0[t] || 0}</b></button>`).join("")}</div>
+        <p class="sj-sub">اضغط شريط الفريق أو مفتاحه للتجربة أو اللعب بلا جوالات.</p></div>`;
+    }
   } else if (ph === "q" || ph === "rq"){
     const q = TK.q || {question:"انتهت الأسئلة المتاحة.", answer:"", category:""}, t = TK.ans;
     main = `<div class="tk-panel tk-q"><div class="tk-qh"><span class="sj-val" style="background:${TK_COL[t]}">${TK.val} نقطة</span><span>${esc(TK.names[t])} يجيب${ph === "rq" ? " · سؤال نهاية الجولة" : ""}</span><span class="tk-cat">${esc(q.category || "")}</span></div>
@@ -9181,17 +9294,18 @@ async function tkRender(){
       ${q.options && q.pick >= 0 ? `<div class="tk-qb"><span class="count ${q.pick === q.ai ? "ok" : "no"}">${q.pick === q.ai ? "إجابة صحيحة!" : "إجابة خاطئة"}</span>
           <button class="btn" type="button" id="${q.pick === q.ai ? "tkOk" : "tkNo"}" style="background:var(${q.pick === q.ai ? "--good" : "--bad"})">${q.pick === q.ai ? "احسب +" : "احسب −"}${TK.val}</button>
           <button class="mini" type="button" id="tkRepick">تراجع عن الاختيار</button><button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`
-      : q.options ? `<div class="tk-qb"><span class="count">اضغط على الخيار الذي اختاره الفريق.</span><button class="mini" type="button" id="tkSwap">سؤال آخر</button><button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`
+      : q.options ? `<div class="tk-qb"><span class="count">اضغط على الخيار الذي اختاره الفريق${q.options.length <= 4 ? ` (أو رقمه ١–${n(q.options.length)})` : ""}.</span><button class="mini" type="button" id="tkSwap">سؤال آخر</button><button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`
       : `<div class="tk-qb"><button class="btn" type="button" id="tkOk" style="background:var(--good)">إجابة صحيحة +${TK.val}</button>
         <button class="btn" type="button" id="tkNo" style="background:var(--bad)">إجابة خاطئة −${TK.val}</button>
         <button class="mini" type="button" id="tkShow" ${TK.shown ? "disabled" : ""}>إظهار الإجابة</button>
         <button class="mini" type="button" id="tkSwap">سؤال آخر</button>
         <button class="mini" type="button" id="tkZero">بدون احتساب</button></div>`}
-      ${Object.keys(TK.taps).length > 1 ? `<p class="sj-sub">الكبسات: ${Object.keys(TK.taps).map(k => esc(TK.names[k]) + " " + TK.taps[k]).join(" · ")}</p>` : ""}</div>`;
+      ${tkTapsHTML(ph === "rq" ? "نتيجة التكبيس للجميع" : "كبسات الفريق")}</div>`;
   } else if (ph === "rpick"){
     const t = TK.ans;
     main = `<div class="tk-panel"><small>سؤال نهاية الجولة ${n(TK.round)}</small>
       <h2><span style="color:${TK_COL[t]}">${esc(TK.names[t])}</span> كسب ${n(TK.val)} نقطة!</h2>
+      ${tkTapsHTML("نتيجة التكبيس للجميع")}
       <p>يختار الفريق الحين من جواله: يضيفها لرصيده، أو يخصمها من فريق ثاني.</p>
       <div class="tk-rpw">${I(P.tkphone)} بانتظار اختيار الفريق…</div>
       <p class="sj-sub">إذا ما عندهم جوال، اختر عنهم:</p>
@@ -9201,6 +9315,7 @@ async function tkRender(){
   $app.innerHTML = `<section class="b4 gut view"><div class="wrap">
     <div class="b4-top"><div class="b4-title"><b>تكبيس</b><span class="tk-room">الغرفة ${tkCodeHTML(TK.code)}</span><span>الجولة ${n(Math.min(TK.round, TK.rounds || TK.round))}${TK.rounds ? " من " + n(TK.rounds) : ""}</span>${TK.log ? `<span class="b4-msg">${esc(TK.log)}</span>` : ""}</div>
       <div class="b4-acts"><button class="mini" type="button" id="tkUndo" ${TK.hist.length ? "" : "disabled"}>${I(P.sjundo)}تراجع</button>
+        <button class="mini" type="button" id="tkSnd" aria-pressed="${TK_SND}">${I(TK_SND ? P.tkvol : P.tkmute)}${TK_SND ? "الصوت" : "بدون صوت"}</button>
         <button class="mini" type="button" id="tkFull">${I(P.sjfull)}ملء الشاشة</button>
         <button class="mini" type="button" id="tkEnd">إنهاء المسابقة</button>
         <button class="mini" type="button" id="tkMenu">${I(P.sjgear)}الإعدادات</button></div></div>
@@ -9210,6 +9325,7 @@ async function tkRender(){
   const $ = id => document.getElementById(id), on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
   on("tkCopy", async () => { const b = $("tkCopy"); try { await navigator.clipboard.writeText(tkLink(TK.code)); b.textContent = "تم النسخ"; } catch(e){ b.textContent = "انسخه من فوق"; } });
   on("tkStart", () => { tkSnap(); TK.phase = "ready"; tkSave(); tkRender(); });
+  on("tkSnd", () => { TK_SND = !TK_SND; store.set("tk-snd", TK_SND); if (TK_SND) tkSfx("tick"); tkRender(); });
   on("tkTap", () => tkOpen([TK.turn], "tap"));
   on("tkAll", () => TK.allStart === "count" ? tkCountAll() : tkOpen(TK.names.map((_,i) => i), "rtap"));
   on("tkOk", () => tkJudge(true)); on("tkNo", () => tkJudge(false)); on("tkZero", () => tkJudge(false, true));
@@ -9227,10 +9343,19 @@ async function tkRender(){
   $app.querySelectorAll("[data-tkpad]").forEach(b => b.onpointerdown = e => { e.preventDefault(); tkPad(+b.dataset.tkpad); });
 }
 function tkPad(t){ if (!TK || !TK.win || !TK.win.teams.includes(t) || Date.now() > TK.endsAt) return; tkLocal[t] = (tkLocal[t] || 0) + 1; tkLive(); }
+document.addEventListener("keydown", e => { if (location.hash !== "#tkplay" || !TK || TK.win || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tg = e.target; if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.isContentEditable)) return;
+  const click = id => { const b = document.getElementById(id); if (b && !b.disabled){ e.preventDefault(); b.click(); return true; } return false; };
+  if (e.code === "Space" || e.key === " "){ ["tkStart", "tkTap", "tkAll"].some(click); return; }
+  const d = "1234".indexOf(e.key) >= 0 ? +e.key - 1 : "١٢٣٤".indexOf(e.key);
+  if (d >= 0 && TK.q && TK.q.options && TK.q.pick < 0){ const b = $app.querySelector(`[data-tko="${d}"]`); if (b){ e.preventDefault(); b.click(); } return; }
+  if (e.key === "Enter" && TK.q && TK.q.pick >= 0) ["tkOk", "tkNo"].some(click);
+});
 document.addEventListener("keydown", e => { if (location.hash !== "#tkplay" || !TK || !TK.win || e.repeat) return;
   const t = TK_KEYS.indexOf(/^Key[A-Z]$/.test(e.code || "") ? e.code.slice(3).toLowerCase() : e.key.toLowerCase()); if (t >= 0 && t < TK.names.length){ tkPad(t); e.preventDefault(); } });
 function tkFinal(){
   tkStop(); const g = TK; const rank = g.names.map((t,i) => ({t, i, s:g.scores[i]})).sort((a,b) => b.s - a.s), top = rank.filter(r => r.s === rank[0].s);
+  if (tkFinal.played !== (g.id || "") + g.round){ tkFinal.played = (g.id || "") + g.round; tkSfx("win"); }
   $app.innerHTML = `<section class="done gut view"><div class="wrap">${I(P.trophy)}
     <h1>${top.length > 1 ? "تعادل في الصدارة" : `${esc(rank[0].t)} يفوز`}</h1><p>${n(Math.min(g.round - 1, g.rounds || g.round))} جولات</p>
     <ol class="sj-rank">${rank.map((r,k) => `<li style="--tc:${TK_COL[r.i]}"><i>${k+1}</i><b>${esc(r.t)}</b><span>${r.s}</span></li>`).join("")}</ol>
@@ -9280,6 +9405,31 @@ async function tkScan(done){
     setTimeout(loop, 180); };
   loop();
 }
+/* safe play mode on the player's phone: full screen, no site header, the back gesture and closing the page ask first,
+   so a fast tapper can't fall out of the game by accident. iPhone Safari has no full screen for pages, so there it does the rest. */
+const tkSafe = {
+  on: store.get("tk-safe", false),
+  can(){ const d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen); },
+  full(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+  enter(){ const d = document.documentElement;
+    try { const r = d.requestFullscreen ? d.requestFullscreen({navigationUI: "hide"}) : d.webkitRequestFullscreen && d.webkitRequestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch(e){}
+    try { screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {}); } catch(e){} },
+  apply(){ const live = this.on && tkOnJoin() && !!tkMe.code; document.body.classList.toggle("tk-lock", live);
+    if (live && !this.trap){ this.trap = location.hash; try { history.pushState({tkSafe: 1}, "", location.href); } catch(e){} } },
+  set(v){ this.on = v; store.set("tk-safe", v); if (v) this.enter(); else { this.trap = false; if (this.full()) try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch(e){} } this.apply(); },
+  off(){ if (this.on) this.set(false); },
+  toast(t){ let el = document.getElementById("tkToast"); if (!el){ el = document.createElement("div"); el.id = "tkToast"; el.className = "tk-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = t; clearTimeout(this.tt); this.tt = setTimeout(() => el.remove(), 3200); },
+  html(){ return this.on
+    ? `<div class="tk-safe on"><button type="button" class="mini" id="tkSafeBtn">${I(P.tklock)} وضع اللعب الآمن مفعّل · إيقاف</button><p>${this.can() ? "الشاشة كاملة، والرجوع للخلف ما يطلّعك من اللعبة." : "الرجوع للخلف ما يطلّعك من اللعبة. للشاشة الكاملة في الآيفون: أضف الموقع للشاشة الرئيسية وافتحه منها."}</p></div>`
+    : `<div class="tk-safe"><button type="button" class="btn" id="tkSafeBtn">${I(P.tklock)} تفعيل وضع اللعب الآمن</button><p>يفتح ملء الشاشة ويمنع الخروج من اللعبة بالغلط أثناء التكبيس.</p></div>`; },
+  wire(redraw){ const b = document.getElementById("tkSafeBtn"); if (b) b.onclick = () => { this.set(!this.on); redraw(); }; this.apply(); }
+};
+/* the back gesture lands on the copy of the same page pushed above, so nothing leaves; push it again for the next one */
+addEventListener("popstate", () => { if (!tkSafe.trap) return;
+  if (tkSafe.on && tkMe.code && location.hash === tkSafe.trap){ try { history.pushState({tkSafe: 1}, "", location.href); } catch(e){} tkSafe.toast("وضع اللعب الآمن مفعّل. للخروج أوقفه من زر «إيقاف» أسفل الصفحة."); }
+  else tkSafe.trap = false; });
+addEventListener("beforeunload", e => { if (tkSafe.on && tkMe.code && tkOnJoin()){ e.preventDefault(); e.returnValue = ""; } });
 async function tkJoin(){
   tkStop(); await tkRoom();
   const hc = tkHashCode(); if (hc){ tkMe.typed = hc; tkMe.tried = true; }
@@ -9329,13 +9479,24 @@ async function tkJoin(){
     const myPeer = ROOM.peers().find(p => p.sameTab), devs = Object.values(acc).filter(t => t === me).length;
     const counted = !myPeer || !hasAcc ? true : (myPeer.peer in acc ? acc[myPeer.peer] === me : devs < (s.dev || 99)), ok = counted;
     if (tkMe.win && Date.now() < tkMe.end && ok){
-      $app.innerHTML = `<section class="tk-phone view" style="--tc:${col}"><button type="button" class="tk-big" id="tkBig"><span id="tkLeft">${Math.ceil((tkMe.end - Date.now()) / 1000)}</span><b id="tkN">${tkMe.taps}</b><small>كبّس!</small></button></section>`;
-      const big = document.getElementById("tkBig");
-      big.onpointerdown = e => { e.preventDefault(); if (Date.now() > tkMe.end) return; tkMe.taps++; document.getElementById("tkN").textContent = tkMe.taps;
-        big.classList.remove("hit"); void big.offsetWidth; big.classList.add("hit");
+      const total = Math.max(1000, tkMe.total || (tkMe.end - Date.now()));
+      $app.innerHTML = `<section class="tk-tapper view" id="tkBig" style="--tc:${col}" role="button" aria-label="كبّس">
+        <div class="tk-tp-bar"><i id="tkBar"></i></div>
+        <div class="tk-tp-top"><b>${esc(names[me])}</b><span id="tkLeft">${Math.ceil((tkMe.end - Date.now()) / 1000)}</span></div>
+        <div class="tk-tp-mid"><b id="tkN">${tkMe.taps}</b><small>كبّس!</small></div>
+        <div class="tk-tp-hint">اكبس في أي مكان بالشاشة</div></section>`;
+      const big = document.getElementById("tkBig"), N = document.getElementById("tkN"), bar = document.getElementById("tkBar");
+      big.onpointerdown = e => { e.preventDefault(); if (Date.now() > tkMe.end) return; tkMe.taps++; N.textContent = tkMe.taps;
+        if (tkSafe.on && !tkSafe.full()) tkSafe.enter();
+        try { navigator.vibrate && navigator.vibrate(9); } catch(_){}
+        big.classList.remove("flash"); void big.offsetWidth; big.classList.add("flash");
+        const r = big.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        const rp = document.createElement("i"); rp.className = "tk-rip"; rp.style.left = x + "px"; rp.style.top = y + "px"; big.appendChild(rp); setTimeout(() => rp.remove(), 460);
+        const pl = document.createElement("span"); pl.className = "tk-plus"; pl.textContent = "+1"; pl.style.left = (x - 18) + "px"; pl.style.top = (y - 50) + "px"; big.appendChild(pl); setTimeout(() => pl.remove(), 620);
         send({tk:{team:me, win:tkMe.win, taps:tkMe.taps}}); };
-      const tick = setInterval(() => { const l = Math.ceil((tkMe.end - Date.now()) / 1000); const el = document.getElementById("tkLeft");
-        if (!el || l <= 0){ clearInterval(tick); draw(); return; } el.textContent = l; }, 200);
+      big.oncontextmenu = e => e.preventDefault();
+      const tick = setInterval(() => { const ms = tkMe.end - Date.now(), l = Math.ceil(ms / 1000); const el = document.getElementById("tkLeft");
+        if (!el || ms <= 0){ clearInterval(tick); draw(); return; } if (el.textContent !== String(l)) el.textContent = l; if (bar) bar.style.transform = `scaleX(${Math.max(0, ms / total).toFixed(3)})`; }, 50);
       return; }
     const ph = s.phase || "lobby", score = (s.scores || [])[me] || 0, mine = (s.teamTaps || {})[me];
     const rank = (s.scores || []).filter(x => x > score).length + 1, T = names.length;
@@ -9366,11 +9527,13 @@ async function tkJoin(){
         <div><small>كبسات فريقك الأخيرة</small><b>${mine == null ? "—" : n(mine)}</b></div>
         <div><small>كبساتك أنت</small><b>${tkMe.win ? n(tkMe.taps) : "—"}</b></div>
       </div>
+      ${tkSafe.html()}
       <div class="tk-me-foot"><span>الغرفة ${tkCodeHTML(s.code)}</span><span class="tk-me-name">${esc(tkMe.name || "")}</span></div>
     </div></section>`;
+    tkSafe.wire(draw);
     $app.querySelectorAll("[data-tkrp]").forEach(b => b.onclick = () => { tkMe.rpSent = s.pid; send({tk:{team:me, win:null, taps:0, rp:s.pid, c:+b.dataset.tkrp}}); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} draw(); });
   };
-  function leave(){ tkMe.code = ""; tkMe.typed = ""; tkMe.tried = false; tkMe.team = null; store.set("tk-code", ""); store.set("tk-team", null); send({tk:null}); if (location.hash !== "#tkjoin") history.replaceState(null, "", "#tkjoin"); draw(); }
+  function leave(){ tkSafe.off(); tkMe.code = ""; tkMe.typed = ""; tkMe.tried = false; tkMe.team = null; store.set("tk-code", ""); store.set("tk-team", null); send({tk:null}); if (location.hash !== "#tkjoin") history.replaceState(null, "", "#tkjoin"); draw(); }
   tkJoin.draw = draw;
   // keep the phone awake while in the room: a sleeping phone drops the live connection and misses the all-teams tap
   const wake = async () => { try { if (navigator.wakeLock && document.visibilityState === "visible" && tkOnJoin() && !(tkJoin.lock && !tkJoin.lock.released)) tkJoin.lock = await navigator.wakeLock.request("screen"); } catch(e){} };
@@ -9388,7 +9551,7 @@ async function tkJoin(){
         tkMe.last = sc; }
       const w = s.win;
       if (inRoom && w && w.open && w.id !== tkMe.win && tkMe.team != null && w.teams.includes(tkMe.team)){
-        const ms = Math.min(10, +w.dur || 5) * 1000; tkMe.win = w.id; tkMe.taps = 0; tkMe.end = Date.now() + (w.left > 0 ? Math.min(ms, w.left) : ms);
+        const ms = Math.min(10, +w.dur || 5) * 1000; tkMe.win = w.id; tkMe.taps = 0; tkMe.end = Date.now() + (w.left > 0 ? Math.min(ms, w.left) : ms); tkMe.total = ms;
         send({tk:{team:tkMe.team, win:w.id, taps:0}}); try { navigator.vibrate && navigator.vibrate(120); } catch(e){}
         draw(); return; }
       if (!(tkMe.win && Date.now() < tkMe.end)) draw(); }, () => {});
