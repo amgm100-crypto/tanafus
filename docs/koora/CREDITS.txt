@@ -1,0 +1,4 @@
+Player model: MakeHuman base mesh and rig (CC0), http://www.makehumancommunity.org
+Motion data: The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+3D library: three.js r149 (MIT)

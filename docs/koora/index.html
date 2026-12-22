@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><script>if(self===top)location.replace("../#about-koora")</script><link rel="icon" href="../app-icon.svg">
+<title>مباراة الدوري</title>
+<meta name="claude:search" content="لعبة كرة قدم ثلاثية الأبعاد تشتغل على الجوال والكمبيوتر بأسماء أندية الدوري السعودي وألوانها. تختار فريقك وخصمك، ثم الطقم، ثم التشكيلة، وبعدها تلعب مباراة كاملة ضد الكمبيوتر بتمرير وتسديد وضربات ثابتة وإعادة للأهداف. تفتح دايمًا بالعرض. محاكاة كرة قدم على أسلوب ألعاب الكورة المعروفة.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#12151b;--paper:#f6f7f4;--hot:#ff3b5c;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink)}
+body{font:16px/1.4 Changa,Tahoma,Arial,sans-serif;color:var(--paper);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+#app{position:absolute;top:0;left:0;overflow:hidden;container:app/size;transform-origin:0 0}#app.rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;background:var(--ink);padding:10px max(16px,var(--sr)) calc(10px + var(--sb)) max(16px,var(--sl))}
+.btn{min-height:50px;padding:0 22px;border-radius:6px;font-weight:800;font-size:18px;background:#2a2f39;color:var(--paper)}.btn.go{background:var(--hot);color:#fff;flex:1}
+.seg{display:flex;gap:4px;background:#0003;border-radius:6px;padding:4px}.seg button{flex:1;min-height:44px;border-radius:4px;font-weight:600;padding:0 10px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div id="app">
+<style>
+.top{position:absolute;z-index:3;top:calc(8px + var(--st));inset-inline:0;text-align:center;pointer-events:none}
+.top b{display:inline-block;background:var(--ink);padding:5px 18px;border-radius:6px;font-weight:800;font-size:19px}
+.duo{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.half{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden;background:var(--a);color:var(--t);padding:12px 16px;transition:background .25s}
+.half::before{content:"";position:absolute;width:46%;height:220%;top:-60%;inset-inline-start:-12%;background:var(--b);opacity:.9;transform:rotate(16deg);transition:background .25s}
+.half.op::before{inset-inline:auto -12%}
+.half>*{position:relative}.half .sh{width:min(38cqw,24cqh,250px);flex:none;filter:drop-shadow(0 12px 10px #0005)}
+.half .inf{flex:1;max-width:330px;background:var(--ink);color:var(--paper);border-radius:8px;padding:12px 14px}
+.half .role{font-size:14px;opacity:.75}.half h2{margin:0;font-size:clamp(28px,5cqw,46px);line-height:1.1;font-weight:800}
+.rate{display:flex;gap:14px;font-size:14px;margin:6px 0 10px}.rate b{display:block;font-size:21px;line-height:1.1}
+.nav{display:flex;gap:6px}.nav button{height:46px;border-radius:5px;background:#2a2f39;font-weight:600;flex:1}.nav .ar{flex:0 0 44px;font-size:24px}
+.kits{display:flex;gap:6px}.kits button{flex:1;background:#2a2f39;border-radius:5px;padding:6px 2px;font-size:13px;border:2px solid transparent}.kits button[aria-pressed=true]{border-color:var(--hot)}.half .kits .sh{width:42px;display:block;margin:0 auto 2px;filter:none}.half .inf{max-height:100%;overflow-y:auto}
+.ed{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;font-size:13px;text-align:center}.ed label{white-space:nowrap;font-size:12px}.ed input{display:block;width:100%;height:40px;border:0;padding:0;background:none}.ed select{grid-column:1/-1;height:44px;font-size:16px;background:#2a2f39;border:0;border-radius:5px;padding:0 10px}
+.note{font-size:13px;margin:6px 0 0;color:#ffd0d8}
+.duo{flex-direction:row}.half .sh{width:min(17cqw,46cqh,300px)}
+@container app (max-height:440px){#s1 .half .role{display:none}.kits button{padding:3px 2px}.half .kits .sh{width:32px}.ed{margin-top:4px}.half .inf{padding:6px 12px}.half h2{font-size:28px}.rate{margin:3px 0 6px}.bar{padding-top:6px;padding-bottom:calc(6px + var(--sb))}.btn{min-height:44px}.half{padding-top:42px}}
+#dlg{position:absolute;inset:0;z-index:9;background:#000a;display:flex;padding:14px}
+#all{margin:auto;width:min(760px,100%);max-height:100%;overflow:auto;background:var(--ink);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;padding:12px}#all button{background:#232833;border-radius:6px;padding:10px 4px;font-weight:600}#all svg{width:54px;display:block;margin:0 auto 4px}
+</style>
+<main id="menu">
+<section class="scr" id="s1"><div class="top"><b id="ttl">اختر الفريقين</b></div><div class="duo" id="duo"></div><div class="bar"><button class="btn" id="back1">رجوع</button><button class="btn go" id="next1">التالي: الطقم</button></div></section>
+<style>
+#s3{background:#1d6b2c}#s3 .top b{pointer-events:auto}
+.lin{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.pit{flex:1;position:relative;margin:calc(48px + var(--st)) 10px 0;border:2px solid #ffffffb0;border-bottom:0;background:repeating-linear-gradient(#2b8439 0 9%,#257a33 9% 18%);direction:ltr}
+.pit::before{content:"";position:absolute;left:50%;top:-60px;width:120px;height:120px;margin-left:-60px;border:2px solid #ffffff90;border-radius:50%;clip-path:inset(60px 0 0 0)}.pit::after{content:"";position:absolute;left:24%;right:24%;bottom:0;height:17%;border:2px solid #ffffff90;border-bottom:0}
+.pl{position:absolute;width:74px;margin:-30px 0 0 -37px;text-align:center;z-index:1;font-size:13px;line-height:1.15;font-weight:600;text-shadow:0 1px 2px #000}.pl svg{width:40px;display:block;margin:auto}.pl i{position:absolute;top:-2px;left:50px;background:var(--ink);font-style:normal;border-radius:3px;padding:1px 4px;text-shadow:none}
+.pl span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl}.pl.on svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 5px #fff);transform:scale(1.2)}.pl.on span{background:var(--hot);border-radius:3px;text-shadow:none}.pl.red{opacity:.3}
+.sd{background:var(--ink);padding:8px max(12px,var(--sr)) 0 max(12px,var(--sl));display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}#forms button{flex:none;min-height:42px;padding:0 14px;background:#2a2f39;border-radius:5px;font-weight:600;direction:ltr}#forms button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#bench .pl{position:relative;margin:0;flex:none;padding-top:2px}
+#inf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:10px;align-items:center;min-height:48px;font-size:13px}#inf input{width:100%;height:44px;font-size:16px;background:#2a2f39;border:0;border-radius:5px;padding:0 10px}.stt{display:flex;gap:10px}.stt div{flex:1}.stt u{display:block;height:6px;background:#2a2f39;border-radius:3px;overflow:hidden}.stt s{display:block;height:100%;background:var(--paper)}
+.lin{flex-direction:row}.pit{margin-bottom:8px}.sd{width:46%;justify-content:center}.top.lf{inset-inline:auto 0;width:54%}#inf{grid-template-columns:1fr}.pl svg{width:30px}.pl{margin-top:-22px}
+</style>
+<section class="scr" id="s3" hidden><div class="top lf"><b id="ttl3">رتّب تشكيلتك</b></div><div class="lin"><div class="pit" id="pit"></div><div class="sd"><div class="row" id="forms"></div><div class="row" id="bench"></div><div id="inf"></div></div></div><div class="bar"><button class="btn" id="back3">رجوع</button><button class="btn go" id="next3">التالي: المباراة</button></div></section>
+<style>
+#s4{background:var(--paper);color:var(--ink)}.vs{display:flex;height:34%;min-height:130px;direction:ltr}.vs .half{padding:8px;flex-direction:column;gap:2px}.vs .half .sh{width:min(24cqw,17cqh)}.vs h3{margin:0;font-size:22px;font-weight:800;background:var(--ink);color:var(--paper);padding:0 12px;border-radius:5px}
+.opt{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:12px;align-content:start;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.opt h4{margin:0 0 4px;font-size:16px;font-weight:800}.opt .seg{background:#dfe3dc}.opt .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.how{font-size:15px;margin:0;padding-inline-start:18px}
+#s4 .wrap4{flex-direction:row}.vs{height:auto;width:36%}.vs .half .sh{width:12cqw}.vs h3{font-size:17px}.wrap4{flex:1;display:flex;flex-direction:column;min-height:0}
+</style>
+<section class="scr" id="s4" hidden><div class="wrap4"><div class="vs" id="vs"></div><div class="opt"><div><h4>مدة المباراة</h4><div class="seg" data-o="half"><button data-v="90">3 دقايق</button><button data-v="150">5 دقايق</button><button data-v="240">8 دقايق</button></div></div><div><h4>الصعوبة</h4><div class="seg" data-o="level"><button data-v="0">سهل</button><button data-v="1">متوسط</button><button data-v="2">صعب</button></div></div><div><h4>وقت المباراة</h4><div class="seg" data-o="night"><button data-v="1">ليل</button><button data-v="0">نهار</button></div></div><div><h4>الكاميرا</h4><div class="seg" data-o="cam"><button data-v="auto">تلقائي</button><button data-v="side">جانبية</button><button data-v="end">خلفية</button></div></div><div><h4>طريقة اللعب</h4><ul class="how"><li>الإبهام اليسار يحرّك اللاعب، وادفع لآخر الدائرة عشان يركض.</li><li>اضغط مطوّل على «تسديد» لقوة أكبر، ووجّه بالعصا للزاوية.</li><li>لما تفقد الكرة تتبدّل الأزرار للدفاع.</li><li>الكيبورد: الأسهم للحركة، Shift للركض، J K L I للأزرار.</li></ul></div></div></div><div class="bar"><button class="btn" id="back4">رجوع</button><button class="btn go" id="start">ابدأ المباراة</button></div></section>
+<div id="dlg" hidden><div id="all"></div></div>
+</main>
+<style>
+#game{position:absolute;inset:0;touch-action:none;background:#0a0d1c}#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sb{position:absolute;top:calc(8px + var(--st));left:calc(10px + var(--sl));display:flex;direction:ltr;align-items:stretch;height:36px;font-weight:800;border-radius:5px;overflow:hidden;background:var(--ink);font-size:16px}#sb span{display:flex;align-items:center;padding:0 9px;white-space:nowrap}#sb .sc{background:var(--paper);color:var(--ink);font-size:19px;gap:6px}
+#rd{position:absolute;pointer-events:none;opacity:.88;border-radius:4px}
+#pz{position:absolute;top:calc(8px + var(--st));right:calc(10px + var(--sr));width:46px;height:46px;border-radius:6px;background:var(--ink)}#pz::before{content:"";position:absolute;inset:14px 15px;border:solid var(--paper);border-width:0 5px}
+#zone{position:absolute;left:0;bottom:0;width:48%;height:62%;touch-action:none}#stk{position:absolute;width:124px;height:124px;border-radius:50%;background:#12151b55;border:2px solid #ffffff70;pointer-events:none;transform:translate(-50%,-50%)}#stk i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#ffffffd0}
+#pad{position:absolute;right:calc(10px + var(--sr));bottom:calc(14px + var(--sb));width:206px;height:206px;touch-action:none}#pad button{position:absolute;width:74px;height:74px;border-radius:50%;background:#12151bc8;border:2px solid #ffffff80;font-weight:800;font-size:15px;touch-action:none}#pad button.dn{background:var(--paper);color:var(--ink)}#pad [data-b=pass]{left:66px;bottom:0}#pad [data-b=shoot]{right:0;top:66px;border-color:var(--hot);background:#ff3b5cd8}#pad [data-b=through]{left:66px;top:0}#pad [data-b=lob]{left:0;top:66px}
+#run{position:absolute;right:calc(222px + var(--sr));bottom:calc(16px + var(--sb));width:62px;height:62px;border-radius:50%;background:#12151bc8;border:2px solid #ffffff80;font-weight:800;touch-action:none}#run.dn{background:var(--paper);color:var(--ink)}
+#who{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));text-align:center;font-weight:600;font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none;width:120px}#who u{display:block;height:5px;background:#0008;border-radius:3px;overflow:hidden;margin-top:2px;direction:ltr}#who s{display:block;height:100%;background:var(--paper);width:100%}#pw{height:9px!important}#pw s{background:var(--hot);width:0}
+#msg{position:absolute;top:21%;inset-inline:0;text-align:center;pointer-events:none}#msg span{display:inline-block;background:var(--ink);padding:5px 18px;border-radius:6px;font-weight:800;font-size:19px}#msg.goal span{background:var(--gc);color:var(--gt);font-size:clamp(40px,11cqw,84px);line-height:1.2;padding:4px 34px;transform:skewX(-8deg);animation:pop .35s}#msg small{display:block;font-size:17px;font-weight:600}@keyframes pop{from{transform:scale(.3) skewX(-8deg)}}
+#rep{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(26px + var(--sb));font-weight:800;border-block:34px solid var(--ink)}#cut{position:absolute;inset:0;background:var(--ink);pointer-events:none;opacity:0}#cut.go{animation:cut .38s}@keyframes cut{0%,45%{opacity:1}}
+#pan{position:absolute;inset:0;background:#12151be8;display:flex;overflow:auto;padding:calc(16px + var(--st)) 16px calc(16px + var(--sb))}.card{margin:auto;width:min(520px,100%)}.card h2{margin:0;text-align:center;font-size:20px}.big{display:flex;direction:ltr;justify-content:center;align-items:center;gap:14px;font-weight:800;font-size:20px;margin:6px 0}.big b{font-size:54px;line-height:1.1}.gl{display:flex;direction:ltr;gap:20px;font-size:14px;margin-bottom:8px}.gl>div{flex:1;direction:rtl;text-align:right}.gl>div:last-child{text-align:left}
+.sr{display:grid;grid-template-columns:44px 1fr 44px;direction:ltr;text-align:center;align-items:center;font-size:15px;padding:2px 0}.sr b{font-size:17px}.sr p{grid-column:1/-1;display:flex;height:6px;margin:0;gap:3px}.sr p i{border-radius:3px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .btn{flex:1 1 45%}
+
+@container app (max-height:360px){#pad{transform:scale(.88);transform-origin:right bottom}}
+</style>
+<div id="game" hidden><canvas id="cv"></canvas><div id="sb"></div><canvas id="rd"></canvas><div id="msg"></div>
+<div id="hud"><div id="zone"></div><div id="stk"><i></i></div><button id="run">ركض</button><div id="pad"><button data-b="through">بينية</button><button data-b="lob">عرضية</button><button data-b="shoot">تسديد</button><button data-b="pass">تمرير</button></div><div id="who"><span></span><u><s></s></u><u id="pw"><s></s></u></div></div>
+<button id="pz" aria-label="إيقاف مؤقت"></button><button id="rep" hidden>إعادة الهدف. المس للتخطي</button><div id="cut"></div><div id="pan" hidden></div></div>
+</div>
+<script src="three-0.149.0.min.js"></script>
+<script src="engine.js"></script>
+<script src="model.js"></script>
+<script src="render.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
