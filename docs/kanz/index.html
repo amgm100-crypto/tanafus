@@ -123,6 +123,7 @@ h1{font:400 clamp(60px,15vmin,128px)/.95 Lalezar,Alexandria;margin:0;text-shadow
 #room h2{font:400 clamp(38px,9vmin,64px)/1 Lalezar,Alexandria;margin:0 0 8px}
 #rcode{font:800 clamp(44px,11vmin,84px)/1.1 Alexandria,Arial;direction:ltr;text-align:right;letter-spacing:2px;color:var(--gold)}
 #rqr{width:min(46vmin,230px);background:#fff;padding:8px;margin-top:10px;border-radius:12px}#rqr svg{display:block;width:100%;height:auto}
+.rcopy{display:block;margin-top:10px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:15px}.rcopy:hover{background:rgba(255,255,255,.26)}
 #rst{color:var(--dim);margin:6px 0 10px}
 #rteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:14px}
 .rt{text-align:start;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;border-inline-start:6px solid var(--tc);display:grid;gap:4px;min-height:64px;align-content:start}
@@ -134,7 +135,7 @@ input[type=text]{font:inherit;color:var(--ink);background:rgba(6,32,46,.62);bord
 #board i{font:400 30px/1 Lalezar;font-style:normal;color:var(--tc);grid-row:span 3}#board b{font:400 20px/1.1 Lalezar,Alexandria}#board small,#board span{font-size:13px;color:var(--dim)}
 #hud.tv #board{display:grid}#hud.tv :is(#bag,#act,#keys,#stick,#bRun){display:none!important}#hud.tv #clock{font-size:44px}
 </style>
-<div id="room" class="scr hide"><div><h2>جزيرة الكنز</h2><div id="rcode"></div><div id="rqr"></div></div>
+<div id="room" class="scr hide"><div><h2>جزيرة الكنز</h2><div id="rcode"></div><div id="rqr"></div><button type="button" id="rcopy" class="rcopy" hidden>نسخ رابط اللاعبين</button></div>
 <div><p id="rst" role="status"></p><label id="rname" class="fs">اسمك<input id="nm" type="text" maxlength="14" autocomplete="off"></label><div class="fs" id="rntw">عدد الفرق<div class="seg" id="rnt"></div></div><h3 id="rth" style="margin:12px 0 6px;font-size:16px">الفرق</h3><div id="rteams"></div><div class="row"><button class="go" id="rgo">ابدأ الرحلة</button><button class="sec" id="rout">خروج</button></div></div></div>
 <div id="modal" class="hide"><div id="card" role="dialog" aria-modal="true"></div></div>
 
@@ -669,6 +670,8 @@ $('rnt').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}">${ar(n)}</button>`)
 function leaveRoom(){if(!NET.role)return;sig({k:'bye'});clearInterval(NET.beat);for(const q of NET.peers.values())try{q.pc&&q.pc.close()}catch{}if(NET.host&&NET.host.pc)try{NET.host.pc.close()}catch{}const S=NET.S,Q=NET.R;setTimeout(()=>{try{S&&SB.removeChannel(S);Q&&SB.removeChannel(Q)}catch{}},250);NET.role=null}
 window.__leave=leaveRoom;window.__count=()=>plist().length;addEventListener('pagehide',leaveRoom);
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.kanzQR)$('rqr').innerHTML=e.data.kanzQR});
+let RLINK='';addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if(e.data.kanzLink){RLINK=e.data.kanzLink;$('rcopy').hidden=false}if('tnCopied' in e.data){const b=$('rcopy');b.textContent=e.data.tnCopied?'تم النسخ ✓':'ما انتسخ';setTimeout(()=>b.textContent='نسخ رابط اللاعبين',1800)}});
+$('rcopy').onclick=()=>{if(RLINK)parent.postMessage({tnCopy:RLINK},location.origin)};
 $('rgo').onclick=hostStart;$('rout').onclick=()=>{leaveRoom();HOST?HOST({kanz:'exit'}):location.reload()};
 $('nm').value=store.get('nm','')||new URLSearchParams(location.search).get('name')||'';$('nm').oninput=e=>{store.set('nm',e.target.value);clearTimeout(NET.nmT);NET.nmT=setTimeout(()=>NET.hi&&NET.hi(),600)};
 

@@ -1169,6 +1169,7 @@ button.er-story{font:inherit;text-align:start;border:0;cursor:pointer;width:100%
 .er-qr svg,.er-qr img{width:100%;height:auto;display:block}
 .er-jt{display:grid;gap:6px;max-width:420px}
 .er-jt small{color:var(--muted);font-weight:600}
+.er-jt .tk-copy{justify-self:start;margin-top:4px}
 .er-jt .tk-code{font-size:clamp(44px,7vw,72px)}
 .er-jt p{margin:0;color:var(--muted)}
 .er-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:16px}
@@ -9429,6 +9430,12 @@ function tkFinal(){
 const TK_ART = "https://claude.ai/artifact/P977CPGoxR6XahES6ShSQ8";
 const tkNewCode = () => String(100000 + Math.floor(Math.random() * 900000));
 const tkLink = code => (window.claude && window.claude.use ? TK_ART : location.href.split("#")[0]) + "#join=" + code;
+/* زر «نسخ رابط اللاعبين» موحد لكل المسابقات */
+function tkCopyHTML(link){ return `<button type="button" class="mini tk-copy" data-copy="${esc(link)}">نسخ رابط اللاعبين</button>`; }
+async function tkCopy(link, b){ let ok = false; try { await navigator.clipboard.writeText(link); ok = true; } catch(e){ try { const t = document.createElement("textarea"); t.value = link; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch(_){} }
+  if (b){ const o = b.dataset.lbl || (b.dataset.lbl = b.textContent); b.textContent = ok ? "تم النسخ ✓" : "ما انتسخ، انسخه من الشريط"; clearTimeout(b._t); b._t = setTimeout(() => b.textContent = o, 1800); } return ok; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-copy]"); if (b){ e.preventDefault(); tkCopy(b.dataset.copy, b); } });
+addEventListener("message", e => { if (e.origin === location.origin && e.data && typeof e.data.tnCopy === "string") tkCopy(e.data.tnCopy).then(ok => e.source && e.source.postMessage({tnCopied:ok}, location.origin)); });
 function tkQR(text){
   try { const q = qrcode(0, "M"); q.addData(text); q.make();
     return q.createSvgTag({cellSize:4, margin:2, scalable:true}).replace(/fill="black"/g, 'fill="#26323E"').replace(/fill="white"/g, 'fill="#FFFFFF"'); }
@@ -11956,7 +11963,7 @@ async function erHost(){
         <div class="er-hh"><div><p class="eyebrow">غرفة الهروب · ${H.mode === "race" ? "سباق" : "تعاون"} · ${["سهل","متوسط","صعب"][H.base]}</p><h1>ادخلوا الغرفة</h1></div>
           <div class="er-hb"><button type="button" class="mini" id="erHBack">الإعدادات</button></div></div>
         ${ROOM ? "" : `<p class="ss-warn">لا يمكن ربط الأجهزة من هنا. افتح الموقع المنشور وأنت مسجّل الدخول، أو جرّب الغرفة على جهاز واحد من صفحة الإعدادات.</p>`}
-        <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>صوّروا الباركود أو افتحوا الموقع واختاروا «دخول الفرق» ثم اكتبوا الرمز واسمكم، واختاروا فريقكم.</p></div></div>
+        <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>صوّروا الباركود أو افتحوا الموقع واختاروا «دخول الفرق» ثم اكتبوا الرمز واسمكم، واختاروا فريقكم.</p>${tkCopyHTML(link)}</div></div>
         <div class="er-teams" id="erHTeams"></div>
         <div class="er-hfoot"><span id="erHCount"></span><button type="button" class="btn lg" id="erHStart">ابدأ الرحلة</button></div>
       </div></section>`;
@@ -11991,7 +11998,7 @@ async function erHost(){
       $app.innerHTML = `<section class="er-host view gut"><div class="wrap">
       <div class="er-hh"><div><p class="eyebrow">غرفة الهروب · ${H.mode === "race" ? "سباق بين الفرق" : "تعاون"} · رمز الدخول ${H.code}</p><h1 id="erHTitle"></h1></div>
         <div class="er-hb"><button type="button" class="mini" id="erHSnd">${ERA.on ? "كتم الصوت" : "تشغيل الصوت"}</button><button type="button" class="mini" id="erHQr">الباركود</button><button type="button" class="mini danger" id="erHEnd">إنهاء المسابقة</button></div></div>
-      <div class="er-qrpop" id="erQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}</div></div></div>
+      <div class="er-qrpop" id="erQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}${tkCopyHTML(link)}</div></div></div>
       <div id="erHBoard"></div>
     </div></section>`;
       const sb = document.getElementById("erHSnd"); sb.onclick = () => { ERA.set(!ERA.on); if (ERA.on) ERA.ambient(0); sb.textContent = ERA.on ? "كتم الصوت" : "تشغيل الصوت"; };
@@ -12487,7 +12494,7 @@ async function uoHost(){
           <div class="er-hh"><div><p class="eyebrow">${UO_NAME} · ${n(H.names.length)} فرق · ${uoCardsTxt(H.cfg.hand)} لكل فريق</p><h1>اجهزوا يا الفرق!</h1></div>
             <div class="er-hb"><button type="button" class="mini" id="uoHBack">الإعدادات</button></div></div>
           ${ROOM ? "" : `<p class="ss-warn">لا يمكن ربط الجوالات من هنا. افتح الموقع المنشور وأنت مسجّل الدخول.</p>`}
-          <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>كل فريق يصوّر الباركود بجوال واحد، أو يفتح الموقع ويختار «دخول اللاعبين» ويكتب الرمز، ثم يختار اسمه. أوراق الفريق تظهر في جواله وحده.</p></div></div>
+          <div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}<p>كل فريق يصوّر الباركود بجوال واحد، أو يفتح الموقع ويختار «دخول اللاعبين» ويكتب الرمز، ثم يختار اسمه. أوراق الفريق تظهر في جواله وحده.</p>${tkCopyHTML(link)}</div></div>
           <div class="uo-lfams" id="uoHFams"></div>
           <div class="er-hfoot"><span id="uoHCount"></span><button type="button" class="btn lg" id="uoHStart">وزّع الأوراق وابدأ</button></div></div></section>`;
         document.getElementById("uoHBack").onclick = () => nav("uo");
@@ -12510,7 +12517,7 @@ async function uoHost(){
         <div class="uo-top"><div><p class="eyebrow">${UO_NAME} · رمز الدخول ${H.code}</p><h1>أونو تنافس</h1></div>
           <div class="uo-clock"><small id="uoClkL">${H.durEnd ? "الباقي" : "الوقت"}</small><b id="uoClock" dir="ltr">00:00</b></div>
           <div class="er-hb"><button type="button" class="mini" id="uoH3d">${UO_3D ? "عرض مسطّح" : "عرض ثلاثي الأبعاد"}</button><button type="button" class="mini" id="uoHQr">الباركود</button><button type="button" class="mini" id="uoHPause">إيقاف مؤقت</button><button type="button" class="mini" id="uoHSkip">تخطي الدور</button><button type="button" class="mini danger" id="uoHEnd">إنهاء</button></div></div>
-        <div class="er-qrpop" id="uoQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}</div></div></div>
+        <div class="er-qrpop" id="uoQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}${tkCopyHTML(link)}</div></div></div>
         <div class="uo-table"><div class="uo-room"><div id="uoRoom" class="uo-roomin"></div><div class="uo-unofx" id="uoUno"></div></div>
           <div class="uo-side"><div id="uoUnoQ"></div><div class="uo-panel" id="uoPanel"></div></div></div></div></section>`;
       document.getElementById("uoHQr").onclick = () => { const q = document.getElementById("uoQrPop"); q.hidden = !q.hidden; };
@@ -12699,7 +12706,7 @@ function smOpen(mode, code, name, back){
   f.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#1b1a26";
   SMF.off = e => { if (!SMF.fr || e.source !== SMF.fr.contentWindow || e.origin !== location.origin || !e.data) return; const d = e.data;
     if (d.samid === "exit"){ smStop(); nav(back); }
-    else if (d.samid === "room") SMF.fr.contentWindow.postMessage({samidQR: tkQR(tkLink(d.code))}, location.origin);
+    else if (d.samid === "room") SMF.fr.contentWindow.postMessage({samidQR: tkQR(tkLink(d.code)), samidLink: tkLink(d.code)}, location.origin);
     else if (d.samid === "beat"){ if (ROOM) ROOM.emit("sm.state", {code: d.code}).catch(() => {}); }
     else if (d.samid === "result" && PERSON && window.TN) TN.score("sm", Math.max(0, Math.round(+d.score || 0)), null).catch(() => {}); };
   addEventListener("message", SMF.off); document.body.appendChild(f); document.documentElement.style.overflow = "hidden"; f.onload = () => { try { f.contentWindow.focus(); } catch(e){} };
@@ -12747,7 +12754,7 @@ function kzOpen(mode, code, name, back){
   f.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#0b3b52";
   KZF.off = e => { if (!KZF.fr || e.source !== KZF.fr.contentWindow || e.origin !== location.origin || !e.data) return; const d = e.data;
     if (d.kanz === "exit"){ kzStop(); nav(back); }
-    else if (d.kanz === "room") KZF.fr.contentWindow.postMessage({kanzQR: tkQR(tkLink(d.code))}, location.origin);
+    else if (d.kanz === "room") KZF.fr.contentWindow.postMessage({kanzQR: tkQR(tkLink(d.code)), kanzLink: tkLink(d.code)}, location.origin);
     else if (d.kanz === "beat"){ if (ROOM) ROOM.emit("kz.state", {code: d.code}).catch(() => {}); } };
   addEventListener("message", KZF.off); document.body.appendChild(f); document.documentElement.style.overflow = "hidden"; f.onload = () => { try { f.contentWindow.focus(); } catch(e){} };
 }
@@ -12775,6 +12782,9 @@ function kzJoin(){
   document.getElementById("kzForm").onsubmit = e => { e.preventDefault(); const v = document.getElementById("kzName").value.trim(); if (!v) return document.getElementById("kzName").focus(); store.set("kz-name", v); kzOpen("client", m[1], v, "join"); };
 }
 /*KZ-JS-END*/
+/* أدوات مشتركة تستخدمها أونو (رجعت بعد ما انحذفت مع تحديث لعبة الكنز) */
+const kzRand = k => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % k; };
+const kzLink = extra => (window.claude && window.claude.use ? TK_ART : location.href.split("#")[0]) + "#" + extra;
 /*LAB-JS-START*/
 /* ================= TN-LAB: «تجربة من الكمبيوتر» (system admin only) =================
    For the contests that need phones: the presenter screen and 1–4 simulated phones side by side on one

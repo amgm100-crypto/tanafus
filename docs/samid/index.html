@@ -125,12 +125,13 @@ input[type=range]{width:150px;height:44px;accent-color:var(--teal)}
 #room{background:rgba(20,14,24,.8);display:flex;flex-wrap:wrap;gap:20px 40px;align-content:safe center;justify-content:center}#room>div{flex:1 1 230px;max-width:460px}
 #room h2{font:400 clamp(38px,9vmin,64px)/1 Lalezar,Alexandria;margin:0 0 8px}#room h3{font-size:16px;margin:14px 0 4px}
 #rcode{font:800 clamp(44px,11vmin,84px)/1.1 Alexandria,Arial;direction:ltr;text-align:right;letter-spacing:2px;color:var(--teal);font-variant-numeric:tabular-nums}
-#rqr{width:min(46vmin,230px);background:#fff;padding:8px;margin-top:10px}#rqr svg{display:block;width:100%;height:auto}#rst{color:var(--dim);margin:6px 0 10px}
+#rqr{width:min(46vmin,230px);background:#fff;padding:8px;margin-top:10px}#rqr svg{display:block;width:100%;height:auto}
+.rcopy{display:block;margin-top:10px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:15px}.rcopy:hover{background:rgba(255,255,255,.26)}#rst{color:var(--dim);margin:6px 0 10px}
 #rnames{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}#rnames li{background:rgba(255,255,255,.16);padding:5px 14px}#rnames .w{opacity:.45}#rnames .me{background:var(--teal);color:#0d2623;font-weight:600}
 #rtab table{width:100%;border-collapse:collapse;font-size:15px}#rtab th{color:var(--dim);font-weight:400;font-size:13px}#rtab td,#rtab th{padding:4px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.14)}button:disabled{opacity:.4}
 #obsn{display:none;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pan);padding:5px 22px 8px;font:400 26px/1.1 Lalezar,Alexandria;border-bottom:2px solid var(--teal)}#hud.obs #obsn{display:block}#hud.obs :is(#vit,.ctl,#take,#prog,#cross,#jump1,#bP){display:none}
 </style>
-<div id="room" class="scr hide"><div><h2>آخر صامد</h2><div id="rcode"></div><div id="rqr"></div></div>
+<div id="room" class="scr hide"><div><h2>آخر صامد</h2><div id="rcode"></div><div id="rqr"></div><button type="button" id="rcopy" class="rcopy" hidden>نسخ رابط اللاعبين</button></div>
 <div><p id="rst" role="status"></p><ul id="rnames"></ul><div class="row"><div id="rset" class="row"><div class="fs">الخريطة<div class="seg mp" id="rmp"></div></div><div class="fs">عدد المتنافسين<div class="seg nm" id="rcn"></div></div><div class="fs">مستوى الخصوم<div class="seg" id="rlv"><button>سهل</button><button>متوسط</button><button>صعب</button></div></div></div><button class="go" id="rgo">ابدأ الجولة</button><button class="sec" id="rout">خروج</button></div><div id="rtab"></div></div></div>
 <div id="end" class="scr cen hide"><h2 id="et"></h2><p id="es" style="margin:0"></p><div id="res"></div><div class="row"><button class="go" id="again">مباراة جديدة</button><button class="sec" id="spec">تابع الباقين</button><button class="sec hide" id="stopR">إنهاء الجولة للجميع</button><button class="sec" id="home">القائمة</button></div></div>
 <button id="unspec" class="sec hide" style="position:fixed;bottom:calc(20px + var(--sb));left:50%;transform:translateX(-50%)">النتيجة</button>
@@ -871,6 +872,8 @@ function lobby(){if(state!='menu'||!NET.role)return;show('room');const H=NET.rol
 function leaveRoom(){if(!NET.role)return;sig({k:'bye'});clearInterval(NET.beat);for(const q of NET.peers.values())try{q.pc&&q.pc.close()}catch{}if(NET.host&&NET.host.pc)try{NET.host.pc.close()}catch{}const S=NET.S,Q=NET.R;setTimeout(()=>{try{S&&SB.removeChannel(S);Q&&SB.removeChannel(Q)}catch{}},250);NET.role=null}
 window.__leave=leaveRoom;NET.names_n=()=>names().length;addEventListener('pagehide',leaveRoom);
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.samidQR){$('rqr').innerHTML=e.data.samidQR}});
+let RLINK='';addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if(e.data.samidLink){RLINK=e.data.samidLink;$('rcopy').hidden=false}if('tnCopied' in e.data){const b=$('rcopy');b.textContent=e.data.tnCopied?'تم النسخ ✓':'ما انتسخ';setTimeout(()=>b.textContent='نسخ رابط اللاعبين',1800)}});
+$('rcopy').onclick=()=>{if(RLINK)parent.postMessage({tnCopy:RLINK},location.origin)};
 $('rgo').onclick=hostStart;$('rout').onclick=()=>{leaveRoom();HOST&&HOST({samid:'exit'})};
 
 /* ===== الحلقة ===== */
