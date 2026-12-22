@@ -2862,6 +2862,10 @@ button:disabled,button[disabled]{cursor:not-allowed}
 <header class="tn-ghead" id="tnGPill"><span class="gh-logo" id="tnGLogo" aria-hidden="true"></span><span class="gh-sep"></span><span class="gh-name" id="tnGName"></span><span class="gh-sp"></span><button type="button" id="tnGExit"></button></header>
 <a class="skip" href="#app" onclick="event.preventDefault();var m=document.getElementById('app');m.setAttribute('tabindex','-1');m.focus()">تخطَّ إلى المحتوى</a>
 <main id="app"><div class="empty">جارٍ تحميل الأسئلة…</div></main>
+<script>/* TN-SAFE boot guard: if the site's code fails to start, replace the endless "loading" with a way out */
+(function(){ var bad = false; addEventListener("error", function(e){ if (!e.filename || e.filename.indexOf(location.host) > -1) bad = true; });
+  setTimeout(function(){ var a = document.getElementById("app"); if (!bad || !a || a.textContent.indexOf("جارٍ تحميل الأسئلة") < 0 || a.children.length > 1) return;
+    a.innerHTML = '<div class="empty" style="line-height:1.9">صار خلل في تشغيل الموقع.<br><button type="button" class="btn" onclick="location.reload()" style="margin-top:12px">تحديث الصفحة</button></div>'; }, 6000); })();</script>
 <footer class="gut"><div class="wrap"><span>تنافس · مسابقات ثقافية للأندية الشبابية والتعليمية</span><span><span id="foot"></span><span class="flink"> · </span><a href="#admin" class="flink">إدارة الأسئلة</a></span></div></footer>
 </div>
 
@@ -6540,22 +6544,38 @@ gmAdd({go:"scoreboard", kind:"tools", name:"لوحة النقاط", ic:GM_IC.has
   }});
 
 /*GAMES-END*/
+function tnSafe(f){ try { f(); } catch(e){ console.error("[tanafus]", e); } }
+/* TN-SAFE: if a page breaks, show a friendly box with a way out instead of a frozen screen */
+function routeFail(e){
+  console.error("[tanafus] page failed:", e);
+  const a = document.getElementById("app"); if (!a) return;
+  const home = (location.hash || "#start") === "#start";
+  a.innerHTML = `<section class="section gut view"><div class="wrap sheet" style="text-align:center;padding:40px 20px">
+    <h1 style="font-size:clamp(22px,4vw,30px)">صار خلل في هذي الصفحة</h1>
+    <p class="lead">باقي الموقع شغّال. جرّب تحدّث الصفحة${home ? "" : "، أو ارجع للرئيسية"}.</p>
+    <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button type="button" class="btn lg" onclick="location.reload()">تحديث الصفحة</button>${home ? "" : `<a class="btn sec lg" href="#start">الرئيسية</a>`}</p></div></section>`;
+}
 function route(){
+  try { const r = routeMain(); if (r && typeof r.catch === "function") r.catch(routeFail); return r; }
+  catch(e){ routeFail(e); }
+}
+function routeMain(){
   const h = (location.hash || "#start").slice(1);
   tnTrack(h);
   tnGameMode(h);
   BANK_WAIT = false;
   dispRoute(h);
-  if (!h.startsWith("g-")) gmStop();
-  if (!h.startsWith("tk")) tkStop();
-  if (!h.startsWith("em")) emStop();
-  if (!h.startsWith("mf")) mfStop();
-  if (!h.startsWith("kz")) kzStop();
-  if (!h.startsWith("uo")) uoStop();
-  smStop();
-  if (!h.startsWith("tkjoin")) tkCamStop();
-  if (!/^er(play|join)/.test(h)) erStop();
-  if (h !== "erhost") erHostStop();
+  /* TN-SAFE: each game's clean-up runs on its own, so one broken game can't stop the rest of the site */
+  tnSafe(() => { if (!h.startsWith("g-")) gmStop(); });
+  tnSafe(() => { if (!h.startsWith("tk")) tkStop(); });
+  tnSafe(() => { if (!h.startsWith("em")) emStop(); });
+  tnSafe(() => { if (!h.startsWith("mf")) mfStop(); });
+  tnSafe(() => { if (!h.startsWith("kz")) kzStop(); });
+  tnSafe(() => { if (!h.startsWith("uo")) uoStop(); });
+  tnSafe(() => smStop());
+  tnSafe(() => { if (!h.startsWith("tkjoin")) tkCamStop(); });
+  tnSafe(() => { if (!/^er(play|join)/.test(h)) erStop(); });
+  tnSafe(() => { if (h !== "erhost") erHostStop(); });
   if (h === "admin"){ game = null;
     if ((CAN_EDIT || orgCanEdit()) && bankWait()) return;
     if (CAN_EDIT){ orgqLeave(); renderLinks("admin"); return admin(); }
