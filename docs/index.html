@@ -710,11 +710,11 @@ footer a,.flink{color:var(--blue-link);text-decoration:none}
 .tk-plus{position:absolute;pointer-events:none;font:800 32px/1 'Readex Pro',sans-serif;direction:ltr;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);animation:tkPlus .6s ease-out forwards}
 @keyframes tkPlus{to{transform:translateY(-90px) scale(1.25);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tk-rip,.tk-plus,.tk-tapper.flash::after{animation:none;opacity:0}}
-.tk-safe{display:grid;gap:6px;border-radius:16px;padding:14px;margin-top:14px;background:var(--bg-alt);text-align:center}
-.tk-safe .btn{display:inline-flex;gap:8px;align-items:center;justify-content:center}
-.tk-safe .btn svg{width:20px;height:20px}
-.tk-safe p{margin:0;font-size:13px;color:var(--muted)}
-.tk-safe.on{background:color-mix(in srgb,var(--good) 12%,var(--bg-alt))}
+.pl-safe{position:fixed;z-index:70;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:14px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 14px;font:600 14px/1 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:color-mix(in srgb,var(--tile) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px var(--hair),0 6px 18px rgba(0,0,0,.14);opacity:.92;touch-action:manipulation}
+.pl-safe svg{width:18px;height:18px}
+.pl-safe.on{background:color-mix(in srgb,var(--good) 18%,var(--tile));color:var(--good);opacity:.7;padding:8px;width:36px;height:36px;justify-content:center}
+.pl-safe.on span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body:has(.tk-tapper) .pl-safe{display:none}
 body.tk-lock{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.tk-lock .gnav,body.tk-lock #tabbar,body.tk-lock .tn-ghead,body.tk-lock footer{display:none!important}
 .tk-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
@@ -6681,7 +6681,7 @@ function routeMain(){
   /* TN-SAFE: each game's clean-up runs on its own, so one broken game can't stop the rest of the site */
   tnSafe(() => { if (!h.startsWith("g-")) gmStop(); });
   tnSafe(() => { if (!h.startsWith("tk")) tkStop(); });
-  tnSafe(() => tkSafe.apply());
+  tnSafe(() => plSafe.apply());
   tnSafe(() => { if (!h.startsWith("em")) emStop(); });
   tnSafe(() => { if (!h.startsWith("mf")) mfStop(); });
   tnSafe(() => { if (!h.startsWith("kz")) kzStop(); });
@@ -9463,31 +9463,43 @@ async function tkScan(done){
     setTimeout(loop, 180); };
   loop();
 }
-/* safe play mode on the player's phone: full screen, no site header, the back gesture and closing the page ask first,
-   so a fast tapper can't fall out of the game by accident. iPhone Safari has no full screen for pages, so there it does the rest. */
-const tkSafe = {
-  on: store.get("tk-safe", false),
+/* safe play mode for every contestant's phone page (all contests): full screen, no site menus, the back gesture stays in the game
+   and closing the page asks first, so a player can't fall out of the game by accident. A small button on every player page turns it
+   on or off. iPhone Safari has no full screen for pages, so there it does the rest and suggests adding the site to the home screen. */
+const PL_PAGE = /^#(tk|uo|em|er|kz|sm)join|^#join/;
+const plSafe = {
+  on: store.get("pl-safe", store.get("tk-safe", false)),
+  page(){ return PL_PAGE.test(location.hash); },
   can(){ const d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen); },
   full(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); },
   enter(){ const d = document.documentElement;
-    try { const r = d.requestFullscreen ? d.requestFullscreen({navigationUI: "hide"}) : d.webkitRequestFullscreen && d.webkitRequestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch(e){}
-    try { screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {}); } catch(e){} },
-  apply(){ const live = this.on && tkOnJoin() && !!tkMe.code; document.body.classList.toggle("tk-lock", live);
-    if (live && !this.trap){ this.trap = location.hash; try { history.pushState({tkSafe: 1}, "", location.href); } catch(e){} } },
-  set(v){ this.on = v; store.set("tk-safe", v); if (v) this.enter(); else { this.trap = false; if (this.full()) try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch(e){} } this.apply(); },
+    try { const r = d.requestFullscreen ? d.requestFullscreen({navigationUI: "hide"}) : d.webkitRequestFullscreen && d.webkitRequestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch(e){} },
+  apply(){ const page = this.page(), live = this.on && page; document.body.classList.toggle("tk-lock", live);
+    if (live && !this.trap){ this.trap = true; try { history.pushState({plSafe: 1}, "", location.href); } catch(e){} }
+    let b = document.getElementById("plSafe");
+    if (!page){ if (b) b.remove(); return; }
+    if (!b){ b = document.createElement("button"); b.type = "button"; b.id = "plSafe"; b.className = "pl-safe"; document.body.appendChild(b);
+      b.onclick = () => { const was = this.on; this.set(!this.on); if (was) this.toast("أوقفت وضع اللعب الآمن."); if (this.on && !this.can()) this.toast("الوضع الآمن مفعّل. للشاشة الكاملة في الآيفون: أضف الموقع للشاشة الرئيسية وافتحه منها."); } }
+    b.classList.toggle("on", this.on);
+    b.innerHTML = this.on ? `${I(P.tklock)}<span>إيقاف وضع اللعب الآمن</span>` : `${I(P.sjfull)}<span>ملء الشاشة</span>`;
+    b.setAttribute("aria-label", this.on ? "إيقاف وضع اللعب الآمن" : "تفعيل ملء الشاشة ووضع اللعب الآمن"); },
+  set(v){ this.on = v; store.set("pl-safe", v); store.set("tk-safe", v);
+    if (v) this.enter(); else { this.trap = false; if (this.full()) try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch(e){} }
+    this.apply(); },
   off(){ if (this.on) this.set(false); },
   toast(t){ let el = document.getElementById("tkToast"); if (!el){ el = document.createElement("div"); el.id = "tkToast"; el.className = "tk-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
-    el.textContent = t; clearTimeout(this.tt); this.tt = setTimeout(() => el.remove(), 3200); },
-  html(){ return this.on
-    ? `<div class="tk-safe on"><button type="button" class="mini" id="tkSafeBtn">${I(P.tklock)} وضع اللعب الآمن مفعّل · إيقاف</button><p>${this.can() ? "الشاشة كاملة، والرجوع للخلف ما يطلّعك من اللعبة." : "الرجوع للخلف ما يطلّعك من اللعبة. للشاشة الكاملة في الآيفون: أضف الموقع للشاشة الرئيسية وافتحه منها."}</p></div>`
-    : `<div class="tk-safe"><button type="button" class="btn" id="tkSafeBtn">${I(P.tklock)} تفعيل وضع اللعب الآمن</button><p>يفتح ملء الشاشة ويمنع الخروج من اللعبة بالغلط أثناء التكبيس.</p></div>`; },
-  wire(redraw){ const b = document.getElementById("tkSafeBtn"); if (b) b.onclick = () => { this.set(!this.on); redraw(); }; this.apply(); }
+    el.textContent = t; clearTimeout(this.tt); this.tt = setTimeout(() => el.remove(), 3400); }
 };
-/* the back gesture lands on the copy of the same page pushed above, so nothing leaves; push it again for the next one */
-addEventListener("popstate", () => { if (!tkSafe.trap) return;
-  if (tkSafe.on && tkMe.code && location.hash === tkSafe.trap){ try { history.pushState({tkSafe: 1}, "", location.href); } catch(e){} tkSafe.toast("وضع اللعب الآمن مفعّل. للخروج أوقفه من زر «إيقاف» أسفل الصفحة."); }
-  else tkSafe.trap = false; });
-addEventListener("beforeunload", e => { if (tkSafe.on && tkMe.code && tkOnJoin()){ e.preventDefault(); e.returnValue = ""; } });
+const tkSafe = plSafe;
+/* the back gesture lands on the copy of the page pushed above, so the player stays; if it reached another page, go forward again */
+addEventListener("popstate", () => { if (!plSafe.trap) return;
+  if (!plSafe.on){ plSafe.trap = false; return; }
+  if (plSafe.page()){ try { history.pushState({plSafe: 1}, "", location.href); } catch(e){} } else history.forward();
+  plSafe.toast("وضع اللعب الآمن مفعّل. للخروج اضغط زر القفل أسفل الشاشة."); });
+addEventListener("beforeunload", e => { if (plSafe.on && plSafe.page()){ e.preventDefault(); e.returnValue = ""; } });
+/* a swipe can drop full screen: the next touch on the game brings it back */
+addEventListener("pointerdown", e => { if (plSafe.on && plSafe.page() && !plSafe.full() && plSafe.can() && !(e.target.closest && e.target.closest("#plSafe"))) plSafe.enter(); }, true);
+addEventListener("fullscreenchange", () => plSafe.apply());
 async function tkJoin(){
   tkStop(); await tkRoom();
   const hc = tkHashCode(); if (hc){ tkMe.typed = hc; tkMe.tried = true; }
@@ -9545,7 +9557,6 @@ async function tkJoin(){
         <div class="tk-tp-hint">اكبس في أي مكان بالشاشة</div></section>`;
       const big = document.getElementById("tkBig"), N = document.getElementById("tkN"), bar = document.getElementById("tkBar");
       big.onpointerdown = e => { e.preventDefault(); if (Date.now() > tkMe.end) return; tkMe.taps++; N.textContent = tkMe.taps;
-        if (tkSafe.on && !tkSafe.full()) tkSafe.enter();
         try { navigator.vibrate && navigator.vibrate(9); } catch(_){}
         big.classList.remove("flash"); void big.offsetWidth; big.classList.add("flash");
         const r = big.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -9585,10 +9596,8 @@ async function tkJoin(){
         <div><small>كبسات فريقك الأخيرة</small><b>${mine == null ? "—" : n(mine)}</b></div>
         <div><small>كبساتك أنت</small><b>${tkMe.win ? n(tkMe.taps) : "—"}</b></div>
       </div>
-      ${tkSafe.html()}
       <div class="tk-me-foot"><span>الغرفة ${tkCodeHTML(s.code)}</span><span class="tk-me-name">${esc(tkMe.name || "")}</span></div>
     </div></section>`;
-    tkSafe.wire(draw);
     $app.querySelectorAll("[data-tkrp]").forEach(b => b.onclick = () => { tkMe.rpSent = s.pid; send({tk:{team:me, win:null, taps:0, rp:s.pid, c:+b.dataset.tkrp}}); try { navigator.vibrate && navigator.vibrate(60); } catch(e){} draw(); });
   };
   function leave(){ tkSafe.off(); tkMe.code = ""; tkMe.typed = ""; tkMe.tried = false; tkMe.team = null; store.set("tk-code", ""); store.set("tk-team", null); send({tk:null}); if (location.hash !== "#tkjoin") history.replaceState(null, "", "#tkjoin"); draw(); }
