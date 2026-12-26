@@ -2804,6 +2804,9 @@ body[data-ct] .subnav{background:color-mix(in srgb,var(--ctbg) 86%,transparent)}
 .ab-card{background:var(--tile);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
 .ab-h{font-size:22px;margin:0 0 14px;padding-inline-start:12px;border-inline-start:5px solid var(--gold,#D1B871);line-height:1.2}
 .ab-card .ab-shots{margin:0}
+.ab-room{margin-top:26px}.ab-room h3{margin:0 0 12px;font-size:19px}.ab-room p{margin:14px 0 0;color:var(--muted);text-align:center}
+.ab-rshots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ab-rshots .ab-fig{padding:8px;border-radius:18px}.ab-rshots .ab-fig img{border-radius:12px}
+@media (max-width:480px){.ab-rshots{gap:10px}.ab-rshots .ab-fig{padding:6px;border-radius:14px}}
 .ab-how{margin:0;font-size:17px;line-height:1.9}
 .ab-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .ab-steps li{display:flex;gap:14px;align-items:flex-start}
@@ -5968,7 +5971,7 @@ function tnAbout(k){
       <span>${I(AB_IC.clock)}<b>${X.dur || "—"}</b><small>المدة</small></span>
       <span>${I(AB_IC.ticket)}<b>${price}</b><small>${priceSub}</small></span>
     </div>
-    ${isG ? "" : `<div class="ab-card"><h2 class="ab-h">شف اللعبة</h2><div class="ab-shots${duo ? " duo" : ""}">${img(k, "شاشة العرض", "scr")}${duo ? img(k + "-p", "جوال اللاعب", "ph") : ""}</div></div>`}
+    ${isG ? "" : `<div class="ab-card"><h2 class="ab-h">شف اللعبة</h2><div class="ab-shots${duo ? " duo" : ""}">${img(k, k === "er" ? "من داخل الغرفة" : "شاشة العرض", "scr")}${duo ? img(k + "-p", "جوال اللاعب", "ph") : ""}</div>${k === "er" ? `<div class="ab-room"><h3>لقطات من الغرفة الأولى: بيت النوخذة</h3><div class="ab-rshots">${[["بيت قديم على ساحل الخليج قبل الغروب", 1], ["الفريق يتشاور حول الطاولة", 2], ["كل ركن في البيت يستاهل نظرة", 3], ["صندوق النوخذة، وما يفتح إلا بالرمز", 4]].map(([t, i]) => img("er-r1-" + i, t, "")).join("")}</div><p>باقي الغرف مفاجأة، تكتشفونها وأنتم تلعبون.</p></div>` : ""}</div>`}
     <div class="ab-card"><h2 class="ab-h">${isG && c.kind === "tools" ? "كيف تستخدمها؟" : "كيف تلعب؟"}</h2>${steps}</div>
     ${(isG ? c.hl : TN_ABOUT[k]) ? `<div class="ab-card"><h2 class="ab-h">أبرز ما فيها</h2><ul class="ab-list">${(isG ? c.hl : TN_ABOUT[k]).map(x => `<li>${I(P.check)}${x}</li>`).join("")}</ul></div>` : ""}
     <div class="ab-card"><h2 class="ab-h">على أي جهاز؟</h2><div class="ab-devs">${dev.map(([ic, t, d]) => `<div class="ab-dev"><span>${I(P[ic])}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div></div>
@@ -7884,7 +7887,7 @@ function landing(){
         ${TN_KIND === "solo" && !TN_GAMES.some(g => g.kind === "solo") ? `<button type="button" class="contest live tn-qzc" id="tnQzGo"><span class="c-body"><span class="c-badge free">مجانية للجميع</span><span class="c-head">${I(P.ency)}<b>اختبر ثقافتك</b></span><small>عشرة أسئلة متنوعة من مجالات مختلفة، 20 ثانية لكل سؤال، وفي النهاية تقييمك من عشرة.</small><span class="go">العب الآن</span></span></button>` : ""}
         ${mine.filter(c => c.go).map(c => {
           const duo = ["tk", "em", "er", "kz", "uo", "sm"].includes(c.go), img = (f, a, wd, ht) => `<img src="shots/${f}.webp" alt="${a}" width="${wd}" height="${ht}" loading="lazy" decoding="async">`;
-          const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال اللاعب في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
+          const shot = `<span class="c-shot${duo ? " duo" : ""}"><span class="c-scr">${img(c.go, c.go === "er" ? "من داخل غرفة الهروب" : `شاشة العرض في مسابقة ${c.name}`, 960, 600)}</span>${duo ? `<span class="c-ph">${img(c.go + "-p", `جوال اللاعب في مسابقة ${c.name}`, 360, 780)}</span>` : ""}</span>`;
           const views = `<span class="c-views"><span>${I(P.tnscreen)}شاشة العرض</span>${duo ? `<span>${I(P.tnphone)}جوال اللاعب</span>` : `<span class="muted">بدون جوالات</span>`}</span>`;
           const free = freeOn(c.go) && !(ok && gameOk(c.go) && !CAN_EDIT && SESSION && !Array.isArray(SESSION.games)), live = gameOk(c.go), locked = ok && !live;
           const body = `${tnLocked(c.go) ? `<span class="c-badge lock">مقفلة حاليًا</span>` : c.go === "er" ? `<span class="c-badge">جديد · غرف ثلاثية الأبعاد</span>` : free ? `<span class="c-badge free">مجانية للجميع حتى ${freeDate(c.go)}</span>` : (locked || tnLocked()) ? `<span class="c-badge lock">${tnLocked() ? "مقفلة حاليًا" : "غير مشمولة في اشتراككم"}</span>` : ""}<span class="c-head">${I(P[c.icon])}<b>${c.name}</b></span>${views}<small>${c.how || c.desc}</small>${c.meta ? `<span class="c-meta">${c.meta}</span>` : ""}`;
