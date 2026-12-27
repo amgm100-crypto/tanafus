@@ -1994,6 +1994,29 @@ html[data-orient="port"][data-orole="host"] .uo-table{grid-template-columns:1fr}
 .uo-hand button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .uo-hand button.shake{animation:uoShake .4s}
 @keyframes uoShake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.uo-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:6px}
+.uo-rule{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--bg-alt,#F2F0EB);border:1px solid var(--hair)}
+.uo-rule b{display:flex;align-items:center;gap:8px;font-size:1.02rem}.uo-rule b span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.78rem;flex:none}
+.uo-rule p{margin:4px 0 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.uo-rv{position:relative;flex:none;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.uo-rv .uo-cd{--w:44px;position:relative;left:auto;top:auto;animation:none;transform:rotate(var(--r,0deg));margin-inline:-10px;box-shadow:0 6px 12px -6px rgba(0,0,0,.35)}
+.uo-rv .uo-rn{direction:ltr;position:absolute;bottom:2px;inset-inline-end:0;background:#E8403A;color:#fff;font-weight:800;border-radius:10px;padding:1px 8px;font-size:.85rem}
+.uo-rph{width:40px;height:68px;border-radius:10px;background:var(--ink);padding:5px;display:block}.uo-rph i{display:block;height:100%;border-radius:6px;background:linear-gradient(135deg,#3E9CC4,#12876B)}
+.uo-rq,.uo-rbrk,.uo-rwin{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem;font-weight:800}
+.uo-rq{background:#12876B;color:#fff}.uo-rbrk{background:#DDB95C;color:#26323E;font-size:1.6rem}.uo-rwin{background:color-mix(in srgb,#DDB95C 30%,var(--tile))}
+.uo-runo{background:#E8403A;color:#fff;font-weight:800;border-radius:14px;padding:12px 10px;font-size:1.05rem;transform:rotate(-6deg);box-shadow:0 6px 12px -6px rgba(0,0,0,.35)}
+.uo-stk{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#E8403A 12%,var(--tile));border:1px solid color-mix(in srgb,#E8403A 35%,transparent)}
+.uo-stk b{font-size:1.6rem;color:#C9302A;font-weight:800;line-height:1}.uo-stk span{font-size:.92rem;line-height:1.5}
+.uo-stk.brk{background:color-mix(in srgb,var(--gold,#DDB95C) 18%,var(--tile));border-color:color-mix(in srgb,var(--gold,#DDB95C) 45%,transparent)}.uo-stk.brk b{color:var(--ink);font-size:1.2rem}
+.uo-brkpop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(20,26,33,.45);padding:16px}
+.uo-brkpop[hidden]{display:none}
+.uo-brkin{width:min(560px,100%);background:var(--tile);border-radius:20px;padding:20px;display:grid;gap:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.uo-brkh b{display:block;font-size:1.5rem}.uo-brkh small,.uo-brkr>small{color:var(--muted)}
+.uo-brkr{display:grid;gap:6px}.uo-brkt{display:flex;flex-wrap:wrap;gap:6px}
+.uo-brkt .mini{display:flex;align-items:center;gap:6px}.uo-brkt .mini i{width:10px;height:10px;border-radius:50%;background:var(--tc)}.uo-brkt .mini span{color:var(--muted);font-size:.8em}
+.uo-brkt .mini.on{outline:2px solid var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--tile))}
+.uo-brkf{display:flex;gap:8px;flex-wrap:wrap}
+
 .uo-pacts{display:flex;gap:10px;flex-wrap:wrap}.uo-pacts .btn{flex:1}
 .uo-unob{flex:1;min-height:52px;border:0;border-radius:14px;background:#E8403A;color:#FFD23F;font:900 24px/1 'Readex Pro',sans-serif;cursor:pointer;box-shadow:0 5px 0 #9e1f1a;animation:uoPulse 1s ease-in-out infinite}
 .uo-unob.on{background:var(--good);color:#fff;box-shadow:0 5px 0 #145a26;animation:none}
@@ -12098,7 +12121,7 @@ const UO_ORD = ["الأولى","الثانية","الثالثة","الرابعة
 const UO_TC = ["#0071E3","#248A3D","#C93400","#8944AB","#D30F45","#0E7C86","#3634A3","#B25000","#00897B","#6D4C41","#C2185B","#5E35B1","#2E7D32","#EF6C00","#1565C0","#AD1457","#00838F","#7A7A12","#4527A0","#455A64"];
 const uoDefName = i => "الفريق " + TK_ORD[i];
 const uoTc = i => UO_TC[i % UO_TC.length];
-let uoCfg = Object.assign({fams:4, names:Array(20).fill(""), hand:7, kind:"mcq", level:"مختلط", cats:[], qtime:30, ptime:30, pen:1, uno:true, end:"first", dur:0, sound:true, specOn:true, spec:["S","A","G","H"], draw:"pick"}, store.get("uo-cfg", {}));
+let uoCfg = Object.assign({fams:4, names:Array(20).fill(""), hand:7, kind:"mcq", level:"مختلط", cats:[], qtime:30, ptime:30, pen:1, uno:true, end:"first", dur:0, sound:true, specOn:true, spec:["S","A","G","H"], draw:"pick", stack:true}, store.get("uo-cfg", {}));
 let UOH = store.get("uo-host", null);
 if (UOH && !(UOH.hands && UOH.names && UOH.phase)) UOH = null;
 let uoTimer = null, uoAC = null;
@@ -12115,6 +12138,7 @@ const UO_SP = {
   H:{n:"الدرع", ic:"🛡️", d:"يحتفظ فيه الفريق، ويصد عنه +2 و+4 تلقائيًا. ويقدر يلعبه مثل تغيير اللون."}};
 const UO_SPK = Object.keys(UO_SP);
 const uoWild = c => c[0] === "w" || c[0] === "x";
+const uoCardsAcc = k => k === 2 ? "ورقتين" : uoCardsTxt(k);
 const uoCardsTxt = k => k === 1 ? "ورقة واحدة" : k === 2 ? "ورقتان" : k <= 10 ? n(k) + " أوراق" : n(k) + " ورقة";
 
 /* ---------- cards: "r5" "gS" (منع) "bR" (عكس) "yD" (+2) "wW" (تغيير اللون) "w4" (+4) ---------- */
@@ -12173,7 +12197,28 @@ function uoTidy(){
   if (!Array.isArray(c.names)) c.names = [];
   c.specOn = c.specOn !== false; c.spec = (Array.isArray(c.spec) ? c.spec : UO_SPK).filter(x => UO_SP[x]);
   c.draw = c.draw === "rand" ? "rand" : "pick";
+  c.stack = c.stack !== false;
   while (c.names.length < 20) c.names.push("");
+}
+/* the rules of the game, drawn as tiles with the real cards, shown on the setup page */
+function uoRulesHTML(c){
+  const cd = (x, i) => uoCard(x, "", `style="--r:${(i || 0) * 8}deg"`), V = (...xs) => `<div class="uo-rv">${xs.join("")}</div>`;
+  const R = [
+    [V(`<span class="uo-rph"><i></i></span>`), "جوال لكل فريق", "يصوّر الفريق الباركود على شاشة العرض ويختار اسمه، وأوراقه تظهر في جواله وحده."],
+    [V(`<span class="uo-rq">؟</span>`), "السؤال أولًا", "في كل دور يظهر سؤال للفريق: إذا جاوب صح يلعب ورقته، أو يسحب إذا ما عنده ورقة تنفع."],
+    [V(uoBack(""), `<span class="uo-rn">+${c.pen}</span>`), "الخطأ يسحّب", `الإجابة الخاطئة أو انتهاء الوقت تسحّب الفريق ${c.pen === 1 ? "ورقة" : "ورقتين"} ويروح الدور.${c.draw === "pick" ? " ويختار ورقته بنفسه من 10 أوراق مقلوبة." : ""}`],
+    [V(cd("r3", -1), cd("r7", 1)), "نفس اللون أو الرقم", "تنزل الورقة على ورقة بنفس لونها أو رقمها أو رمزها."],
+    [V(cd("gS", -1), cd("bR", 1)), "منع وعكس", "«منع» يتخطّى الفريق اللي بعدك، و«عكس» يقلب اتجاه اللعب."],
+    c.stack ? [V(cd("rD", -1), cd("w4", 1), `<span class="uo-rn">+6</span>`), "تكديس +2 و+4", "اللي تنلعب عليه +2 أو +4 يجاوب سؤال: الصح يرد بـ+2 أو +4 وتكبر العقوبة على اللي بعده، والخطأ أو بدون ورقة ترد يسحب المجموع كله. على +4 تنفع +2 بس إذا كانت باللون اللي انختار."]
+      : [V(cd("rD")), "+2", "تسحّب الفريق اللي بعدك ورقتين ويخسر دوره."],
+    [V(cd("w4", -1), cd("wW", 1)), "+4 وتغيير اللون", c.stack ? "تنلعب على أي ورقة وتختار اللون، و+4 تدخل في التكديس مثل +2." : "تنلعب على أي ورقة وتختار اللون، و+4 تسحّب اللي بعدك أربع أوراق ويخسر دوره."],
+    c.specOn && c.spec.length ? [V(...c.spec.slice(0, 3).map((x, i) => cd("x" + x, i - 1))), "لمسة تنافس", c.spec.map(x => UO_SP[x].n).join("، ") + ": أوراق خاصة تنلعب على أي ورقة."] : null,
+    c.uno ? [V(`<span class="uo-runo">أونو!</span>`), "قولوا «أونو!»", "لما تبقى لكم ورقتان اضغطوا «أونو!» في الجوال وقولوها بصوت، واللي ينساها يسحب ورقتين."] : null,
+    [V(`<span class="uo-rbrk">⏸</span>`), "الفاصل", "المقدّم يوقف اللعب ويسوّي تحدي سريع، وبعده إما الخسران يسحب أو الفائز يرمي أوراق."],
+    [V(`<span class="uo-rwin">🏆</span>`), c.end === "first" ? "أول من يخلّص يفوز" : "ثلاثة مراكز", c.end === "first" ? "أول فريق يخلّص أوراقه يفوز بالمسابقة." : "المسابقة تكمل لين يتحدد المركز الأول والثاني والثالث."],
+  ].filter(Boolean);
+  const L = x => x.replace(/\+\d+/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  return R.map(([v, h, d], i) => `<div class="uo-rule">${v}<div><b><span>${n(i + 1)}</span>${L(h)}</b><p>${L(d)}</p></div></div>`).join("");
 }
 function uoMissing(){
   if (!uoCfg.cats.length) return "اختر مجالًا واحدًا على الأقل للأسئلة";
@@ -12197,15 +12242,8 @@ function uoSetup(keepScroll){
     </div></div>
     <div class="gut" style="padding-bottom:28px"><div class="wrap sj-setup">
       ${UOH && UOH.phase !== "end" ? `<div class="sj-resume"><span>عندك مسابقة جارية (${n(UOH.names.length)} فرق، رمز الدخول ${UOH.code}).</span><button class="btn" type="button" id="uoResume">متابعة</button></div>` : ""}
-      <div class="sj-box"><h2 class="sjh">طريقة اللعب<small>شاشة عرض وجوال لكل فريق</small></h2>
-        <ol class="b4-rules">
-          <li><b>جوال لكل فريق:</b> يدخل الفريق من الباركود على شاشة العرض ويختار اسمه، فتظهر أوراقه في جواله وحده.</li>
-          <li><b>السؤال أولًا:</b> في دور كل فريق يظهر سؤال على الشاشة وعلى جواله. إذا أجاب صح يلعب ورقة مناسبة أو يسحب ورقة.</li>
-          <li><b>الخطأ له ثمن:</b> الإجابة الخاطئة أو انتهاء الوقت تسحّب الفريق ${c.pen === 1 ? "ورقة" : "ورقتين"} ويروح الدور عليه.${c.draw === "pick" ? " وفي كل سحب يختار الفريق ورقته بنفسه من 10 أوراق مقلوبة." : ""}</li>
-          <li><b>قواعد أونو المعتادة:</b> نفس اللون أو نفس الرقم أو الرمز. «منع» يتخطى الفريق التالي، و«عكس» يقلب الاتجاه، و+2 و+4 تسحّب التالي وتخسّره دوره، وأوراق تغيير اللون تختار اللون.</li>
-          ${c.specOn && c.spec.length ? `<li><b>لمسة تنافس:</b> أوراق خاصة تنخلط مع الرزمة: ${c.spec.map(x => "«" + UO_SP[x].n + "»").join("، ")}.</li>` : ""}
-          <li><b>أونو!</b> ${c.uno ? "إذا بقت للفريق ورقتان يضغط «أونو!» في جواله ويصرخ بها الفريق كله. بعد ما ينتقل الدور يسألك الموقع: هل قالوها؟ والإجابة «لا» تسحّبهم ورقتين." : "قاعدة «أونو!» موقوفة في هذه المسابقة."} ${c.end === "first" ? "وأول فريق يخلّص أوراقه يفوز." : "والمسابقة تكمل لين تتحدد المراكز الثلاثة الأولى."}</li>
-        </ol></div>
+      <div class="sj-box uo-rulesbox" id="uoRules"><h2 class="sjh">قوانين اللعبة<small>شاشة عرض وجوال لكل فريق</small></h2>
+        <div class="uo-rules">${uoRulesHTML(c)}</div></div>
       <div class="sj-box"><h2 class="sjh">الفرق<small>من 2 إلى 20</small></h2>
         <div class="uo-stepr"><button type="button" class="mini" data-uof="-1" ${F <= 2 ? "disabled" : ""} aria-label="أقل">−</button><b>${n(F)}</b><button type="button" class="mini" data-uof="1" ${F >= 20 ? "disabled" : ""} aria-label="أكثر">+</button>
           <span class="uo-quick">${[2,4,6,8,10,15,20].map(k => `<button type="button" class="mini${k === F ? " on" : ""}" data-uofs="${k}">${n(k)}</button>`).join("")}</span></div>
@@ -12247,6 +12285,7 @@ function uoSetup(keepScroll){
       <div class="sj-box"><h2 class="sjh">خيارات إضافية</h2>
         <div class="sj-helps mf-tools">
           <button type="button" class="sj-help" data-uox="uno" aria-pressed="${!!c.uno}"><b>قول «أونو!»</b><small>يضغطه الفريق في جواله ويصرخ به بصوت، وأنت تأكد بعد دوره: قالوها أو يسحبون ورقتين.</small></button>
+          <button type="button" class="sj-help" data-uox="stack" aria-pressed="${!!c.stack}"><b>تكديس +2 و+4</b><small>اللي تنلعب عليه +2 أو +4 يجاوب سؤال: الصح يرد بـ+2 أو +4 وتكبر العقوبة على اللي بعده، والخطأ يسحب المجموع.</small></button>
           <button type="button" class="sj-help" data-uox="sound" aria-pressed="${!!c.sound}"><b>الأصوات</b><small>رنّة للإجابة الصحيحة واللعب، وصوت للخطأ والسحب، واحتفال للفائز.</small></button>
         </div></div>
     </div></div>
@@ -12274,9 +12313,9 @@ function uoNew(){
   const hands = Array.from({length:F}, () => deck.splice(0, c.hand));
   const ti = deck.findIndex(x => /^[rygb][0-9]$/.test(x)), top = deck.splice(ti, 1)[0];
   UOH = {id:String(Date.now()) + kzRand(1000), code:tkNewCode(), names:Array.from({length:F}, (_, i) => uoName(i)),
-    cfg:{kind:c.kind, level:c.level, cats:c.cats.slice(), qtime:c.qtime, ptime:c.ptime, pen:c.pen, uno:c.uno, end:c.end, dur:c.dur, sound:c.sound, hand:c.hand, spec, draw:c.draw},
+    cfg:{kind:c.kind, level:c.level, cats:c.cats.slice(), qtime:c.qtime, ptime:c.ptime, pen:c.pen, uno:c.uno, end:c.end, dur:c.dur, sound:c.sound, hand:c.hand, spec, draw:c.draw, stack:c.stack !== false},
     decks:D, phase:"lobby", deck, pile:[top], top, color:top[0], dir:1, turn:0, step:1, stage:"q", q:null, res:null, hands, drew:"", pk:null, unoQ:[],
-    deadline:0, feed:[], out:[], startAt:0, endAt:0, durEnd:0, used:[], stats:Array.from({length:F}, () => ({ok:0, no:0})), last:null, uno:0, fx:null, pause:0, rank:null};
+    deadline:0, feed:[], out:[], startAt:0, endAt:0, durEnd:0, used:[], stats:Array.from({length:F}, () => ({ok:0, no:0})), last:null, uno:0, fx:null, pause:0, rank:null, stk:0, brk:0};
   uoHostSave();
 }
 const uoActive = H => H.names.map((_, i) => i).filter(i => !H.out.includes(i));
@@ -12330,8 +12369,15 @@ function uoAnswer(H, ok, pick){
   H.stage = "res"; H.res = {ok:!!ok, pick:pick == null ? -1 : pick}; H.step++; H.deadline = Date.now() + 2200;
   uoSound(ok ? "ok" : "no");
 }
+const uoIsD2 = c => c[0] !== "x" && c[0] !== "w" && uoV(c) === "D";
+/* with a stack pending: a +4 always answers it; a +2 answers a +2, or a +4 when it is in the colour that +4 chose */
+const uoStackOK = (top, col, c) => c === "w4" || (uoIsD2(c) && (top !== "w4" || c[0] === col));
 function uoAfterRes(H){
   const t = H.turn;
+  if (H.stk){ const k = H.stk, ok = H.res && H.res.ok;
+    if (ok && H.hands[t].some(c => uoStackOK(H.top, H.color, c))){ H.stage = "play"; H.step++; H.deadline = H.cfg.ptime ? Date.now() + H.cfg.ptime * 1000 : 0; return; }
+    H.stk = 0; uoFeed(H, t, `${H.names[t]} ${ok ? "جاوب صح لكن ما عنده +2 أو +4 تنفع" : "أخطأ"} فسحب ${uoCardsAcc(k)}`); uoSound("draw");
+    return uoGive(H, t, k, {k:"next", from:t, skip:1}); }
   if (H.res && H.res.ok){ H.stage = "play"; H.step++; H.deadline = H.cfg.ptime ? Date.now() + H.cfg.ptime * 1000 : 0; return; }
   uoFeed(H, t, `${H.names[t]} أخطأ ويسحب ${uoCardsTxt(H.cfg.pen)}`); uoSound("draw");
   uoGive(H, t, H.cfg.pen, {k:"next", from:t, skip:1});
@@ -12347,7 +12393,7 @@ function uoTarget(H, t, tg){ const ok = i => Number.isInteger(i) && i >= 0 && i 
   if (ok(tg)) return tg; const a = uoActive(H).filter(i => i !== t); return a.length ? a[Math.floor(Math.random() * a.length)] : -1; }
 function uoPlay(H, code, col, said, tg){
   const t = H.turn, hand = H.hands[t], i = hand.indexOf(code);
-  if (H.stage !== "play" || i < 0 || !uoCanPlay(code, H.top, H.color) || (H.drew && code !== H.drew)) return false;
+  if (H.stage !== "play" || i < 0 || !uoCanPlay(code, H.top, H.color) || (H.drew && code !== H.drew) || (H.stk && !uoStackOK(H.top, H.color, code))) return false;
   hand.splice(i, 1); H.pile.push(code); H.top = code; H.color = uoWild(code) ? (UO_CK.includes(col) ? col : uoBestCol(hand)) : code[0];
   H.last = {t, c:code, at:Date.now()};
   const nm = H.names[t], v = uoV(code); let m = `${nm} لعب ${uoLabel(code)}`;
@@ -12368,14 +12414,15 @@ function uoPlay(H, code, col, said, tg){
   if (v === "S" && code[0] !== "x"){ skip = 2; m += ` وتخطّت ${H.names[uoNextIdx(H, t, 1)]}`; }
   if ((v === "D" && code[0] !== "x") || code === "w4"){
     const vic = uoNextIdx(H, t, 1), k = v === "D" ? 2 : 4, sh = H.hands[vic].indexOf("xH");
-    if (sh >= 0){ H.hands[vic].splice(sh, 1); H.deck.unshift("xH"); m += ` لكن درع ${H.names[vic]} صدّها!`; H.fx = {k:"H", a:vic, at:Date.now()}; uoFeed(H, t, m); uoTurn(H, vic); return true; }
+    if (sh >= 0){ H.stk = 0; H.hands[vic].splice(sh, 1); H.deck.unshift("xH"); m += ` لكن درع ${H.names[vic]} صدّها!`; H.fx = {k:"H", a:vic, at:Date.now()}; uoFeed(H, t, m); uoTurn(H, vic); return true; }
+    if (H.cfg.stack){ H.stk = (H.stk || 0) + k; m += ` والعقوبة +${n(H.stk)} على ${H.names[vic]}: يجاوب صح ويرد بـ+2 أو +4 أو يسحبها`; uoFeed(H, t, m); uoTurn(H, vic); return true; }
     m += ` و${H.names[vic]} يسحب ${uoCardsTxt(k)}`; uoFeed(H, t, m); uoGive(H, vic, k, {k:"next", from:t, skip:2}); return true; }
   uoFeed(H, t, m);
   uoTurn(H, uoNextIdx(H, t, skip));
   return true;
 }
 function uoBestCol(hand){ const k = {r:0, y:0, g:0, b:0}; hand.forEach(c => { if (k[c[0]] != null) k[c[0]]++; }); return UO_CK.slice().sort((a, b) => k[b] - k[a])[0]; }
-function uoDrawAct(H){ if (H.stage !== "play" || H.drew) return; uoSound("draw"); uoGive(H, H.turn, 1, {k:"drew"}); }
+function uoDrawAct(H){ if (H.stage !== "play" || H.drew || H.stk) return; uoSound("draw"); uoGive(H, H.turn, 1, {k:"drew"}); }
 function uoPass(H){ if (H.stage !== "play" || !H.drew) return; const t = H.turn; uoFeed(H, t, `${H.names[t]} سحب ورقة ومرّر`); uoTurn(H, uoNextIdx(H, t, 1)); }
 function uoUnoCheck(H, k, said){ const x = H.unoQ.splice(k, 1)[0]; if (!x) return;
   if (said) return uoFeed(H, x.t, `✓ ${H.names[x.t]} قال «أونو!»`);
@@ -12388,6 +12435,7 @@ function uoTimeout(H){
   if (H.stage === "pick"){ const av = H.pk.opts.map((x, j) => x ? j : -1).filter(j => j >= 0); return uoPickAct(H, av[Math.floor(Math.random() * av.length)]); }
   if (H.stage === "play"){
     if (H.drew) return uoPass(H);
+    if (H.stk){ const k = H.stk; H.stk = 0; uoSound("draw"); uoFeed(H, t, `انتهى وقت ${H.names[t]} فسحب ${uoCardsAcc(k)}`); return uoGive(H, t, k, {k:"next", from:t, skip:1}); }
     uoDraw(H, t, 1); uoSound("draw"); uoFeed(H, t, `انتهى وقت ${H.names[t]} فسحب ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); }
 }
 const uoActor = H => H.stage === "pick" && H.pk ? H.pk.t : H.turn;
@@ -12415,7 +12463,7 @@ function uo3dLoad(){
 function uoEmit(){ if (!ROOM || !UOH) return; const H = UOH, q = H.q, reveal = H.stage === "res" || (q && q.shown);
   ROOM.emit("uo.state", {g:H.id, code:H.code, names:H.names, phase:H.phase, step:H.step, turn:H.turn, dir:H.dir, top:H.top, color:H.color, stage:H.stage,
     q:q ? {kind:q.kind, question:q.question, options:q.options, category:q.category, difficulty:q.difficulty, ans:reveal ? (q.kind === "open" ? q.answerText : q.ai) : null, pick:q.pick} : null,
-    res:H.res, left:H.deadline && !H.pause ? Math.max(0, H.deadline - Date.now()) : 0, pause:H.pause ? 1 : 0, hands:H.hands, out:H.out, drew:H.drew, feed:H.feed.slice(0, 3),
+    res:H.res, left:H.deadline && !H.pause ? Math.max(0, H.deadline - Date.now()) : 0, pause:H.pause ? 1 : 0, stk:H.stk || 0, brk:H.brk ? 1 : 0, hands:H.hands, out:H.out, drew:H.drew, feed:H.feed.slice(0, 3),
     pk:H.pk ? {t:H.pk.t, k:H.pk.k, got:H.pk.got.length, av:H.pk.opts.map(x => x ? 1 : 0)} : null, fx:H.fx,
     uno:H.uno, cfg:{uno:H.cfg.uno, qtime:H.cfg.qtime, ptime:H.cfg.ptime, pen:H.cfg.pen}, deck:H.deck.length, startAt:H.startAt, durEnd:H.durEnd, rank:H.rank, now:Date.now()}).catch(() => {}); }
 function uoDevs(H){ const d = H.names.map(() => 0);
@@ -12457,6 +12505,10 @@ function uoUnoBox(H){
     <button type="button" class="btn" data-uouq="${k}|1">إيه قالوها</button><button type="button" class="btn sec" data-uouq="${k}|0">لا، يسحبون 2</button></div>`).join("")}</div>`;
 }
 function uoPanel(H){
+  const b = H.brk ? `<div class="uo-stk brk"><b>فاصل</b><span>اللعب متوقف، اختر النتيجة من زر «فاصل».</span></div>` : H.stk && H.phase === "play" ? `<div class="uo-stk"><b>+${n(H.stk)}</b><span>عقوبة متراكمة على ${esc(H.names[H.turn])}: يجاوب صح ويرد بـ+2 أو +4، أو يسحبها كلها.</span></div>` : "";
+  return b + uoPanel0(H);
+}
+function uoPanel0(H){
   const t = H.turn, nm = esc(H.names[t]), q = H.q;
   const head = (lbl, total, who) => `<div class="uo-ph-h"><div><small>${lbl}</small><b>${who != null ? esc(H.names[who]) : nm}</b></div>${total && !H.pause ? uoTimerHTML(total * 1000, total, true) : H.pause ? `<span class="uo-pz">متوقفة</span>` : ""}</div>`;
   if (H.stage === "pick" && H.pk){ const P0 = H.pk;
@@ -12468,7 +12520,7 @@ function uoPanel(H){
     const opts = q.kind === "open" ? "" : `<div class="uo-opts ${q.kind === "tf" ? "two" : ""}">${q.options.map((o, k) => {
       const cls = !judged ? "" : k === q.ai ? "correct" : k === q.pick ? "wrong" : "dim";
       return `<button type="button" class="uo-opt ${cls}" data-uoo="${k}" ${judged ? "disabled" : ""}><span class="k">${KEYS[k] || k + 1}</span><span>${esc(o)}</span></button>`; }).join("")}</div>`;
-    const foot = res ? `<div class="uo-res ${res.ok ? "ok" : "no"}"><b>${res.ok ? "إجابة صحيحة! يلعب ورقته الآن" : `إجابة خاطئة: يسحب ${H.cfg.pen === 1 ? "ورقة" : "ورقتين"}`}</b>${q.kind === "open" ? `<span>الإجابة: ${esc(q.answerText)}</span>` : ""}</div>`
+    const foot = res ? `<div class="uo-res ${res.ok ? "ok" : "no"}"><b>${H.stk ? (res.ok ? (H.hands[t].some(c => uoStackOK(H.top, H.color, c)) ? "إجابة صحيحة! يرد بـ+2 أو +4 وتكبر العقوبة" : `إجابة صحيحة لكن ما عنده ورقة ترد: يسحب ${uoCardsAcc(H.stk)}`) : `إجابة خاطئة: يسحب ${uoCardsAcc(H.stk)}`) : res.ok ? "إجابة صحيحة! يلعب ورقته الآن" : `إجابة خاطئة: يسحب ${H.cfg.pen === 1 ? "ورقة" : "ورقتين"}`}</b>${q.kind === "open" ? `<span>الإجابة: ${esc(q.answerText)}</span>` : ""}</div>`
       : q.kind === "open" ? (q.shown ? `<div class="uo-ans"><small>الإجابة</small><b>${esc(q.answerText)}</b></div><div class="uo-judge"><button type="button" class="btn" data-uoj="1">صح</button><button type="button" class="btn sec" data-uoj="0">خطأ</button></div>`
         : `<div class="uo-judge"><span class="sj-sub">يجيب الفريق شفهيًا، ثم أظهر الإجابة.</span><button type="button" class="btn" id="uoShowA">إظهار الإجابة</button></div>`)
       : `<p class="uo-hint">يجيب الفريق من جواله، أو اضغط الخيار الذي قاله.</p>`;
@@ -12478,7 +12530,7 @@ function uoPanel(H){
   if (H.stage === "play"){
     const cnt = H.hands[t].length;
     return head("يلعب الآن", H.drew ? Math.min(H.cfg.ptime, 20) : H.cfg.ptime) + `<div class="uo-playing"><div class="uo-fanb">${Array.from({length:Math.min(cnt, 9)}, (_, i) => `<div class="uo-cd uo-bk" style="--i:${i - (Math.min(cnt, 9) - 1) / 2}"><span>تنافس</span></div>`).join("")}</div>
-      <p>${H.drew ? "سحب ورقة تنفع، يلعبها أو يمرّر" : "أجاب صح! يختار ورقته من جواله"}</p><small>معه ${uoCardsTxt(cnt)}</small></div>`;
+      <p>${H.drew ? "سحب ورقة تنفع، يلعبها أو يمرّر" : H.stk ? "أجاب صح! يرد بـ+2 أو +4 من جواله" : "أجاب صح! يختار ورقته من جواله"}</p><small>معه ${uoCardsTxt(cnt)}</small></div>`;
   }
   return "";
 }
@@ -12519,15 +12571,41 @@ async function uoHost(){
       $app.innerHTML = `<section class="view gut uo-host uo-stage"><div class="wrap">
         <div class="uo-top"><div><p class="eyebrow">${UO_NAME} · رمز الدخول ${H.code}</p><h1>أونو تنافس</h1></div>
           <div class="uo-clock"><small id="uoClkL">${H.durEnd ? "الباقي" : "الوقت"}</small><b id="uoClock" dir="ltr">00:00</b></div>
-          <div class="er-hb"><button type="button" class="mini" id="uoH3d">${UO_3D ? "عرض مسطّح" : "عرض ثلاثي الأبعاد"}</button><button type="button" class="mini" id="uoHQr">الباركود</button><button type="button" class="mini" id="uoHPause">إيقاف مؤقت</button><button type="button" class="mini" id="uoHSkip">تخطي الدور</button><button type="button" class="mini danger" id="uoHEnd">إنهاء</button></div></div>
+          <div class="er-hb"><button type="button" class="mini" id="uoH3d">${UO_3D ? "عرض مسطّح" : "عرض ثلاثي الأبعاد"}</button><button type="button" class="mini" id="uoHQr">الباركود</button><button type="button" class="mini" id="uoHPause">إيقاف مؤقت</button><button type="button" class="mini" id="uoHBrk">فاصل</button><button type="button" class="mini" id="uoHSkip">تخطي الدور</button><button type="button" class="mini danger" id="uoHEnd">إنهاء</button></div></div>
+        <div class="uo-brkpop" id="uoBrk" hidden></div>
         <div class="er-qrpop" id="uoQrPop" hidden><div class="er-join"><div class="er-qr">${tkQR(link)}</div><div class="er-jt"><small>رمز الدخول</small>${tkCodeHTML(H.code)}${tkCopyHTML(link)}</div></div></div>
         <div class="uo-table"><div class="uo-room"><div id="uoRoom" class="uo-roomin"></div><div class="uo-unofx" id="uoUno"></div></div>
           <div class="uo-side"><div id="uoUnoQ"></div><div class="uo-panel" id="uoPanel"></div></div></div></div></section>`;
       document.getElementById("uoHQr").onclick = () => { const q = document.getElementById("uoQrPop"); q.hidden = !q.hidden; };
       document.getElementById("uoH3d").onclick = e => { UO_3D = !UO_3D; store.set("uo-3d", UO_3D); e.target.textContent = UO_3D ? "عرض مسطّح" : "عرض ثلاثي الأبعاد";
         if (!UO_3D && window.UO3D) UO3D.dispose(); const r = document.querySelector(".uo-room"); if (r) r.classList.remove("d3"); draw(); };
-      document.getElementById("uoHPause").onclick = () => { if (H.pause){ if (H.deadline) H.deadline = Date.now() + H.pause; H.pause = 0; } else { H.pause = H.deadline ? Math.max(1000, H.deadline - Date.now()) : 1; } H.step++; act(); };
-      document.getElementById("uoHSkip").onclick = () => { if (H.pause) return; const t = H.turn; uoDraw(H, t, 1); uoFeed(H, t, `المقدّم تخطّى دور ${H.names[t]} وسحب ورقة`); uoTurn(H, uoNextIdx(H, t, 1)); act(); };
+      document.getElementById("uoHPause").onclick = () => { if (H.brk) return; if (H.pause){ if (H.deadline) H.deadline = Date.now() + H.pause; H.pause = 0; } else { H.pause = H.deadline ? Math.max(1000, H.deadline - Date.now()) : 1; } H.step++; act(); };
+      /* «فاصل»: the presenter stops the game for a challenge off the screen, then the loser draws or the winner throws away cards */
+      const bk = {mode:"draw", t:-1, k:2}, bkEl = document.getElementById("uoBrk");
+      const bkStop = on => { if (on && !H.pause) H.pause = H.deadline ? Math.max(1000, H.deadline - Date.now()) : 1;
+        if (!on && H.pause){ if (H.deadline) H.deadline = Date.now() + H.pause; H.pause = 0; } H.brk = on ? 1 : 0; H.step++; };
+      const bkDraw = () => { const act2 = uoActive(H), who = bk.mode === "draw" ? "الفريق الخسران" : "الفريق الفائز";
+        bkEl.innerHTML = `<div class="uo-brkin"><div class="uo-brkh"><b>فاصل</b><small>اللعب متوقف. سوّوا التحدي، ثم اختر النتيجة.</small></div>
+          <div class="uo-brkr"><small>النتيجة</small>${sjSeg("data-bkm", bk.mode, [["draw","الخسران يسحب"],["drop","الفائز يرمي"]])}</div>
+          <div class="uo-brkr"><small>${who}</small><div class="uo-brkt">${act2.map(i => `<button type="button" class="mini${bk.t === i ? " on" : ""}" data-bkt="${i}" style="--tc:${uoTc(i)}"><i></i>${esc(H.names[i])} <span>${n(H.hands[i].length)}</span></button>`).join("")}</div></div>
+          <div class="uo-brkr"><small>${bk.mode === "draw" ? "كم ورقة يسحب" : "كم ورقة يرمي"}</small>${sjSeg("data-bkk", bk.k, [[1,"ورقة"],[2,"ورقتين"],[4,"4 أوراق"]])}</div>
+          <div class="uo-brkf"><button type="button" class="btn" id="uoBkGo" ${bk.t < 0 ? "disabled" : ""}>نفّذ وكمّل اللعب</button><button type="button" class="btn sec" id="uoBkNo">كمّل بدون عقوبة</button></div></div>`;
+        bkEl.querySelectorAll("[data-bkm]").forEach(b => b.onclick = () => { bk.mode = b.dataset.bkm; bkDraw(); });
+        bkEl.querySelectorAll("[data-bkt]").forEach(b => b.onclick = () => { bk.t = +b.dataset.bkt; bkDraw(); });
+        bkEl.querySelectorAll("[data-bkk]").forEach(b => b.onclick = () => { bk.k = +b.dataset.bkk; bkDraw(); });
+        document.getElementById("uoBkNo").onclick = () => { bkEl.hidden = true; bkStop(false); uoFeed(H, H.turn, "انتهى الفاصل وكمّل اللعب"); act(); };
+        document.getElementById("uoBkGo").onclick = () => { const t = bk.t; if (t < 0 || H.out.includes(t)) return; bkEl.hidden = true; bkStop(false);
+          if (bk.mode === "draw"){ uoDraw(H, t, bk.k); uoSound("draw"); uoFeed(H, t, `خسر ${H.names[t]} الفاصل وسحب ${uoCardsAcc(bk.k)}`); }
+          else { const hd = H.hands[t], k = Math.min(bk.k, hd.length);
+            for (let j = 0; j < k; j++){ const x = hd.splice(Math.floor(Math.random() * hd.length), 1)[0]; H.deck.unshift(x); }
+            uoSound("play"); uoFeed(H, t, `فاز ${H.names[t]} بالفاصل ورمى ${uoCardsAcc(k)}`);
+            if (!hd.length){ H.out.push(t); H.unoQ = H.unoQ.filter(x => x.t !== t); uoFeed(H, t, `🏆 ${H.names[t]} خلّص أوراقه${H.out.length > 1 ? " · المركز " + n(H.out.length) : ""}!`);
+              if (uoEnded(H)){ uoFinish(H, "out"); draw.shell = null; return act(); }
+              if (H.turn === t) uoTurn(H, uoNextIdx(H, t, 1)); } }
+          H.step++; act(); };
+      };
+      document.getElementById("uoHBrk").onclick = () => { if (H.brk){ bkEl.hidden = !bkEl.hidden; return; } bk.t = -1; bkStop(true); bkDraw(); bkEl.hidden = false; act(); };
+      document.getElementById("uoHSkip").onclick = () => { if (H.pause) return; const t = H.turn, k = H.stk || 1; H.stk = 0; uoDraw(H, t, k); uoFeed(H, t, `المقدّم تخطّى دور ${H.names[t]} وسحب ${uoCardsAcc(k)}`); uoTurn(H, uoNextIdx(H, t, 1)); act(); };
       const e = document.getElementById("uoHEnd"); e.onclick = () => { if (!e.dataset.sure){ e.dataset.sure = 1; e.textContent = "متأكد؟"; return; } uoFinish(H, "host"); draw.shell = null; act(); }; }
     const ck = document.getElementById("uoClock"); if (ck) ck.textContent = uoClock(H.durEnd ? H.durEnd - now : now - H.startAt);
     const pb = document.getElementById("uoHPause"); if (pb) pb.textContent = H.pause ? "استئناف" : "إيقاف مؤقت";
@@ -12582,7 +12660,7 @@ function uoPhone(force){
   const t = me.t, hand = uoSort(s.hands[t] || []), mine = s.phase === "play" && s.turn === t, wait = UOV.sent === s.step, q = s.q;
   const pk = s.stage === "pick" && s.pk ? s.pk : null, myPick = !!pk && pk.t === t, actor = pk ? pk.t : s.turn;
   const place = s.out.indexOf(t), left = uoLeft();
-  const key = JSON.stringify([s.step, s.phase, s.stage, hand, s.top, s.color, s.turn, s.out, s.pause, UOV.pick, UOV.col, UOV.uno, wait, UOV.shake, pk && pk.av, s.feed && s.feed[0] && s.feed[0].at]);
+  const key = JSON.stringify([s.step, s.phase, s.stage, hand, s.top, s.color, s.turn, s.out, s.pause, s.stk, s.brk, UOV.pick, UOV.col, UOV.uno, wait, UOV.shake, pk && pk.av, s.feed && s.feed[0] && s.feed[0].at]);
   if (!force && key === uoPhone.key){ const tm = document.querySelector(".uo-phone .uo-tm"); if (tm && s.left && !s.pause){ const tot = s.stage === "q" ? s.cfg.qtime : s.stage === "pick" ? 15 : s.drew ? Math.min(s.cfg.ptime, 20) : s.cfg.ptime;
       tm.style.setProperty("--p", Math.max(0, Math.min(1, left / (tot * 1000))).toFixed(3)); tm.classList.toggle("hurry", left < 6000); tm.firstChild.textContent = n(Math.ceil(left / 1000)); } return; }
   const vk = [actor, s.stage, s.phase].join("|"); if (uoPhone.vk !== vk){ uoPhone.vk = vk; window.scrollTo({top:0}); if ((mine && s.stage === "q") || myPick) try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch(e){} }
@@ -12593,7 +12671,7 @@ function uoPhone(force){
   const mid = `<div class="uo-pmid"><div class="uo-ptop" style="--cc:${cc[1]}">${uoCard(s.top)}</div><div class="uo-pinfo"><span class="uo-colr" style="--cc:${cc[1]}"><i></i>اللون ${cc[0]}</span>
     <span>${s.dir > 0 ? "↻" : "↺"} الاتجاه</span><span class="uo-pturn">الدور: <i style="background:${uoTc(actor)}"></i><b>${esc(s.names[actor] || "")}</b></span></div>${actor === t ? timer : ""}</div>`;
   let body = "", acts = "";
-  const playable = c => mine && s.stage === "play" && !wait && uoCanPlay(c, s.top, s.color) && (!s.drew || c === s.drew);
+  const playable = c => mine && s.stage === "play" && !wait && uoCanPlay(c, s.top, s.color) && (!s.drew || c === s.drew) && (!s.stk || uoStackOK(s.top, s.color, c));
   if (s.phase === "lobby") body = `<div class="uo-msg"><span class="uo-ic">🃏</span><h2>بانتظار توزيع الأوراق</h2><p>أول ما يبدأ المقدّم تظهر أوراقكم هنا. لا تقفلون الصفحة.</p></div>`;
   else if (s.phase === "end"){ const r = (s.rank || []).indexOf(t);
     body = `<div class="uo-msg ${r === 0 ? "win" : ""}"><span class="uo-ic">${r === 0 ? "🏆" : r === 1 ? "🥈" : r === 2 ? "🥉" : "🎴"}</span><h2>${r === 0 ? "فزتم!" : "انتهت المسابقة"}</h2><p>ترتيبكم: <b>${n(r + 1)}</b> من ${n(s.names.length)}</p></div>`; }
@@ -12605,16 +12683,17 @@ function uoPhone(force){
   else if (pk){ body = `<div class="uo-pst"><b>${esc(s.names[pk.t] || "")} يختار ورقته من الأوراق المقلوبة…</b></div>`; }
   else if (mine && (s.stage === "q" || s.stage === "res") && q){
     const res = s.stage === "res" ? s.res : null;
-    body = `<div class="uo-pq"><div class="uo-pqh"><b>دوركم! جاوبوا عشان تلعبون</b><span>${esc(q.category)}</span></div><p class="uo-qt">${esc(q.question)}</p>
+    body = `<div class="uo-pq"><div class="uo-pqh"><b>${s.stk ? `عليكم +${n(s.stk)}! جاوبوا صح وردّوها بـ+2 أو +4` : "دوركم! جاوبوا عشان تلعبون"}</b><span>${esc(q.category)}</span></div><p class="uo-qt">${esc(q.question)}</p>
       ${q.kind === "open" ? (res ? "" : `<p class="uo-hint">قولوا الإجابة بصوت عالي، والمقدّم يحكم.</p>`) : `<div class="uo-opts ${q.kind === "tf" ? "two" : ""}">${q.options.map((o, k) => { const cls = !res ? (wait && UOV.a && +UOV.a.v === k ? "sel" : "") : k === q.ans ? "correct" : k === q.pick ? "wrong" : "dim";
         return `<button type="button" class="uo-opt ${cls}" data-uopa="${k}" ${res || wait || s.pause ? "disabled" : ""}><span class="k">${KEYS[k] || k + 1}</span><span>${esc(o)}</span></button>`; }).join("")}</div>`}
-      ${res ? `<div class="uo-res ${res.ok ? "ok" : "no"}"><b>${res.ok ? "صح! اختاروا ورقتكم" : `خطأ… تسحبون ${s.cfg.pen === 1 ? "ورقة" : "ورقتين"}`}</b>${q.kind === "open" && q.ans ? `<span>الإجابة: ${esc(q.ans)}</span>` : ""}</div>` : ""}</div>`; }
+      ${res ? `<div class="uo-res ${res.ok ? "ok" : "no"}"><b>${s.stk ? (res.ok ? (hand.some(c => uoStackOK(s.top, s.color, c)) ? "صح! ردّوا بـ+2 أو +4 وتنتقل العقوبة" : `صح، بس ما عندكم ورقة تردّون فيها… تسحبون ${uoCardsAcc(s.stk)}`) : `خطأ… تسحبون ${uoCardsAcc(s.stk)}`) : res.ok ? "صح! اختاروا ورقتكم" : `خطأ… تسحبون ${s.cfg.pen === 1 ? "ورقة" : "ورقتين"}`}</b>${q.kind === "open" && q.ans ? `<span>الإجابة: ${esc(q.ans)}</span>` : ""}</div>` : ""}</div>`; }
   else if (mine && s.stage === "play"){
     const any = hand.some(playable);
-    body = `<div class="uo-pst ok"><b>${s.drew ? "سحبتم ورقة تنفع! العبوها أو مرّروا" : any ? "اختاروا ورقة تنزلونها" : "ما عندكم ورقة تنفع، اسحبوا ورقة"}</b></div>`;
-    acts = `<div class="uo-pacts">${s.drew ? `<button type="button" class="btn sec lg" data-uopx="pass" ${wait ? "disabled" : ""}>مرّروا</button>` : `<button type="button" class="btn ${any ? "sec " : ""}lg" data-uopx="draw" ${wait ? "disabled" : ""}>اسحب ورقة</button>`}
+    body = `<div class="uo-pst ok"><b>${s.stk ? `ردّوا بـ+2 أو +4 وتكبر العقوبة على اللي بعدكم` : s.drew ? "سحبتم ورقة تنفع! العبوها أو مرّروا" : any ? "اختاروا ورقة تنزلونها" : "ما عندكم ورقة تنفع، اسحبوا ورقة"}</b></div>`;
+    acts = `<div class="uo-pacts">${s.stk ? "" : s.drew ? `<button type="button" class="btn sec lg" data-uopx="pass" ${wait ? "disabled" : ""}>مرّروا</button>` : `<button type="button" class="btn ${any ? "sec " : ""}lg" data-uopx="draw" ${wait ? "disabled" : ""}>اسحب ورقة</button>`}
       ${s.cfg.uno && hand.length === 2 ? `<button type="button" class="uo-unob${UOV.uno ? " on" : ""}" data-uopx="uno">${UOV.uno ? "ضغطتوها ✓" : "أونو!"}</button>` : ""}</div>
       ${s.cfg.uno && hand.length === 2 ? `<p class="uo-shout">📣 اضغطوا «أونو!» وقولوها كلكم بصوت عالي قبل ما تلعبون، المقدّم يسمعكم!</p>` : ""}`; }
+  else if (s.brk) body = `<div class="uo-pst"><b>فاصل! تابعوا المقدّم</b><small>اللعب يرجع بعد الفاصل.</small></div>`;
   else if (s.pause) body = `<div class="uo-pst"><b>المسابقة متوقفة مؤقتًا</b></div>`;
   else { const nx = s.feed && s.feed[0] ? s.feed[0].m : "";
     body = `<div class="uo-pst"><b>استعدوا… الدور على ${esc(s.names[s.turn] || "")}</b>${nx ? `<small>${esc(nx)}</small>` : ""}</div>`; }
