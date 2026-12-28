@@ -1,0 +1,5 @@
+function drawLoot(){lootDirty=false;if(!IL.armor)return;const n={};let r=0;for(const k of KINDS)n[k]=[0,0];const X=cam.position.x,Y=cam.position.y,Z=cam.position.z,z=70/max(20,cam.fov);
+ for(const l of loot){const d=hypot(l.x-X,l.y-Y,l.z-Z)/z;if(d>85)continue;const i=d<13&&n[l.k][0]<24?0:1,q=IL[l.k][i],c=n[l.k];if(c[i]>=(i?80:24))continue;const g=GK.includes(l.k);l.pr=l.pr||probe0(l.x,l.y+.5,l.z);q.L.array.set(l.pr,c[i]*4);
+  q.setMatrixAt(c[i]++,mA.compose(_v.set(l.x,l.y+(g?.055:l.k=='armor'?.10:.01),l.z),_q.setFromEuler(_e.set(l.k=='armor'?-PI/2:0,l.x*7,g?PI/2-.06:0,'YXZ')),_s1.setScalar(g?1.3:l.k=='ammo'?1.75:l.k=='med'?.95:1.15)));_e.order='XYZ';
+  if(d<40&&r<300){ring.setMatrixAt(r,mA.makeTranslation(l.x,l.y+.045,l.z));ring.setColorAt(r++,_c.set(LC[l.k]||'#ffffff').multiplyScalar(1.5))}}
+ for(const k of KINDS)for(const i of[0,1]){const q=IL[k][i];q.count=n[k][i];q.visible=n[k][i]>0;q.instanceMatrix.needsUpdate=q.L.needsUpdate=true}ring.count=r;ring.visible=r>0;ring.instanceMatrix.needsUpdate=true;ring.instanceColor.needsUpdate=true}

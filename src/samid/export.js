@@ -1,0 +1,25 @@
+const fs=require('fs'),zlib=require('zlib');global.THREE=require('./node_modules/three/build/three.cjs');
+const noop=()=>{};global.document={getElementById:()=>null};global.localStorage={getItem:()=>null,setItem:noop};global.matchMedia=()=>({matches:false});global.location={search:'',origin:''};global.parent=global.self=global;global.innerWidth=1000;global.window=global;
+const src=fs.readFileSync('b.js','utf8'),d0=fs.readFileSync('d0.js','utf8'),a=d0.indexOf('/* أسلحة بقطاعات'),b=d0.indexOf('const gunM=');
+const G=new Function(src+'\n'+d0.slice(a,b)+'\nreturn{world,props,rocks,palms,shrubs,H,N,HALF,CELL,hAt,GG,houses,lootSpots,boxes,wadiZ,LAKE,EAST,WEST,SOUTH,PT,ss}')();
+const{world:w,props,rocks,palms,shrubs,H,N,HALF,CELL}=G;
+const tMain=w.t.length;w.t=w.t.concat(w.d);let bad=0;for(let i=0;i<w.t.length;i+=3){const[A,B,C]=[w.t[i],w.t[i+1],w.t[i+2]].map(k=>k*3),u=[0,1,2].map(k=>w.p[B+k]-w.p[A+k]),v=[0,1,2].map(k=>w.p[C+k]-w.p[A+k]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],q=[0,1,2].map(k=>w.n[A+k]+w.n[B+k]+w.n[C+k]);if(n[0]*q[0]+n[1]*q[1]+n[2]*q[2]<-1e-6)bad++}
+console.log('world v',w.l.length,'t',tMain/3,'detail',w.d.length/3,'flipped',bad,'props',props.length,'rocks',rocks.length,'palms',palms.length,'shrubs',shrubs.length,'houses',G.houses.length,'nan',w.p.some(v=>!isFinite(v))||w.n.some(v=>!isFinite(v)));
+const cnt={};props.forEach(p=>cnt[p[0]]=(cnt[p[0]]||0)+1);console.log(JSON.stringify(cnt));if(process.argv[2]=='q')process.exit();
+const P=[],Nn=[],Tt=[],Al=[],Op=[];const LA=[.42,.40,.42,.22,.36,.4,.4,.2,.62,.42,.36,.34,.18,.35,.42,.4];
+const tri=(a,b,c,al,o=1)=>{Tt.push(a,b,c);Al.push(...al);Op.push(o)};
+for(const v of w.p)P.push(v);for(const v of w.n)Nn.push(v);for(let i=0;i<w.t.length;i+=3){const k=w.t[i];tri(k,w.t[i+1],w.t[i+2],[0,1,2].map(j=>Math.min(.8,w.c[k*3+j])))}
+const nW=w.l.length;/* الأرض */for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const g=(a,b)=>H[Math.min(N,Math.max(0,b))*(N+1)+Math.min(N,Math.max(0,a))],nx=g(i-1,j)-g(i+1,j),nz=g(i,j-1)-g(i,j+1),l=Math.hypot(nx,2*CELL,nz);P.push(i*CELL-HALF,g(i,j),j*CELL-HALF);Nn.push(nx/l,2*CELL/l,nz/l)}
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=nW+j*(N+1)+i,al=[.52,.40,.26];tri(o,o+N+2,o+1,al);tri(o,o+N+1,o+N+2,al)}
+const nT=(N+1)*(N+1),T=THREE,J=JSON.parse(fs.readFileSync('as/props.json')),B=zlib.gunzipSync(fs.readFileSync('as/props.bin')),M=new T.Matrix4(),v=new T.Vector3(),n=new T.Vector3(),e=new T.Euler(),q=new T.Quaternion(),pts=[];
+const mesh=(k,mat,al,op=1)=>{const L=J[k].lod[1],ps=new Int16Array(B.buffer.slice(B.byteOffset+L.p[0],B.byteOffset+L.p[0]+L.p[1]*2)),ns=new Int8Array(B.buffer.slice(B.byteOffset+L.n[0],B.byteOffset+L.n[0]+L.n[1])),ix=new Uint16Array(B.buffer.slice(B.byteOffset+L.i[0],B.byteOffset+L.i[0]+L.i[1]*2)),o=P.length/3;let y=0;for(let i=0;i<ps.length;i+=3){v.set(ps[i],ps[i+1],ps[i+2]).multiplyScalar(L.s/32767);y=Math.max(y,v.y);v.applyMatrix4(mat);n.set(ns[i],ns[i+1],ns[i+2]).transformDirection(mat);P.push(v.x,v.y,v.z);Nn.push(n.x,n.y,n.z)}for(let i=0;i<ix.length;i+=3)tri(o+ix[i],o+ix[i+1],o+ix[i+2],al,op);return y};
+const pt=(x,y,z,r)=>pts.push(x,y,z,r);
+for(const[k,x,y,z,ry,s,rx,rz]of props){M.compose(new T.Vector3(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),new T.Vector3(s,s,s));const h=mesh(k,M,[.25,.2,.15]);pt(x,y+h*s*.6+.12,z,.25*s)}
+const RK=['r3','r4','r5','r6','r1'];rocks.forEach(([x,y,z,s,a],i)=>{M.compose(new T.Vector3(x,y-s*.42,z),q.setFromEuler(e.set(0,a,0)),new T.Vector3(s,s,s));mesh(RK[i%5],M,[.42,.32,.2]);pt(x,y+s*.9,z,s*.9)});
+const quad=(a,b,c,d,al,op)=>{const o=P.length/3;for(const p of[a,b,c,d]){P.push(...p);Nn.push(0,1,0)}tri(o,o+1,o+2,al,op);tri(o,o+2,o+3,al,op)};
+for(const[x,y,z,s,a]of palms){const r=.2*s;for(let i=0;i<4;i++){const t=i*Math.PI/2,c=Math.cos(t)*r,d=Math.sin(t)*r;quad([x-d-c*0,y,z+c],[x+c,y,z+d],[x+c,y+6.6*s,z+d],[x-d,y+6.6*s,z+c],[.2,.15,.1],1)}for(let i=0;i<18;i++){const t=i*2.4+a,c=Math.cos(t),d=Math.sin(t),up=1.1-i/18*1.6;let X=.1,Y=6.7,an=up;for(let k=0;k<3;k++){const X2=X+Math.cos(an)*1.05,Y2=Y+Math.sin(an)*1.05,wd=.42;quad([x+(X*c-wd*d)*s,y+Y*s,z+(X*d+wd*c)*s],[x+(X*c+wd*d)*s,y+Y*s,z+(X*d-wd*c)*s],[x+(X2*c+wd*d)*s,y+Y2*s,z+(X2*d-wd*c)*s],[x+(X2*c-wd*d)*s,y+Y2*s,z+(X2*d+wd*c)*s],[.12,.14,.05],.5);X=X2;Y=Y2;an-=.5}}pt(x,y+4*s,z,.8)}
+for(const[x,y,z,s,a]of shrubs){for(let k=0;k<3;k++){const c=Math.cos(a+k*1.05)*s,d=Math.sin(a+k*1.05)*s;quad([x-c*.5,y,z-d*.5],[x+c*.5,y,z+d*.5],[x+c*.95,y+1.35*s,z+d*.95],[x-c*.95,y+1.35*s,z-d*.95],[.1,.11,.05],.45)}pt(x,y+1.4*s,z,.6*s)}
+const f32=a=>Buffer.from(new Float32Array(a).buffer),i32=a=>Buffer.from(new Int32Array(a).buffer);
+fs.writeFileSync('bk.in',Buffer.concat([i32([P.length/3,Tt.length/3,nW,nT,pts.length/4,N,2048,0]),f32(P),f32(Nn),i32(Tt),f32(Al),f32(Op),f32(pts),f32(H)]));console.log('verts',P.length/3,'tris',Tt.length/3,'pts',pts.length/4);
+/* الأسلحة */const gs=[];for(const k in G.GG){const g=G.GG[k];gs.push([k,g.attributes.position.count]);}
+fs.writeFileSync('gun.in',Buffer.concat([i32([gs.length]),...gs.map(([k,c])=>Buffer.concat([i32([c]),f32(G.GG[k].attributes.position.array),f32(G.GG[k].attributes.normal.array)]))]));console.log(JSON.stringify(gs));

@@ -1,0 +1,9 @@
+const CC=['#8a3b33','#2f5f86','#3f6b4a','#a8742c','#7d7870'];
+/* حاوية بجوانب مموّجة فعلًا وأعمدة أركان وبابين بقضبان */
+function container(x,y,z,o,c){const L=6.2,w=2.5,h=2.6,a=o?w:L,b=o?L:w;solid(x-a/2,x+a/2,y,y+h,z-b/2,z+b/2);_c.set(c);const Q=(p,q)=>o?[z=>0,x-q,z+p]:[0,x+p,z+q],V=(p,yy,q,np,nq)=>{const X=o?x-q:x+p,Z=o?z+p:z+q;return world.vert(X,y+yy,Z,o?-nq:np,0,o?np:nq,13)};
+ const wall=(p0,p1,q,s,ax)=>{const D=.045,n=Math.round((p1-p0)/.28),st=(p1-p0)/n,pts=[];for(let i=0;i<n;i++){const t=p0+i*st;pts.push([t,0],[t+st*.36,0],[t+st*.5,1],[t+st*.86,1])}pts.push([p1,0]);
+  for(let i=0;i<pts.length-1;i++){const[t0,d0]=pts[i],[t1,d1]=pts[i+1],dt=t1-t0,dd=(d1-d0)*D,l=hypot(dt,dd),nt=dd/l,ns=dt/l,b0=world.l.length;for(let j=0;j<=4;j++){const yy=.15+(h-.3)*j/4;for(const[t,d]of[[t0,d0],[t1,d1]])ax?V(q-s*d*D-s*.02,yy,t,s*ns,nt):V(t,yy,q-s*d*D-s*.02,nt,s*ns)}for(let j=0;j<4;j++){const k=b0+j*2;(ax?s<0:s>0)?world.t.push(k,k+1,k+3,k,k+3,k+2):world.t.push(k,k+3,k+1,k,k+2,k+3)}}};
+ wall(-L/2+.1,L/2-.1,w/2,1,0);wall(-L/2+.1,L/2-.1,-w/2,-1,0);_c.set(c);wall(-w/2+.1,w/2-.1,-L/2,-1,1);
+ world.L=13;const d='#'+new T.Color(c).multiplyScalar(.72).getHexString(),B=(p,yy,q,A,H2,D2,cl)=>world.box(o?x-q:x+p,y+yy,o?z+p:z+q,o?D2:A,H2,o?A:D2,cl);
+ for(const s of[-1,1])for(const t of[-1,1])B(s*(L/2-.07),h/2,t*(w/2-.07),.16,h,.16,d);for(const t of[-1,1])for(const yy of[.08,h-.08])B(0,yy,t*(w/2-.05),L-.2,.16,.12,d);for(const s of[-1,1])for(const yy of[.08,h-.08])B(s*(L/2-.05),yy,0,.12,.16,w-.2,d);B(0,h-.03,0,L-.1,.05,w-.1,c);
+ B(L/2-.10,h/2,0,.05,h-.2,w-.2,d);for(const t of[-1,1]){B(L/2-.06,h/2,t*.58,.05,h-.3,1.1,c);for(const u of[.25,.85]){B(L/2+.0,h/2,t*u,.05,h-.2,.045,'#b9b4aa');for(const yy of[.5,1.3,2.1])B(L/2+.0,yy,t*u,.07,.07,.12,d);B(L/2+.03,1.05,t*(u+.12),.04,.05,.3,'#b9b4aa')}}world.L=undefined}

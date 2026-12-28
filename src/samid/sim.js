@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const c=await b.newContext(process.env.M?{viewport:process.env.M=='p'?{width:390,height:760}:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:+(process.env.W||1120),height:+(process.env.HH||600)}});const p=await c.newPage();
+p.on('console',m=>/error|warn/.test(m.type())&&!/GL Driver|deprecated|ERR_FAILED/.test(m.text())&&console.log(m.type(),m.text().slice(0,1500)));p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,700)));
+await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.pathname.includes('three.min.js'))return r.fulfill({contentType:'text/javascript',body:fs.readFileSync('node_modules/three/build/three.min.js')});if(u.hostname!='t.local')return r.abort();const f='.'+u.pathname;r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html':f.endsWith('.webp')?'image/webp':f.endsWith('.json')?'application/json':'application/octet-stream'})});
+await p.goto('http://t.local/index.html',{waitUntil:'commit',timeout:200000});await p.waitForFunction(()=>window.__G,null,{timeout:300000});await p.evaluate(()=>__G.man(true));await p.waitForFunction(()=>!document.getElementById('go').disabled,null,{timeout:300000});
+await require(process.argv[2])(p);await b.close()})();

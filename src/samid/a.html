@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>آخر صامد</title>
+<meta name="claude:search" content="A 3D battle royale survival shooter in Arabic, played in the browser on phone or computer. From five to fifty realistic human competitors, one player and computer opponents, drop on a map inspired by Unayzah in Saudi Arabia, with a mud-brick market, palm farms, dunes and a salt lake, collect gear and compete inside a shrinking sandstorm until one remains. First-person or third-person view, minimap, kill feed.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Alexandria:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f7efe4;--dim:#c9bdb0;--pan:rgba(24,20,28,.58);--teal:#48dccb;--red:#ff5b45;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1a26;color:var(--ink);font:16px/1.5 Alexandria,Tahoma,sans-serif;touch-action:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<style>
+#hud{position:fixed;inset:var(--st) var(--sr) var(--sb) var(--sl);pointer-events:none;font-variant-numeric:tabular-nums}
+#hud>*{position:absolute}
+#sand{position:fixed!important;inset:0;background:radial-gradient(circle,rgba(200,110,50,.12),rgba(150,70,30,.62));opacity:0;transition:opacity .4s}
+#hurt{position:fixed!important;inset:0;box-shadow:inset 0 0 110px 20px var(--red);opacity:0}
+#scope{position:fixed!important;inset:0;background:radial-gradient(circle at center,transparent 0 min(42vh,42vw),#08070b calc(min(42vh,42vw) + 3px))}
+#scope::before,#scope::after{content:"";position:absolute;background:#0a0a0a}
+#scope::before{left:50%;top:8%;bottom:8%;width:1.5px}#scope::after{top:50%;left:8%;right:8%;height:1.5px}
+#top{top:10px;left:12px;display:flex;gap:6px;direction:rtl}
+.stat{background:var(--pan);padding:3px 12px 5px;border-bottom:2px solid var(--teal);text-align:center;font-size:13px;color:var(--dim);line-height:1.25}
+.stat b{display:block;font:400 25px/1 Lalezar,Alexandria;color:var(--ink)}
+.stat+.stat{border-color:var(--red)}
+#feed{top:74px;left:12px;display:grid;gap:3px;justify-items:start;font-size:13px}
+#feed div{background:var(--pan);padding:2px 9px;max-width:60vw}#feed .me{background:rgba(190,50,40,.75)}
+#mapw{top:10px;right:12px;width:122px;pointer-events:auto}
+#mini{width:122px;height:122px;display:block;border:2px solid rgba(255,255,255,.45);border-radius:50%}
+#zt{margin-top:4px;background:var(--pan);text-align:center;font-size:13px;padding:2px 4px}#zt.hot{background:rgba(190,60,35,.85)}
+#comp{top:8px;left:50%;width:min(34vw,340px);height:26px;transform:translateX(-50%)}
+#msg{top:19%;left:0;right:0;text-align:center;font:400 27px/1.2 Lalezar,Alexandria;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .3s}
+#hit{top:50%;left:50%;width:34px;height:34px;margin:-17px;opacity:0}
+#cross{top:50%;left:50%;width:0;height:0}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 3px #000}
+#dir{top:50%;left:50%;width:0;height:0}#dir i{position:absolute;left:-26px;top:-118px;width:52px;height:9px;background:var(--red);clip-path:polygon(50% 0,100% 100%,50% 60%,0 100%);transform-origin:26px 118px}
+#vit{bottom:12px;left:50%;transform:translateX(-50%);width:min(300px,40vw)}
+.bar{height:11px;background:rgba(0,0,0,.5);margin-top:4px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0;background:var(--ink);transform-origin:right}
+#ar.bar{height:6px}#ar i{background:var(--teal)}
+#guns{display:flex;gap:6px;pointer-events:auto}
+#guns button{flex:1;background:var(--pan);padding:4px 6px;font-size:13px;line-height:1.25;border-bottom:3px solid transparent;opacity:.72;white-space:nowrap;min-height:44px}
+#guns .on{border-color:var(--teal);opacity:1}#guns b{display:block;font:400 19px/1 Lalezar,Alexandria}
+#prog{bottom:30%;left:50%;transform:translateX(-50%);width:170px;text-align:center;font-size:14px;text-shadow:0 1px 4px #000}
+#take{bottom:36%;left:50%;transform:translateX(-50%);pointer-events:auto;background:var(--teal);color:#0d2623;font-weight:600;padding:9px 20px;min-height:44px}
+#jump1{bottom:26%;left:50%;transform:translateX(-50%);pointer-events:auto;background:var(--red);color:#fff;font:400 27px/1 Lalezar;padding:13px 42px 15px}
+#pad{position:fixed!important;inset:0;pointer-events:auto;touch-action:none}
+#stick{width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(20,16,24,.25);left:28px;bottom:34px}
+#stick i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.6)}
+.tb{pointer-events:auto;width:54px;height:54px;border-radius:50%;background:rgba(24,20,28,.5);border:2px solid rgba(255,255,255,.45)!important;display:grid;place-items:center;font-size:13px;font-weight:600;padding:0}
+.tb svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tb.on{background:rgba(72,220,203,.65)}
+#bF{width:84px;height:84px;right:74px;bottom:62px;background:rgba(220,65,45,.62)}#bF svg{width:42px;height:42px}
+#bA{right:14px;bottom:140px}#bJ{right:10px;bottom:74px}#bC{right:18px;bottom:10px}#bR{right:84px;bottom:4px}
+#bH{right:170px;bottom:88px}#bV{right:84px;bottom:156px}
+#bP{top:10px;right:146px;width:44px;height:44px;pointer-events:auto}
+@media(orientation:portrait){#vit{bottom:8px;width:calc(100% - 32px)}#stick{bottom:170px;left:18px}#hud .ctl{margin-bottom:112px}#jump1{bottom:36%}#mini,#mapw{width:104px}#mini{height:104px}#bP{right:126px}#comp{display:none}#feed div{max-width:52vw}}
+@media(max-height:430px) and (orientation:landscape){#vit{width:32vw}#feed{font-size:13px}}
+#big{position:fixed!important;inset:0;background:rgba(15,12,18,.8);display:grid;place-items:center;pointer-events:auto}#big canvas{width:min(94vw,94vh);height:min(94vw,94vh)}
+</style>
+<div id="hud" class="hide">
+ <div id="sand"></div><div id="hurt"></div><div id="scope" class="hide"></div>
+ <div id="pad"></div>
+ <canvas id="comp" width="680" height="52"></canvas>
+ <div id="top"><div class="stat">باقي<b id="alive">٥٠</b></div><div class="stat">إقصاءاتك<b id="kills">٠</b></div></div>
+ <div id="feed"></div>
+ <div id="mapw"><canvas id="mini" width="244" height="244"></canvas><div id="zt"></div></div>
+ <button id="bP" class="tb" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+ <div id="msg" role="status"></div><div id="obsn"></div>
+ <div id="cross"></div><div id="dir"></div>
+ <svg id="hit" viewBox="0 0 34 34"><path d="M4 4l8 8M30 4l-8 8M4 30l8-8M30 30l-8-8" stroke="#fff" stroke-width="3"/></svg>
+ <div id="prog" class="hide"><span></span><div class="bar"><i></i></div></div>
+ <button id="take" class="hide"></button>
+ <button id="jump1" class="hide">اقفز</button>
+ <div id="stick" class="ctl tch"><i></i></div>
+ <button id="bF" class="tb ctl tch" aria-label="إطلاق"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+ <button id="bA" class="tb ctl tch" aria-label="تصويب"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button>
+ <button id="bJ" class="tb ctl tch" aria-label="قفز"><svg viewBox="0 0 24 24"><path d="M5 13l7-8 7 8M12 5v15"/></svg></button>
+ <button id="bC" class="tb ctl tch" aria-label="انحناء"><svg viewBox="0 0 24 24"><path d="M5 8l7 8 7-8M5 20h14"/></svg></button>
+ <button id="bR" class="tb ctl tch" aria-label="تلقيم"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button>
+ <button id="bH" class="tb ctl tch" aria-label="إصلاح"><span id="hc"></span></button>
+ <button id="bV" class="tb ctl tch" aria-label="تغيير المنظور"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+ <div id="vit"><div id="guns"></div><div class="bar" id="ar"><i></i></div><div class="bar" id="hp"><i></i></div></div>
+ <div id="big" class="hide"><canvas width="900" height="900"></canvas></div>
+</div>
+<style>
+.scr{position:fixed;inset:0;padding:calc(18px + var(--st)) calc(20px + var(--sr)) calc(18px + var(--sb)) calc(20px + var(--sl));overflow-y:auto;touch-action:pan-y}
+#menu{display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(to top,rgba(20,14,24,.92),rgba(20,14,24,.5) 50%,rgba(20,14,24,.12) 85%)}
+h1{font:400 clamp(66px,17vmin,136px)/.95 Lalezar,Alexandria;margin:0;text-shadow:0 4px 30px rgba(40,10,10,.5)}
+#menu p{margin:4px 0 0;font-size:17px;max-width:32em;text-shadow:0 1px 8px #000}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row label,.fs{display:grid;gap:4px;font-size:14px;color:var(--ink);text-shadow:0 1px 6px #000}
+input[type=text]{font:inherit;color:var(--ink);background:rgba(30,24,32,.62);border:0;border-bottom:2px solid var(--dim);height:48px;padding:0 12px;width:170px;user-select:text;-webkit-user-select:text}
+input[type=range]{width:150px;height:44px;accent-color:var(--teal)}
+.seg{display:flex}.seg button{background:rgba(30,24,32,.62);min-height:48px;padding:0 17px;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--teal);color:#0d2623;text-shadow:none;font-weight:600}
+.seg.nm button{padding:0 13px;min-width:44px}.seg.mp button{padding:0 14px;line-height:1.15}.seg.mp small{display:block;font-size:13px}.seg.mp button:disabled{opacity:.55;cursor:default}
+@media(max-height:480px){.row{gap:8px 12px}h1{font-size:54px!important}#menu p{font-size:15px}.seg button{min-height:44px}input[type=text]{height:44px}#menu{gap:8px}}
+.go{background:var(--red);color:#fff;font:400 29px/1 Lalezar,Alexandria;padding:11px 44px 14px;min-height:56px}
+.sec{background:rgba(255,255,255,.16);min-height:52px;padding:0 24px;font-weight:600}
+#keys{font-size:14px;color:var(--dim)}
+.cen{display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;background:rgba(20,14,24,.72)}
+.cen h2{font:400 clamp(46px,12vmin,88px)/1 Lalezar,Alexandria;margin:0}
+#res{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px}#res div{font-size:14px;color:var(--dim)}#res b{display:block;font:400 36px/1 Lalezar;color:var(--ink)}
+</style>
+<main id="menu" class="scr">
+ <div><h1>آخر صامد</h1><p>باتل رويال في عنيزة: اقفز من الطيارة، وجهّز نفسك، وابقَ داخل الدائرة. الفايز هو آخر من يبقى.</p><p id="rec"></p></div>
+ <div>
+  <div class="row">
+   <div class="fs">الخريطة<div class="seg mp" id="mp"></div></div>
+   <div class="fs">عدد المتنافسين<div class="seg nm" id="cn"></div></div>
+   <label>اسمك<input id="nm" type="text" maxlength="14" autocomplete="off"></label>
+   <div class="fs">مستوى الخصوم<div class="seg" id="lv"><button>سهل</button><button>متوسط</button><button>صعب</button></div></div>
+   <div class="fs">الرسوم<div class="seg" id="gq"><button>خفيفة</button><button>عالية</button></div></div>
+   <label>حساسية النظر<input id="sens" type="range" min=".4" max="2.2" step=".1"></label>
+   <button class="go" id="go" disabled>نجهّز</button><button class="sec hide" id="bye">رجوع لتنافس</button>
+  </div>
+  <p id="keys"></p>
+ </div>
+</main>
+<div id="pause" class="scr cen hide"><h2>إيقاف مؤقت</h2><div class="row"><button class="go" id="res1">كمّل</button><button class="sec" id="snd">الصوت: شغال</button><button class="sec" id="quit">القائمة</button></div></div>
+<style>
+#room{background:rgba(20,14,24,.8);display:flex;flex-wrap:wrap;gap:20px 40px;align-content:safe center;justify-content:center}#room>div{flex:1 1 230px;max-width:460px}
+#room h2{font:400 clamp(38px,9vmin,64px)/1 Lalezar,Alexandria;margin:0 0 8px}#room h3{font-size:16px;margin:14px 0 4px}
+#rcode{font:800 clamp(44px,11vmin,84px)/1.1 Alexandria,Arial;direction:ltr;text-align:right;letter-spacing:2px;color:var(--teal);font-variant-numeric:tabular-nums}
+#rqr{width:min(46vmin,230px);background:#fff;padding:8px;margin-top:10px}#rqr svg{display:block;width:100%;height:auto}#rst{color:var(--dim);margin:6px 0 10px}
+#rnames{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}#rnames li{background:rgba(255,255,255,.16);padding:5px 14px}#rnames .w{opacity:.45}#rnames .me{background:var(--teal);color:#0d2623;font-weight:600}
+#rtab table{width:100%;border-collapse:collapse;font-size:15px}#rtab th{color:var(--dim);font-weight:400;font-size:13px}#rtab td,#rtab th{padding:4px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.14)}button:disabled{opacity:.4}
+#obsn{display:none;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pan);padding:5px 22px 8px;font:400 26px/1.1 Lalezar,Alexandria;border-bottom:2px solid var(--teal)}#hud.obs #obsn{display:block}#hud.obs :is(#vit,.ctl,#take,#prog,#cross,#jump1,#bP){display:none}
+</style>
+<div id="room" class="scr hide"><div><h2>آخر صامد</h2><div id="rcode"></div><div id="rqr"></div></div>
+<div><p id="rst" role="status"></p><ul id="rnames"></ul><div class="row"><div id="rset" class="row"><div class="fs">الخريطة<div class="seg mp" id="rmp"></div></div><div class="fs">عدد المتنافسين<div class="seg nm" id="rcn"></div></div><div class="fs">مستوى الخصوم<div class="seg" id="rlv"><button>سهل</button><button>متوسط</button><button>صعب</button></div></div></div><button class="go" id="rgo">ابدأ الجولة</button><button class="sec" id="rout">خروج</button></div><div id="rtab"></div></div></div>
+<div id="end" class="scr cen hide"><h2 id="et"></h2><p id="es" style="margin:0"></p><div id="res"></div><div class="row"><button class="go" id="again">مباراة جديدة</button><button class="sec" id="spec">تابع الباقين</button><button class="sec hide" id="stopR">إنهاء الجولة للجميع</button><button class="sec" id="home">القائمة</button></div></div>
+<button id="unspec" class="sec hide" style="position:fixed;bottom:calc(20px + var(--sb));left:50%;transform:translateX(-50%)">النتيجة</button>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>

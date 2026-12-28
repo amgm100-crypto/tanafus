@@ -1,0 +1,1 @@
+python3 edb.py && python3 edd.py && cp e0.js e.js && sed -i 's/window.__G={setCount/window.__G={houses,ground:groundAt,scr:x=>eval(x),setCount/' e.js && ([ -f ede.py ] && python3 ede.py || true) && ([ -f edc.py ] && python3 edc.py || true) && bash build.sh && sed -n '/<script>{/,$p' index.html | sed 's/<script>//;s/<\/script>.*//' > /tmp/x.js && node --check /tmp/x.js

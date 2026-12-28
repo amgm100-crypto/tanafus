@@ -1,0 +1,2 @@
+  Scanned models, textures and sky HDRI: Poly Haven (polyhaven.com), CC0.
+  Characters: Microsoft Rocketbox, MIT (ROCKETBOX-LICENSE.txt).
